@@ -1,0 +1,82 @@
+{
+ "id": "2026-12-09p",
+ "posted_at": "2026-12-08T17:47:00+00:00",
+ "uploaded_at": "2026-12-08T14:56:03.686305+00:00",
+ "render": {
+  "duration": 16.15,
+  "winner": "SWEDEN",
+  "elimination_order": [
+   "NORWAY",
+   "FINLAND",
+   "GERMANY",
+   "ICELAND",
+   "POLAND",
+   "NETHERLANDS",
+   "DENMARK"
+  ],
+  "participants": [
+   "SWEDEN",
+   "FINLAND",
+   "DENMARK",
+   "NORWAY",
+   "ICELAND",
+   "GERMANY",
+   "NETHERLANDS",
+   "POLAND"
+  ],
+  "spec": {
+   "seed": 607,
+   "participants": "countries",
+   "countries": [
+    "SE",
+    "FI",
+    "DK",
+    "NO",
+    "IS",
+    "DE",
+    "NL",
+    "PL"
+   ],
+   "exits": 1,
+   "spin_deg_per_s": 90,
+   "target_seconds": 19,
+   "gap_deg": 27.0,
+   "_tuned": {
+    "end_t": 12.96,
+    "first_out": 2.37,
+    "max_quiet": 3.0,
+    "pacing_ok": true,
+    "climax_ratio": 1.63,
+    "climax_ok": true
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "max_extra_jump_px": 0.08,
+   "pulled_back": 0,
+   "end_t": 12.96,
+   "max_quiet": 3.0,
+   "pacing_ok": true,
+   "climax_ratio": 1.63,
+   "climax_ok": true
+  }
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "vsmGoPETpl0",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-08T17:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "Northern Europe showdown. Which flag survives?"
+ },
+ "playlist": "UExOblAzMEMtLUw2WS4wOTA3OTZBNzVEMTUzOTMy",
+ "pending": [
+  "first_comment"
+ ]
+}
