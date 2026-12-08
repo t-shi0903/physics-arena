@@ -914,7 +914,7 @@
  },
  "first_comment": "UgzbUEQ_yfyJSrbyjIR4AaABAg",
  "playlist_error": "409 Client Error: Conflict for url: https://www.googleapis.com/youtube/v3/playlistItems?part=snippet",
- "funnel": {
-  "skipped": "no long video"
- }
+ "pending": [
+  "funnel"
+ ]
 }
