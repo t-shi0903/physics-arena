@@ -913,14 +913,12 @@
   "ok": true
  },
  "first_comment": "UgzbUEQ_yfyJSrbyjIR4AaABAg",
- "playlist_error": "409 Client Error: Conflict for url: https://www.googleapis.com/youtube/v3/playlistItems?part=snippet",
- "pending": [
-  "playlist"
- ],
+ "pending": [],
  "funnel": {
   "long": "gS1hKlRNzyo",
   "updated": 6,
   "errors": []
  },
- "chore_tries": 1
+ "chore_tries": 2,
+ "playlist": "UExFSWdYYTBnSlVMcy41NkI0NEY2RDEwNTU3Q0M2"
 }
