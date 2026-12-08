@@ -457,6 +457,7 @@ def post_one(item_id, publish_at=None):
         json.dump(item, open(os.path.join(src, "item.json"), "w"), indent=1, ensure_ascii=False)  # title with {md} resolved
     if os.path.exists(BLOCK_FILE):
         os.remove(BLOCK_FILE)
+    ensure_sheet(info, mp4)
     for f in (mp4, cached):            # keep the Actions cache small
         if os.path.exists(f):
             os.remove(f)
@@ -470,6 +471,20 @@ def post_one(item_id, publish_at=None):
     json.dump(result, open(os.path.join(dst, "result.json"), "w"), indent=1, ensure_ascii=False)
     print(json.dumps({k: v for k, v in result.items() if k != "render"}, indent=1, ensure_ascii=False))
     return "posted"
+
+
+def ensure_sheet(info, mp4):
+    """Sims without their own contact sheet (e.g. the ring): tile one frame every 2 s from the video."""
+    if (info.get("contact_sheet") and os.path.exists(info["contact_sheet"])) or not os.path.exists(mp4):
+        return
+    try:
+        import subprocess
+        out = mp4 + ".sheet.png"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp4, "-vf",
+                        "fps=0.5,scale=270:-1,tile=8x2", "-frames:v", "1", out], check=True, timeout=120)
+        info["contact_sheet"] = out
+    except Exception as e:  # noqa: BLE001
+        print("no sheet:", e)
 
 
 def keep_sheet(info, dst):
