@@ -34,6 +34,8 @@ TWIST_TEXT = {
     "magnet": ("but the center is a magnet", ["The magnet has no favorites. It just wants hugs.", "Running away was never an option."]),
     "vortex": ("inside a spinning vortex", ["Nobody asked for a washing machine. We built one.", "Spin cycle: on. Mercy: off."]),
     "giant": ("but everyone is GIANT", ["Bigger balls, smaller arena, zero personal space.", "Same arena. Way less room."]),
+    "items": ("but mystery items drop in", ["Free item in the middle. What could go wrong?",
+                                             "Luck is a skill now. Officially."]),
     "chaos": ("with random chaos kicks", ["The kicks are random. Your excuses aren't.", "Chaos picks no sides. Mostly."]),
     "bouncy": ("but the marbles are super bouncy", ["We removed the brakes and added springs.", "Every bounce is a chance to blow the lead."]),
     "low_gravity": ("but gravity switches off", ["Gravity took a lunch break mid-race.", "Floating is not a strategy. Or is it?"]),
@@ -44,9 +46,9 @@ TWIST_TEXT = {
 
 FORMATS = {
     # sim: (twists allowed, n choices, base title for stand-alone, base title for league, tags)
-    "bomb_tag": (["bumpers", "shockwave", "magnet", "vortex", "giant", "chaos"], [6, 7, 8],
+    "bomb_tag": (["bumpers", "shockwave", "magnet", "vortex", "giant", "chaos", "items"], [6, 7, 8],
                  "Bomb tag", "Matchday {md}: bomb tag", ["hot potato", "bomb"]),
-    "sword_battle": (["shockwave", "vortex", "chaos", "bumpers"], [2, 4, 6],
+    "sword_battle": (["shockwave", "vortex", "chaos", "bumpers", "items"], [2, 4, 6],
                      "Sword battle", "Matchday {md}: swords", ["sword battle", "battle"]),
     "marble_race": (["bouncy", "low_gravity", "heavy_end", "wind", "tiny"], [8, 10],
                     "Lava race", "Matchday {md}: lava race", ["marble race", "lava", "race"]),

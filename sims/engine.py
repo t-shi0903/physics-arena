@@ -216,6 +216,8 @@ TWISTS = {
                   "events": [(0.35, "announce", "VORTEX!"), (0.72, "announce", "VORTEX x2!")], "swirl": (0.35, 520.0, 0.72)},
     "giant":     {"kinds": ("arena",), "name": "GIANT MODE", "title": "but everyone is GIANT",
                   "events": [(0.02, "announce", "GIANT MODE!")], "radius_mul": 1.22},
+    "items":     {"kinds": ("arena",), "name": "MYSTERY ITEMS", "title": "but mystery items drop in",
+                  "events": [(0.04, "announce", "ITEMS INCOMING!")], "items": (0.18, 0.40, 0.60, 0.80)},
     "chaos":     {"kinds": ("arena",), "name": "CHAOS KICKS", "title": "with random chaos kicks",
                   "events": [(0.33, "kick", "CHAOS KICK!"), (0.52, "kick", "CHAOS KICK!"), (0.70, "kick", "CHAOS KICK!"),
                              (0.86, "kick", "FINAL CHAOS!")]},
@@ -243,7 +245,7 @@ def apply_twists(w, spec, arena=None, T=None):
         return
     T = float(T or spec.get("target_seconds") or 22)
     tw = {"keys": keys, "radius_mul": 1.0, "sched": [], "pull": None, "swirl": None, "arena": arena,
-          "g0": tuple(w.space.gravity), "pegs": []}
+          "g0": tuple(w.space.gravity), "pegs": [], "items": [], "item_sched": []}
     for k in keys:
         d = TWISTS[k]
         tw["radius_mul"] *= d.get("radius_mul", 1.0)
@@ -253,6 +255,8 @@ def apply_twists(w, spec, arena=None, T=None):
             tw["pull"] = (d["pull"][0] * T, d["pull"][1])
         if "swirl" in d:
             tw["swirl"] = (d["swirl"][0] * T, d["swirl"][1], d["swirl"][2] * T)
+        for f in d.get("items", ()):
+            tw["item_sched"].append(f * T)
         for ev in d["events"]:
             tw["sched"].append([ev[0] * T, ev[1], ev[2], ev[3] if len(ev) > 3 else None, False])
     tw["sched"].sort(key=lambda e: e[0])
@@ -299,6 +303,8 @@ def _twist_tick(w, h):
         elif kind == "wind":
             for b in live:
                 b["body"].velocity += (330 * arg, -60)
+    if tw["item_sched"] or tw["items"]:
+        _items_tick(w, tw, t)
     if tw["arena"] and (tw["pull"] or tw["swirl"]):
         cx, cy, _ = tw["arena"]
         for b in _live(w):
@@ -319,7 +325,64 @@ def _twist_tick(w, h):
                 p["shape"] = None
 
 
-def twist_fx(fx, label, y=H / 2):
+ITEM_LIFE = 4.5   # s a dropped item stays before it fades
+
+
+def _items_tick(w, tw, t):
+    """Mystery items: dropped at random spots; the first ball to touch one gets a random power.
+    HEAL only where the sim has hit points (a real comeback device), otherwise TURBO / REPEL / GROW."""
+    cx, cy, R = tw["arena"]
+    rng = np.random.default_rng(int(t * 997) + 13 * len(tw["items"]))
+    while tw["item_sched"] and t >= tw["item_sched"][0]:
+        tw["item_sched"].pop(0)
+        rr = getattr(w, "R", R) * 0.45 * math.sqrt(float(rng.uniform(0.15, 1.0)))
+        a = float(rng.uniform(0, 2 * math.pi))
+        tw["items"].append({"pos": (cx + rr * math.cos(a), cy + rr * math.sin(a)), "t0": t, "taken": None})
+        w.events.append((t, "twist", -2, "?"))   # -2: shown at the item itself (twist_fx), not as a banner
+    live = _live(w)
+    has_hp = any("hp" in b for b in w.balls)
+    for it in tw["items"]:
+        if it["taken"] is not None or t - it["t0"] > ITEM_LIFE:
+            continue
+        for b in live:
+            p = b["body"].position
+            if math.hypot(p.x - it["pos"][0], p.y - it["pos"][1]) < b["r"] + 30:
+                kinds = ["TURBO", "REPEL"] + (["HEAL", "HEAL"] if has_hp else ["GROW"])
+                k = kinds[int(rng.integers(len(kinds)))]
+                it["taken"] = (t, k, b["idx"])
+                if k == "TURBO":
+                    b["body"].velocity = b["body"].velocity * 1.7
+                elif k == "REPEL":
+                    for o in live:
+                        if o is not b:
+                            d = o["body"].position - p
+                            o["body"].velocity += d / max(d.length, 1.0) * 700
+                elif k == "HEAL":
+                    b.setdefault("hp_max", 100.0)
+                    b["hp"] = min(b["hp_max"], b["hp"] + 35)
+                elif k == "GROW":
+                    b["r"] *= 1.2
+                    b["shape"].unsafe_set_radius(b["r"])
+                w.events.append((t, "twist", b["idx"], f"{b['part']['name']}: {k}!"))
+                break
+
+
+def twist_fx(fx, label, y=H / 2, w=None, idx=-1):
+    """Announce a twist event. Rule changes (idx -1) get a big centre banner; an item drop (-2) a pop at the item;
+    an item pickup (idx = ball) a small label on that ball, so the action in the middle is never covered."""
+    tw = getattr(w, "tw", None) if w is not None else None
+    if idx == -2 and tw and tw["items"]:
+        x, iy = tw["items"][-1]["pos"]
+        fx.ring(x, iy, (1.0, 0.82, 0.1), r0=10, r1=120, life=0.4, width=8)
+        fx.popup("ITEM!", x, iy - 60, (1.0, 0.85, 0.2), life=0.8, size=40)
+        return
+    if idx is not None and idx >= 0 and w is not None and idx < len(w.balls):
+        p = w.balls[idx]["body"].position
+        power = label.split(":")[-1].strip()
+        fx.popup(power, p.x, p.y - w.balls[idx]["r"] - 50, (1.0, 0.85, 0.2), life=1.0, size=48)
+        fx.ring(p.x, p.y, (1.0, 0.85, 0.2), r0=20, r1=160, life=0.4, width=8)
+        fx.shake(6, 0.15)
+        return
     fx.popup(label, W / 2, y, (0.45, 1.0, 0.95), life=1.3, size=78)
     fx.ring(W / 2, y + 10, (0.45, 1.0, 0.95), r0=40, r1=420, life=0.5, width=10)
     fx.shake(10, 0.25)
@@ -337,6 +400,7 @@ def draw_twists(ctx, w, t=0.0):
     tw = getattr(w, "tw", None)
     if not tw:
         return
+    _draw_items(ctx, tw, w.t)
     for p in tw["pegs"]:
         if p["shape"] is None:
             continue
@@ -356,6 +420,29 @@ def draw_twists(ctx, w, t=0.0):
         ctx.set_source_rgba(0.45, 1.0, 0.95, 0.9)
         ctx.arc(x, y, 7, 0, 2 * math.pi)
         ctx.fill()
+
+
+def _draw_items(ctx, tw, t):
+    for it in tw["items"]:
+        age = t - it["t0"]
+        if it["taken"] is not None or age > ITEM_LIFE or age < 0:
+            continue
+        x, y = it["pos"]
+        pop = min(1.0, age / 0.25)
+        fade = 1.0 if age < ITEM_LIFE - 0.8 else max(0.0, (ITEM_LIFE - age) / 0.8)
+        s = 30 * pop * (1 + 0.08 * math.sin(t * 10))
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.rotate(t * 2.5)
+        ctx.new_path()
+        ctx.rectangle(-s, -s, 2 * s, 2 * s)
+        ctx.set_source_rgba(1.0, 0.82, 0.1, 0.95 * fade)
+        ctx.fill_preserve()
+        ctx.set_source_rgba(1, 1, 1, fade)
+        ctx.set_line_width(5)
+        ctx.stroke()
+        ctx.restore()
+        text(ctx, "?", x, y + 2, 40 * pop, (0.15, 0.1, 0.0), alpha=fade)
 
 
 def twist_badge(ctx, w, y=1800):

@@ -55,6 +55,7 @@ def build(spec):
         b = w.add_ball(p, i, pos, r, mass=1.0, elasticity=1.0, friction=0.0,
                        vel=(speed * math.cos(d), speed * math.sin(d)))
         b["hp"] = float(spec.get("hp", 100))
+        b["hp_max"] = b["hp"]   # mystery-item HEAL never goes above the start
         b["sword_len"] = b["r"] * 1.6
         b["spin"] = float(rng.choice([-1, 1]) * rng.uniform(4.0, 5.5))
         b["sword"] = w.attach(b, lambda body, r=b["r"], L=b["sword_len"]: pymunk.Segment(body, (r * 0.6, 0), (r + L, 0), 6))
@@ -257,7 +258,7 @@ def render(spec, out_path):
                 fx.shake(10, 0.3)
                 continue
             if kind == "twist":
-                E.twist_fx(fx, _)
+                E.twist_fx(fx, _, w=w, idx=idx)
                 continue
             if kind not in ("hit", "ko"):
                 continue

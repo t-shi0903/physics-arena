@@ -227,7 +227,7 @@ def render(spec, out_path):
             t, kind, idx, lab = w.events[S["ev"]]
             S["ev"] += 1
             if kind == "twist":
-                E.twist_fx(fx, lab)
+                E.twist_fx(fx, lab, w=w, idx=idx)
                 continue
             if kind == "close":
                 p = w.balls[idx]["body"].position
