@@ -25,10 +25,14 @@ def analytics(tok, ids, start):
     for chunk in [ids[i:i + 50] for i in range(0, len(ids), 50)]:
         params = {
             "ids": "channel==MINE", "startDate": start, "endDate": end, "dimensions": "video",
-            "metrics": "views,averageViewDuration,averageViewPercentage,likes,comments,shares,subscribersGained",
+            "metrics": "views,engagedViews,averageViewDuration,averageViewPercentage,likes,comments,shares,"
+                       "subscribersGained",
             "filters": "video==" + ",".join(chunk), "maxResults": 200,
         }
         r = requests.get(ANALYTICS, params=params, headers={"Authorization": f"Bearer {tok}"}, timeout=60)
+        if r.status_code == 400:   # engagedViews not accepted in this combination: retry without it
+            params["metrics"] = params["metrics"].replace("engagedViews,", "")
+            r = requests.get(ANALYTICS, params=params, headers={"Authorization": f"Bearer {tok}"}, timeout=60)
         if r.status_code >= 400:
             print("analytics error", r.status_code, r.text[:500], file=sys.stderr)
             continue
@@ -44,13 +48,17 @@ def retention(tok, video_id, start):
     """Audience retention curve: share of viewers still watching at each 5 % of the video (1.0 = all who started).
     Shows WHERE people leave (hook, a dead stretch, before the ending) - the planner maps it to video seconds."""
     params = {"ids": "channel==MINE", "startDate": start, "endDate": dt.date.today().isoformat(),
-              "dimensions": "elapsedVideoTimeRatio", "metrics": "audienceWatchRatio",
+              "dimensions": "elapsedVideoTimeRatio", "metrics": "audienceWatchRatio,relativeRetentionPerformance",
               "filters": f"video=={video_id}"}
     r = requests.get(ANALYTICS, params=params, headers={"Authorization": f"Bearer {tok}"}, timeout=60)
+    if r.status_code == 400:   # relative retention (vs. similar YouTube videos) not available: plain curve only
+        params["metrics"] = "audienceWatchRatio"
+        r = requests.get(ANALYTICS, params=params, headers={"Authorization": f"Bearer {tok}"}, timeout=60)
     if r.status_code >= 400:
         return {"error": r.text[:200]}
-    rows = r.json().get("rows", [])
-    return [[round(x, 2), round(y, 3)] for x, y in rows if round(x * 100) % 5 == 0]
+    # rows: [ratio, watchRatio(, relativePerformance 0..1 = vs similar-length YouTube videos)]
+    return [[round(x[0], 2)] + [round(y, 3) for y in x[1:]] for x in r.json().get("rows", [])
+            if round(x[0] * 100) % 5 == 0]
 
 
 def breakdown(tok, dim, start, metrics="views,estimatedMinutesWatched", top=15):
@@ -95,6 +103,9 @@ def main():
             return round(1000 * float(x or 0) / v, 2) if v else None
         rates = {"likes_per_1k": per1k(st.get("likeCount")), "comments_per_1k": per1k(st.get("commentCount")),
                  "subs_per_1k": per1k(a.get("subscribersGained")), "shares_per_1k": per1k(a.get("shares"))}
+        if a.get("engagedViews"):   # Shorts: views count every start; engaged = stayed past the first moment
+            rates["stayed_pct"] = round(100 * float(a["engagedViews"]) / v, 1) if v else None
+            rates["subs_per_1k_engaged"] = round(1000 * float(a.get("subscribersGained") or 0) / float(a["engagedViews"]), 2)
         res_f = os.path.join(ROOT, "videos", p["id"], "result.json")
         san = (json.load(open(res_f)).get("render", {}).get("sanity") or {}) if os.path.exists(res_f) else {}
         quality = {k: san[k] for k in ("max_quiet", "max_no_hit", "climax_ratio", "lead_changes") if k in san}
