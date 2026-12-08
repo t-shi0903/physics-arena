@@ -1,0 +1,151 @@
+{
+ "id": "2026-12-09r",
+ "posted_at": "2026-12-09T10:47:00+00:00",
+ "uploaded_at": "2026-12-08T22:09:43.930455+00:00",
+ "render": {
+  "duration": 16.5,
+  "winner": "POLAND",
+  "participants": [
+   "DENMARK",
+   "IRELAND",
+   "BELGIUM",
+   "USA",
+   "POLAND",
+   "NORWAY"
+  ],
+  "ko_order": [
+   "BELGIUM",
+   "IRELAND",
+   "USA",
+   "DENMARK",
+   "NORWAY"
+  ],
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 762
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-09r.mp4.sheet.png",
+  "spec": {
+   "seed": 3120,
+   "participants": "countries",
+   "damage": 27,
+   "growth": 1.12,
+   "target_seconds": 20,
+   "n": 6,
+   "league": true,
+   "matchday": 1,
+   "countries": [
+    "DK",
+    "IE",
+    "BE",
+    "US",
+    "PL",
+    "NO"
+   ],
+   "hook_text": "MATCHDAY 1",
+   "cta_text": "SUBSCRIBE to see who tops the table",
+   "damage_ramp": 0.15,
+   "_tuned": {
+    "winner_t": 11.51,
+    "max_quiet": 3.43,
+    "pacing_ok": true,
+    "max_no_hit": 0.69,
+    "climax_ratio": 1.27,
+    "climax_ok": true
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 762,
+   "winner_t": 11.511111111112271,
+   "max_quiet": 3.43,
+   "pacing_ok": true,
+   "max_no_hit": 0.69,
+   "climax_ratio": 1.27,
+   "climax_ok": true
+  },
+  "league": {
+   "matchday": 1,
+   "gained": {
+    "PL": 10,
+    "NO": 6,
+    "DK": 4,
+    "US": 2,
+    "IE": 1,
+    "BE": 0
+   },
+   "card": "/home/runner/work/physics-arena/physics-arena/out/2026-12-09r.mp4.card.mp4.png",
+   "table": [
+    [
+     "PL",
+     10
+    ],
+    [
+     "NO",
+     6
+    ],
+    [
+     "DK",
+     4
+    ],
+    [
+     "US",
+     2
+    ],
+    [
+     "IE",
+     1
+    ],
+    [
+     "AT",
+     0
+    ],
+    [
+     "DE",
+     0
+    ],
+    [
+     "FI",
+     0
+    ],
+    [
+     "FR",
+     0
+    ],
+    [
+     "GB",
+     0
+    ],
+    [
+     "SE",
+     0
+    ],
+    [
+     "BE",
+     0
+    ]
+   ],
+   "table_before": []
+  }
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "0dEy3JH9ohY",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-09T10:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "Matchday 1: six flags, six growing swords"
+ },
+ "playlist": "UExjR3g3NXZScDMtZy41NkI0NEY2RDEwNTU3Q0M2",
+ "pending": [
+  "first_comment"
+ ]
+}
