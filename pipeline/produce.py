@@ -274,6 +274,11 @@ def finish_published(now):
                 if chore == "first_comment":
                     r["first_comment"] = youtube.post_comment(vid, metadata.first_comment(item))
                     r.pop("first_comment_error", None)
+                elif chore == "playlist":
+                    import metadata as md_
+                    r["playlist"] = youtube.add_to_playlist(
+                        youtube.ensure_playlist(md_.series(item), "Physics Arena series"), vid)
+                    r.pop("playlist_error", None)
                 elif chore == "funnel":
                     r["funnel"] = promote_long()
             except Exception as e:  # noqa: BLE001
@@ -465,7 +470,8 @@ def post_one(item_id, publish_at=None):
     shutil.move(src, dst)
     keep_sheet(info, dst)
     if publish_at:   # comments and links need a public video: finish_published() does these after publishAt
-        result["pending"] = ["first_comment"] + (["funnel"] if item.get("format") == "long" else [])
+        result["pending"] = (["first_comment"] + (["funnel"] if item.get("format") == "long" else []) +
+                             (["playlist"] if "playlist_error" in result else []))
     elif item.get("format") == "long" and "note" not in result["youtube"]:
         result["funnel"] = promote_long()   # point recent Shorts at this new long video
     json.dump(result, open(os.path.join(dst, "result.json"), "w"), indent=1, ensure_ascii=False)

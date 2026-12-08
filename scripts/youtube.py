@@ -196,7 +196,13 @@ def ensure_playlist(title, description=""):
 
 def add_to_playlist(playlist_id, video_id):
     body = {"snippet": {"playlistId": playlist_id, "resourceId": {"kind": "youtube#video", "videoId": video_id}}}
-    r = requests.post(f"{API}/playlistItems", params={"part": "snippet"}, headers=_h(), data=json.dumps(body), timeout=30)
+    for i in range(4):   # playlistItems.insert often answers 409 Conflict right after another insert; retry
+        r = requests.post(f"{API}/playlistItems", params={"part": "snippet"}, headers=_h(), data=json.dumps(body),
+                          timeout=30)
+        if r.status_code not in (409, 500, 503) or i == 3:
+            break
+        import time
+        time.sleep(5 * (i + 1))
     check(r)
     return r.json()["id"]
 
