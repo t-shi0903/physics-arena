@@ -1,0 +1,27 @@
+{
+ "id": "2026-12-12l",
+ "format": "long",
+ "sim": "grand_prix_long",
+ "spec": {
+  "seed": 31
+ },
+ "meta": {
+  "title": "16 Countries, 15 Physics Events. Only One Wins.",
+  "tags": ["physics", "simulation", "grand prix", "countries", "bomb tag", "escape ring", "territory war", "sword battle", "satisfying"],
+  "hook_line": "Every country plays every event. Bottom 4 get cut after each phase. Pick yours and watch it fight to the end!",
+  "first_comment": "Your country plays all 15 events. No excuses this time 🏁 Who survives the first cut?"
+ },
+ "labels": {
+  "format": "long",
+  "participants": "countries",
+  "n": 16,
+  "rule": "grand prix: all countries in every free-for-all event, points, cuts 16->12->8->4, x2/x3 points, final four reset",
+  "hook": "16 flags pop in + COUNTRIES. EVENTS. 1 CHAMPION + 'everyone plays every event'",
+  "ending": "grand final (3 events, points reset) + champion card",
+  "length_target_s": 480,
+  "thumbnail": "flags ring + gold ?",
+  "chapters": true,
+  "vs_previous": "2026-12-07l knockout (median country on screen 11%)"
+ },
+ "hypothesis": "オーナーの感想（推しの国の出番が少ない・毎回同じ試合・先が読める）への対策。全員が毎種目に出る（出番の中央値 11%→約60%以上）、種目ごとに形式とステージが変わる、得点2倍/3倍と決勝リセットで逆転が残る。前回の長尺より平均視聴率と1本あたりの総再生時間が上がるかを見る（review.py の長尺欄：章ごとの離脱・出番）"
+}

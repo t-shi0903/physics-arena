@@ -60,6 +60,7 @@ DEFAULT_EVENTS = [
     {"game": "territory_war", "stage": "LAND GRAB", "mult": 3},
     {"game": "shrinking_arena", "stage": "HEAVY RING", "opts": {"exits": 1, "gravity": 1000.0, "target_seconds": 26},
      "mult": 3},
+    {"game": "territory_war", "stage": "BLITZ CUTS", "opts": {"cut_every": 3.0}, "mult": 3},
     {"game": "bomb_tag", "stage": "MAGNET CORE", "twists": ["magnet"], "mult": 3, "cut_to": 4},
     {"game": "sword_battle", "stage": "GIANT SWORDS", "twists": ["giant"], "reset": True, "final": True},
     {"game": "territory_war", "stage": "FINAL LAND GRAB", "final": True},
@@ -375,7 +376,8 @@ def render(spec, out_path):
         os.remove(clip)
         snaps[round(elapsed[0] + 1.0, 1)] = cairo.ImageSurface.create_from_png(panel)
         title = "Final" if ev.get("final") else f"Event {gi}"
-        add(dst, f"{title}: {GAME_NAME.get(used, used)} – {ev.get('stage', '').title()} ({len(alive)} countries)",
+        stage = ev.get("stage", "").title() if used == ev["game"] else "Replay"   # fallback game: no stage name
+        add(dst, f"{title}: {GAME_NAME.get(used, used)} – {stage} ({len(alive)} countries)",
             alive)
         pts0 = dict(pts)
         m = len(rk)
@@ -405,7 +407,7 @@ def render(spec, out_path):
     dur = T.probe(out_path)
     sheet = T.contact(snaps, out_path + ".sheet.png")
     thumb = T.thumbnail(out_path + ".thumb.png", keys,
-                        {"thumb_text": spec.get("thumb_text", "16 COUNTRIES. 14 EVENTS. 1 WINNER.")})
+                        {"thumb_text": spec.get("thumb_text", "16 COUNTRIES. 15 EVENTS. 1 WINNER.")})
     shutil.rmtree(tmp, ignore_errors=True)
     spec["_games"] = log
     spec["_chapters"] = chapters
