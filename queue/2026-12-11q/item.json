@@ -1,0 +1,43 @@
+{
+ "id": "2026-12-11q",
+ "sim": "bomb_tag",
+ "spec": {
+  "seed": 4,
+  "participants": "countries",
+  "league": true,
+  "n": 8
+ },
+ "meta": {
+  "title": "Matchday {md}: don't hold the bomb",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "hot potato",
+   "bomb",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "One bomb, league points on the line 💣 Nobody's safe."
+ },
+ "labels": {
+  "hook": "burst_start+question",
+  "ending": "winner+question",
+  "source": "claude-thread-2026-12-07",
+  "desc": "v2",
+  "league": true,
+  "participants": "countries",
+  "group": "league_roster",
+  "n": 8,
+  "rule": "bomb_tag",
+  "rule_detail": "pass the bomb on touch, fuse ~4-5 s, ring shrinks after each blast, final duel in a small ring",
+  "length_target_s": 32,
+  "format_family": "bomb_tag",
+  "format": "bomb_tag",
+  "novelty": "new",
+  "title_style": "matchday_prefix",
+  "cta": "league_table",
+  "role": "explore"
+ },
+ "hypothesis": "リーグ戦（試合日・最後に順位表・『順位を見るために登録』CTA）。単発の同形式と比べて subs_per_1k と完走率が上がるか。 元の仮説: 新形式（爆弾タッチ）。数秒ごとの爆発＋毎秒のパスで見せ場の密度が最も高い。最後の1対1は小さいリングでパスの応酬になり結果が読めない。完走率と再視聴を剣バトルと比較"
+}

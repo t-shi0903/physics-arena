@@ -1,0 +1,40 @@
+{
+ "id": "2026-12-09q",
+ "sim": "marble_race",
+ "spec": {
+  "seed": 910,
+  "participants": "countries",
+  "target_seconds": 20,
+  "league": true,
+  "n": 8
+ },
+ "meta": {
+  "title": "Matchday {md}: 8 flags vs the lava",
+  "tags": [
+   "physics",
+   "simulation",
+   "marble race",
+   "satisfying",
+   "countries",
+   "flags",
+   "lava"
+  ],
+  "first_comment": "Matchday 1 🏆 Pick a country now. No switching mid-season."
+ },
+ "labels": {
+  "participants": "countries",
+  "n": 8,
+  "rule": "marble_race",
+  "rule_detail": "lava chase + gates + boost pads + bumpers",
+  "hook": "outrun_lava+pick_text",
+  "ending": "winner+question+cta",
+  "length_target_s": 20,
+  "desc": "v2",
+  "league": true,
+  "group": "league_roster",
+  "title_style": "matchday_prefix",
+  "cta": "league_table",
+  "role": "explore"
+ },
+ "hypothesis": "リーグ戦（試合日・最後に順位表・『順位を見るために登録』CTA）。単発の同形式と比べて subs_per_1k と完走率が上がるか。 元の仮説: 新形式（溶岩レース）が剣/リングと比べて再生・維持率でどうか"
+}

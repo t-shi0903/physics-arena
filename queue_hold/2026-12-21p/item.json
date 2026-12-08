@@ -1,0 +1,52 @@
+{
+ "id": "2026-12-21p",
+ "sim": "bomb_tag",
+ "spec": {
+  "seed": 73375,
+  "twists": [
+   "vortex"
+  ],
+  "n": 7,
+  "participants": "countries",
+  "countries": [
+   "DE",
+   "FR",
+   "GB",
+   "SE",
+   "PL",
+   "IT",
+   "US"
+  ],
+  "hook_sub": "Touch to pass it | Twist: Vortex"
+ },
+ "variant_key": "variety:bomb_tag:vortex:big5:8",
+ "meta": {
+  "title": "Bomb tag inside a spinning vortex",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "hot potato",
+   "bomb",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "Spin cycle: on. Mercy: off."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "big5",
+  "n": 7,
+  "rule": "bomb_tag",
+  "format": "bomb_tag",
+  "twist": "vortex",
+  "rule_detail": "VORTEX",
+  "league": false,
+  "title_style": "twist_suffix",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "variety.py",
+  "novelty": "twist"
+ },
+ "hypothesis": "ツイスト『VORTEX』（bomb_tag）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
+}

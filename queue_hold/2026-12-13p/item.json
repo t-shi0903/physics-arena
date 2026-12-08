@@ -1,0 +1,43 @@
+{
+ "id": "2026-12-13p",
+ "sim": "marble_race",
+ "spec": {
+  "seed": 1211,
+  "participants": "colors",
+  "n": 8,
+  "target_seconds": 20,
+  "sections": 7,
+  "last_out_frac": 0.86,
+  "_tuned": {
+   "winner_t": 19.7583,
+   "max_quiet": 1.59,
+   "climax_ratio": 1.76,
+   "outs": 6,
+   "lead_changes": 11,
+   "margin": 0.06
+  }
+ },
+ "meta": {
+  "title": "The lava is coming. Which color escapes?",
+  "tags": [
+   "physics",
+   "simulation",
+   "marble race",
+   "satisfying",
+   "colors",
+   "lava"
+  ],
+  "first_comment": "Every gate resets the gaps. Leading means nothing 😈 Your color?"
+ },
+ "labels": {
+  "participants": "colors",
+  "n": 8,
+  "rule": "marble_race",
+  "rule_detail": "lava chase + gates + boost pads + bumpers",
+  "hook": "outrun_lava+pick_text",
+  "ending": "winner+question+cta",
+  "length_target_s": 20,
+  "desc": "v2"
+ },
+ "hypothesis": "参加者を国→色に変えたときの差（溶岩レース同士）"
+}

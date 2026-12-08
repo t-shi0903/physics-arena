@@ -1,0 +1,6 @@
+out/
+*.mp4
+*.wav
+__pycache__/
+.env
+secrets/

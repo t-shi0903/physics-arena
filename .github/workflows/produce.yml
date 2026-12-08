@@ -1,0 +1,81 @@
+name: produce
+# Render the next queued video, run automatic quality gates, post it publicly.
+# Two slots a day (see SLOTS_UTC in produce.py): 17:47 UTC (02:47 JST, Europe evening) and 00:47 UTC (09:47 JST,
+# US evening). GitHub cron is often late or dropped (2026-12-06/07: most scheduled runs never fired), so it runs
+# at each slot and then every ~2 h (odd UTC hours), interleaved with engage.yml (every 2 h at :15, even UTC hours),
+# which dispatches produce when a slot is open, so an open slot gets a try about every hour at 6 produce runs/day
+# instead of 14 (saves ~240 Actions min/month). collect.yml dispatches it too.
+# produce.py renders ahead: every slot in the next 3 days (long-form 7) gets its video uploaded as private with publishAt = slot,
+# so YouTube publishes it on time (owner 2026-12-08). A Claude scheduled task also dispatches this workflow 6x/day
+# because GitHub cron barely fires for this repo. The slot check costs ~10 s.
+on:
+  schedule:
+    - cron: "47 17,19,21 * * *"   # slot 17:47 UTC; engage covers 18:15, 20:15, 22:15, 00:15
+    - cron: "47 0,3,5 * * *"      # slot 00:47 UTC; engage covers 02:15, 04:15, 06:15
+    - cron: "47 10,12 * * *"      # 3rd Shorts slot 10:47 UTC (from 2026-12-09, EXTRA_SLOTS_UTC) + long slot 12:47
+  workflow_dispatch:
+  push:
+    paths: ["triggers/produce-now.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: physics-arena-produce
+  cancel-in-progress: false
+
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is a posting slot open? (cheap check before installing anything)
+        id: slot
+        env:
+          PA_MIN_GAP_HOURS: ${{ github.event_name == 'push' && '0' || '3' }}
+        run: |
+          python3 -c "
+          import os, sys; sys.path.insert(0, 'pipeline'); import produce
+          ok, why = produce.should_post(); print(why)
+          open(os.environ['GITHUB_OUTPUT'], 'a').write('post=' + str(ok).lower() + chr(10))"
+      - name: Install system packages
+        if: steps.slot.outputs.post == 'true'
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fonts-inter
+      - uses: actions/setup-python@v5
+        if: steps.slot.outputs.post == 'true'
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pycairo requests pymunk
+        if: steps.slot.outputs.post == 'true'
+      - name: Restore a render kept from a failed upload (long renders take ~1 h; don't redo them)
+        if: steps.slot.outputs.post == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: out
+          key: render-${{ github.run_id }}
+          restore-keys: render-
+      - name: Produce and post
+        if: steps.slot.outputs.post == 'true'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          # a deliberate manual trigger (push of triggers/produce-now.txt) posts immediately
+          PA_MIN_GAP_HOURS: ${{ github.event_name == 'push' && '0' || '3' }}
+        run: python pipeline/produce.py
+      - name: Keep the render if the upload failed (produce.py deletes it after a successful post)
+        if: always() && steps.slot.outputs.post == 'true' && hashFiles('out/*.info.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: out
+          key: render-${{ github.run_id }}
+      - name: Commit result
+        if: always() && steps.slot.outputs.post == 'true'
+        run: |
+          git config user.name "physics-arena-bot"
+          git config user.email "physics-arena-bot@users.noreply.github.com"
+          for d in queue videos queue_rejected; do if [ -e "$d" ]; then git add -A "$d"; fi; done
+          git add -u
+          git commit -m "produce: post next video" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

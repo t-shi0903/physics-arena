@@ -1,0 +1,47 @@
+{
+ "id": "2026-12-12q",
+ "sim": "marble_race",
+ "spec": {
+  "seed": 73375,
+  "twists": [
+   "wind",
+   "heavy_end"
+  ],
+  "n": 8,
+  "participants": "countries",
+  "league": true,
+  "target_seconds": 20
+ },
+ "variant_key": "variety:marble_race:wind+heavy_end:league:8",
+ "meta": {
+  "title": "Matchday {md}: lava race: WIND GUSTS + HEAVY FINISH",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "marble race",
+   "lava",
+   "race",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "The forecast said 'chaos' and meant it."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "league",
+  "n": 8,
+  "rule": "marble_race",
+  "format": "marble_race",
+  "twist": "wind+heavy_end",
+  "rule_detail": "WIND GUSTS + HEAVY FINISH",
+  "league": true,
+  "title_style": "matchday_prefix+twist",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "variety.py",
+  "novelty": "twist",
+  "role": "explore"
+ },
+ "hypothesis": "ツイスト『WIND GUSTS + HEAVY FINISH』（marble_race）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
+}

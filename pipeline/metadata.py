@@ -1,0 +1,206 @@
+"""Builds the description/hashtags/first comment for a video from its item (format-aware).
+Best practices (see ENGAGEMENT.md): first line = question/hook with keywords; short rule explanation;
+specific subscribe reason; 3–5 relevant hashtags at the end (first 3 show above the title)."""
+
+import countries
+
+FORMAT = {
+    "shrinking_arena": {
+        "phrase": "shrinking-ring battle royale",
+        "rule": "The ring shrinks and the exits spin. The last one inside wins.",
+        "tags": ["#physics", "#simulation", "#battleroyale", "#satisfying", "#shorts"],
+        "series": "Ring Survival",
+    },
+    "sword_battle": {
+        "phrase": "sword battle",
+        "rule": "Every ball carries a spinning sword. Getting hit hurts, but it makes your sword longer, so comebacks happen. Last one standing wins.",
+        "tags": ["#physics", "#simulation", "#swordbattle", "#satisfying", "#shorts"],
+        "series": "Sword Battles",
+    },
+    "marble_race": {
+        "phrase": "marble race",
+        "rule": "Marbles race down a neon course while the lava chases them. Touch the lava and you are OUT. Gates, boost pads and bumpers keep it close. First across the line wins.",
+        "tags": ["#physics", "#marblerace", "#simulation", "#satisfying", "#shorts"],
+        "series": "Marble Races",
+    },
+    "territory_war": {
+        "phrase": "territory war",
+        "rule": "Each ball paints the map: hitting another team's tile bounces it back and steals the tile. Every few seconds the team with the least land is out. Last two play a final; more land at the buzzer wins.",
+        "tags": ["#physics", "#simulation", "#territorywar", "#satisfying", "#shorts"],
+        "series": "Territory Wars",
+    },
+    "bomb_tag": {
+        "phrase": "bomb tag battle",
+        "rule": "One ball carries a lit bomb and passes it on by touching someone. When the fuse runs out, the carrier is out and the ring gets smaller. Last one standing wins.",
+        "tags": ["#physics", "#simulation", "#hotpotato", "#satisfying", "#shorts"],
+        "series": "Bomb Tag",
+    },
+}
+FORMAT["tournament_long"] = {
+    "phrase": "knockout physics tournament",
+    "rule": "Every match is a brand-new physics simulation (sword duels and marble races), best of 3, so any match can turn around.",
+    "tags": ["#physics", "#simulation", "#tournament", "#satisfying", "#countries"],
+    "series": "Physics Tournaments",
+}
+FORMAT["survival_ring"] = FORMAT["shrinking_arena"]
+DEFAULT = {"phrase": "physics battle", "rule": "A real physics simulation.",
+           "tags": ["#physics", "#simulation", "#satisfying", "#shorts"], "series": "Physics Battles"}
+DESC_VERSION = "v2"  # labels.desc: v1 = generic pick line; v2 = names in line 1, flag line, request line
+
+
+def info(item):
+    return FORMAT.get(item["sim"], DEFAULT)
+
+
+def _join(xs):
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
+def _who(item, render):
+    """Participants as searchable text ("USA vs UK", "Italy, Denmark, UK and Colombia", "20 countries")
+    plus an optional flag line for bigger country lineups."""
+    spec, render = item["spec"], render or {}
+    is_c = spec.get("participants") == "countries" or bool(spec.get("countries"))
+    names = [n.upper() for n in (render.get("participants") or [])]
+    if not names and spec.get("countries"):
+        names = [countries.names().get(c, c) for c in spec["countries"]]
+    if not names and spec.get("colors"):
+        names = [c.upper() for c in spec["colors"]]
+    n = len(names) or spec.get("n") or item.get("labels", {}).get("n") or 0
+    noun = "country" if is_c else "color"
+    plural = "countries" if is_c else "colors"
+    shown = [countries.pretty(x) if is_c else x.title() for x in names]
+    if len(shown) == 2:
+        who = f"{shown[0]} vs {shown[1]}"
+    elif 2 < len(shown) <= 4:
+        who = _join(shown)
+    else:
+        who = f"{n} {plural}" if n else plural.title()
+    flag_line = ""
+    if is_c and len(names) > 4:
+        flag_line = "🌍 In this one: " + ", ".join(
+            f"{countries.emoji(countries.code_of(x))} {countries.pretty(x)}".strip() for x in names)
+    return who, noun, flag_line
+
+
+# ---- Shorts -> long-form funnel (owner 2026-12-07: automatic, no manual steps) ----
+# The API cannot set a Short's "related video", so every Short links the newest long video in line 3 of its
+# description and in its first comment; when a new long video posts, produce.py rewrites recent Shorts' lines.
+PROMO_PREFIX = "🏆 Full tournament"
+
+
+def _now_iso():
+    import datetime as dt
+    return dt.datetime.now(dt.timezone.utc).isoformat()
+
+
+def latest_long(root=None):
+    """Newest posted long-form video: {"video_id", "title", "minutes"} or None (read from videos/*)."""
+    import glob
+    import json
+    import os
+    root = root or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    best = None
+    for f in glob.glob(os.path.join(root, "videos", "*", "item.json")):
+        try:
+            it = json.load(open(f))
+            if it.get("format") != "long":
+                continue
+            r = json.load(open(os.path.join(os.path.dirname(f), "result.json")))
+            vid = r.get("youtube", {}).get("video_id")
+            if vid and r["posted_at"] <= _now_iso() and (best is None or r["posted_at"] > best["posted_at"]):
+                best = {"video_id": vid, "title": it["meta"]["title"], "posted_at": r["posted_at"],
+                        "minutes": max(1, round(r.get("render", {}).get("duration", 600) / 60))}
+        except Exception:
+            continue
+    return best
+
+
+def promo_line(lv):
+    return f"{PROMO_PREFIX} ({lv['minutes']} min, every match): https://youtu.be/{lv['video_id']}"
+
+
+def with_promo(desc, lv):
+    """Put the current promo line at line 3 of a Short's description (replacing an older one)."""
+    lines = [x for x in desc.split("\n") if not x.startswith(PROMO_PREFIX)]
+    if lv:
+        lines.insert(min(2, len(lines)), promo_line(lv))
+    return "\n".join(lines)
+
+
+def fmt_ts(t):
+    t = int(t)
+    return f"{t // 3600}:{t % 3600 // 60:02d}:{t % 60:02d}" if t >= 3600 else f"{t // 60}:{t % 60:02d}"
+
+
+def description(item, render=None):
+    """render = the sim's render info (has the real participant list); optional."""
+    if item["meta"].get("description_locked"):
+        return item["meta"]["description"]
+    f = info(item)
+    who, noun, flag_line = _who(item, render)
+    long_form = item.get("format") == "long"
+    lines = [
+        f"{who} in a {f['phrase']}. Which {noun} wins? Pick yours before the start!",
+        f"{f['rule']} Every frame is computed by real physics code. Nothing is scripted or edited.",
+    ]
+    if flag_line and not long_form:
+        lines.append(flag_line)
+    if (render or {}).get("league"):
+        import league
+        lines += [""] + league.description_lines(render)
+    ch = (render or {}).get("chapters") or []
+    if long_form and len(ch) >= 3 and ch[0][0] == 0:   # YouTube chapters: 0:00 first, >= 3 entries
+        lines += [""] + [f"{fmt_ts(t)} {c}" for t, c in ch]
+    lines += [
+        "",
+        ("🔔 Subscribe to follow the league: a new matchday every few days, the table updates every time."
+         if (render or {}).get("league") else
+         "🔔 Subscribe for a new physics battle every day: countries, colors, swords and races."),
+        f"💬 Comment your {noun} and I'll reply with where it finished.",
+        "🧪 Want a matchup? Comment it. Viewer requests become future videos.",
+        f"▶️ More like this: the {series(item)} playlist on the channel.",
+        "",
+        " ".join([t for t in f["tags"] if not (long_form and t == "#shorts")][:5]),
+    ]
+    out = "\n".join(lines)
+    if not long_form:
+        out = with_promo(out, latest_long())
+    return out
+
+
+FALLBACK_COMMENTS = [   # short + witty (owner 2026-12-08); planner's meta.first_comment usually replaces these
+    "Pick your {noun} now. No switching after the start 👀",
+    "{names}... who's your pick? I'll report its fate.",
+    "Even I didn't know who'd win until it rendered 😄 Your {noun}?",
+    "Comment your {noun}. I'll reply with the verdict ⚖️",
+    "Did your {noun} survive? If not, demand a rematch 😤",
+    "What fights next? Best idea gets simulated 🧪",
+]
+
+
+def first_comment(item):
+    """Planner's hand-written comment (or a fallback) + for Shorts a link to the newest long video."""
+    text = _first_comment(item)
+    lv = latest_long() if item.get("format") != "long" else None
+    if lv:
+        text += f"\n\n🏆 Want the full version? Every match of our latest tournament: https://youtu.be/{lv['video_id']}"
+    return text
+
+
+def _first_comment(item):
+    """Planner writes a unique, personal `meta.first_comment` per item; this is only the fallback."""
+    if item["meta"].get("first_comment"):
+        return item["meta"]["first_comment"]
+    spec = item["spec"]
+    noun = "country" if spec.get("participants") == "countries" or spec.get("countries") else "color"
+    names = spec.get("countries") or []
+    names = ", ".join(names[:4]) if names else "So many picks"
+    k = sum(map(ord, item["id"])) % len(FALLBACK_COMMENTS)
+    return FALLBACK_COMMENTS[k].format(noun=noun, names=names)
+
+
+def series(item):
+    if item.get("spec", {}).get("league"):
+        return "World League"
+    return info(item)["series"]

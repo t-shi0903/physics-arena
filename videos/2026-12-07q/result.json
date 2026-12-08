@@ -1,0 +1,75 @@
+{
+ "id": "2026-12-07q",
+ "posted_at": "2026-12-07T01:24:33.169453+00:00",
+ "render": {
+  "duration": 29.45,
+  "winner": "SWEDEN",
+  "elimination_order": [
+   "HUNGARY",
+   "COLOMBIA",
+   "BELGIUM",
+   "NORWAY",
+   "NIGERIA",
+   "FRANCE",
+   "FINLAND",
+   "UK",
+   "DENMARK",
+   "INDONESIA",
+   "SWITZERLAND",
+   "AUSTRIA",
+   "ITALY",
+   "JAPAN",
+   "ESTONIA"
+  ],
+  "participants": [
+   "AUSTRIA",
+   "FINLAND",
+   "NORWAY",
+   "SWITZERLAND",
+   "COLOMBIA",
+   "INDONESIA",
+   "HUNGARY",
+   "ESTONIA",
+   "NIGERIA",
+   "ITALY",
+   "DENMARK",
+   "JAPAN",
+   "BELGIUM",
+   "UK",
+   "FRANCE",
+   "SWEDEN"
+  ],
+  "spec": {
+   "seed": 318,
+   "participants": "countries",
+   "n": 16,
+   "exits": 2,
+   "target_seconds": 26,
+   "gap_deg": 10.92,
+   "_tuned": {
+    "end_t": 26.85,
+    "first_out": 3.59
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "max_extra_jump_px": 0.16,
+   "pulled_back": 0,
+   "end_t": 26.85
+  }
+ },
+ "youtube": {
+  "video_id": "LnAMvFJss0A",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "public",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "16 countries, 2 exits, 1 winner. Is yours the last one?"
+ },
+ "first_comment": "Ugx0zqAnl608DKvpqph4AaABAg",
+ "playlist": "UExOblAzMEMtLUw2WS4wMTcyMDhGQUE4NTIzM0Y5"
+}

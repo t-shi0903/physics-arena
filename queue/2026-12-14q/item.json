@@ -1,0 +1,55 @@
+{
+ "id": "2026-12-14q",
+ "sim": "marble_race",
+ "spec": {
+  "seed": 3943,
+  "twists": [
+   "bouncy",
+   "wind"
+  ],
+  "n": 7,
+  "participants": "countries",
+  "countries": [
+   "US",
+   "NL",
+   "SE",
+   "GB",
+   "IT",
+   "PL",
+   "DE"
+  ],
+  "target_seconds": 20
+ },
+ "variant_key": "variety:marble_race:bouncy+wind:big5:8",
+ "meta": {
+  "title": "Lava race: BOUNCY MARBLES + WIND GUSTS",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "marble race",
+   "lava",
+   "race",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "We removed the brakes and added springs."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "big5",
+  "n": 7,
+  "rule": "marble_race",
+  "format": "marble_race",
+  "twist": "bouncy+wind",
+  "rule_detail": "BOUNCY MARBLES + WIND GUSTS",
+  "league": false,
+  "title_style": "twist_suffix",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "variety.py",
+  "novelty": "twist",
+  "role": "explore"
+ },
+ "hypothesis": "ツイスト『BOUNCY MARBLES + WIND GUSTS』（marble_race）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
+}

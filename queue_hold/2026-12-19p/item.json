@@ -1,0 +1,44 @@
+{
+ "id": "2026-12-19p",
+ "sim": "sword_battle",
+ "spec": {
+  "seed": 15274,
+  "twists": [
+   "chaos"
+  ],
+  "n": 4,
+  "participants": "countries",
+  "league": true,
+  "hook_sub": "Hits grow your sword | Twist: Chaos Kicks"
+ },
+ "variant_key": "variety:sword_battle:chaos:league:4",
+ "meta": {
+  "title": "Matchday {md}: swords with random chaos kicks",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "sword battle",
+   "battle",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "Chaos picks no sides. Mostly."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "league",
+  "n": 4,
+  "rule": "sword_battle",
+  "format": "sword_battle",
+  "twist": "chaos",
+  "rule_detail": "CHAOS KICKS",
+  "league": true,
+  "title_style": "matchday_prefix+twist",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "variety.py",
+  "novelty": "twist"
+ },
+ "hypothesis": "ツイスト『CHAOS KICKS』（sword_battle）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
+}

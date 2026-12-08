@@ -1,0 +1,516 @@
+"""Produce and post the next queued video.
+
+Queue item: queue/<id>/item.json
+  {
+    "id": "2026-12-07a",
+    "sim": "shrinking_arena",
+    "spec": {...},                 # passed to sims/<sim>.py
+    "meta": {"title": ..., "description": ..., "tags": [...]},
+    "labels": {...},               # experiment labels (see EXPERIMENTS.md)
+    "hypothesis": "..."
+  }
+
+Steps: render -> physics/quality gate -> upload (YouTube, Instagram when configured)
+-> move to videos/<id>/ with result.json. A failing gate moves the item to queue_rejected/.
+"""
+import datetime as dt
+import importlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "sims"))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+
+LIMITS = {"short": (12, 59), "long": (480, 1500)}  # seconds
+
+
+def next_item(kind="short"):
+    """Oldest queued item of this kind ("short" or "long"). Long items post in their own slot (see LONG_SLOT_UTC)."""
+    qdir = os.path.join(ROOT, "queue")
+    if not os.path.isdir(qdir):
+        return None
+    ids = []
+    for d in sorted(os.listdir(qdir)):
+        f = os.path.join(qdir, d, "item.json")
+        if not os.path.isfile(f) or os.path.exists(os.path.join(qdir, d, "render_error.json")):
+            continue
+        if (json.load(open(f)).get("format") == "long") == (kind == "long"):
+            ids.append(d)
+    return ids[0] if ids else None
+
+
+def gate(mod, spec, info, fmt="short"):
+    MIN_S, MAX_S = LIMITS[fmt]
+    problems = []
+    try:
+        from flags import FLAGS, conflicts
+        keys = [k for k, f in FLAGS.items() if f["name"] in set(info.get("participants", []))]
+        if conflicts(keys):
+            problems.append(f"look-alike flags in one video: {conflicts(keys)}")
+    except Exception as e:  # never let the check itself crash the run
+        print("flag check skipped:", e)
+    if hasattr(mod, "sanity"):
+        s = mod.sanity(spec)
+        info["sanity"] = s
+        if not s.get("ok"):
+            problems.append(f"physics sanity failed: {s}")
+        if "pacing_ok" not in s:  # every format must measure boring stretches (engine.pacing)
+            problems.append("sanity() does not report pacing (max_quiet); add engine.pacing to this sim")
+    if not (MIN_S <= info["duration"] <= MAX_S):
+        problems.append(f"duration {info['duration']}s outside {MIN_S}-{MAX_S}s")
+    return problems
+
+
+# Posting slots (UTC). 17:47 UTC = 02:47 JST = 18:47 CET / 12:47 ET (Europe evening, US midday);
+# 00:47 UTC = 09:47 JST = 19:47 ET / 16:47 PT (US evening). GitHub cron is often delayed or dropped, so the
+# workflow runs every 2 h after each slot and posts only if the latest slot has not been filled yet.
+SLOTS_UTC = [(17, 47), (0, 47)]
+# Extra Shorts slots, each active from a date (owner 2026-12-08: post more often, as early as is safe. Research
+# 2026-12-08: YouTube has no new-channel posting cap besides the unpublished daily upload ceiling, which
+# upload_block handles; the old "2/day for 14 days" rule was our own caution, so the 3rd slot opens 2026-12-09).
+# 10:47 UTC = 11:47 CET / 05:47 ET / 19:47 JST (Europe midday). Actions budget: see ANALYSIS.md 2026-12-08.
+EXTRA_SLOTS_UTC = [((10, 47), "2026-12-09")]
+
+
+def slots_on(d):
+    return SLOTS_UTC + [hm for hm, since in EXTRA_SLOTS_UTC if d.isoformat() >= since]
+SLOT_VALID_HOURS = 8      # give up on a slot this long after it started
+MIN_GAP_HOURS = float(os.environ.get("PA_MIN_GAP_HOURS", "3"))
+
+
+def post_times(kind=None, until=None):
+    """Publish times of successful posts (scheduled ones included unless until=now); kind="short"/"long" filters."""
+    import glob
+    out = []
+    for f in glob.glob(os.path.join(ROOT, "videos", "*", "result.json")):
+        r = json.load(open(f))
+        if "youtube" not in r:  # only successful posts count
+            continue
+        if kind:
+            it = os.path.join(os.path.dirname(f), "item.json")
+            fmt = json.load(open(it)).get("format", "short") if os.path.exists(it) else "short"
+            if fmt != kind:
+                continue
+        t = dt.datetime.fromisoformat(r["posted_at"])
+        if until is None or t <= until:
+            out.append(t)
+    return sorted(out)
+
+
+def latest_slot(now):
+    cands = []
+    for days in (0, 1):
+        d = (now - dt.timedelta(days=days)).date()
+        for h, m in slots_on(d):
+            t = dt.datetime(d.year, d.month, d.day, h, m, tzinfo=dt.timezone.utc)
+            if t <= now:
+                cands.append(t)
+    return max(cands)
+
+
+# Long-form gets its own extra slot (owner OK 2026-12-07 for the first tournament; both Shorts slots stay):
+# 12:47 UTC = 07:47 ET / 13:47 CET (render ~1 h, so it is out well before the 17:47 Shorts slot). At most one long video per LONG_MIN_DAYS, and only
+# items whose id date has arrived.
+LONG_SLOT_UTC = (12, 47)
+LONG_MIN_DAYS = 3
+BLOCK_FILE = os.path.join(ROOT, "queue", "upload_block.json")   # set when YouTube says uploadLimitExceeded
+
+
+def upload_blocked(now):
+    if os.path.exists(BLOCK_FILE):
+        until = dt.datetime.fromisoformat(json.load(open(BLOCK_FILE))["until"])
+        if now < until:
+            return f"YouTube upload limit hit; waiting until {until:%Y-%m-%d %H:%M} UTC"
+    return None
+
+
+def long_due(now):
+    """Id of a long item to post now (its slot is open), or None."""
+    lid = next_item("long")
+    if not lid or lid[:10] > now.strftime("%Y-%m-%d"):
+        return None
+    h, m = LONG_SLOT_UTC
+    slot = dt.datetime(now.year, now.month, now.day, h, m, tzinfo=dt.timezone.utc)
+    if not (slot <= now <= slot + dt.timedelta(hours=SLOT_VALID_HOURS - 5)):
+        return None
+    import glob
+    for f in glob.glob(os.path.join(ROOT, "videos", "*", "item.json")):
+        if json.load(open(f)).get("format") == "long":
+            r = os.path.join(os.path.dirname(f), "result.json")
+            if os.path.exists(r) and (now - dt.datetime.fromisoformat(json.load(open(r))["posted_at"])).days < LONG_MIN_DAYS:
+                return None
+    return lid
+
+
+SHORT_AHEAD_DAYS = float(os.environ.get("PA_SHORT_AHEAD_DAYS", "3"))   # keep Shorts uploaded+scheduled this far ahead
+LONG_AHEAD_DAYS = float(os.environ.get("PA_LONG_AHEAD_DAYS", "7"))     # long-form: a week ahead (weekly, ~1 h render)
+LOOKAHEAD_HOURS = SHORT_AHEAD_DAYS * 24
+MAX_UPLOADS_24H = int(os.environ.get("PA_MAX_UPLOADS_24H", "5"))      # YouTube daily upload cap (hit once 12-07):
+# build the stock up gradually (2 extra a day on top of the 3 that publish) instead of uploading a week at once
+# Owner 2026-12-08: videos must go public exactly on time, not when a (late/dropped) GitHub cron starts the render.
+# So every produce run renders ahead: each slot that starts within LOOKAHEAD_HOURS gets its video uploaded now as
+# private with status.publishAt = slot time, and YouTube itself publishes it on the minute. A slot that already
+# started (within SLOT_VALID_HOURS) and is still empty is posted publicly right away (catch-up).
+# Things that need a public video (first comment, long->Shorts funnel) wait in result["pending"] and are done by
+# finish_published() on the first produce run after the publish time.
+
+
+def _filled(slot, posts):
+    return any(slot - dt.timedelta(hours=2) <= p <= slot + dt.timedelta(hours=SLOT_VALID_HOURS) for p in posts)
+
+
+def short_targets(now, posts):
+    """Shorts slots to fill now: [(slot_time, publish_at or None)], oldest first."""
+    out = []
+    past = latest_slot(now)
+    if (now - past).total_seconds() / 3600 <= SLOT_VALID_HOURS and not _filled(past, posts):
+        if not (posts and [p for p in posts if p <= now] and
+                (now - max(p for p in posts if p <= now)).total_seconds() / 3600 < MIN_GAP_HOURS):
+            out.append((past, None))
+    for days in range(int(SHORT_AHEAD_DAYS) + 2):
+        d = (now + dt.timedelta(days=days)).date()
+        for h, m in slots_on(d):
+            t = dt.datetime(d.year, d.month, d.day, h, m, tzinfo=dt.timezone.utc)
+            if now < t <= now + dt.timedelta(hours=LOOKAHEAD_HOURS) and not _filled(t, posts):
+                out.append((t, t))
+    return sorted(out)
+
+
+def _long_posts():
+    import glob
+    out = []
+    for f in glob.glob(os.path.join(ROOT, "videos", "*", "item.json")):
+        if json.load(open(f)).get("format") == "long":
+            r = os.path.join(os.path.dirname(f), "result.json")
+            if os.path.exists(r) and "youtube" in json.load(open(r)):
+                out.append(dt.datetime.fromisoformat(json.load(open(r))["posted_at"]))
+    return sorted(out)
+
+
+def long_target(now):
+    """(item_id, slot_time, publish_at or None) for the next long video to upload now, or None."""
+    lid = next_item("long")
+    if not lid:
+        return None
+    longs = _long_posts()
+    h, m = LONG_SLOT_UTC
+    for days in range(-1, int(LONG_AHEAD_DAYS) + 2):
+        d = (now + dt.timedelta(days=days)).date()
+        slot = dt.datetime(d.year, d.month, d.day, h, m, tzinfo=dt.timezone.utc)
+        if lid[:10] > d.isoformat():
+            continue
+        if longs and (slot - longs[-1]).days < LONG_MIN_DAYS:
+            continue
+        if slot <= now <= slot + dt.timedelta(hours=SLOT_VALID_HOURS - 5):
+            return lid, slot, None
+        if now < slot <= now + dt.timedelta(days=LONG_AHEAD_DAYS):
+            return lid, slot, slot
+    return None
+
+
+def long_due(now):
+    t = long_target(now)
+    return t[0] if t else None
+
+
+def pending_chores(now):
+    import glob
+    out = []
+    for f in sorted(glob.glob(os.path.join(ROOT, "videos", "*", "result.json"))):
+        r = json.load(open(f))
+        if r.get("pending") and dt.datetime.fromisoformat(r["posted_at"]) <= now:
+            out.append(f)
+    return out
+
+
+def should_post(now=None):
+    now = now or dt.datetime.now(dt.timezone.utc)
+    if MIN_GAP_HOURS == 0:          # deliberate manual trigger
+        return True, "manual trigger"
+    if pending_chores(now):
+        return True, "published videos waiting for first comment / funnel"
+    blocked = upload_blocked(now)
+    if blocked:
+        return False, blocked
+    posts = post_times("short")
+    lt = long_target(now)
+    if lt:
+        return True, f"long-form for {lt[1]:%Y-%m-%d %H:%M} UTC" + (" (scheduled)" if lt[2] else "")
+    st = short_targets(now, posts)
+    if st:
+        return True, "filling " + ", ".join(f"{t:%m-%d %H:%M}" + (" (scheduled)" if p else " (now)") for t, p in st)
+    return False, "all slots in the next %dh already have a video" % LOOKAHEAD_HOURS
+
+
+def uploads_last_24h(now):
+    import glob
+    n = 0
+    for f in glob.glob(os.path.join(ROOT, "videos", "*", "result.json")):
+        r = json.load(open(f))
+        if "youtube" in r and "note" not in r["youtube"]:
+            t = dt.datetime.fromisoformat(r.get("uploaded_at", r["posted_at"]))
+            n += (now - t).total_seconds() < 86400
+    return n
+
+
+def finish_published(now):
+    """First comment and long->Shorts funnel for scheduled videos that have gone public."""
+    files = pending_chores(now)
+    if not files:
+        return
+    import metadata
+    import youtube
+    for f in files:
+        r = json.load(open(f))
+        item = json.load(open(os.path.join(os.path.dirname(f), "item.json")))
+        vid = r["youtube"]["video_id"]
+        left = []
+        for chore in r["pending"]:
+            try:
+                if chore == "first_comment":
+                    r["first_comment"] = youtube.post_comment(vid, metadata.first_comment(item))
+                    r.pop("first_comment_error", None)
+                elif chore == "funnel":
+                    r["funnel"] = promote_long()
+            except Exception as e:  # noqa: BLE001
+                r[chore + "_error"] = str(e)[:300]
+                left.append(chore)
+        r["pending"] = left if left and r.get("chore_tries", 0) < 3 else []
+        r["chore_tries"] = r.get("chore_tries", 0) + 1
+        json.dump(r, open(f, "w"), indent=1, ensure_ascii=False)
+        print("finished published video", r["id"], {k: r.get(k) for k in ("first_comment", "funnel")})
+
+
+def main():
+    now = dt.datetime.now(dt.timezone.utc)
+    ok, why = should_post(now)
+    print(why)
+    if not ok:
+        return
+    finish_published(now)
+    if MIN_GAP_HOURS == 0:
+        jobs = [("short", None)]
+    else:
+        if upload_blocked(now):
+            return
+        lt = long_target(now)
+        jobs = sorted(([(lt[1], "long", lt[2])] if lt else []) +
+                      [(t, "short", p) for t, p in short_targets(now, post_times("short"))], key=lambda j: j[0])
+        room = MAX_UPLOADS_24H - uploads_last_24h(now)
+        if room <= 0:
+            print(f"{MAX_UPLOADS_24H} uploads in the last 24 h; the rest waits for the next run")
+        jobs = [(k, p) for _, k, p in jobs][:max(0, room)]
+    for kind, publish_at in jobs:
+        res = fill(kind, publish_at)
+        if res == "upload_failed":
+            sys.exit(1)  # keep the item queued; the next run retries
+
+
+def fill(kind, publish_at):
+    for attempt in range(3 if kind == "short" else 1):
+        item_id = next_item(kind)
+        if not item_id and kind == "long":
+            return None
+        if not item_id:
+            fid = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dz%H%M") + "abcdefghij"[attempt] + str(
+                len(os.listdir(os.path.join(ROOT, "videos"))))   # unique even for several fills in one run
+            try:   # Claude-free fallback so posting never stops: a never-used format x twist combination
+                import variety
+                made = variety.fill([fid])
+            except Exception as e:  # noqa: BLE001
+                print("variety failed, using variants:", e)
+                made = []
+            if not made:
+                import variants
+                made = variants.fill([fid])
+            print("queue empty -> generated fallback item", made)
+            item_id = next_item()
+            if not item_id:
+                print("no fallback possible")
+                return None
+        res = post_one(item_id, publish_at)
+        if res in ("posted", "upload_failed"):
+            return res
+    print("3 items rejected in a row; giving up this slot")
+    return "rejected"
+
+
+def post_one(item_id, publish_at=None):
+    src = os.path.join(ROOT, "queue", item_id)
+    item = json.load(open(os.path.join(src, "item.json")))
+    mod = importlib.import_module(item["sim"])
+    spec = item["spec"]
+    os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
+    mp4 = os.path.join(ROOT, "out", f"{item_id}.mp4")
+    cached = mp4 + ".info.json"          # a render kept by actions/cache after a failed upload (long renders ~1 h)
+    league_new, md = None, None
+    if os.path.exists(mp4) and os.path.exists(cached):
+        info = json.load(open(cached))
+        spec, problems = info["spec"], []
+        md = (info.get("league") or {}).get("matchday")
+        if md:
+            import league
+            league_new, _ = league.apply(league.load(), league.ranking_from_info(info), md)
+        print("reusing cached render", mp4)
+    else:
+        try:
+            if spec.get("league"):
+                import league
+                spec, md = league.prepare_spec(item, spec)
+            if hasattr(mod, "prepare"):
+                spec = mod.prepare(spec)
+            info = mod.render(spec, mp4)
+            info["spec"] = spec
+            problems = gate(mod, spec, info, item.get("format", "short"))
+            if not problems and md:
+                league_new = league.finish(item, info, mp4, md)
+            if not problems:
+                json.dump(info, open(cached, "w"), ensure_ascii=False)
+        except Exception as e:  # a crashing sim must not block the queue forever
+            import traceback
+            info, problems = {"error": traceback.format_exc()[-2000:]}, [f"render crashed: {e}"]
+    if problems:
+        dst = os.path.join(ROOT, "queue_rejected", item_id)
+        os.makedirs(os.path.join(ROOT, "queue_rejected"), exist_ok=True)
+        shutil.move(src, dst)
+        json.dump({"problems": problems, "render": info}, open(os.path.join(dst, "rejected.json"), "w"), indent=1)
+        print("REJECTED", problems)
+        return "rejected"
+
+    import metadata
+    meta = dict(item["meta"])
+    if md:
+        meta["title"] = meta["title"].replace("{md}", str(md))
+        item["meta"] = dict(item["meta"], title=meta["title"])
+    meta["description"] = metadata.description(item, info)
+    meta.setdefault("privacy", os.environ.get("PA_PRIVACY", "public"))
+    now = dt.datetime.now(dt.timezone.utc)
+    if publish_at and publish_at > now + dt.timedelta(minutes=10):
+        meta["publish_at"] = publish_at.strftime("%Y-%m-%dT%H:%M:%SZ")   # YouTube publishes it on the minute
+    else:
+        publish_at = None
+    result = {"id": item_id, "posted_at": (publish_at or now).isoformat(), "uploaded_at": now.isoformat(),
+              "render": info}
+    if publish_at:
+        result["scheduled"] = True
+
+    import youtube
+    try:
+        existing = youtube.recent_titles()
+    except Exception as e:
+        existing = {}
+        print("could not list recent uploads:", e)
+    if meta["title"] in existing:
+        # already uploaded (e.g. a previous run posted but failed to record): record it, don't post twice
+        result["youtube"] = {"video_id": existing[meta["title"]], "status": {}, "title": meta["title"],
+                             "note": "already on channel; not uploaded again"}
+    try:
+        if "youtube" not in result:
+            result["youtube"] = youtube.upload(mp4, meta)
+    except Exception as e:  # keep going so the failure is recorded
+        result["youtube_error"] = str(e)
+
+    if "youtube" in result and "note" not in result["youtube"]:
+        vid = result["youtube"]["video_id"]
+        extra = []
+        if info.get("thumbnail") and os.path.exists(info["thumbnail"]):  # long-form: custom thumbnail
+            extra.append(("thumbnail", lambda: youtube.set_thumbnail(vid, info["thumbnail"])))
+        later = () if publish_at else (("first_comment", lambda: youtube.post_comment(vid, metadata.first_comment(item))),)
+        for name, fn in tuple(extra) + later + (("playlist", lambda: youtube.add_to_playlist(
+                             youtube.ensure_playlist(metadata.series(item), "Physics Arena series"), vid)),):
+            try:
+                result[name] = fn()
+            except Exception as e:  # e.g. missing youtube.force-ssl scope: posting still succeeded
+                result[name + "_error"] = str(e)[:300]
+
+    if os.environ.get("IG_ACCESS_TOKEN"):
+        try:
+            import instagram
+            result["instagram"] = instagram.publish_reel(mp4, meta)
+        except Exception as e:
+            result["instagram_error"] = str(e)
+
+    if "youtube" not in result:
+        # upload failed (quota, network...): keep the item queued and retry next run; give up after 3 tries
+        ef = os.path.join(src, "upload_errors.json")
+        errs = json.load(open(ef)) if os.path.exists(ef) else []
+        err = result.get("youtube_error", "")
+        if "uploadLimitExceeded" in err or "exceeded the number of videos" in err:
+            # channel-level daily cap: not this item's fault -> don't count a try, pause all uploads for 6 h
+            until = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=6)
+            json.dump({"until": until.isoformat(), "error": err[:300]}, open(BLOCK_FILE, "w"), indent=1)
+            print("UPLOAD LIMIT: paused until", until)
+            return "upload_failed"
+        errs.append({"at": result["posted_at"], "error": err[:500]})
+        json.dump(errs, open(ef, "w"), indent=1)
+        print("UPLOAD FAILED", errs[-1])
+        if len(errs) >= 3:
+            shutil.move(src, os.path.join(ROOT, "queue_rejected", item_id))
+        return "upload_failed"
+    if league_new:
+        import league
+        league.save(league_new)
+        json.dump(item, open(os.path.join(src, "item.json"), "w"), indent=1, ensure_ascii=False)  # title with {md} resolved
+    if os.path.exists(BLOCK_FILE):
+        os.remove(BLOCK_FILE)
+    for f in (mp4, cached):            # keep the Actions cache small
+        if os.path.exists(f):
+            os.remove(f)
+    dst = os.path.join(ROOT, "videos", item_id)
+    shutil.move(src, dst)
+    keep_sheet(info, dst)
+    if publish_at:   # comments and links need a public video: finish_published() does these after publishAt
+        result["pending"] = ["first_comment"] + (["funnel"] if item.get("format") == "long" else [])
+    elif item.get("format") == "long" and "note" not in result["youtube"]:
+        result["funnel"] = promote_long()   # point recent Shorts at this new long video
+    json.dump(result, open(os.path.join(dst, "result.json"), "w"), indent=1, ensure_ascii=False)
+    print(json.dumps({k: v for k, v in result.items() if k != "render"}, indent=1, ensure_ascii=False))
+    return "posted"
+
+
+def keep_sheet(info, dst):
+    """Save a small JPEG of the contact sheet with the posted video, so the planner can look at the frames
+    (hook, dead spots, ending) of a video that did well or badly when it analyses results (CLAUDE.md step 2)."""
+    src = info.get("contact_sheet")
+    if not src or not os.path.exists(src):
+        return
+    try:
+        import subprocess
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", "scale=iw*0.6:-1", "-q:v", "6",
+                        os.path.join(dst, "sheet.jpg")], check=True, timeout=60)
+    except Exception as e:  # never fail a successful post over this
+        print("sheet not kept:", e)
+
+
+def promote_long(n=20):
+    """Rewrite the promo line of the n most recent Shorts so they link the newest long video (50 quota units each)."""
+    import glob
+    import metadata
+    import youtube
+    lv = metadata.latest_long(ROOT)
+    if not lv:
+        return {"skipped": "no long video"}
+    done, errors = 0, []
+    shorts = []
+    for f in glob.glob(os.path.join(ROOT, "videos", "*", "result.json")):
+        r = json.load(open(f))
+        it_f = os.path.join(os.path.dirname(f), "item.json")
+        if os.path.exists(it_f) and json.load(open(it_f)).get("format") == "long":
+            continue
+        if r.get("youtube", {}).get("video_id"):
+            shorts.append((r["posted_at"], r["youtube"]["video_id"]))
+    for _, vid in sorted(shorts)[-n:]:
+        try:
+            youtube.update_description(vid, lambda d: metadata.with_promo(d, lv))
+            done += 1
+        except Exception as e:
+            errors.append(f"{vid}: {str(e)[:120]}")
+    return {"long": lv["video_id"], "updated": done, "errors": errors[:5]}
+
+
+if __name__ == "__main__":
+    main()

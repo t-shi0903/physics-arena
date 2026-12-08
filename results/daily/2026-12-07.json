@@ -1,0 +1,115 @@
+{
+ "collected_at": "2026-12-07T01:19:32.952126+00:00",
+ "channel": [
+  {
+   "id": "UChE-TJVOCdX_7yWfbHtphPw",
+   "title": "Physics Arena",
+   "stats": {
+    "viewCount": "0",
+    "subscriberCount": "3",
+    "hiddenSubscriberCount": false,
+    "videoCount": "3"
+   }
+  }
+ ],
+ "videos": [
+  {
+   "id": "2026-12-07a",
+   "video_id": "V0Li_iCbM4w",
+   "posted_at": "2026-12-06T10:27:03.166138+00:00",
+   "labels": {
+    "participants": "colors",
+    "n": 8,
+    "rule": "survival_ring",
+    "rule_detail": "1 exit",
+    "hook": "burst_start+pick_text",
+    "ending": "winner+question",
+    "length_target_s": 22
+   },
+   "title": "Which color survives the shrinking ring?",
+   "duration": 24.32,
+   "age_hours": 14.9,
+   "stats": {
+    "viewCount": "1240",
+    "likeCount": "7",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 5.65,
+    "comments_per_1k": 0.81,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {}
+  },
+  {
+   "id": "2026-12-07c",
+   "video_id": "Y84obozQt8A",
+   "posted_at": "2026-12-06T12:14:29+00:00",
+   "labels": {
+    "participants": "countries",
+    "n": 8,
+    "rule": "survival_ring",
+    "rule_detail": "1 exit",
+    "hook": "burst_start+pick_text",
+    "ending": "winner+question",
+    "length_target_s": 22
+   },
+   "title": "8 countries enter. Only 1 survives.",
+   "duration": 24.85,
+   "age_hours": 13.1,
+   "stats": {
+    "viewCount": "1201",
+    "likeCount": "9",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "3"
+   },
+   "rates": {
+    "likes_per_1k": 7.49,
+    "comments_per_1k": 2.5,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {}
+  },
+  {
+   "id": "2026-12-07p",
+   "video_id": "C4u3G5CGNTA",
+   "posted_at": "2026-12-06T22:02:54.535611+00:00",
+   "labels": {
+    "participants": "countries",
+    "n": 4,
+    "rule": "sword_battle",
+    "rule_detail": "growth x1.12",
+    "hook": "who_wins+sword_rule",
+    "ending": "winner+question",
+    "length_target_s": 28
+   },
+   "title": "4 countries, 4 swords. Every hit makes the sword longer",
+   "duration": 30.45,
+   "age_hours": 3.3,
+   "stats": {
+    "viewCount": "809",
+    "likeCount": "5",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 6.18,
+    "comments_per_1k": 1.24,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {}
+  }
+ ],
+ "by_country_28d": [],
+ "by_traffic_source_28d": []
+}

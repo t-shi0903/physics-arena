@@ -1,0 +1,33 @@
+{
+ "id": "2026-12-07a",
+ "sim": "shrinking_arena",
+ "spec": {
+  "seed": 101,
+  "participants": "colors",
+  "n": 8,
+  "exits": 1,
+  "target_seconds": 22
+ },
+ "meta": {
+  "title": "Which color survives the shrinking ring?",
+  "description": "Pick your color before it starts! A real physics simulation: the ring shrinks, the exits spin, the last one inside wins.\nComment your pick and who you want to see next.\n#physics #simulation #satisfying #shorts",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "battle royale",
+   "bouncing balls",
+   "colors"
+  ]
+ },
+ "labels": {
+  "participants": "colors",
+  "n": 8,
+  "rule": "survival_ring",
+  "rule_detail": "1 exit",
+  "hook": "burst_start+pick_text",
+  "ending": "winner+question",
+  "length_target_s": 22
+ },
+ "hypothesis": "基準。色8個・出口1つ（比較の基準）"
+}

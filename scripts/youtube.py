@@ -1,0 +1,234 @@
+"""Minimal YouTube client for Physics Arena (no extra SDK needed).
+
+Credentials come from environment variables (GitHub Actions secrets):
+  YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
+
+Usage:
+  python scripts/youtube.py upload video.mp4 meta.json   -> prints JSON {video_id, ...}
+  python scripts/youtube.py channel                       -> prints channel info
+  python scripts/youtube.py stats VIDEO_ID [VIDEO_ID...]  -> prints basic statistics
+"""
+import json
+import os
+import sys
+
+import requests
+
+TOKEN_URL = "https://oauth2.googleapis.com/token"
+API = "https://www.googleapis.com/youtube/v3"
+UPLOAD = "https://www.googleapis.com/upload/youtube/v3/videos"
+
+
+def check(r):
+    if r.status_code >= 400:
+        # Google error bodies contain no secrets; print them to make failures debuggable
+        print(f"HTTP {r.status_code}: {r.text[:2000]}", file=sys.stderr)
+    r.raise_for_status()
+
+
+def access_token():
+    r = requests.post(TOKEN_URL, data={
+        "client_id": os.environ["YT_CLIENT_ID"],
+        "client_secret": os.environ["YT_CLIENT_SECRET"],
+        "refresh_token": os.environ["YT_REFRESH_TOKEN"],
+        "grant_type": "refresh_token",
+    }, timeout=30)
+    r.raise_for_status()
+    return r.json()["access_token"]
+
+
+def upload(path, meta):
+    tok = access_token()
+    body = {
+        "snippet": {
+            "title": meta["title"][:100],
+            "description": meta.get("description", ""),
+            "tags": meta.get("tags", []),
+            "categoryId": meta.get("category_id", "28"),  # Science & Technology
+            "defaultLanguage": "en",
+        },
+        "status": {
+            "privacyStatus": meta.get("privacy", "private"),
+            "selfDeclaredMadeForKids": False,
+        },
+    }
+    if meta.get("publish_at"):
+        body["status"]["privacyStatus"] = "private"
+        body["status"]["publishAt"] = meta["publish_at"]
+    init = requests.post(
+        UPLOAD, params={"uploadType": "resumable", "part": "snippet,status"},
+        headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
+                 "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(os.path.getsize(path))},
+        data=json.dumps(body), timeout=60)
+    check(init)
+    loc = init.headers["Location"]
+    with open(path, "rb") as f:
+        r = requests.put(loc, headers={"Authorization": f"Bearer {tok}", "Content-Type": "video/mp4"},
+                         data=f, timeout=600)
+    check(r)
+    v = r.json()
+    return {"video_id": v["id"], "status": v.get("status", {}), "title": v["snippet"]["title"]}
+
+
+def set_thumbnail(video_id, png_path):
+    """Custom thumbnail (needs a phone-verified channel). Used for long-form videos."""
+    with open(png_path, "rb") as f:
+        r = requests.post("https://www.googleapis.com/upload/youtube/v3/thumbnails/set",
+                          params={"videoId": video_id, "uploadType": "media"},
+                          headers={"Authorization": f"Bearer {access_token()}", "Content-Type": "image/png"},
+                          data=f.read(), timeout=120)
+    check(r)
+    return {"ok": True}
+
+
+def update_description(video_id, fn):
+    """Rewrite one video's description with fn(old) -> new (videos.update needs title + categoryId too)."""
+    h = {"Authorization": f"Bearer {access_token()}"}
+    r = requests.get(f"{API}/videos", params={"part": "snippet", "id": video_id}, headers=h, timeout=30)
+    check(r)
+    items = r.json().get("items", [])
+    if not items:
+        return {"skipped": "not found"}
+    sn = items[0]["snippet"]
+    new = fn(sn.get("description", ""))
+    if new == sn.get("description", ""):
+        return {"unchanged": True}
+    body = {"id": video_id, "snippet": {k: sn[k] for k in ("title", "categoryId", "tags", "defaultLanguage") if k in sn}}
+    body["snippet"]["description"] = new
+    u = requests.put(f"{API}/videos", params={"part": "snippet"}, headers={**h, "Content-Type": "application/json"},
+                     data=json.dumps(body), timeout=30)
+    check(u)
+    return {"updated": True}
+
+
+def set_public(video_id):
+    tok = access_token()
+    body = {"id": video_id, "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
+    r = requests.put(f"{API}/videos", params={"part": "status"},
+                     headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"},
+                     data=json.dumps(body), timeout=60)
+    check(r)
+    return r.json().get("status", {})
+
+
+def delete_if_private(video_id):
+    """Delete a video ONLY if it is private (safety: never deletes public videos). Owner OK required."""
+    info = stats([video_id])
+    if not info:
+        return {"id": video_id, "result": "not found"}
+    if info[0]["privacy"] != "private":
+        return {"id": video_id, "result": f"skipped ({info[0]['privacy']})"}
+    tok = access_token()
+    r = requests.delete(f"{API}/videos", params={"id": video_id}, headers={"Authorization": f"Bearer {tok}"}, timeout=60)
+    check(r)
+    return {"id": video_id, "result": "deleted"}
+
+
+def recent_titles(n=50):
+    """Titles of the channel's most recent uploads (any privacy)."""
+    tok = access_token()
+    h = {"Authorization": f"Bearer {tok}"}
+    ch = requests.get(f"{API}/channels", params={"part": "contentDetails", "mine": "true"}, headers=h, timeout=30)
+    check(ch)
+    pl = ch.json()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    r = requests.get(f"{API}/playlistItems", params={"part": "snippet", "playlistId": pl, "maxResults": n}, headers=h, timeout=30)
+    check(r)
+    return {i["snippet"]["title"]: i["snippet"]["resourceId"]["videoId"] for i in r.json().get("items", [])}
+
+
+def _h():
+    return {"Authorization": f"Bearer {access_token()}", "Content-Type": "application/json"}
+
+
+def post_comment(video_id, text):
+    """Top-level comment from the channel (needs youtube.force-ssl scope)."""
+    body = {"snippet": {"videoId": video_id, "topLevelComment": {"snippet": {"textOriginal": text}}}}
+    r = requests.post(f"{API}/commentThreads", params={"part": "snippet"}, headers=_h(), data=json.dumps(body), timeout=30)
+    check(r)
+    return r.json()["id"]
+
+
+def reply(parent_id, text):
+    body = {"snippet": {"parentId": parent_id, "textOriginal": text}}
+    r = requests.post(f"{API}/comments", params={"part": "snippet"}, headers=_h(), data=json.dumps(body), timeout=30)
+    check(r)
+    return r.json()["id"]
+
+
+def delete_comment(comment_id):
+    r = requests.delete(f"{API}/comments", params={"id": comment_id}, headers=_h(), timeout=30)
+    check(r)
+
+
+def thread_replies(thread_id):
+    r = requests.get(f"{API}/comments", params={"part": "snippet", "parentId": thread_id, "maxResults": 100,
+                     "textFormat": "plainText"}, headers=_h(), timeout=30)
+    check(r)
+    return r.json().get("items", [])
+
+
+def threads(video_id, max_results=100):
+    r = requests.get(f"{API}/commentThreads", params={"part": "snippet,replies", "videoId": video_id,
+                     "maxResults": max_results, "order": "time", "textFormat": "plainText"}, headers=_h(), timeout=30)
+    if r.status_code == 403 and "commentsDisabled" in r.text:
+        return []
+    check(r)
+    return r.json().get("items", [])
+
+
+def my_channel_id():
+    r = requests.get(f"{API}/channels", params={"part": "id", "mine": "true"}, headers=_h(), timeout=30)
+    check(r)
+    return r.json()["items"][0]["id"]
+
+
+def ensure_playlist(title, description=""):
+    r = requests.get(f"{API}/playlists", params={"part": "snippet", "mine": "true", "maxResults": 50}, headers=_h(), timeout=30)
+    check(r)
+    for p in r.json().get("items", []):
+        if p["snippet"]["title"] == title:
+            return p["id"]
+    body = {"snippet": {"title": title, "description": description}, "status": {"privacyStatus": "public"}}
+    r = requests.post(f"{API}/playlists", params={"part": "snippet,status"}, headers=_h(), data=json.dumps(body), timeout=30)
+    check(r)
+    return r.json()["id"]
+
+
+def add_to_playlist(playlist_id, video_id):
+    body = {"snippet": {"playlistId": playlist_id, "resourceId": {"kind": "youtube#video", "videoId": video_id}}}
+    r = requests.post(f"{API}/playlistItems", params={"part": "snippet"}, headers=_h(), data=json.dumps(body), timeout=30)
+    check(r)
+    return r.json()["id"]
+
+
+def channel():
+    tok = access_token()
+    r = requests.get(f"{API}/channels", params={"part": "snippet,statistics", "mine": "true"},
+                     headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+    r.raise_for_status()
+    items = r.json().get("items", [])
+    return [{"id": c["id"], "title": c["snippet"]["title"], "stats": c.get("statistics", {})} for c in items]
+
+
+def stats(ids):
+    tok = access_token()
+    r = requests.get(f"{API}/videos", params={"part": "statistics,status,snippet", "id": ",".join(ids)},
+                     headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+    r.raise_for_status()
+    return [{"id": v["id"], "title": v["snippet"]["title"], "privacy": v["status"]["privacyStatus"],
+             "stats": v.get("statistics", {})} for v in r.json().get("items", [])]
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1]
+    if cmd == "upload":
+        out = upload(sys.argv[2], json.load(open(sys.argv[3])))
+    elif cmd == "channel":
+        out = channel()
+    elif cmd == "delete-private":
+        out = [delete_if_private(v) for v in sys.argv[2:]]
+    elif cmd == "stats":
+        out = stats(sys.argv[2:])
+    else:
+        raise SystemExit(f"unknown command {cmd}")
+    print(json.dumps(out, ensure_ascii=False, indent=1))

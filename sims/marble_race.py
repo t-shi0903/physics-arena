@@ -1,0 +1,808 @@
+"""Lava Marble Race v3 (2026-12-07, owner: "faster, real comebacks, fun for dopamine kids").
+
+Marbles (colors / country flags) race down a steep neon course while a wall of LAVA chases them from above.
+Any marble the lava touches is OUT. First across the finish line wins.
+
+How it follows the core of every video (PLAYBOOK 動画づくりの本質):
+- Density: something every ~1-3 s: boost pads ("BOOST!"), pop bumpers that kick marbles, lead changes,
+  gates, and eliminations by the lava (every ~2-4 s). pacing() is measured on all of them.
+- Comebacks (real, physical): GATES hold the whole field until a short countdown ends -> leaders lose their lead
+  and stragglers catch up (or get caught by the lava while still rolling in). Boost pads and pop bumpers reshuffle.
+- Climax: the lava accelerates, "FINAL 3" banner, red pulsing edge, faster beat, last gate right before the final
+  bumper gauntlet, slow motion on the winning moment. climax() >= 1.2x is required (eliminations weigh 1/alive).
+- Speed feel: high gravity, steep ramps, motion trails, sparks on hits, zooming camera that keeps leader + lava in
+  view, driving synthesized beat whose tempo rises.
+
+All game logic (lava, eliminations, gates, boosts, finish) runs per physics substep with a fixed step h, so the
+slow-motion render is exactly the same race as sanity()/prepare().
+
+Spec keys: seed, participants ("colors"|"countries"), n / countries / colors, sections (auto if null),
+target_seconds (winner time), hook_text, end_text, cta_text.
+Usage: python marble_race.py spec.json out.mp4
+"""
+import json
+import math
+import os
+import sys
+
+import numpy as np
+import pymunk
+
+sys.path.insert(0, os.path.dirname(__file__))
+import engine as E  # noqa: E402
+
+LEFT, RIGHT = 40, 1040
+START_Y = 200
+GRAV = 2100
+SUB = 6                      # physics substeps per video frame (h = 1/(60*6))
+H_STEP = 1 / (E.FPS * SUB)
+SLOW_BEFORE, SLOW_AFTER, SLOW_K = 0.45, 0.2, 3
+VIEW_TOP, VIEW_BOT = 470, 1500
+MIN_SCALE = 0.7     # show the whole field down to this zoom...
+FOCUS_SCALE = 0.85  # ...otherwise zoom in on the leader, or on the lava when an elimination is due   # screen band where the race is shown (HUD above, Shorts UI below)
+BOOST_V = 1100
+KICK_V = 1200
+GATE_HOLD = 0.9
+OUT_GAP = 0.9  # min seconds between two eliminations (each one gets its own moment)
+FINAL_N = 3   # banner "FINAL 3"/"FINAL 2"; the lava eliminates down to 2
+
+
+class Course:
+    def __init__(self):
+        self.pads, self.bumpers, self.gates = [], [], []
+        self.stages = []
+
+
+def peg_row(w, y, x0, x1, step, rp, r, skip=()):
+    """Row of pins with wall deflectors; gaps to walls/deflectors always wider than a marble (no wedges)."""
+    lo, hi = LEFT + 76, RIGHT - 76
+    w.add_segment((LEFT, y - 55), (lo - 6, y), 6)
+    w.add_segment((RIGHT, y - 55), (hi + 6, y), 6)
+    for x in range(int(x0), int(x1), int(step)):
+        if x - rp - lo >= 2 * r + 12 and hi - x - rp >= 2 * r + 12 and all(math.hypot(x - a, y - b) > d for a, b, d in skip):
+            w.add_peg((x, y), rp)
+
+
+def add_bumper(w, c, center, rad):
+    s = pymunk.Circle(w.space.static_body, rad, center)
+    s.elasticity, s.friction = 0.9, 0.2
+    s.collision_type = 6
+    s.pa_bumper = len(c.bumpers)
+    w.space.add(s)
+    c.bumpers.append({"c": center, "r": rad, "flash": -9})
+
+
+def add_pad(w, c, a, b, r):
+    """Boost pad lying on a ramp a->b (downhill). Sensor along the marbles' path just above the ramp."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    L = math.hypot(dx, dy)
+    ux, uy = dx / L, dy / L
+    nx, ny = uy, -ux
+    if ny > 0:
+        nx, ny = -nx, -ny   # normal pointing up (screen y grows downward)
+    pa = (a[0] + nx * r, a[1] + ny * r)
+    pb = (b[0] + nx * r, b[1] + ny * r)
+    s = pymunk.Segment(w.space.static_body, pa, pb, r * 0.8)
+    s.sensor = True
+    s.collision_type = 5
+    s.pa_pad = len(c.pads)
+    w.space.add(s)
+    c.pads.append({"a": a, "b": b, "u": (ux, uy), "n": (nx, ny), "flash": -9})
+
+
+def build(spec):
+    rng = np.random.default_rng(spec["seed"])
+    parts = E.participants(spec, rng)
+    r = spec.get("ball_radius", 30.0 if len(parts) <= 8 else 25.0)
+    n_mid = max(1, spec["sections"] - 3)
+    pool = ["pins", "ramps", "spinners", "ramps", "pins"]
+    mid = [pool[int(i)] for i in rng.permutation(len(pool))][:n_mid]
+    while len(mid) < n_mid:
+        mid.append(pool[int(rng.integers(len(pool)))])
+    order = ["ramps"] + mid[: n_mid // 2] + ["gate"] + mid[n_mid // 2:] + ["gate", "final"]
+    for i in range(1, len(order)):  # no two identical stages in a row
+        if order[i] == order[i - 1] and order[i] not in ("gate", "final"):
+            order[i] = "spinners" if order[i] != "spinners" else "pins"
+    heights = {"ramps": 1000, "pins": 900, "gate": 760, "spinners": 900, "final": 1150}
+    finish_y = START_Y + 260 + sum(heights[k] for k in order)
+    w = E.World(gravity=(0, GRAV), bounds=(LEFT - 20, -3000, RIGHT + 20, finish_y + 700))
+    E.apply_twists(w, spec)
+    c = Course()
+    w.add_segment((LEFT, -3000), (LEFT, finish_y + 600), 10)
+    w.add_segment((RIGHT, -3000), (RIGHT, finish_y + 600), 10)
+    w.add_segment((LEFT, finish_y + 600), (RIGHT, finish_y + 600), 10)
+    y = START_Y + 260
+    for k in order:
+        c.stages.append((k, y))
+        if k == "ramps":
+            for j in range(3):
+                yy = y + 90 + j * 320
+                if j % 2 == 0:
+                    a, b = (LEFT, yy), (RIGHT - 240, yy + 270)
+                else:
+                    a, b = (RIGHT, yy), (LEFT + 240, yy + 270)
+                w.add_segment(a, b, 8)
+                f0 = float(rng.uniform(0.3, 0.5))
+                pa = (a[0] + (b[0] - a[0]) * f0, a[1] + (b[1] - a[1]) * f0)
+                pb = (a[0] + (b[0] - a[0]) * (f0 + 0.25), a[1] + (b[1] - a[1]) * (f0 + 0.25))
+                add_pad(w, c, pa, pb, r)
+        elif k == "pins":
+            bx = [float(rng.uniform(300, 480)), float(rng.uniform(600, 780))]
+            bumps = [(bx[0], y + 330, 42), (bx[1], y + 600, 42)]
+            for (bx_, by_, br) in bumps:
+                add_bumper(w, c, (bx_, by_), br)
+            skip = [(bx_, by_, br + 11 + 2 * r + 10) for (bx_, by_, br) in bumps]
+            for row in range(7):
+                yy = y + 120 + row * 110
+                off = 0 if row % 2 == 0 else 65
+                peg_row(w, yy, LEFT + 80 + off, RIGHT - 40, 130, 11, r, skip)
+        elif k == "spinners":
+            for j in range(3):
+                cx = [320, 760, 540][j]
+                w.add_spinner((cx, y + 190 + j * 260), 340, (1 if j % 2 else -1) * float(rng.uniform(3.4, 4.6)), 9)
+        elif k == "gate":
+            gap = 3.8 * r
+            cx = float(rng.uniform(440, 640))
+            hy = y + 430
+            w.add_segment((LEFT, y + 60), (cx - gap / 2, hy), 8)
+            w.add_segment((RIGHT, y + 60), (cx + gap / 2, hy), 8)
+            gb = pymunk.Body(body_type=pymunk.Body.KINEMATIC)
+            gseg = pymunk.Segment(gb, (cx - gap / 2 - 14, hy + 12), (cx + gap / 2 + 14, hy + 12), 9)
+            gseg.elasticity, gseg.friction = 0.2, 0.8
+            w.space.add(gb, gseg)
+            c.gates.append({"cx": cx, "y": hy + 12, "gap": gap, "body": gb, "seg": gseg, "first": None,
+                            "open": None, "top": y + 60})
+        elif k == "final":
+            bumps = [(300, y + 300, 44), (780, y + 300, 44), (540, y + 620, 50)]
+            for (bx_, by_, br) in bumps:
+                add_bumper(w, c, (bx_, by_), br)
+            skip = [(bx_, by_, br + 11 + 2 * r + 10) for (bx_, by_, br) in bumps]
+            for row in range(8):
+                yy = y + 110 + row * 115
+                off = 0 if row % 2 == 0 else 65
+                peg_row(w, yy, LEFT + 80 + off, RIGHT - 40, 130, 11, r, skip)
+        y += heights[k]
+    gap = (RIGHT - LEFT - 120) / max(1, len(parts) - 1)
+    order_p = rng.permutation(len(parts))
+    for slot, i in enumerate(order_p):
+        x = LEFT + 60 + slot * gap
+        w.add_ball(parts[i], int(i), (x, START_Y + rng.uniform(-15, 15)), r, elasticity=0.5,
+                   vel=(float(rng.uniform(-120, 120)), float(rng.uniform(250, 450))))
+    w.balls.sort(key=lambda b: b["idx"])
+    for b in w.balls:
+        b["out"] = False
+    return w, c, parts, finish_y, order
+
+
+class Race:
+    """Game state + logic stepped at the fixed physics step."""
+
+    def __init__(self, spec):
+        self.spec = spec
+        self.w, self.c, self.parts, self.finish_y, self.order = build(spec)
+        self.lava_y = START_Y - spec.get("lava_start", 520)
+        self.lava_v = 300.0
+        self.lava_dv = spec.get("lava_dv", 3500.0)
+        n0 = len(self.w.balls)
+        first, last = spec.get("first_out", 3.0), spec.get("last_out_frac", 0.82) * spec.get("target_seconds", 22)
+        m = n0 - 2
+        self.sched = [first + (last - first) * j / max(1, m - 1) for j in range(m)]
+        self.finishers, self.outs, self.gate_events = [], [], []
+        self.boosts, self.kicks = [], []
+        self.pending = []
+        self.cool = {}
+        self.final_t = None
+        self.w.on_contact(5, 1, self._pad)
+        self.w.on_contact(6, 1, self._bump)
+
+    @staticmethod
+    def _get(arb, attr):
+        for s in arb.shapes:
+            v = getattr(s, attr, None)
+            if v is not None:
+                return v
+        return None
+
+    def _pad(self, arb, w):
+        self.pending.append(("pad", self._get(arb, "pa_idx"), self._get(arb, "pa_pad")))
+
+    def _bump(self, arb, w):
+        self.pending.append(("bump", self._get(arb, "pa_idx"), self._get(arb, "pa_bumper")))
+
+    def alive(self):
+        return [b for b in self.w.balls if not b["out"] and not b["done"]]
+
+    def n_alive_total(self):
+        return sum(1 for b in self.w.balls if not b["out"])
+
+    def substep(self):
+        w = self.w
+        if w.tw:
+            E._twist_tick(w, H_STEP)
+        w.space.step(H_STEP)
+        w.t += H_STEP
+        t = w.t
+        for (kind, i, p) in self.pending:  # boosts / bumper kicks, applied after the step (deterministic)
+            if i is None or p is None:
+                continue
+            b = w.balls[i]
+            if b["out"] or b["done"] or t - self.cool.get((kind, i, p), -9) < 0.5:
+                continue
+            self.cool[(kind, i, p)] = t
+            body = b["body"]
+            if kind == "pad":
+                ux, uy = self.c.pads[p]["u"]
+                v = body.velocity
+                along = v.x * ux + v.y * uy
+                add = max(BOOST_V, along + 500) - along
+                body.velocity = (v.x + ux * add, v.y + uy * add)
+                self.c.pads[p]["flash"] = t
+                self.boosts.append((t, i))
+                w.events.append((t, "boost", i, 1.0))
+            else:
+                cx, cy = self.c.bumpers[p]["c"]
+                dx, dy = body.position.x - cx, body.position.y - cy
+                L = math.hypot(dx, dy) or 1
+                sp = max(KICK_V, body.velocity.length)
+                body.velocity = (dx / L * sp, dy / L * sp)
+                self.c.bumpers[p]["flash"] = t
+                self.kicks.append((t, i))
+                w.events.append((t, "bump", i, 1.0))
+        self.pending.clear()
+        for g in self.c.gates:  # gates: closed until GATE_HOLD after the first marble arrives
+            if g["open"] is None:
+                if g["first"] is None and any(g["top"] + 250 < b["body"].position.y < g["y"] + 40 for b in self.alive()):
+                    g["first"] = t
+                    w.events.append((t, "gate_hold", 0, 1.0))
+                if g["first"] is not None and t >= g["first"] + GATE_HOLD:
+                    g["open"] = t
+                    w.space.remove(g["seg"], g["body"])
+                    self.gate_events.append(t)
+                    w.events.append((t, "gate_open", 0, 1.0))
+        for b in self.alive():
+            if b["body"].position.y > self.finish_y:
+                b["done"] = True
+                b["finish_t"] = t
+                self.finishers.append(b["idx"])
+                w.events.append((t, "finish", b["idx"], len(self.finishers)))
+        al = self.alive()
+        if al and not self.finishers:
+            # lava: hunts the last marble on a schedule (one elimination every few seconds, down to the final 2),
+            # then trails the final 2 closely. Speed changes are rate-limited so it reads as one accelerating wall.
+            last_y = min(b["body"].position.y - b["r"] for b in al)
+            k = len(self.outs)
+            if k < len(self.sched):
+                T = self.sched[k]
+                goal = (last_y + 6 - self.lava_y) / max(T - t, 0.12)
+                goal = max(goal, 150.0)
+            else:
+                goal = max(0.0, (last_y - 330 - self.lava_y) * 3.0)
+            dv = max(-self.lava_dv * H_STEP, min(self.lava_dv * H_STEP, goal - self.lava_v))
+            self.lava_v = max(0.0, self.lava_v + dv)
+            ny = min(self.lava_y + self.lava_v * H_STEP, self.finish_y - 300)
+            if (k < len(self.sched) and t < self.sched[k] - 0.03) or (self.outs and t - self.outs[-1][0] < OUT_GAP):
+                ny = min(ny, last_y - 6)   # not before its scheduled time: it hugs the last marble instead
+            if ny < self.lava_y + self.lava_v * H_STEP - 1e-6:
+                self.lava_v = (ny - self.lava_y) / H_STEP if ny > self.lava_y else 0.0
+            self.lava_y = max(self.lava_y, ny)
+            for b in al:
+                if b["body"].position.y - b["r"] * 0.2 < self.lava_y and self.n_alive_total() > 2 and \
+                        t - (self.outs[-1][0] if self.outs else -9) >= OUT_GAP:
+                    b["out"] = True
+                    b["done"] = True
+                    b["finish_t"] = t
+                    w.space.remove(b["body"], b["shape"])
+                    self.outs.append((t, b["idx"], self.n_alive_total()))
+                    self.lava_v = min(self.lava_v, 250.0)
+                    w.events.append((t, "out", b["idx"], self.n_alive_total()))
+            al = self.alive()
+            if al and self.final_t is None and (self.n_alive_total() <= FINAL_N or
+                                                max(b["body"].position.y for b in al) > self.c.stages[-1][1]):
+                self.final_t = t
+                w.events.append((t, "final", 0, 1.0))
+
+
+class Cam:
+    """Keeps leader + lava/last marble in the race band; zooms out (down to 0.62) when the field spreads."""
+
+    def __init__(self):
+        self.top, self.scale = START_Y - 500.0, 1.0
+        self.danger = False
+
+    def target(self, race):
+        al = race.alive()
+        band = VIEW_BOT - VIEW_TOP
+        if race.finishers:
+            return race.finish_y - band * 0.62 / 0.9, 0.9
+        if not al:
+            return self.top, self.scale
+        lead = max(b["body"].position.y for b in al)
+        last = min(b["body"].position.y for b in al)
+        lo = min(last, race.lava_y + 40) - 140
+        hi = lead + 260
+        sc = min(1.0, band / max(1, hi - lo))
+        if sc >= MIN_SCALE:
+            self.danger = False
+            return lo, sc
+        # field too spread to show everything: show the elimination when one is about to happen, else the leader
+        k = len(race.outs)
+        self.danger = (k < len(race.sched) and race.sched[k] - race.w.t < 1.3) or \
+            (k > 0 and race.w.t - race.outs[-1][0] < 0.8)   # stay on the elimination for a moment
+        sc = FOCUS_SCALE
+        return (min(race.lava_y - 260, last - 300) if self.danger else hi - band / sc), sc
+
+    def follow(self, race, dt, snap=False):
+        top, sc = self.target(race)
+        if snap:
+            self.top, self.scale = top, sc
+            return
+        self.scale += (sc - self.scale) * min(1.0, 4.0 * dt)
+        self.top += (top - self.top) * min(1.0, 9.0 * dt)
+
+    def sx(self, x):
+        return E.W / 2 + (x - (LEFT + RIGHT) / 2) * self.scale
+
+    def sy(self, y):
+        return VIEW_TOP + (y - self.top) * self.scale
+
+    def apply(self, ctx):
+        ctx.save()
+        ctx.translate(E.W / 2, VIEW_TOP)
+        ctx.scale(self.scale, self.scale)
+        ctx.translate(-(LEFT + RIGHT) / 2, -self.top)
+
+    def visible(self, p, margin=0):
+        y = self.sy(p[1])
+        return -margin <= y <= E.H + margin
+
+
+def simulate(spec, frame_cb=None, max_t=60):
+    race = Race(spec)
+    w = race.w
+    cam = Cam()
+    cam.follow(race, 1 / E.FPS, snap=True)
+    mon = E.WorldMonitor(vmax=5200, stuck_secs=4.0)
+    win_guess = spec.get("_tuned", {}).get("winner_t")
+    rank, leads = [], []
+    end_after = None
+    tv = 0.0
+    while True:
+        slow = win_guess is not None and win_guess - SLOW_BEFORE <= w.t <= win_guess + SLOW_AFTER
+        for _ in range(SUB // SLOW_K if slow else SUB):
+            race.substep()
+        tv += 1 / E.FPS
+        al = race.alive()
+        if al and not race.finishers:  # leader with hysteresis (display/events only, never feeds physics)
+            top = max(al, key=lambda b: b["body"].position.y)
+            cur = rank[0] if rank else None
+            if cur is None or w.balls[cur]["out"]:
+                rank = [top["idx"]]
+            elif top["idx"] != cur and top["body"].position.y > w.balls[cur]["body"].position.y + 40:
+                rank = [top["idx"]]
+                leads.append((w.t, top["idx"]))
+                w.events.append((w.t, "lead", top["idx"], 1.0))
+        if race.finishers and end_after is None:
+            end_after = w.t + spec.get("end_hold", 2.4)
+        cam.follow(race, 1 / E.FPS)
+        leader = w.balls[rank[0]] if rank and not race.finishers and not w.balls[rank[0]]["done"] else None
+        if cam.danger:  # the camera is showing an elimination on purpose; the leader is shown again right after
+            leader = None
+        mon.check(w, cam if leader else None, leader)
+        if frame_cb:
+            frame_cb(race, cam, rank, slow, tv)
+        if (end_after is not None and w.t >= end_after) or w.t > max_t or (not al and not race.finishers):
+            break
+    rep = mon.report(finished=bool(race.finishers))
+    winner_t = w.balls[race.finishers[0]]["finish_t"] if race.finishers else None
+    return {"race": race, "winner_t": winner_t, "report": rep, "leads": leads}
+
+
+def evaluate(r):
+    race = r["race"]
+    end_t = r["winner_t"] or 999
+    n0 = len(race.w.balls)
+    ev = [(t, 3.0 * n0 / max(2, n)) for (t, _, n) in race.outs]   # eliminations, bigger when few are left
+    ev += [(t, 1.5) for (t, _) in r["leads"]]
+    ev += [(t, 1.0) for t in race.gate_events]
+    ev += [(t, 0.4) for (t, _) in race.boosts + race.kicks]
+    ev = [(t, wt) for t, wt in ev if t <= end_t]
+    rep = E.pacing([t for t, _ in ev], end_t, start=1.0)
+    cl = E.climax([t for t, _ in ev], end_t, start=1.0, weights=[wt for _, wt in ev])
+    rep.update(cl)
+    outs = [t for (t, _, _) in race.outs]
+    rep["outs"] = len(outs)
+    rep["max_quiet_outs"] = round(max(b - a for a, b in zip([1.0] + outs, outs + [end_t])), 2) if outs else 99
+    rep["lead_changes"] = len(r["leads"])
+    fin = race.finishers
+    rep["margin"] = round(race.w.balls[fin[1]]["finish_t"] - race.w.balls[fin[0]]["finish_t"], 2) if len(fin) > 1 else 9.9
+    rep["pacing_ok"] = bool(rep["pacing_ok"] and cl["climax_ok"] and rep["max_quiet"] <= 3.5
+                            and rep["outs"] >= n0 - 2 and rep["max_quiet_outs"] <= 6.5)
+    return rep
+
+
+def prepare(spec):
+    """Search seed / course length / lava strength for a race that passes world checks + pacing/climax, finishes
+    near target_seconds, and preferably has a close finish."""
+    spec = dict(spec)
+    if spec.get("sections") is not None and spec.get("_tuned"):
+        return spec
+    target = spec.get("target_seconds", 22)
+    base = spec["seed"]
+    best = None
+    for k in range(12):
+        for n_sec in range(5, 10):
+            too_long = False
+            for lk in (0.80, 0.86):
+                sp = {**spec, "seed": base + k, "sections": n_sec, "last_out_frac": lk}
+                r = simulate(sp, max_t=target + 15)
+                if r["winner_t"] and r["winner_t"] > target + 5:
+                    too_long = True
+                if r["winner_t"] is None or not r["report"]["ok"]:
+                    continue
+                ev = evaluate(r)
+                if not ev["pacing_ok"]:
+                    continue
+                score = abs(r["winner_t"] - target) + min(ev["margin"], 2.0) * 2 - min(ev["climax_ratio"], 3) * 0.4
+                if best is None or score < best[0]:
+                    best = (score, sp, r["winner_t"], ev)
+            if too_long:
+                break
+        if best and best[0] < 1.0:
+            break
+    if best is None:
+        raise RuntimeError("no valid course found")
+    spec = best[1]
+    spec["_tuned"] = {"winner_t": round(best[2], 4), **{k: best[3][k] for k in
+                                                       ("max_quiet", "climax_ratio", "outs", "lead_changes", "margin")}}
+    return spec
+
+
+def sanity(spec):
+    r = simulate(spec)
+    rep = r["report"]
+    rep["winner_t"] = r["winner_t"]
+    rep.update(evaluate(r))
+    rep["ok"] = bool(rep["ok"] and rep["pacing_ok"])
+    return rep
+
+
+# ------------------------------------------------------------------ render
+NEON = (0.35, 0.85, 1.0)
+GOLD = (1, 0.84, 0.2)
+
+
+def _glow_line(ctx, a, b, width, rgb):
+    ctx.set_line_cap(1)
+    for wd, al in ((width + 16, 0.12), (width + 7, 0.25), (width, 1.0)):
+        ctx.set_source_rgba(*rgb, al)
+        ctx.set_line_width(wd)
+        ctx.new_path(); ctx.move_to(*a); ctx.line_to(*b); ctx.stroke()
+
+
+def _noise(n, rng):
+    return rng.uniform(-1, 1, n).astype(np.float32)
+
+
+def render(spec, out_path):
+    vw = E.VideoWriter(out_path)
+    ctx = vw.ctx
+    fx = E.FX(spec["seed"])
+    nrng = np.random.default_rng(spec["seed"] + 7)
+    is_c = spec.get("participants") == "countries"
+    hook = spec.get("hook_text", "PICK YOUR COUNTRY" if is_c else "PICK YOUR MARBLE")
+    end_text = spec.get("end_text", "Did your pick make it?")
+    cta_text = spec.get("cta_text", "SUBSCRIBE for a new race every day")
+    st = {"ev": 0, "trail": {}, "win_v": None, "final_v": None, "snapped": set(), "out_v": {}}
+    vev = []
+    pops = []
+
+    def popup(text, x, y, rgb, life, size):
+        """Popups never pile on top of each other: shift down while a recent one is near."""
+        for (pt, px, py) in pops:
+            if tv_now[0] - pt < 0.6 and abs(px - x) < 380 and abs(py - y) < 70:
+                y = py + 75
+        pops.append((tv_now[0], x, y))
+        del pops[:-6]
+        fx.popup(text, x, y, rgb, life=life, size=size)
+
+    tv_now = [0.0]
+
+    def frame(race, cam, rank, slow, tv):
+        tv_now[0] = tv
+        w = race.w
+        for e in w.events[st["ev"]:]:
+            et, kind, idx, s = e
+            b = w.balls[idx] if kind in ("boost", "bump", "out", "finish") else None
+            if b is not None:
+                p = b["body"].position
+                x, y = cam.sx(p.x), cam.sy(p.y)
+            if kind == "hit":
+                vev.append((tv, "hit", idx, s))
+            elif kind == "boost":
+                fx.burst(x, y, [GOLD, (1, 1, 1)], n=10, speed=(200, 500), life=(0.2, 0.4), size=(3, 6), gravity=0)
+                if tv - st.get("boost_pop", -9) > 0.5 and tv > 1.3 and tv - max(st["out_v"].values(), default=-9) > 0.9:  # one popup at a time (no text pile-ups)
+                    st["boost_pop"] = tv
+                    popup("BOOST!", min(max(x, 200), E.W - 220), y - 60, GOLD, 0.55, 40)
+                vev.append((tv, "boost", idx, 1))
+            elif kind == "bump":
+                fx.burst(x, y, [(1, 0.3, 0.8), (1, 1, 1)], n=12, speed=(250, 650), life=(0.2, 0.4), size=(3, 6), gravity=0)
+                fx.shake(4, 0.12)
+                vev.append((tv, "bump", idx, 1))
+            elif kind == "lead":
+                vev.append((tv, "lead", idx, 1))
+            elif kind == "gate_hold":
+                vev.append((tv, "gate_hold", 0, 1))
+            elif kind == "gate_open":
+                g = next(g for g in race.c.gates if g["open"] == et)
+                gx, gy = cam.sx(g["cx"]), cam.sy(g["y"])
+                fx.ring(gx, gy, (0.3, 1, 0.5), r1=260, life=0.45, width=10)
+                popup("GO!", gx, gy - 90, (0.3, 1, 0.5), 0.7, 70)
+                fx.shake(6, 0.15)
+                vev.append((tv, "gate_open", 0, 1))
+            elif kind == "out":
+                cols = E.flag_colors(b["part"])
+                fx.burst(x, y, cols + [(1, 0.5, 0.1)], n=40, speed=(300, 900))
+                fx.ring(x, y, (1, 0.4, 0.1), r1=200, width=10)
+                fx.shake(10 if s > 3 else 16, 0.25)
+                popup(f"{b['part']['name']} OUT!", min(max(x, 270), E.W - 270),
+                      min(max(y + 100, VIEW_TOP + 90), 1400), (1, 0.45, 0.2), 0.9, 54)
+                st["out_v"][idx] = tv
+                vev.append((tv, "out", idx, s))
+            elif kind == "twist":
+                E.twist_fx(fx, s)
+                vev.append((tv, "twist", 0, 1))
+            elif kind == "final":
+                st["final_v"] = tv
+                vev.append((tv, "final", 0, 1))
+            elif kind == "finish" and s == 1:
+                st["win_v"] = tv
+                fx.confetti(x, y, E.flag_colors(b["part"]) + [GOLD], n=120)
+                fx.ring(x, y, GOLD, r1=460, life=0.6, width=14)
+                fx.shake(16, 0.35)
+                vev.append((tv, "win", idx, 1))
+        st["ev"] = len(w.events)
+        fx.update(1 / E.FPS)
+        dx, dy = fx.offset()
+        # ---- background: gradient + parallax speed lines
+        g = E.cairo.LinearGradient(0, 0, 0, E.H)
+        g.add_color_stop_rgb(0, 0.03, 0.03, 0.09)
+        g.add_color_stop_rgb(1, 0.07, 0.03, 0.12)
+        ctx.set_source(g); ctx.paint()
+        ctx.set_line_width(3)
+        off = (cam.top * cam.scale * 0.5) % 160
+        for k in range(14):
+            yy = -off + k * 160
+            ctx.set_source_rgba(0.5, 0.6, 1.0, 0.06)
+            ctx.new_path(); ctx.move_to(0, yy); ctx.line_to(E.W, yy + 60); ctx.stroke()
+        ctx.save()
+        ctx.translate(dx, dy)
+        cam.apply(ctx)
+        t = w.t
+        view0, view1 = cam.top - VIEW_TOP / cam.scale - 100, cam.top + (E.H - VIEW_TOP) / cam.scale + 100
+        for (a, b_, rad) in w.statics:
+            if max(a[1], b_[1]) < view0 or min(a[1], b_[1]) > view1:
+                continue
+            _glow_line(ctx, a, b_, 2 * rad, NEON)
+        for (cc, rad) in getattr(w, "pegs", []):
+            if view0 < cc[1] < view1:
+                ctx.new_path(); ctx.set_source_rgba(*NEON, 0.25); ctx.arc(cc[0], cc[1], rad + 6, 0, 2 * math.pi); ctx.fill()
+                ctx.new_path(); ctx.set_source_rgb(0.85, 0.95, 1.0); ctx.arc(cc[0], cc[1], rad, 0, 2 * math.pi); ctx.fill()
+        for pd in race.c.pads:  # boost pads: animated chevrons pointing downhill
+            (ax, ay), (bx, by) = pd["a"], pd["b"]
+            ux, uy = pd["u"]
+            nx, ny = pd["n"]
+            fl = max(0.0, 1 - (t - pd["flash"]) / 0.3)
+            ctx.set_line_width(8)
+            ctx.set_line_join(1)
+            for j in range(4):
+                f = (j + 0.5) / 4
+                px, py = ax + (bx - ax) * f + nx * 22, ay + (by - ay) * f + ny * 22
+                on = ((t * 4 - j * 0.25) % 1) < 0.5
+                ctx.set_source_rgba(1, 0.84 + 0.16 * fl, 0.2 + 0.8 * fl, 1.0 if (on or fl > 0) else 0.45)
+                ctx.new_path()
+                ctx.move_to(px - ux * 14 + nx * 14, py - uy * 14 + ny * 14)
+                ctx.line_to(px + ux * 10, py + uy * 10)
+                ctx.line_to(px - ux * 14 - nx * 14, py - uy * 14 - ny * 14)
+                ctx.stroke()
+        for bm in race.c.bumpers:
+            fl = max(0.0, 1 - (t - bm["flash"]) / 0.25)
+            (cx, cy), rad = bm["c"], bm["r"]
+            rr = rad * (1 + 0.18 * fl)
+            ctx.new_path(); ctx.set_source_rgba(1, 0.3, 0.8, 0.25 + 0.4 * fl); ctx.arc(cx, cy, rr + 14, 0, 2 * math.pi); ctx.fill()
+            ctx.new_path(); ctx.set_source_rgb(1, 0.3 + 0.7 * fl, 0.8 + 0.2 * fl); ctx.arc(cx, cy, rr, 0, 2 * math.pi); ctx.fill()
+            ctx.new_path(); ctx.set_source_rgb(0.15, 0.02, 0.15); ctx.arc(cx, cy, rr * 0.55, 0, 2 * math.pi); ctx.fill()
+            ctx.new_path(); ctx.set_source_rgb(1, 0.85, 1); ctx.arc(cx, cy, rr * 0.3, 0, 2 * math.pi); ctx.fill()
+        for (body, seg) in w.kinematics:
+            if not body.space:
+                continue
+            a = body.local_to_world(seg.a); b_ = body.local_to_world(seg.b)
+            if body.body_type == pymunk.Body.KINEMATIC and body.angular_velocity == 0:
+                continue
+            _glow_line(ctx, (a.x, a.y), (b_.x, b_.y), 2 * seg.radius, (0.75, 0.55, 1.0))
+            ctx.new_path(); ctx.set_source_rgb(1, 1, 1); ctx.arc(body.position.x, body.position.y, 10, 0, 2 * math.pi); ctx.fill()
+        for gt in race.c.gates:
+            if gt["open"] is None:
+                blink = gt["first"] is not None and int((t - gt["first"]) * 8) % 2 == 0
+                col = (1, 0.8, 0.2) if blink else (1, 0.2, 0.2)
+                _glow_line(ctx, (gt["cx"] - gt["gap"] / 2 - 14, gt["y"]), (gt["cx"] + gt["gap"] / 2 + 14, gt["y"]), 18, col)
+                if gt["first"] is not None:
+                    left = max(0.0, GATE_HOLD - (t - gt["first"]))
+                    dots = int(math.ceil(left / GATE_HOLD * 3))
+                    for j in range(3):
+                        ctx.new_path()
+                        ctx.set_source_rgb(*((1, 0.25, 0.2) if j < dots else (0.3, 0.3, 0.35)))
+                        ctx.arc(gt["cx"] - 50 + 50 * j, gt["y"] + 48, 13, 0, 2 * math.pi); ctx.fill()
+        sq = 40  # finish line
+        for i, x in enumerate(range(LEFT, RIGHT, sq)):
+            for row in range(2):
+                ctx.set_source_rgb(*((1, 1, 1) if (i + row) % 2 else (0.08, 0.08, 0.08)))
+                ctx.rectangle(x, race.finish_y + row * sq, sq, sq); ctx.fill()
+        lead_idx = race.finishers[0] if race.finishers else (rank[0] if rank else None)
+        for b in w.balls:  # motion trails
+            if b["out"]:
+                continue
+            p = b["body"].position
+            tr = st["trail"].setdefault(b["idx"], [])
+            tr.append((p.x, p.y))
+            del tr[:-10]
+            col = E.flag_colors(b["part"])[0]
+            spd = b["body"].velocity.length
+            for j, (x, y) in enumerate(tr[:-1]):
+                ctx.new_path()
+                ctx.set_source_rgba(*col, (0.04 + 0.05 * j) * min(1.0, spd / 900))
+                ctx.arc(x, y, b["r"] * (0.4 + 0.06 * j), 0, 2 * math.pi); ctx.fill()
+        for b in w.balls:
+            if b["out"]:
+                continue
+            p = b["body"].position
+            if b["idx"] == lead_idx and tv > 1.8:
+                ctx.new_path(); ctx.set_source_rgba(*GOLD, 0.95); ctx.set_line_width(7)
+                ctx.arc(p.x, p.y, b["r"] + 10, 0, 2 * math.pi); ctx.stroke()
+            E.disc(ctx, b["part"], p.x, p.y, b["r"], 1.0, b["body"].angle)
+        ly = race.lava_y  # lava
+        if ly > view0 - 100:
+            ctx.new_path()
+            ctx.move_to(LEFT - 300, view0 - 3000)
+            ctx.line_to(RIGHT + 300, view0 - 3000)
+            for k in range(0, 41):
+                x = RIGHT + 300 - k * (RIGHT - LEFT + 600) / 40
+                ctx.line_to(x, ly + 14 * math.sin(x / 55 + t * 7) + 8 * math.sin(x / 23 - t * 11))
+            ctx.close_path()
+            lg = E.cairo.LinearGradient(0, ly - 500, 0, ly + 20)
+            lg.add_color_stop_rgb(0, 0.45, 0.02, 0.0)
+            lg.add_color_stop_rgb(0.8, 0.95, 0.25, 0.02)
+            lg.add_color_stop_rgb(1, 1.0, 0.75, 0.2)
+            ctx.set_source(lg); ctx.fill()
+            for k in range(8):
+                bx_ = LEFT + ((k * 137 + int(t * 60) * 7) % (RIGHT - LEFT))
+                by_ = ly - 30 - ((k * 53 + t * 120) % 160)
+                ctx.new_path(); ctx.set_source_rgba(1, 0.8, 0.3, 0.6); ctx.arc(bx_, by_, 6 + k % 3 * 3, 0, 2 * math.pi); ctx.fill()
+            ctx.new_path(); ctx.set_source_rgba(1, 0.5, 0.1, 0.22)
+            ctx.rectangle(LEFT - 300, ly, RIGHT - LEFT + 600, 80); ctx.fill()
+        ctx.restore()
+        ctx.save(); ctx.translate(dx, dy); fx.draw(ctx); ctx.restore()
+        fin_on = st["final_v"] is not None and st["win_v"] is None
+        if fin_on:
+            k = tv - st["final_v"]
+            pulse = 0.5 + 0.5 * math.sin(k * (7 + 4 * k))
+            ctx.set_source_rgba(1, 0.15, 0.1, 0.25 + 0.4 * pulse)
+            ctx.set_line_width(28); ctx.rectangle(0, 0, E.W, E.H); ctx.stroke()
+        if slow:
+            E.vignette(ctx, 0.6)
+        # ---- HUD (top band): headline + roster
+        ctx.set_source_rgba(0.02, 0.02, 0.06, 0.82); ctx.rectangle(0, 215, E.W, 245); ctx.fill()
+        n_alive = race.n_alive_total()
+        if race.finishers:
+            win = w.balls[race.finishers[0]]["part"]
+            size = 100 if len(win["name"]) <= 9 else 78
+            E.text(ctx, f"{win['name']} WINS!", E.W / 2, 320, size * (1 + 0.15 * max(0, 1 - (tv - st["win_v"]) / 0.2)), GOLD)
+        elif tv < 2.0:  # hook
+            E.text(ctx, "OUTRUN THE LAVA!", E.W / 2, 305, 88, (1, 0.5, 0.15))
+            E.text(ctx, hook, E.W / 2, 380, 54)
+        elif fin_on and n_alive <= FINAL_N:
+            E.text(ctx, f"FINAL {n_alive}!", E.W / 2, 320, 100 * (1 + 0.06 * math.sin(tv * 12)), (1, 0.35, 0.3))
+        elif fin_on:
+            E.text(ctx, "FINAL STRETCH!", E.W / 2, 320, 92 * (1 + 0.06 * math.sin(tv * 12)), (1, 0.35, 0.3))
+        else:
+            E.text(ctx, f"{n_alive} LEFT", E.W / 2, 320, 100)
+        if tv >= 2.0:
+            n = len(w.balls)
+            rr = 26 if n <= 8 else 21
+            gapx = min(110, (E.W - 120) / n)
+            x0 = E.W / 2 - gapx * (n - 1) / 2
+            for i, b in enumerate(w.balls):
+                x, y = x0 + i * gapx, 410
+                E.disc(ctx, b["part"], x, y, rr, 0.22 if b["out"] else 1.0)
+                if b["idx"] == lead_idx:
+                    ctx.new_path(); ctx.set_source_rgba(*GOLD, 1); ctx.set_line_width(5)
+                    ctx.arc(x, y, rr + 6, 0, 2 * math.pi); ctx.stroke()
+                if b["out"]:
+                    ctx.new_path(); ctx.set_source_rgba(1, 0.4, 0.3, 0.95); ctx.set_line_width(5)
+                    q = rr * 0.7
+                    ctx.move_to(x - q, y - q); ctx.line_to(x + q, y + q); ctx.move_to(x + q, y - q); ctx.line_to(x - q, y + q)
+                    ctx.stroke()
+        elif tv < 1.3:  # hook: names under the marbles, staggered (only while they are still spread out)
+            xs = sorted(w.balls, key=lambda q: q["body"].position.x)
+            for j, b in enumerate(xs):
+                p = b["body"].position
+                E.text(ctx, b["part"]["name"], cam.sx(p.x), cam.sy(p.y) + b["r"] * cam.scale + 30 + 30 * (j % 2), 26)
+        if race.finishers and tv > st["win_v"] + 0.6:
+            E.text(ctx, end_text, E.W / 2, 1300, 52, (0.9, 0.92, 1.0), bold=False)
+        if race.finishers and tv > st["win_v"] + 0.9:
+            E.cta(ctx, cta_text, y=1400)
+        key = None
+        marks = [0.2, 1.0, 2.5] + [round(v + 0.15, 2) for v in st["out_v"].values()]
+        if st["final_v"]:
+            marks.append(round(st["final_v"] + 0.5, 2))
+        if st["win_v"]:
+            marks += [round(st["win_v"] + 0.05, 2), round(st["win_v"] + 1.3, 2)]
+        for s_ in marks:
+            if s_ not in st["snapped"] and tv >= s_:
+                st["snapped"].add(s_)
+                key = round(tv, 2)
+        vw.write(snapshot_key=key)
+
+    res = simulate(spec, frame_cb=frame)
+    race = res["race"]
+    dur = vw.frames / E.FPS
+    au = E.Audio(dur)
+    # driving beat: kick + hat; tempo 132 -> 168 BPM in the final stretch
+    final_v = st["final_v"] or dur
+    win_v = st["win_v"] or dur
+    n_k = int(E.SR * 0.18)
+    kick = (np.sin(2 * np.pi * np.cumsum(np.linspace(140, 45, n_k)) / E.SR) * np.exp(-np.linspace(0, 6, n_k))).astype(np.float32) * 0.6
+    n_h = int(E.SR * 0.04)
+    t_, beat = 0.0, 0
+    while t_ < win_v:
+        bpm = 132 if t_ < final_v else 168
+        au.add(t_, kick if beat % 2 == 0 else kick * 0.6)
+        au.add(t_ + 30 / bpm, _noise(n_h, nrng) * np.exp(-np.linspace(0, 8, n_h)).astype(np.float32) * 0.12)
+        t_ += 60 / bpm
+        beat += 1
+    scale = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26]
+    for (t, kind, idx, s) in vev:
+        if kind == "hit":
+            au.add(t, E.tone(E.midi(64 + scale[idx % 12]), 0.15, 0.03 + 0.07 * s, 18))
+        elif kind == "boost":
+            n_b = int(E.SR * 0.22)
+            sw = np.sin(2 * np.pi * np.cumsum(np.linspace(300, 1400, n_b)) / E.SR).astype(np.float32)
+            au.add(t, sw * np.linspace(0.25, 0, n_b).astype(np.float32))
+        elif kind == "bump":
+            au.add(t, E.tone(E.midi(88), 0.12, 0.2, 25, True))
+        elif kind == "twist":
+            E.twist_sound(au, t)
+        elif kind == "lead":
+            au.add(t, E.tone(E.midi(84), 0.25, 0.2, 9))
+            au.add(t + 0.06, E.tone(E.midi(91), 0.25, 0.18, 9))
+        elif kind == "gate_hold":
+            for j in range(3):
+                au.add(t + j * GATE_HOLD / 3, E.tone(E.midi(76), 0.1, 0.22, 20, True))
+        elif kind == "gate_open":
+            au.add(t, E.tone(E.midi(88), 0.3, 0.3, 8, True))
+        elif kind == "out":
+            n_o = int(E.SR * 0.45)
+            au.add(t, _noise(n_o, nrng) * np.exp(-np.linspace(0, 7, n_o)).astype(np.float32) * 0.45)
+            au.add(t, E.tone(70, 0.35, 0.6, 9))
+        elif kind == "final":
+            for j, n in enumerate([67, 71, 74, 79]):
+                au.add(t + 0.05 * j, E.tone(E.midi(n), 0.35, 0.22, 6, True))
+        elif kind == "win":
+            for j, n in enumerate([72, 76, 79, 84, 88, 91]):
+                au.add(t + 0.09 * j, E.tone(E.midi(n), 1.1, 0.3, 3.2))
+    wav = out_path + ".wav"
+    au.save(wav)
+    dur = vw.finish(wav)
+    sheet = E.contact_sheet(vw.snapshots, out_path + ".sheet.png")
+    names = [p["name"] for p in race.parts]
+    return {"duration": round(dur, 2), "winner": names[race.finishers[0]] if race.finishers else None,
+            "finish_order": [names[i] for i in race.finishers],
+            "out_order": [names[i] for (_, i, _) in race.outs],
+            "participants": names, "sections": race.order,
+            "world_check": res["report"], "pacing": evaluate(res), "contact_sheet": sheet}
+
+
+if __name__ == "__main__":
+    spec = prepare(json.load(open(sys.argv[1])))
+    info = render(spec, sys.argv[2])
+    info["spec"] = spec
+    print(json.dumps(info, indent=1))

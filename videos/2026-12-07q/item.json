@@ -1,0 +1,36 @@
+{
+ "id": "2026-12-07q",
+ "sim": "shrinking_arena",
+ "spec": {
+  "seed": 303,
+  "participants": "countries",
+  "n": 16,
+  "exits": 2,
+  "target_seconds": 26
+ },
+ "meta": {
+  "title": "16 countries, 2 exits, 1 winner. Is yours the last one?",
+  "description": "Pick your country before it starts! A real physics simulation: the ring shrinks, the exits spin, the last one inside wins.\nComment your pick and who you want to see next.\n#physics #simulation #satisfying #shorts",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "battle royale",
+   "bouncing balls",
+   "countries",
+   "flags",
+   "country battle"
+  ],
+  "first_comment": "16 flags, 2 spinning exits, only 1 survivor. Pause at the start and lock in your pick — then tell me if it made it 👇"
+ },
+ "labels": {
+  "participants": "countries",
+  "n": 16,
+  "rule": "survival_ring",
+  "rule_detail": "2 exits",
+  "hook": "burst_start+pick_text",
+  "ending": "winner+question",
+  "length_target_s": 26
+ },
+ "hypothesis": "大規模化（16か国）で再生・完走が伸びるか"
+}

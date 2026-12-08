@@ -1,0 +1,26 @@
+{
+ "channel": [
+  {
+   "id": "UChE-TJVOCdX_7yWfbHtphPw",
+   "title": "kidstvai",
+   "stats": {
+    "viewCount": "0",
+    "subscriberCount": "0",
+    "hiddenSubscriberCount": false,
+    "videoCount": "0"
+   }
+  }
+ ],
+ "upload": {
+  "video_id": "Yvm9Soi4Pr8",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "PIPELINE TEST - Which color survives?"
+ }
+}

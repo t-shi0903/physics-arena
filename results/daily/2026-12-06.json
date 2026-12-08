@@ -1,0 +1,43 @@
+{
+ "collected_at": "2026-12-06T10:30:57.344346+00:00",
+ "channel": [
+  {
+   "id": "UChE-TJVOCdX_7yWfbHtphPw",
+   "title": "Physics Arena",
+   "stats": {
+    "viewCount": "0",
+    "subscriberCount": "0",
+    "hiddenSubscriberCount": false,
+    "videoCount": "1"
+   }
+  }
+ ],
+ "videos": [
+  {
+   "id": "2026-12-07a",
+   "video_id": "V0Li_iCbM4w",
+   "posted_at": "2026-12-06T10:27:03.166138+00:00",
+   "labels": {
+    "participants": "colors",
+    "n": 8,
+    "rule": "survival_ring",
+    "rule_detail": "1 exit",
+    "hook": "burst_start+pick_text",
+    "ending": "winner+question",
+    "length_target_s": 22
+   },
+   "title": "Which color survives the shrinking ring?",
+   "duration": 24.32,
+   "age_hours": 0.1,
+   "stats": {
+    "viewCount": "0",
+    "likeCount": "0",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   },
+   "privacy": "public",
+   "analytics": {}
+  }
+ ]
+}

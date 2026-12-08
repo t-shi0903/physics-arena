@@ -1,0 +1,43 @@
+{
+ "id": "2026-12-10q",
+ "sim": "territory_war",
+ "spec": {
+  "seed": 1,
+  "participants": "countries",
+  "league": true,
+  "n": 6
+ },
+ "meta": {
+  "title": "Matchday {md}: least land is OUT",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "territory war",
+   "countries",
+   "flags",
+   "map"
+  ],
+  "first_comment": "Every bounce steals land 🗺️ Smallest country gets cut. Brutal."
+ },
+ "labels": {
+  "hook": "burst_start+question",
+  "ending": "winner+question",
+  "source": "claude-thread-2026-12-07",
+  "desc": "v2",
+  "league": true,
+  "participants": "countries",
+  "group": "league_roster",
+  "n": 6,
+  "rule": "territory_war",
+  "rule_detail": "pong-wars style tile stealing, lowest land cut every 4.5 s, 2-team final",
+  "length_target_s": 27,
+  "format_family": "territory",
+  "format": "territory_war",
+  "novelty": "new",
+  "title_style": "matchday_prefix",
+  "cta": "league_table",
+  "role": "explore"
+ },
+ "hypothesis": "リーグ戦（試合日・最後に順位表・『順位を見るために登録』CTA）。単発の同形式と比べて subs_per_1k と完走率が上がるか。 元の仮説: 新形式（陣取り）。小さい国ほど境界に当たって取り返す＝逆転が自然に起き、最後は2国の面積バーで決着。リング/剣と比べて平均視聴率・コメント率が上がるか"
+}

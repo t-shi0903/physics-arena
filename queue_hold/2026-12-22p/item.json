@@ -1,0 +1,52 @@
+{
+ "id": "2026-12-22p",
+ "sim": "bomb_tag",
+ "spec": {
+  "seed": 80606,
+  "twists": [
+   "chaos"
+  ],
+  "n": 7,
+  "participants": "countries",
+  "countries": [
+   "CH",
+   "BE",
+   "NL",
+   "IT",
+   "US",
+   "GB",
+   "AT"
+  ],
+  "hook_sub": "Touch to pass it | Twist: Chaos Kicks"
+ },
+ "variant_key": "variety:bomb_tag:chaos:west:7",
+ "meta": {
+  "title": "Bomb tag with random chaos kicks",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "hot potato",
+   "bomb",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "The kicks are random. Your excuses aren't."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "west",
+  "n": 7,
+  "rule": "bomb_tag",
+  "format": "bomb_tag",
+  "twist": "chaos",
+  "rule_detail": "CHAOS KICKS",
+  "league": false,
+  "title_style": "twist_suffix",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "variety.py",
+  "novelty": "twist"
+ },
+ "hypothesis": "ツイスト『CHAOS KICKS』（bomb_tag）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
+}

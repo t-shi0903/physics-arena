@@ -1,0 +1,54 @@
+{
+ "id": "2026-12-13q",
+ "sim": "bomb_tag",
+ "spec": {
+  "seed": 59987,
+  "twists": [
+   "chaos",
+   "giant"
+  ],
+  "n": 7,
+  "participants": "countries",
+  "countries": [
+   "IE",
+   "AT",
+   "NL",
+   "BE",
+   "DE",
+   "GB",
+   "CH"
+  ],
+  "hook_sub": "Touch to pass it | Twist: Chaos Kicks + Giant Mode"
+ },
+ "variant_key": "variety:bomb_tag:chaos+giant:west:7",
+ "meta": {
+  "title": "Bomb tag: CHAOS KICKS + GIANT MODE",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "hot potato",
+   "bomb",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "Bigger balls, smaller arena, zero personal space."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "west",
+  "n": 7,
+  "rule": "bomb_tag",
+  "format": "bomb_tag",
+  "twist": "chaos+giant",
+  "rule_detail": "CHAOS KICKS + GIANT MODE",
+  "league": false,
+  "title_style": "twist_suffix",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "variety.py",
+  "novelty": "twist",
+  "role": "explore"
+ },
+ "hypothesis": "ツイスト『CHAOS KICKS + GIANT MODE』（bomb_tag）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
+}

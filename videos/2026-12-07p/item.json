@@ -1,0 +1,41 @@
+{
+ "id": "2026-12-07p",
+ "sim": "sword_battle",
+ "spec": {
+  "seed": 7403,
+  "participants": "countries",
+  "damage": null,
+  "growth": 1.12,
+  "target_seconds": 28,
+  "countries": [
+   "JP",
+   "FR",
+   "DE",
+   "SE"
+  ]
+ },
+ "meta": {
+  "title": "4 countries, 4 swords. Every hit makes the sword longer",
+  "description": "Pick your country! Every ball carries a spinning sword. Every hit makes the sword longer. Last one standing wins. A real physics simulation.\nComment your pick!\n#physics #simulation #satisfying #shorts",
+  "tags": [
+   "physics",
+   "simulation",
+   "sword battle",
+   "ball battle",
+   "satisfying",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "First ever sword battle on this channel ⚔️ I honestly had no idea who'd win when I hit render. Japan, France, Germany or Sweden — who did you back?"
+ },
+ "labels": {
+  "participants": "countries",
+  "n": 4,
+  "rule": "sword_battle",
+  "rule_detail": "growth x1.12",
+  "hook": "who_wins+sword_rule",
+  "ending": "winner+question",
+  "length_target_s": 28
+ },
+ "hypothesis": "新形式：ソードバトル（4か国）。リング型と比べて完走率・コメントはどうか"
+}

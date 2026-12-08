@@ -1,0 +1,45 @@
+{
+ "id": "2026-12-21q",
+ "sim": "marble_race",
+ "spec": {
+  "seed": 43513,
+  "twists": [
+   "tiny"
+  ],
+  "n": 8,
+  "participants": "countries",
+  "league": true,
+  "target_seconds": 20
+ },
+ "variant_key": "variety:marble_race:tiny:league:8",
+ "meta": {
+  "title": "Matchday {md}: lava race with tiny marbles",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "marble race",
+   "lava",
+   "race",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "Tiny marbles, giant drama."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "league",
+  "n": 8,
+  "rule": "marble_race",
+  "format": "marble_race",
+  "twist": "tiny",
+  "rule_detail": "TINY MARBLES",
+  "league": true,
+  "title_style": "matchday_prefix+twist",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "variety.py",
+  "novelty": "twist"
+ },
+ "hypothesis": "ツイスト『TINY MARBLES』（marble_race）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
+}

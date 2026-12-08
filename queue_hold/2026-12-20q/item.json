@@ -1,0 +1,43 @@
+{
+ "id": "2026-12-20q",
+ "sim": "marble_race",
+ "spec": {
+  "seed": 68492,
+  "twists": [
+   "wind"
+  ],
+  "n": 10,
+  "participants": "colors",
+  "target_seconds": 20
+ },
+ "variant_key": "variety:marble_race:wind:colors:10",
+ "meta": {
+  "title": "Lava race in crazy wind",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "marble race",
+   "lava",
+   "race",
+   "colors"
+  ],
+  "first_comment": "Blame the wind. Everybody else will."
+ },
+ "labels": {
+  "participants": "colors",
+  "group": "colors",
+  "n": 10,
+  "rule": "marble_race",
+  "format": "marble_race",
+  "twist": "wind",
+  "rule_detail": "WIND GUSTS",
+  "league": false,
+  "title_style": "twist_suffix",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "variety.py",
+  "novelty": "twist"
+ },
+ "hypothesis": "ツイスト『WIND GUSTS』（marble_race）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
+}

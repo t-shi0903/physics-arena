@@ -1,0 +1,48 @@
+name: collect
+# Collect performance numbers for all posted videos once a day.
+on:
+  schedule:
+    - cron: "41 11 * * *"   # 20:41 JST, an hour before the planner (top-of-hour crons get delayed/dropped)
+    - cron: "41 23 * * *"   # 08:41 JST, second daily snapshot (idempotent)
+  workflow_dispatch:
+  push:
+    paths: ["triggers/collect-now.txt"]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: physics-arena-repo-writes
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kick produce if a posting slot is open (backup for dropped produce crons)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if python3 -c "import sys; sys.path.insert(0, 'pipeline'); import produce; ok, why = produce.should_post(); print(why); sys.exit(0 if ok else 1)"; then
+            gh workflow run produce.yml --ref main || echo "dispatch failed"
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Collect
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python pipeline/collect.py
+      - name: Commit
+        run: |
+          git config user.name "physics-arena-bot"
+          git config user.email "physics-arena-bot@users.noreply.github.com"
+          git add -A results
+          git commit -m "collect: daily stats" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

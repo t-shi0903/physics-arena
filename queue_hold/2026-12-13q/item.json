@@ -1,0 +1,42 @@
+{
+ "id": "2026-12-13q",
+ "sim": "sword_battle",
+ "spec": {
+  "seed": 33794,
+  "twists": [
+   "shockwave"
+  ],
+  "n": 6,
+  "participants": "colors",
+  "hook_sub": "Hits grow your sword | Twist: Shockwaves"
+ },
+ "variant_key": "variety:sword_battle:shockwave:colors:6",
+ "meta": {
+  "title": "Sword battle but shockwaves keep hitting",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "sword battle",
+   "battle",
+   "colors"
+  ],
+  "first_comment": "Swords grow, shockwaves blow. Nobody gets to stand still."
+ },
+ "labels": {
+  "participants": "colors",
+  "group": "colors",
+  "n": 6,
+  "rule": "sword_battle",
+  "format": "sword_battle",
+  "twist": "shockwave",
+  "rule_detail": "SHOCKWAVES",
+  "league": false,
+  "title_style": "twist_suffix",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "variety.py",
+  "novelty": "twist"
+ },
+ "hypothesis": "ツイスト『SHOCKWAVES』（sword_battle）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
+}

@@ -1,0 +1,13 @@
+{
+ "runs": [
+  {
+   "run_at": "2026-12-06T22:46:56.451221+00:00",
+   "videos": [],
+   "replied": 0,
+   "errors": [
+    "C4u3G5CGNTA: 403 Client Error: Forbidden for url: https://www.googleapis.com/youtube/v3/commentThreads?part=snippet%2Creplies&videoId=C4u3G5CGNTA&maxResults=100&order=time&textFormat=plainText"
+   ],
+   "needs_scope": "youtube.force-ssl"
+  }
+ ]
+}

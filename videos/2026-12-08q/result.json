@@ -1,0 +1,68 @@
+{
+ "id": "2026-12-08q",
+ "posted_at": "2026-12-08T03:46:49.608245+00:00",
+ "render": {
+  "duration": 16.63,
+  "winner": "RED",
+  "elimination_order": [
+   "ORANGE",
+   "GREEN",
+   "CYAN",
+   "BLUE",
+   "PURPLE",
+   "YELLOW",
+   "PINK"
+  ],
+  "participants": [
+   "RED",
+   "ORANGE",
+   "YELLOW",
+   "GREEN",
+   "CYAN",
+   "BLUE",
+   "PURPLE",
+   "PINK"
+  ],
+  "spec": {
+   "seed": 413,
+   "participants": "colors",
+   "n": 8,
+   "exits": 3,
+   "gravity": 300,
+   "target_seconds": 18,
+   "gap_deg": 11.25,
+   "_tuned": {
+    "end_t": 13.45,
+    "first_out": 1.84,
+    "max_quiet": 4.2,
+    "pacing_ok": true,
+    "climax_ratio": 1.49,
+    "climax_ok": true
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "max_extra_jump_px": 0.0,
+   "pulled_back": 0,
+   "end_t": 13.45,
+   "max_quiet": 4.2,
+   "pacing_ok": true,
+   "climax_ratio": 1.49,
+   "climax_ok": true
+  }
+ },
+ "youtube": {
+  "video_id": "2kBQqVO3dz0",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "public",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "3 exits and low gravity. Pick your color!"
+ },
+ "first_comment": "Ugxk6NYEtlyBURyj92Z4AaABAg",
+ "playlist": "UExOblAzMEMtLUw2WS41MjE1MkI0OTQ2QzJGNzNG"
+}

@@ -1,0 +1,25 @@
+name: health
+# Daily Claude-free check of the whole machine (pipeline/health.py). Problems open one GitHub issue, which emails
+# the owner; it closes itself when things are OK again. Costs ~1 Actions minute a day.
+on:
+  schedule:
+    - cron: "23 3 * * *"   # 12:23 JST, between the two posting windows
+  workflow_dispatch:
+  push:
+    paths: ["triggers/health-now.txt"]
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 pipeline/health.py

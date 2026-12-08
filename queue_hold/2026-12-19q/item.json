@@ -1,0 +1,54 @@
+{
+ "id": "2026-12-19q",
+ "sim": "marble_race",
+ "spec": {
+  "seed": 29659,
+  "twists": [
+   "low_gravity"
+  ],
+  "n": 8,
+  "participants": "countries",
+  "countries": [
+   "BE",
+   "IE",
+   "DE",
+   "US",
+   "NL",
+   "GB",
+   "AT",
+   "CH"
+  ],
+  "target_seconds": 20
+ },
+ "variant_key": "variety:marble_race:low_gravity:west:10",
+ "meta": {
+  "title": "Lava race but gravity switches off",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "marble race",
+   "lava",
+   "race",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "Floating is not a strategy. Or is it?"
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "west",
+  "n": 8,
+  "rule": "marble_race",
+  "format": "marble_race",
+  "twist": "low_gravity",
+  "rule_detail": "LOW GRAVITY ZONE",
+  "league": false,
+  "title_style": "twist_suffix",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "variety.py",
+  "novelty": "twist"
+ },
+ "hypothesis": "ツイスト『LOW GRAVITY ZONE』（marble_race）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
+}

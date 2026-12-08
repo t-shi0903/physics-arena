@@ -1,0 +1,54 @@
+{
+ "id": "2026-12-14p",
+ "sim": "marble_race",
+ "spec": {
+  "seed": 1231,
+  "participants": "countries",
+  "countries": [
+   "SE",
+   "NO",
+   "DK",
+   "FI",
+   "IS",
+   "DE",
+   "GB",
+   "NL"
+  ],
+  "target_seconds": 20,
+  "sections": 6,
+  "last_out_frac": 0.86,
+  "_tuned": {
+   "winner_t": 19.0111,
+   "max_quiet": 1.29,
+   "climax_ratio": 1.22,
+   "outs": 6,
+   "lead_changes": 16,
+   "margin": 0.06
+  }
+ },
+ "meta": {
+  "title": "Nordic lava race: which flag survives?",
+  "tags": [
+   "physics",
+   "simulation",
+   "marble race",
+   "satisfying",
+   "countries",
+   "flags",
+   "nordic",
+   "lava"
+  ],
+  "first_comment": "The lava speeds up every second 🌋 Nordic flags, start sweating."
+ },
+ "labels": {
+  "participants": "countries",
+  "n": 8,
+  "rule": "marble_race",
+  "rule_detail": "lava chase + gates + boost pads + bumpers",
+  "hook": "outrun_lava+pick_text",
+  "ending": "winner+question+cta",
+  "length_target_s": 20,
+  "desc": "v2"
+ },
+ "hypothesis": "北欧テーマ（地域まとめ）のタイトル・参加者がクリック率に効くか"
+}

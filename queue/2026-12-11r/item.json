@@ -1,0 +1,36 @@
+{
+ "id": "2026-12-11r",
+ "sim": "sword_battle",
+ "spec": {
+  "seed": 7795,
+  "participants": "colors",
+  "damage": null,
+  "growth": 1.18,
+  "target_seconds": 22,
+  "n": 4
+ },
+ "meta": {
+  "title": "The losing ball gets the longest sword",
+  "tags": [
+   "physics",
+   "simulation",
+   "sword battle",
+   "ball battle",
+   "satisfying",
+   "colors"
+  ],
+  "first_comment": "Getting hit = longer sword. Underdogs rejoice ⚔️ Colors or countries? 👇"
+ },
+ "labels": {
+  "participants": "colors",
+  "n": 4,
+  "rule": "comeback: hit ball's sword grows",
+  "rule_detail": "growth x1.18",
+  "hook": "who_wins+sword_rule",
+  "ending": "winner+question",
+  "length_target_s": 22,
+  "desc": "v2",
+  "role": "exploit"
+ },
+ "hypothesis": "色4つ・中くらいの成長速度。色と国の比較"
+}

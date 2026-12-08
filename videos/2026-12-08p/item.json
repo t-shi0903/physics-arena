@@ -1,0 +1,39 @@
+{
+ "id": "2026-12-08p",
+ "sim": "sword_battle",
+ "spec": {
+  "seed": 8321,
+  "participants": "colors",
+  "damage": null,
+  "growth": 1.12,
+  "target_seconds": 18,
+  "n": 2,
+  "colors": [
+   "RED",
+   "BLUE"
+  ]
+ },
+ "meta": {
+  "title": "RED vs BLUE: getting hit makes your sword longer",
+  "tags": [
+   "physics",
+   "simulation",
+   "sword battle",
+   "ball battle",
+   "satisfying",
+   "colors"
+  ],
+  "first_comment": "Pure 1v1, and this time getting hit makes YOUR sword longer, so nobody is safe 😤 Red or Blue? No switching sides halfway!"
+ },
+ "labels": {
+  "participants": "colors",
+  "n": 2,
+  "rule": "comeback: hit ball's sword grows",
+  "rule_detail": "growth x1.12",
+  "hook": "who_wins+sword_rule",
+  "ending": "winner+question",
+  "length_target_s": 18,
+  "desc": "v2"
+ },
+ "hypothesis": "1対1の方が応援しやすく完走率が上がるか"
+}

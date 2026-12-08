@@ -1,0 +1,39 @@
+{
+ "id": "2026-12-07c",
+ "posted_at": "2026-12-06T12:14:29+00:00",
+ "render": {
+  "duration": 24.85,
+  "spec": {
+   "seed": 219,
+   "participants": "countries",
+   "countries": [
+    "JP",
+    "FR",
+    "DE",
+    "IT",
+    "SE",
+    "CH",
+    "BE",
+    "DK"
+   ],
+   "exits": 1,
+   "target_seconds": 22,
+   "gap_deg": 16.5,
+   "_tuned": {
+    "end_t": 22.25,
+    "first_out": 2.59
+   }
+  },
+  "participants": [],
+  "note": "reconstructed: record lost by commit-step bug"
+ },
+ "youtube": {
+  "video_id": "Y84obozQt8A",
+  "status": {
+   "privacyStatus": "public"
+  },
+  "title": "8 countries enter. Only 1 survives."
+ },
+ "first_comment": "UgwugF0Sg0U7AiE7Dsd4AaABAg",
+ "playlist": "UExOblAzMEMtLUw2WS41NkI0NEY2RDEwNTU3Q0M2"
+}

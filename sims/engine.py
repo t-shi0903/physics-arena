@@ -1,0 +1,740 @@
+"""Shared engine for Physics Arena sims built on pymunk (2D rigid-body physics).
+
+Provides:
+  - World: pymunk space + participants + static/kinematic geometry + sound events
+  - WorldMonitor: automatic "is the world behaving?" checks (tunneling through walls, leaving
+    the world, NaN/explosions, stuck participants, timeouts, leader off-camera)
+  - Camera: follows a target smoothly in a world larger than the screen
+  - drawing helpers (participants with flags/colors, text), video writer, synthesized audio
+  - contact_sheet(): frames at chosen times in one image, for visual review before queueing
+
+New sims should use this module so they automatically get the quality checks.
+"""
+import math
+import os
+import subprocess
+import sys
+import wave
+
+import cairo
+import numpy as np
+import pymunk
+
+sys.path.insert(0, os.path.dirname(__file__))
+from flags import FLAGS, conflicts, draw_flag, pick_distinct  # noqa: E402
+
+W, H, FPS = 1080, 1920, 60
+SR = 44100
+BG = (0.04, 0.055, 0.1)
+
+COLORS = [
+    ("RED", "#ff3b3b"), ("ORANGE", "#ff9417"), ("YELLOW", "#ffe11a"), ("GREEN", "#2fd85a"),
+    ("CYAN", "#2ee6f0"), ("BLUE", "#3d6bff"), ("PURPLE", "#a64dff"), ("PINK", "#ff5cb8"),
+    ("WHITE", "#f2f2f2"), ("LIME", "#b6f23a"), ("BROWN", "#a8673a"), ("TEAL", "#13a89e"),
+]
+
+
+def hex2rgb(h):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+
+def participants(spec, rng):
+    kind = spec.get("participants", "colors")
+    if kind == "countries":
+        keys = spec.get("countries")
+        if not keys:
+            keys = pick_distinct(rng, spec.get("n", 8))
+        if conflicts(keys):
+            raise ValueError(f"look-alike flags in one video: {conflicts(keys)}")
+        return [{"name": FLAGS[k]["name"], "flag": k, "rgb": hex2rgb(FLAGS[k]["accent"])} for k in keys]
+    if spec.get("colors"):  # explicit colour names, e.g. ["RED", "BLUE"] for a "RED vs BLUE" title
+        lut = {c[0]: c for c in COLORS}
+        return [{"name": lut[k][0], "flag": None, "rgb": hex2rgb(lut[k][1])} for k in spec["colors"]]
+    n = min(spec.get("n", 8), len(COLORS))
+    return [{"name": c[0], "flag": None, "rgb": hex2rgb(c[1])} for c in COLORS[:n]]
+
+
+# ------------------------------------------------------------------ world
+class World:
+    def __init__(self, gravity=(0, 1400), bounds=(0, 0, W, 10000)):
+        self.space = pymunk.Space()
+        self.space.gravity = gravity
+        self.space.iterations = 20
+        self.bounds = bounds  # xmin, ymin, xmax, ymax (world units = px)
+        self.t = 0.0
+        self.events = []  # (t, kind, idx, strength)
+        self.balls = []   # dicts: body, shape, part, idx, r, done
+        self.statics = []  # (a, b, radius) segments for drawing + tunneling checks
+        self.kinematics = []  # (body, shape) moving obstacles
+        self._last_sound = {}
+        self.tw = None   # active twists (see apply_twists); processed in step()
+        if hasattr(self.space, "on_collision"):  # pymunk >= 7
+            self.space.on_collision(1, None, post_solve=self._on_hit)
+        else:  # pymunk 6
+            handler = self.space.add_wildcard_collision_handler(1)
+            handler.post_solve = lambda arb, sp, data: self._on_hit(arb, sp, data)
+
+    def _on_hit(self, arb, space, data):
+        imp = arb.total_impulse.length
+        if imp < 60:
+            return
+        for s in arb.shapes:
+            idx = getattr(s, "pa_idx", None)
+            if idx is not None:
+                last = self._last_sound.get(idx, -1)
+                if self.t - last > 0.06:
+                    self._last_sound[idx] = self.t
+                    self.events.append((self.t, "hit", idx, min(1.0, imp / 1500)))
+                break
+
+    def add_ball(self, part, idx, pos, r, mass=1.0, elasticity=0.55, friction=0.5, vel=(0, 0)):
+        if self.tw:
+            r *= self.tw["radius_mul"]
+            elasticity = self.tw.get("elasticity", elasticity)
+        body = pymunk.Body(mass, pymunk.moment_for_circle(mass, 0, r))
+        body.position = pos
+        body.velocity = vel
+        shape = pymunk.Circle(body, r)
+        shape.elasticity, shape.friction = elasticity, friction
+        shape.collision_type = 1
+        shape.pa_idx = idx
+        self.space.add(body, shape)
+        b = {"body": body, "shape": shape, "part": part, "idx": idx, "r": r, "done": False, "finish_t": None}
+        self.balls.append(b)
+        return b
+
+    def add_segment(self, a, b, radius=6, elasticity=0.6, friction=0.6):
+        seg = pymunk.Segment(self.space.static_body, a, b, radius)
+        seg.elasticity, seg.friction = elasticity, friction
+        self.space.add(seg)
+        self.statics.append((a, b, radius))
+        return seg
+
+    def add_peg(self, center, radius=10, elasticity=0.7):
+        c = pymunk.Circle(self.space.static_body, radius, center)
+        c.elasticity, c.friction = elasticity, 0.3
+        self.space.add(c)
+        self.pegs = getattr(self, "pegs", [])
+        self.pegs.append((center, radius))
+        return c
+
+    def add_spinner(self, center, length, omega, radius=8):
+        body = pymunk.Body(body_type=pymunk.Body.KINEMATIC)
+        body.position = center
+        body.angular_velocity = omega
+        seg = pymunk.Segment(body, (-length / 2, 0), (length / 2, 0), radius)
+        seg.elasticity, seg.friction = 0.7, 0.4
+        self.space.add(body, seg)
+        self.kinematics.append((body, seg))
+        return body
+
+    # ---- generic building blocks (use these to realise any idea) ----
+    def add_poly(self, verts, pos=(0, 0), dynamic=False, mass=1.0, angle=0.0, elasticity=0.5, friction=0.6):
+        """Static (dynamic=False) or dynamic polygon. verts are local coordinates."""
+        if dynamic:
+            body = pymunk.Body(mass, pymunk.moment_for_poly(mass, verts))
+        else:
+            body = pymunk.Body(body_type=pymunk.Body.STATIC)
+        body.position, body.angle = pos, angle
+        shape = pymunk.Poly(body, verts)
+        shape.elasticity, shape.friction = elasticity, friction
+        self.space.add(body, shape)
+        self.polys = getattr(self, "polys", [])
+        self.polys.append((body, shape))
+        return body, shape
+
+    def attach(self, ball, shape_factory):
+        """Attach an extra shape (e.g. a weapon/blade) to a participant's body.
+        shape_factory(body) -> pymunk.Shape. The shape gets collision_type 2 and pa_idx of the owner."""
+        s = shape_factory(ball["body"])
+        s.collision_type = 2
+        s.pa_idx = ball["idx"]
+        self.space.add(s)
+        ball.setdefault("attachments", []).append(s)
+        return s
+
+    def pin(self, body_a, body_b, anchor_a=(0, 0), anchor_b=(0, 0)):
+        j = pymunk.PinJoint(body_a, body_b, anchor_a, anchor_b)
+        self.space.add(j)
+        return j
+
+    def pivot(self, body_a, body_b, world_point):
+        j = pymunk.PivotJoint(body_a, body_b, world_point)
+        self.space.add(j)
+        return j
+
+    def motor(self, body_a, body_b, rate):
+        m = pymunk.SimpleMotor(body_a, body_b, rate)
+        self.space.add(m)
+        return m
+
+    def on_contact(self, type_a, type_b, fn):
+        """Call fn(arbiter, world) when shapes of the two collision types touch (e.g. weapon hits ball).
+        Return value of fn is ignored; collisions still happen physically."""
+        def begin(arb, space, data):
+            fn(arb, self)
+            return True if not hasattr(space, "on_collision") else None
+        if hasattr(self.space, "on_collision"):
+            self.space.on_collision(type_a, type_b, begin=lambda arb, sp, d: fn(arb, self))
+        else:
+            h = self.space.add_collision_handler(type_a, type_b)
+            h.begin = begin
+
+    def remove_ball(self, ball):
+        """Eliminate a participant (keeps its record; removes its physics)."""
+        self.space.remove(ball["body"], ball["shape"], *ball.get("attachments", []))
+        ball["done"] = True
+        ball["finish_t"] = self.t
+
+    def step(self, dt, substeps=4):
+        h = dt / substeps
+        for _ in range(substeps):
+            if self.tw:
+                _twist_tick(self, h)
+            self.space.step(h)
+            self.t += h
+
+
+# ------------------------------------------------------------------ twists (rule / stage / gimmick variations)
+# A "twist" changes the rules or the stage of any World-based sim, so every video can be different
+# (owner 2026-12-08: "毎回違うネタ"). spec["twists"] = ["magnet", ...]; the sim calls
+# apply_twists(world, spec, arena=(cx, cy, R)) right after creating the World (before add_ball), shows
+# ("twist", -1, label) events with twist_fx(fx, label) / twist_sound(au, t), and draws draw_twists(ctx, world).
+# Physics changes are real (forces/impulses/obstacles in the simulation), never only drawn.
+# kinds: "arena" = closed zero-g arena (bomb_tag, sword_battle), "course" = gravity race (marble_race).
+# Each event fires at a fraction of the expected duration T (spec target_seconds), so tuning/sanity see it too.
+TWISTS = {
+    # --- arena ---
+    "bumpers":   {"kinds": ("arena",), "name": "BUMPER ARENA", "title": "with bumpers everywhere",
+                  "events": [(0.04, "announce", "BUMPERS!")]},
+    "shockwave": {"kinds": ("arena",), "name": "SHOCKWAVES", "title": "but shockwaves keep hitting",
+                  "events": [(0.30, "shock", "SHOCKWAVE!"), (0.55, "shock", "SHOCKWAVE!"), (0.78, "shock", "MEGA SHOCKWAVE!")]},
+    "magnet":    {"kinds": ("arena",), "name": "MAGNET CORE", "title": "but the center is a magnet",
+                  "events": [(0.45, "announce", "MAGNET ON!")], "pull": (0.45, 900.0)},
+    "vortex":    {"kinds": ("arena",), "name": "VORTEX", "title": "inside a spinning vortex",
+                  "events": [(0.35, "announce", "VORTEX!"), (0.72, "announce", "VORTEX x2!")], "swirl": (0.35, 520.0, 0.72)},
+    "giant":     {"kinds": ("arena",), "name": "GIANT MODE", "title": "but everyone is GIANT",
+                  "events": [(0.02, "announce", "GIANT MODE!")], "radius_mul": 1.22},
+    "chaos":     {"kinds": ("arena",), "name": "CHAOS KICKS", "title": "with random chaos kicks",
+                  "events": [(0.33, "kick", "CHAOS KICK!"), (0.52, "kick", "CHAOS KICK!"), (0.70, "kick", "CHAOS KICK!"),
+                             (0.86, "kick", "FINAL CHAOS!")]},
+    # --- course (gravity race) ---
+    "bouncy":    {"kinds": ("course",), "name": "BOUNCY MARBLES", "title": "but the marbles are super bouncy",
+                  "events": [(0.03, "announce", "SUPER BOUNCY!")], "elasticity": 0.86},
+    "low_gravity": {"kinds": ("course",), "name": "LOW GRAVITY ZONE", "title": "but gravity switches off",
+                    "events": [(0.30, "grav", "LOW GRAVITY!", 0.45), (0.58, "grav", "GRAVITY BACK!", 1.0)]},
+    "heavy_end": {"kinds": ("course",), "name": "HEAVY FINISH", "title": "and gravity doubles at the end",
+                  "events": [(0.68, "grav", "HEAVY GRAVITY!", 1.7)]},
+    "wind":      {"kinds": ("course",), "name": "WIND GUSTS", "title": "in crazy wind",
+                  "events": [(0.30, "wind", "WIND ->", 1), (0.50, "wind", "<- WIND", -1), (0.72, "wind", "STORM ->", 1.4)]},
+    "tiny":      {"kinds": ("course",), "name": "TINY MARBLES", "title": "with tiny marbles",
+                  "events": [(0.02, "announce", "TINY MODE!")], "radius_mul": 0.8},
+}
+
+
+def twists_for(kind):
+    return [k for k, v in TWISTS.items() if kind in v["kinds"]]
+
+
+def apply_twists(w, spec, arena=None, T=None):
+    keys = [k for k in (spec.get("twists") or []) if k in TWISTS]
+    if not keys:
+        return
+    T = float(T or spec.get("target_seconds") or 22)
+    tw = {"keys": keys, "radius_mul": 1.0, "sched": [], "pull": None, "swirl": None, "arena": arena,
+          "g0": tuple(w.space.gravity), "pegs": []}
+    for k in keys:
+        d = TWISTS[k]
+        tw["radius_mul"] *= d.get("radius_mul", 1.0)
+        if "elasticity" in d:
+            tw["elasticity"] = d["elasticity"]
+        if "pull" in d:
+            tw["pull"] = (d["pull"][0] * T, d["pull"][1])
+        if "swirl" in d:
+            tw["swirl"] = (d["swirl"][0] * T, d["swirl"][1], d["swirl"][2] * T)
+        for ev in d["events"]:
+            tw["sched"].append([ev[0] * T, ev[1], ev[2], ev[3] if len(ev) > 3 else None, False])
+    tw["sched"].sort(key=lambda e: e[0])
+    if "bumpers" in keys and arena:
+        cx, cy, R = arena
+        spots = [(0, 0)] + [(0.5 * R * math.cos(a), 0.5 * R * math.sin(a))
+                            for a in (math.pi / 4, 3 * math.pi / 4, 5 * math.pi / 4, 7 * math.pi / 4)]
+        for dx, dy in spots:
+            c = pymunk.Circle(w.space.static_body, 30, (cx + dx, cy + dy))
+            c.elasticity, c.friction = 1.1, 0.0
+            w.space.add(c)
+            tw["pegs"].append({"shape": c, "pos": (cx + dx, cy + dy), "r": 30, "hit": -9.0})
+    w.tw = tw
+
+
+def _live(w):
+    return [b for b in w.balls if not b["done"] and not b.get("out")]
+
+
+def _twist_tick(w, h):
+    tw = w.tw
+    t = w.t
+    for ev in tw["sched"]:
+        if ev[4] or t < ev[0]:
+            continue
+        ev[4] = True
+        at, kind, label, arg = ev[:4]
+        w.events.append((t, "twist", -1, label))
+        live = _live(w)
+        if kind == "shock" and tw["arena"]:
+            cx, cy, _ = tw["arena"]
+            for b in live:
+                d = b["body"].position - (cx, cy)
+                n = d / max(d.length, 1.0)
+                b["body"].velocity += n * 650
+        elif kind == "kick":
+            rng = np.random.default_rng(int(at * 1000) + len(live))
+            for b in live:
+                a = rng.uniform(0, 2 * math.pi)
+                b["body"].velocity += (520 * math.cos(a), 520 * math.sin(a))
+        elif kind == "grav":
+            g0 = tw["g0"]
+            w.space.gravity = (g0[0] * arg, g0[1] * arg)
+        elif kind == "wind":
+            for b in live:
+                b["body"].velocity += (330 * arg, -60)
+    if tw["arena"] and (tw["pull"] or tw["swirl"]):
+        cx, cy, _ = tw["arena"]
+        for b in _live(w):
+            d = b["body"].position - (cx, cy)
+            dist = max(d.length, 1.0)
+            n = d / dist
+            if tw["pull"] and t >= tw["pull"][0]:
+                b["body"].velocity -= n * tw["pull"][1] * h
+            if tw["swirl"] and t >= tw["swirl"][0]:
+                k = 2.0 if t >= tw["swirl"][2] else 1.0
+                b["body"].velocity += (-n.y * tw["swirl"][1] * k * h, n.x * tw["swirl"][1] * k * h)
+    if tw["pegs"] and hasattr(w, "R") and tw["arena"]:   # bumpers vanish as a shrinking arena reaches them
+        cx, cy, _ = tw["arena"]
+        for p in tw["pegs"]:
+            if p["shape"] is not None and (math.hypot(p["pos"][0] - cx, p["pos"][1] - cy) + p["r"] + 90 > w.R
+                                           or w.R < 0.75 * tw["arena"][2]):   # small final ring: clear the floor
+                w.space.remove(p["shape"])
+                p["shape"] = None
+
+
+def twist_fx(fx, label, y=H / 2):
+    fx.popup(label, W / 2, y, (0.45, 1.0, 0.95), life=1.3, size=78)
+    fx.ring(W / 2, y + 10, (0.45, 1.0, 0.95), r0=40, r1=420, life=0.5, width=10)
+    fx.shake(10, 0.25)
+
+
+def twist_sound(au, t):
+    n = int(SR * 0.35)
+    sw = np.sin(2 * np.pi * np.cumsum(np.linspace(220, 1600, n)) / SR).astype(np.float32)
+    au.add(t, sw * np.linspace(0.3, 0, n).astype(np.float32))
+    au.add(t + 0.12, tone(midi(84), 0.25, 0.22, 10, True))
+
+
+def draw_twists(ctx, w, t=0.0):
+    """Draw twist geometry (bumpers) and a small badge naming the active twists. Arena sims (screen = world)."""
+    tw = getattr(w, "tw", None)
+    if not tw:
+        return
+    for p in tw["pegs"]:
+        if p["shape"] is None:
+            continue
+        x, y = p["pos"]
+        pulse = 0.5 + 0.5 * math.sin(t * 8)   # a hexagonal bumper: must not look like a participant disc
+        hexa = [(x + p["r"] * math.cos(math.pi / 3 * k), y + p["r"] * math.sin(math.pi / 3 * k)) for k in range(6)]
+        ctx.new_path()
+        for k, q in enumerate(hexa):
+            (ctx.move_to if k == 0 else ctx.line_to)(*q)
+        ctx.close_path()
+        ctx.set_source_rgb(0.08, 0.12, 0.18)
+        ctx.fill_preserve()
+        ctx.set_source_rgba(0.45, 1.0, 0.95, 0.6 + 0.4 * pulse)
+        ctx.set_line_width(7)
+        ctx.stroke()
+        ctx.new_path()
+        ctx.set_source_rgba(0.45, 1.0, 0.95, 0.9)
+        ctx.arc(x, y, 7, 0, 2 * math.pi)
+        ctx.fill()
+
+
+def twist_badge(ctx, w, y=1800):
+    tw = getattr(w, "tw", None)
+    if tw:
+        text(ctx, " + ".join(TWISTS[k]["name"] for k in tw["keys"]), W / 2, y, 34, (0.45, 1.0, 0.95))
+
+
+# ------------------------------------------------------------------ quality checks
+def _seg_cross(p0, p1, a, b):
+    """Does the move p0->p1 cross segment a-b (2D proper intersection)?"""
+    def orient(p, q, r):
+        return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+    o1, o2 = orient(a, b, p0), orient(a, b, p1)
+    o3, o4 = orient(p0, p1, a), orient(p0, p1, b)
+    return (o1 * o2 < 0) and (o3 * o4 < 0)
+
+
+class WorldMonitor:
+    """Call .check(world) after every frame. .report() -> dict with ok flag and problems."""
+
+    def __init__(self, vmax=6000, stuck_secs=6.0, stuck_px=25):
+        self.prev = {}
+        self.problems = []
+        self.vmax = vmax
+        self.stuck_secs, self.stuck_px = stuck_secs, stuck_px
+        self.anchor = {}
+        self.max_speed = 0.0
+        self.offcam = 0
+        self.frames = 0
+
+    def _flag(self, msg):
+        if len(self.problems) < 30:
+            self.problems.append(msg)
+
+    def check(self, world, camera=None, leader=None):
+        self.frames += 1
+        xmin, ymin, xmax, ymax = world.bounds
+        for b in world.balls:
+            if b["done"]:
+                continue
+            p = b["body"].position
+            v = b["body"].velocity
+            if not (math.isfinite(p.x) and math.isfinite(p.y)):
+                self._flag(f"t={world.t:.2f} {b['part']['name']}: NaN position")
+                continue
+            sp = v.length
+            self.max_speed = max(self.max_speed, sp)
+            if sp > self.vmax:
+                self._flag(f"t={world.t:.2f} {b['part']['name']}: speed {sp:.0f} > {self.vmax}")
+            if not (xmin - 5 <= p.x <= xmax + 5 and ymin - 400 <= p.y <= ymax + 5):
+                self._flag(f"t={world.t:.2f} {b['part']['name']}: left the world at ({p.x:.0f},{p.y:.0f})")
+            q = self.prev.get(b["idx"])
+            if q is not None:
+                for (a, c, _) in world.statics:
+                    if _seg_cross(q, (p.x, p.y), a, c):
+                        self._flag(f"t={world.t:.2f} {b['part']['name']}: tunneled through wall {a}-{c}")
+                        break
+            self.prev[b["idx"]] = (p.x, p.y)
+            an = self.anchor.get(b["idx"])
+            if an is None or math.hypot(p.x - an[0], p.y - an[1]) > self.stuck_px:
+                self.anchor[b["idx"]] = (p.x, p.y, world.t)
+            elif world.t - an[2] > self.stuck_secs:
+                self._flag(f"t={world.t:.2f} {b['part']['name']}: stuck for {self.stuck_secs}s at ({p.x:.0f},{p.y:.0f})")
+                self.anchor[b["idx"]] = (p.x, p.y, world.t)
+        if camera is not None and leader is not None:
+            if not camera.visible(leader["body"].position, margin=-20):
+                self.offcam += 1
+                if self.offcam == FPS:  # leader off-screen for 1 s
+                    self._flag(f"t={world.t:.2f} leader {leader['part']['name']} off camera for 1s")
+
+    def report(self, finished=True):
+        if not finished:
+            self._flag("did not finish before the time limit")
+        return {"ok": not self.problems, "problems": self.problems, "max_speed": round(self.max_speed)}
+
+
+# ------------------------------------------------------------------ camera
+class Camera:
+    def __init__(self, world_w=W, y=0.0, scale=1.0):
+        self.y = y
+        self.scale = scale
+        self.world_w = world_w
+
+    def follow(self, target_y, dt, lead=0.35, stiffness=4.0):
+        goal = target_y - H * lead / self.scale
+        self.y += (goal - self.y) * min(1.0, stiffness * dt)
+
+    def apply(self, ctx):
+        ctx.save()
+        ctx.scale(self.scale, self.scale)
+        ctx.translate(0, -self.y)
+
+    def visible(self, p, margin=0):
+        y0, y1 = self.y + margin, self.y + H / self.scale - margin
+        return y0 <= p[1] <= y1
+
+
+# ------------------------------------------------------------------ drawing
+def text(ctx, s, x, y, size, rgb=(1, 1, 1), bold=True, alpha=1.0, anchor="c"):
+    ctx.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL)
+    ctx.set_font_size(size)
+    e = ctx.text_extents(s)
+    ctx.new_path()
+    xx = x - e.width / 2 - e.x_bearing if anchor == "c" else x
+    ctx.move_to(xx, y)
+    ctx.set_source_rgba(*rgb, alpha)
+    ctx.show_text(s)
+    ctx.new_path()
+
+
+def cta(ctx, s, y=130):
+    """Subscribe call-to-action pill in the Shorts-safe top area (not bottom 20% / right 15%)."""
+    ctx.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    ctx.set_font_size(36)
+    e = ctx.text_extents(s)
+    w, h = e.width + 56, 68
+    x = W / 2 - w / 2
+    r = h / 2
+    ctx.new_path()
+    ctx.set_source_rgb(0.86, 0.13, 0.15)
+    ctx.arc(x + r, y, r, math.pi / 2, 3 * math.pi / 2)
+    ctx.arc(x + w - r, y, r, -math.pi / 2, math.pi / 2)
+    ctx.close_path()
+    ctx.fill()
+    text(ctx, s, W / 2, y + 13, 36)
+
+
+def disc(ctx, part, x, y, r, alpha=1.0, angle=0.0):
+    ctx.new_path()
+    if part["flag"]:
+        ctx.save()
+        ctx.arc(x, y, r, 0, 2 * math.pi)
+        ctx.clip()
+        ctx.translate(x, y)
+        ctx.rotate(angle)
+        draw_flag(ctx, part["flag"], -r, -r, 2 * r, 2 * r)
+        if alpha < 1:
+            ctx.set_source_rgba(*BG, 1 - alpha)
+            ctx.paint()
+        ctx.restore()
+        ctx.new_path()
+        ctx.set_source_rgba(1, 1, 1, 0.85 * alpha)
+        ctx.set_line_width(max(2, r * 0.08))
+        ctx.arc(x, y, r, 0, 2 * math.pi)
+        ctx.stroke()
+    else:
+        ctx.set_source_rgba(*part["rgb"], alpha)
+        ctx.arc(x, y, r, 0, 2 * math.pi)
+        ctx.fill()
+        # small highlight so rolling is visible
+        ctx.set_source_rgba(1, 1, 1, 0.35 * alpha)
+        ctx.arc(x + r * 0.45 * math.cos(angle), y + r * 0.45 * math.sin(angle), r * 0.22, 0, 2 * math.pi)
+        ctx.fill()
+    ctx.new_path()
+
+
+class VideoWriter:
+    def __init__(self, path, w=W, h=H, fps=FPS):
+        self.path = path
+        self.tmp = path + ".v.mp4"
+        self.surf = cairo.ImageSurface(cairo.FORMAT_RGB24, w, h)
+        self.ctx = cairo.Context(self.surf)
+        self.frames = 0
+        self.snapshots = {}
+        self.ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra",
+                                    "-s", f"{w}x{h}", "-r", str(fps), "-i", "-", "-c:v", "libx264",
+                                    "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", self.tmp],
+                                   stdin=subprocess.PIPE)
+
+    def write(self, snapshot_key=None):
+        self.surf.flush()
+        self.ff.stdin.write(bytes(self.surf.get_data()))
+        if snapshot_key is not None:
+            self.snapshots[snapshot_key] = self.surf.create_similar_image(cairo.FORMAT_RGB24, self.surf.get_width(), self.surf.get_height())
+            c = cairo.Context(self.snapshots[snapshot_key])
+            c.set_source_surface(self.surf)
+            c.paint()
+        self.frames += 1
+
+    def finish(self, audio_wav):
+        self.ff.stdin.close()
+        self.ff.wait()
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", self.tmp, "-i", audio_wav,
+                        "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:v", "copy", "-c:a", "aac",
+                        "-b:a", "160k", "-ar", "44100", "-shortest", self.path], check=True)
+        os.remove(self.tmp)
+        os.remove(audio_wav)
+        return self.frames / FPS
+
+
+def contact_sheet(snapshots, path, cols=5, scale=0.3):
+    """Save chosen frames side by side for visual review (planner must look at it)."""
+    keys = sorted(snapshots)
+    if not keys:
+        return None
+    w = int(W * scale)
+    h = int(H * scale)
+    rows = math.ceil(len(keys) / cols)
+    out = cairo.ImageSurface(cairo.FORMAT_RGB24, w * cols, (h + 30) * rows)
+    c = cairo.Context(out)
+    c.set_source_rgb(0.15, 0.15, 0.18)
+    c.paint()
+    for i, k in enumerate(keys):
+        r, cc = divmod(i, cols)
+        c.save()
+        c.translate(cc * w, r * (h + 30) + 30)
+        c.scale(scale, scale)
+        c.set_source_surface(snapshots[k])
+        c.paint()
+        c.restore()
+        text(c, f"t={k:.1f}s", cc * w + w / 2, r * (h + 30) + 22, 20)
+    out.write_to_png(path)
+    return path
+
+
+# ------------------------------------------------------------------ audio
+def tone(freq, dur, vol, decay=20.0, square=False):
+    t = np.arange(int(SR * dur)) / SR
+    w = np.sin(2 * np.pi * freq * t)
+    if square:
+        w = np.tanh(3 * w)
+    return (w * np.exp(-decay * t) * vol).astype(np.float32)
+
+
+def midi(n):
+    return 440 * 2 ** ((n - 69) / 12)
+
+
+class Audio:
+    def __init__(self, seconds):
+        self.buf = np.zeros(int(SR * (seconds + 2)), np.float32)
+
+    def add(self, t, snd):
+        k = int(t * SR)
+        if 0 <= k < len(self.buf):
+            e = min(len(self.buf), k + len(snd))
+            self.buf[k:e] += snd[: e - k]
+
+    def save(self, path):
+        b = self.buf / max(float(np.max(np.abs(self.buf))), 1e-6) * 0.9
+        with wave.open(path, "wb") as wf:
+            wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR)
+            wf.writeframes((b * 32767).astype(np.int16).tobytes())
+
+
+# ------------------------------------------------------------------ visual effects (shared by all sims)
+class FX:
+    """Particles, shockwave rings, floating texts and screen shake, advanced in VIDEO time.
+    Deterministic (seeded). Usage per frame: fx.update(1/FPS); dx, dy = fx.offset(); ...draw world...; fx.draw(ctx)."""
+
+    def __init__(self, seed=0):
+        self.rng = np.random.default_rng(seed)
+        self.p = []      # [x, y, vx, vy, age, life, size, rgb, gravity]
+        self.rings = []  # [x, y, age, life, r0, r1, width, rgb]
+        self.texts = []  # [text, x, y, age, life, size, rgb]
+        self.shake_left = 0.0
+        self.shake_amp = 0.0
+
+    def burst(self, x, y, colors, n=24, speed=(250, 850), life=(0.35, 0.8), size=(4, 10), gravity=700.0):
+        for _ in range(n):
+            a = self.rng.uniform(0, 2 * math.pi)
+            v = self.rng.uniform(*speed)
+            rgb = colors[int(self.rng.integers(len(colors)))]
+            self.p.append([x, y, v * math.cos(a), v * math.sin(a), 0.0, self.rng.uniform(*life),
+                           self.rng.uniform(*size), rgb, gravity])
+
+    def confetti(self, x, y, colors, n=70):
+        for _ in range(n):
+            a = self.rng.uniform(-math.pi * 0.95, -math.pi * 0.05)  # upward fan
+            v = self.rng.uniform(500, 1300)
+            rgb = colors[int(self.rng.integers(len(colors)))]
+            self.p.append([x, y, v * math.cos(a), v * math.sin(a), 0.0, self.rng.uniform(1.2, 2.2),
+                           self.rng.uniform(7, 13), rgb, 1100.0])
+
+    def ring(self, x, y, rgb, r0=10, r1=170, life=0.35, width=8):
+        self.rings.append([x, y, 0.0, life, r0, r1, width, rgb])
+
+    def popup(self, s, x, y, rgb=(1, 1, 1), life=0.8, size=44):
+        self.texts.append([s, x, y, 0.0, life, size, rgb])
+
+    def shake(self, amp, dur=0.25):
+        self.shake_amp = max(self.shake_amp if self.shake_left > 0 else 0, amp)
+        self.shake_left = max(self.shake_left, dur)
+
+    def update(self, dt):
+        for q in self.p:
+            q[0] += q[2] * dt; q[1] += q[3] * dt; q[3] += q[8] * dt
+            q[2] *= 0.985; q[4] += dt
+        self.p = [q for q in self.p if q[4] < q[5] and -50 < q[1] < H + 50]
+        for r in self.rings:
+            r[2] += dt
+        self.rings = [r for r in self.rings if r[2] < r[3]]
+        for t in self.texts:
+            t[3] += dt
+        self.texts = [t for t in self.texts if t[3] < t[4]]
+        self.shake_left = max(0.0, self.shake_left - dt)
+
+    def offset(self):
+        if self.shake_left <= 0:
+            return 0.0, 0.0
+        a = self.shake_amp * min(1.0, self.shake_left / 0.12)
+        return float(self.rng.uniform(-a, a)), float(self.rng.uniform(-a, a))
+
+    def draw(self, ctx):
+        for (x, y, _, _, age, life, size, rgb, _) in self.p:
+            ctx.new_path()
+            ctx.set_source_rgba(*rgb, max(0.0, 1 - age / life))
+            ctx.arc(x, y, size * (1 - 0.5 * age / life), 0, 2 * math.pi)
+            ctx.fill()
+        for (x, y, age, life, r0, r1, width, rgb) in self.rings:
+            k = age / life
+            ctx.new_path()
+            ctx.set_source_rgba(*rgb, 1 - k)
+            ctx.set_line_width(width * (1 - 0.6 * k))
+            ctx.arc(x, y, r0 + (r1 - r0) * (1 - (1 - k) ** 2), 0, 2 * math.pi)
+            ctx.stroke()
+        for (s, x, y, age, life, size, rgb) in self.texts:
+            k = age / life
+            pop = 1 + 0.35 * max(0.0, 1 - age / 0.12)
+            a = 1.0 if k < 0.6 else (1 - k) / 0.4
+            text(ctx, s, x + 2, y - 70 * k + 3, size * pop, (0, 0, 0), alpha=0.6 * a)
+            text(ctx, s, x, y - 70 * k, size * pop, rgb, alpha=a)
+
+
+def vignette(ctx, strength=0.55):
+    """Darkened edges: used during slow motion to make the decisive moment feel dramatic."""
+    g = cairo.RadialGradient(W / 2, H / 2, min(W, H) * 0.35, W / 2, H / 2, max(W, H) * 0.75)
+    g.add_color_stop_rgba(0, 0, 0, 0, 0)
+    g.add_color_stop_rgba(1, 0, 0, 0, strength)
+    ctx.set_source(g)
+    ctx.paint()
+
+
+def flag_colors(part):
+    """A few representative colours for particles (flag colours or the colour itself)."""
+    if part.get("flag"):
+        from flags import FLAGS
+        f = FLAGS[part["flag"]]
+        cols = f.get("colors") or [c for c in (f.get("field"), f.get("cross"), f.get("disc")) if c]
+        if f["kind"] == "us":
+            cols = ["#b22234", "#ffffff", "#3c3b6e"]
+        if f["kind"] == "uk":
+            cols = ["#012169", "#ffffff", "#c8102e"]
+        from flags import _rgb
+        return [_rgb(c) for c in cols]
+    return [part["rgb"], (1, 1, 1)]
+
+
+# ------------------------------------------------------------------ pacing (no boring stretches)
+MAX_QUIET = 6.0     # max seconds between eliminations (also start -> first, last -> winner)
+MAX_NO_HIT = 2.5    # max seconds without any visible contact/hit in battle formats
+
+
+def pacing(elim_times, end_t, hit_times=None, start=2.0):
+    """Report the longest stretch without an elimination (and without any hit) between `start` (end of the hook)
+    and `end_t`. Every sim's sanity() must include this; prepare() should pick variants that pass it."""
+    ts = sorted(t for t in elim_times if t is not None)
+    marks = [start] + [t for t in ts if t > start] + [end_t]
+    quiet = max(b - a for a, b in zip(marks, marks[1:]))
+    rep = {"max_quiet": round(quiet, 2), "pacing_ok": quiet <= MAX_QUIET}
+    if hit_times is not None:
+        hs = [start] + sorted(t for t in hit_times if start < t < end_t) + [end_t]
+        nohit = max(b - a for a, b in zip(hs, hs[1:]))
+        rep["max_no_hit"] = round(nohit, 2)
+        rep["pacing_ok"] = rep["pacing_ok"] and nohit <= MAX_NO_HIT
+    return rep
+
+
+CLIMAX_RATIO = 1.2  # the final 30% must have >= 1.2x the hit/event rate of the rest
+
+
+def climax(event_times, end_t, start=2.0, tail=0.3, weights=None):
+    """The ending must be the most intense part: event rate in the last `tail` of the battle vs the rest.
+    `weights` (e.g. 1/participants alive) makes big early melees comparable with a 1-on-1 finale."""
+    span = max(end_t - start, 1e-6)
+    cut = end_t - tail * span
+    wts = weights or [1.0] * len(event_times)
+    early = sum(wt for t, wt in zip(event_times, wts) if start <= t < cut) / max(cut - start, 1e-6)
+    late = sum(wt for t, wt in zip(event_times, wts) if cut <= t <= end_t) / max(end_t - cut, 1e-6)
+    ratio = late / early if early > 0 else 9.9
+    return {"climax_ratio": round(ratio, 2), "climax_ok": ratio >= CLIMAX_RATIO}

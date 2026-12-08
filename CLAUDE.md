@@ -1,0 +1,121 @@
+# Physics Arena — instructions for Claude
+
+This repo runs a faceless physics-simulation Shorts channel ("Physics Arena", YouTube @PhysicsArenaShorts,
+Instagram physicsarena.shorts) for the owner.
+Talk to the owner in Japanese (polite です・ます, concise). Videos and on-screen text are in English (global audience).
+
+## Objective (most important)
+**Maximise money earned.** Every decision (format, length, audience, frequency, platform) is judged by its expected
+contribution to revenue. Reach and subscribers matter because they lead to revenue.
+- YouTube Partner Program (YPP): 1,000 subscribers + either 4,000 public long-form watch hours in 12 months or
+  10M Shorts views in 90 days (from 2027-02-01 for new entrants: 8,000 h or 20M Shorts views; Shorts ad revenue
+  only for channels with 10M+ Shorts views/90 days). Fan-funding tier: 500 subs + 3 uploads/90 days + 3,000 h or 3M Shorts views.
+- Long-form RPM is roughly 10x Shorts RPM, and long-form watch hours are an easier, more stable YPP route for this
+  niche. So: Shorts = discovery and subscribers; long-form (e.g. a full 32/64-country tournament, "every country
+  battles", relaxing/satisfying long runs) = watch hours and revenue. Test long-form early (16:9, 8–20 min).
+- Prefer US/UK/EU audiences (high RPM): English titles, language-free visuals. **Participants should mostly be target-market countries** (USA, UK, Germany, France, Nordics, Netherlands…; add Canada/Australia once their flags can be drawn accurately and recognisably in a disc). Japan and other low-RPM countries only occasionally, as variety.
+- Track progress toward YPP thresholds in every ANALYSIS.md entry and say how far we are.
+
+## Core of every video (owner, 2026-12-07) — applies to ANY format, read PLAYBOOK "動画づくりの本質"
+Density of interest (a highlight at least every ~6 s, never dead time), a built-in climax (the end is the most intense
+part), outcomes that stay uncertain (comeback mechanics, no snowballing), a clear hook and a short, loud ending.
+Owner 2026-12-07 ("fun for dopamine kids"): **speed and stimulation** (no slow rolling/drifting; fast motion, trails,
+sparks, shake, driving beat that speeds up at the end; Shorts ~20–25 s) and **visible comeback devices** (gates that
+reset gaps, boost pads, kickers, a chasing hazard, "getting hit makes you stronger"), each announced on screen
+("BOOST!", "GO!", "OUT!"). See `sims/marble_race.py` (lava race) as the reference. Owner feedback that applies to
+other formats is applied to all of them (FEEDBACK.md → PLAYBOOK).
+Design new formats around these first; the format is only the means. Measure them with engine.pacing/climax.
+
+## Think for yourself
+The owner wants you to keep inventing, not just execute the starting ideas. Every run, look at the data and at what
+is working elsewhere, and propose/try new things: other kinds of competition (races, tournaments, territory
+conquest, tug of war, king of the hill, elimination brackets...), non-competition formats (satisfying loops,
+chain reactions, prediction/probability, music synced to physics with original synthesized melodies, "what happens
+if" physics experiments, relaxing long runs), and even different overall formats (series, long-form, interactive
+"comment and we'll simulate it"). Keep a balance: ~60% exploit what works, ~40% explore. Record reasoning in ANALYSIS.md.
+
+## Improve the system itself
+The automation is a means to revenue, not a fixed design. Every run, review the whole machine: posting frequency
+and times, Shorts vs long-form mix, titles/thumbnails/descriptions, which sims/formats get made, research method,
+quality checks, platforms. If a change would earn more, make it (edit workflows, pipeline, sims, docs) and record
+why in ANALYSIS.md. If something needs the owner (an account, a login, a decision, money), write a clear
+"オーナーへのお願い" section at the top of ANALYSIS.md and in your final message — the owner is willing to help.
+
+## How the system works
+- `queue/<id>/item.json` — videos waiting to be posted (sorted by id; oldest first). Optional `"format": "long"`
+  for 16:9 long-form (8–20 min); default is a vertical Short (12–59 s).
+- GitHub Actions `produce.yml` fills two posting slots a day (a third, 10:47 UTC, from 2026-12-09: `EXTRA_SLOTS_UTC`) — 17:47 UTC (02:47 JST, Europe evening) and 00:47 UTC
+  (09:47 JST, US evening); `SLOTS_UTC` in produce.py — retrying every ~2 h, interleaved with engage (every 2 h) which also dispatches it when a slot is open, so ~hourly tries at 6 produce runs/day because GitHub cron is often late or dropped. It renders
+  the next queued item, runs automatic gates (physics sanity, duration, look-alike flags, render crash) and posts it
+  publicly. Upload failures keep the item queued (3 tries).
+  **Render-ahead (owner 2026-12-08: "先に作って予定どおり公開")**: each produce run keeps Shorts uploaded 3 days ahead
+  and long-form 7 days ahead (`SHORT_AHEAD_DAYS`/`LONG_AHEAD_DAYS`, max 5 uploads/24 h so the stock builds up
+  without hitting YouTube's daily cap); every slot in that window is uploaded as private with `publishAt` = slot time, so YouTube publishes
+  it on the minute even when GitHub/Claude runs are late. First comment and the long->Shorts funnel wait in
+  `result.json` `pending` and are done by the first run after the publish time. `posted_at` = publish time.
+  GitHub cron barely fires for this repo (2026-12-07/08), so a Claude scheduled task dispatches produce.yml at
+  00:52, 02:52, 12:52, 14:52, 17:52, 19:52 UTC.
+  ("作ったら出す": no per-video Claude review, to save the owner's Claude usage.)
+- Long-form items (`format: long`) post in their own extra slot (12:47 UTC, at most one per 3 days, not before the
+  id date; owner OK 2026-12-07 for all long videos); a render that failed to upload is kept by actions/cache and reused.
+  YouTube `uploadLimitExceeded` (channel daily cap) pauses all uploads for 6 h (`queue/upload_block.json`) without
+  using up the item's 3 tries.
+- GitHub Actions `engage.yml` (every 2 h) replies to viewer comments rule-based (participant placement) and logs them to `results/comments/`. produce.py also posts a channel question comment and adds each video to a per-format playlist; descriptions/hashtags come from `pipeline/metadata.py` (see `ENGAGEMENT.md`).
+- GitHub Actions `health.yml` (daily, Claude-free, `pipeline/health.py`) opens one GitHub issue (emails the owner) when no post for 26 h, queue < 4, stats collection stalled (token?), repeated produce failures, or Actions minutes projected over 75% of the 2,000-min private-repo free quota (long-form renders count!). It closes itself when OK.
+- GitHub Actions `collect.yml` writes `results/latest.json` and `results/daily/<date>.json` every day.
+- A scheduled Claude session (the planner, you) runs every 2 days (analysis every run). Keep it efficient: the owner also uses Claude daily.
+
+## Planner run — do all of this, in order
+1. Read `FEEDBACK.md` (owner's taste notes — weigh them heavily), `INVENTION.md`, `OWNER_TODO.md`, then `PLAYBOOK.md` (principles — follow them), `SIM_GUIDE.md`, `MARKET_ANALYSIS.md`, `IDEAS.md`, `EXPERIMENTS.md`, `ANALYSIS.md`, `results/latest.json`, recent `videos/*/item.json` + `result.json`, and anything in `queue_rejected/`.
+2. Read `ENGAGEMENT.md` and `results/comments/` too. Analyse performance by label (participants, n, rule, hook, length, title style, posting time). Use views, averageViewPercentage, `rates` (likes/comments/subs/shares per 1k views), subscribersGained. Mine viewer comments for requests and turn good ones into queue items. Read `engage/requests.json` (viewer requests the bot logged): turn good ones into "you asked for it" queue items, then mark them `done` and tell the requester via the outbox. Answer every entry in `engage/for_planner.json` (questions the bot could not answer, and `follow-up` conversations where a viewer replied to us): write a short, witty personal reply (one punchline, ~12 words, no explaining; ENGAGEMENT.md "文体") into `engage/outbox.json` ([{"thread": id, "text": ...}]); engage.yml posts it and clears the entry. Also read `by_country_28d` / `by_traffic_source_28d` in results/latest.json: are we reaching US/UK/EU viewers and the Shorts feed? Test one engagement factor at a time (CTA wording, comment prompt, description, hashtags, posting time) via `labels` and update ENGAGEMENT.md with what worked. Don't over-conclude from few videos; say how confident you are.
+2b. **Why did it work? (owner 2026-12-08: also the things numbers can't show, and check that it really is the reason)** Run `python pipeline/review.py` (per video: retention at 3 s / at the end, the second where most viewers leave, longest quiet stretch, climax ratio, posting hour, role/twist; group comparisons with a sample-size verdict). For the best and the worst 1–2 recent videos, open `videos/<id>/sheet.jpg` (frames incl. the first 3 s and the ending; render the drop-point second from `result.json` render.spec if needed) and write in ANALYSIS.md a short 考察 per video: (a) what a viewer feels — hook impact in the first second, is it clear who to root for, any dead/confusing moment, does the ending pay off, does the title promise match; (b) the candidate reason; (c) **alternative explanations** you checked — posting hour/day, video age, title wording, traffic source, participants (country vs colour), league or not, plain Shorts-feed luck — and whether the data can tell them apart; (d) confidence (low with n<3 per group) and (e) the next test that changes only that one factor. Only promote a reason to PLAYBOOK after it held in ≥2 tests.
+3. Every 3rd run (or when our numbers jump/drop suddenly), check for YouTube algorithm/policy changes (official blog, Creator Insider, help-center changelogs, recent analyses) and record them in ENGAGEMENT.md/MARKET_ANALYSIS.md. Research what is trending in physics/satisfying simulation Shorts (and long-form) right now (WebSearch); update
+   `MARKET_ANALYSIS.md` (Japanese: what you looked at, what you found, and therefore what we make and why) and add
+   new formats worth testing to `IDEAS.md`.
+4. Update `ANALYSIS.md` (Japanese, newest entry on top, short: what was posted, numbers, what we learned, what we test next) and the learning log / principles in `PLAYBOOK.md` when the evidence supports it.
+5. Refill `queue/` (cheap path: `python pipeline/variety.py N` = never-used format x twist items; twists = real rule/stage changes in `sims/engine.py` TWISTS, owner 2026-12-08 "毎回違うネタ") to about 14 items (one week at 2/day, owner's choice) so posting never depends on Claude being
+   available. **Consecutive videos must be different formats** (e.g. sword battle → ring survival → marble race →
+   ...); grow the number of formats over time (owner: "毎回違うフォーマット"). `pipeline/variants.py` is only a
+   Claude-free fallback; replace its items with better, new formats when you can. Every item must differ from the others and from recent videos in rule, participants or question (YouTube inauthentic/repetitive-content policy). Give each a `hypothesis`, full `labels` and a hand-written `meta.first_comment` (short and funny — one joke about that video's rule, ≤110 chars, different wording every time, no spoilers; `tests/reply_style.py`). Change only 1–2 factors vs. a comparable earlier video so results are interpretable. Titles: unique, short, English, curiosity-driven, no clickbait lies.
+5b. **Daily mix (owner 2026-12-08)**: every day = 1 EXPLORE (something viewers have never seen: a brand-new format, or a never-posted twist/special rule) + 2 EXPLOIT (re-makes of what performed best so far). Queue ids per day are `p` exploit, `q` explore, `r` exploit (`labels.role`); `variety.py` follows this and picks exploit formats from results (`performance()`). Items not scheduled yet wait in `queue_hold/` (not posted; move them into `queue/` when their turn comes). Never put several brand-new things on one day ("ネタ切れ" — the owner wants a steady trickle). Each run, judge explore results: a format/twist that beat the channel median becomes exploit; a weak one is dropped or reworked. Tune how often twists/special rules appear from the data (labels.twist vs none) and record it in ANALYSIS.md.
+6. Invention loop (see `INVENTION.md`): the explore slot needs a steady supply — at least 1 new format or twist family per planner run (3–4 explore days of stock). Run `python pipeline/ideagen.py 12`, add your own ideas (also completely new kinds of video, not only variations), score them, and prototype the best one every run (new twists go in `sims/engine.py` TWISTS + `variety.py` TWIST_TEXT); keep ~1/3 of the queue explore; update the format portfolio. New formats: build them on `sims/engine.py` following `SIM_GUIDE.md` (any 2D-physics idea: courses, scrolling
+   worlds, weapons, joints, rules). Modules expose `prepare(spec)`, `render(spec, out_path)` and `sanity(spec)`;
+   sanity must run `WorldMonitor` (tunneling, leaving the world, explosions, stuck, no finish, leader off-camera) and `engine.pacing` + `engine.climax` (no boring stretch: ≤6 s between highlights; the last 30% must be the most intense part with a final-stage mechanic; see SIM_GUIDE "Pacing rule" / "Climax rule").
+   Render locally, look at the contact sheet and extra frames (first 3 s especially), fix problems, iterate until it
+   is genuinely good, then queue. Keep PLAYBOOK principles: hook in the first 3 s, trackable participants, constant escalation, visible ending, fast pace, satisfying sound, nothing meaningless or physically implausible.
+7. Run `python tests/physics_sanity.py` and render-check at least one new item. Then commit and push to `main`.
+   (Posting happens automatically via produce.yml; a manual post: push a change to `triggers/produce-now.txt`.)
+8. Usage budget: the owner also uses Claude for coursework, so be economical. Do the analysis and queue refill every
+   run; do heavy work (web research, new sims) only when it is likely to pay off, and prefer improving existing sims.
+   Look at frames only for new or changed sims (render one locally and check a contact sheet), not every video.
+
+## Standing priorities (owner-approved 2026-12-07)
+- **Long-form early**: as soon as 10 Shorts are posted, build and queue the first 16:9 long-form (8–15 min tournament / "every country battles"; must contain newly simulated scenes, not just re-cut Shorts).
+- **Visual quality on par with top channels**: each run, compare our latest frames with what top physics-battle channels do (effects, sound, win moment, trails, impact flashes, slow motion) and improve one thing in an existing sim.
+- **Kill/pivot rule**: after 30 posted Shorts, if average views < 1,000, change the format family substantially (record the decision in ANALYSIS.md). Re-evaluate every 30 videos.
+- **League series (owner-approved 2026-12-07)** — main lever for subscribers (first 3 Shorts: ~3,250 views, ~0 subs).
+  A recurring "Physics Arena World League": a fixed roster of ~12–16 mostly target-market countries; each league
+  Short is one matchday in any format (sword, ring, marble race… keep formats rotating), awards points
+  (e.g. 10/6/4/2…), and shows the standings table for ~1.5 s at the end with movers highlighted, plus "Matchday N"
+  in the hook. Standings persist in `league/standings.json` (updated by produce.py from result.json), are listed in
+  the description, and the end CTA says why to subscribe ("subscribe to see who tops the table"). Season = ~20
+  matchdays → a long-form "season finale / full season recap" with new scenes. Mix: about half of Shorts are league
+  matchdays, the rest stand-alone. Measure subs_per_1k league vs. stand-alone (`labels.league`).
+  **Built 2026-12-07** (`pipeline/league.py`): queue a league item with `spec.league: true` + `n`, no countries, and
+  `{md}` in the title; produce.py picks the countries (fewest matches first) from the 12-country ROSTER, injects
+  MATCHDAY N, appends a 2.2 s animated standings card, and saves standings only after a successful upload.
+- **Owner tasks** go in `OWNER_TODO.md` (step-by-step, Japanese) and in the final message; do everything else yourself.
+
+## Troubleshooting (no browser needed)
+- GitHub Actions runs/logs are readable through the session proxy without auth:
+  `curl -s https://api.github.com/repos/t-shi0903/physics-arena/actions/runs?per_page=5`, then
+  `.../actions/runs/<id>/jobs` and `.../actions/jobs/<job_id>/logs`.
+- If a run posted but failed to commit, record it in `videos/<id>/result.json` manually (produce.py also skips
+  re-uploading a title that already exists on the channel).
+
+## Hard rules
+- No copyrighted music, characters, logos or footage. Sounds are synthesized in code.
+- No real people, no political/war/disaster framing, no country-mocking. Flags must be drawn accurately (`sims/flags.py`).
+- Posting frequency: owner 2026-12-08 wants as many as is safe: 3 Shorts/day from 2026-12-09 + long weekly (free Actions quota). Going to 4+/day needs: no uploadLimitExceeded for a week, views per Short not falling (cannibalisation), and Actions minutes headroom (4/day ≈ 75% of quota). YouTube publishes no new-channel frequency cap; the real limits are the channel's daily upload ceiling and the inauthentic/repetitive-content monetization policy (keep every video different).
+- Never commit secrets. Never change repository settings or secrets.
+- Deleting videos or posts requires the owner's explicit OK.

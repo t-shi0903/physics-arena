@@ -1,0 +1,47 @@
+{
+ "id": "2026-12-07l",
+ "format": "long",
+ "sim": "tournament_long",
+ "spec": {
+  "seed": 21,
+  "n": 16,
+  "best_of": {
+   "16": 3,
+   "8": 3,
+   "4": 3,
+   "2": 3
+  },
+  "games": [
+   "sword_battle",
+   "marble_race",
+   "sword_battle"
+  ],
+  "participants": "countries"
+ },
+ "meta": {
+  "title": "16 Countries, 1 Crown: The Physics Tournament",
+  "tags": [
+   "physics",
+   "simulation",
+   "tournament",
+   "countries",
+   "sword battle",
+   "marble race",
+   "satisfying"
+  ],
+  "hook_line": "16 countries, one knockout bracket, one champion. Pick yours before the first match!",
+  "first_comment": "Every match freshly simulated, zero reruns 🏆 Lock in your champion before the Round of 16."
+ },
+ "labels": {
+  "format": "long",
+  "participants": "countries",
+  "n": 16,
+  "rule": "knockout bracket, every match best of 3 (sword/race/sword), games at 1.2x/1.6x speed, COMEBACK card",
+  "hook": "bracket fills with 16 flags + WHO WINS IT ALL?",
+  "ending": "champion card + comment question",
+  "length_target_s": 600,
+  "thumbnail": "flags ring + gold ?",
+  "chapters": true
+ },
+ "hypothesis": "初の長尺(16:9)。ショートの視聴者が長尺に流れて総再生時間(YPPの4,000時間)を稼げるか。チャプター付き・毎試合新規シミュレーション。平均視聴率と総再生時間を見る"
+}

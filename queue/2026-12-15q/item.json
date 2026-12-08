@@ -1,0 +1,52 @@
+{
+ "id": "2026-12-15q",
+ "sim": "bomb_tag",
+ "spec": {
+  "seed": 63610,
+  "twists": [
+   "shockwave"
+  ],
+  "n": 6,
+  "participants": "countries",
+  "countries": [
+   "GB",
+   "IE",
+   "AT",
+   "US",
+   "FR",
+   "CH"
+  ],
+  "hook_sub": "Touch to pass it | Twist: Shockwaves"
+ },
+ "variant_key": "variety:bomb_tag:shockwave:west:6",
+ "meta": {
+  "title": "Bomb tag but shockwaves keep hitting",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "hot potato",
+   "bomb",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "Physics said: everybody out of the middle."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "west",
+  "n": 6,
+  "rule": "bomb_tag",
+  "format": "bomb_tag",
+  "twist": "shockwave",
+  "rule_detail": "SHOCKWAVES",
+  "league": false,
+  "title_style": "twist_suffix",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "variety.py",
+  "novelty": "twist",
+  "role": "explore"
+ },
+ "hypothesis": "ツイスト『SHOCKWAVES』（bomb_tag）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
+}

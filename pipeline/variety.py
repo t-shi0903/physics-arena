@@ -1,0 +1,383 @@
+"""Claude-free variety generator (owner 2026-12-08: "毎回違うネタ" is our strength, post more often).
+
+Every item = format x twist(s) (a real rule/stage/gimmick change from sims/engine.py TWISTS) x participants x n,
+never the same combination twice (checked against queue/, videos/, queue_rejected/), and never the same format
+twice in a row. Titles, in-video announcements and the first comment follow the twist, so each video has its own
+question. Used by produce.py when the queue runs dry and by the planner to refill the queue cheaply:
+
+    python pipeline/variety.py 6            # append 6 items after the last queued id
+    python pipeline/variety.py 6 --dry      # print only
+
+Daily mix (owner 2026-12-08): each day = 1 EXPLORE (something viewers have never seen: a new format or a
+never-posted twist) + 2 EXPLOIT (re-make what performed best so far, from results/latest.json). Items carry
+labels.role = "explore" | "exploit"; per-day order is exploit, explore, exploit (ids p, q, r).
+The planner keeps the explore stream alive by building new sims (CLAUDE.md step 6) and adds their first items
+with labels.role = "explore"; once a format/twist has data, performance() decides whether it becomes exploit.
+
+Twist catalogue lives in sims/engine.py (TWISTS); keep TWIST_TEXT below in sync (title + jokes per twist).
+"""
+import datetime as dt
+import glob
+import itertools
+import json
+import os
+import random
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Titles: "<format> <phrase>" (one twist) or "<format>: NAME + NAME" (two twists).
+# twist -> (short title phrase, first-comment jokes). Jokes: one line, no spoilers, <=110 chars.
+TWIST_TEXT = {
+    "bumpers": ("with bumpers everywhere", ["The bumpers are neutral. Allegedly.", "Pinball, but with national pride."]),
+    "shockwave": ("but shockwaves keep hitting", ["Every shockwave is a free reroll. Use it wisely.", "Physics said: everybody out of the middle."]),
+    "magnet": ("but the center is a magnet", ["The magnet has no favorites. It just wants hugs.", "Running away was never an option."]),
+    "vortex": ("inside a spinning vortex", ["Nobody asked for a washing machine. We built one.", "Spin cycle: on. Mercy: off."]),
+    "giant": ("but everyone is GIANT", ["Bigger balls, smaller arena, zero personal space.", "Same arena. Way less room."]),
+    "chaos": ("with random chaos kicks", ["The kicks are random. Your excuses aren't.", "Chaos picks no sides. Mostly."]),
+    "bouncy": ("but the marbles are super bouncy", ["We removed the brakes and added springs.", "Every bounce is a chance to blow the lead."]),
+    "low_gravity": ("but gravity switches off", ["Gravity took a lunch break mid-race.", "Floating is not a strategy. Or is it?"]),
+    "heavy_end": ("and gravity doubles at the end", ["Last stretch weighs double. Like Mondays.", "The final drop hits different."]),
+    "wind": ("in crazy wind", ["Blame the wind. Everybody else will.", "The forecast said 'chaos' and meant it."]),
+    "tiny": ("with tiny marbles", ["Tiny marbles, giant drama.", "Small balls, big lava energy."]),
+}
+
+FORMATS = {
+    # sim: (twists allowed, n choices, base title for stand-alone, base title for league, tags)
+    "bomb_tag": (["bumpers", "shockwave", "magnet", "vortex", "giant", "chaos"], [6, 7, 8],
+                 "Bomb tag", "Matchday {md}: bomb tag", ["hot potato", "bomb"]),
+    "sword_battle": (["shockwave", "vortex", "chaos", "bumpers"], [2, 4, 6],
+                     "Sword battle", "Matchday {md}: swords", ["sword battle", "battle"]),
+    "marble_race": (["bouncy", "low_gravity", "heavy_end", "wind", "tiny"], [8, 10],
+                    "Lava race", "Matchday {md}: lava race", ["marble race", "lava", "race"]),
+}
+# compatible twist pairs (a second twist doubles the number of distinct videos)
+PAIRS = {
+    "bomb_tag": [("bumpers", "magnet"), ("giant", "vortex"), ("shockwave", "bumpers"), ("chaos", "giant")],
+    "sword_battle": [("vortex", "shockwave"), ("bumpers", "chaos")],   # magnet: swords cluster, 6.5 s quiet (2026-12-08 test)
+    "marble_race": [("bouncy", "wind"), ("tiny", "low_gravity"), ("bouncy", "heavy_end"), ("wind", "heavy_end")],
+}
+# participants: target-market groups (CLAUDE.md), colours, or the league (produce.py picks league countries)
+GROUPS = {
+    "league": None,
+    "big5": ["US", "GB", "DE", "FR", "IT", "NL", "SE", "PL"],
+    "nordic": ["SE", "NO", "FI", "DK", "IS", "DE", "NL", "GB"],
+    "west": ["US", "GB", "IE", "FR", "BE", "CH", "AT", "DE", "NL", "IT"],
+    "colors": None,
+}
+
+
+def twist_names():
+    """{"magnet": "MAGNET CORE", ...} read from sims/engine.py without importing it (no cairo in light jobs)."""
+    import re
+    src = open(os.path.join(ROOT, "sims", "engine.py"), encoding="utf-8").read()
+    return dict(re.findall(r'"([a-z_]+)":\s*\{"kinds": \([^)]*\), "name": "([^"]+)"', src))
+
+
+def similar():
+    """Look-alike flag pairs from sims/flags.py SIMILAR (read as text: no cairo needed)."""
+    import ast
+    import re
+    src = open(os.path.join(ROOT, "sims", "flags.py"), encoding="utf-8").read()
+    return [set(g) for g in ast.literal_eval(re.search(r"^SIMILAR = (\[.*\])$", src, re.M).group(1))]
+
+
+def pick_flags(rng, pool, n):
+    out = []
+    for k in rng.sample(pool, len(pool)):
+        if len(out) < n and not any(len(g & set(out + [k])) > 1 for g in similar()):
+            out.append(k)
+    return out
+
+
+def _items():
+    for base in ("queue", "videos", "queue_rejected", "queue_hold"):
+        for f in glob.glob(os.path.join(ROOT, base, "*", "item.json")):
+            try:
+                yield base, json.load(open(f))
+            except Exception:
+                pass
+
+
+def used():
+    keys, titles, comments = set(), set(), set()
+    for _, it in _items():
+        keys.add(it.get("variant_key", ""))
+        titles.add(it.get("meta", {}).get("title", ""))
+        comments.add(it.get("meta", {}).get("first_comment", ""))
+    return keys, titles, comments
+
+
+def candidates():
+    for sim, (tws, ns, *_rest) in FORMATS.items():
+        combos = [(t,) for t in tws] + list(PAIRS.get(sim, []))
+        for tw, grp, n in itertools.product(combos, GROUPS, ns):
+            if sim == "sword_battle" and n == 2 and grp == "league":
+                continue
+            yield sim, tw, grp, n
+
+
+def key_of(sim, tw, grp, n):
+    return f"variety:{sim}:{'+'.join(tw)}:{grp}:{n}"
+
+
+def make_item(item_id, sim, tw, grp, n, rng, comments_used):
+    tws, ns, t_solo, t_league, tags = FORMATS[sim]
+    names = [twist_names()[t] for t in tw]
+    phrase = TWIST_TEXT[tw[0]][0] if len(tw) == 1 else ": " + " + ".join(names)
+    league = grp == "league"
+    spec = {"seed": rng.randint(1, 99999),
+            "twists": list(tw), "n": n}
+    if grp == "colors":
+        spec["participants"] = "colors"
+    else:
+        spec["participants"] = "countries"
+        if league:
+            spec["league"] = True
+        else:
+            pool = GROUPS[grp]
+            spec["countries"] = pick_flags(rng, pool[:4] if (sim == "sword_battle" and n == 2) else pool, n)
+            spec["n"] = len(spec["countries"])
+    if sim == "marble_race":
+        spec["target_seconds"] = 20
+    else:   # the first 3 s say what is different today
+        rule = {"bomb_tag": "Touch to pass it", "sword_battle": "Hits grow your sword"}[sim]
+        spec["hook_sub"] = f"{rule} | Twist: " + " + ".join(n.title() for n in names)
+    title = (t_league if league else t_solo) + ("" if phrase.startswith(":") else " ") + phrase
+    jokes = [j for t in tw for j in TWIST_TEXT[t][1] if j not in comments_used] or \
+        [f"Today's twist: {' + '.join(names).lower()}. Pick fast, no refunds."]
+    fc = rng.choice(jokes)
+    comments_used.add(fc)
+    return {
+        "id": item_id, "sim": sim, "spec": spec, "variant_key": key_of(sim, tw, grp, n),
+        "meta": {"title": title, "tags": ["physics", "simulation", "satisfying"] + tags +
+                 (["countries", "flags"] if grp != "colors" else ["colors"]), "first_comment": fc},
+        "labels": {"participants": spec["participants"], "group": grp, "n": spec["n"], "rule": sim, "format": sim,
+                   "twist": "+".join(tw), "rule_detail": " + ".join(names), "league": league,
+                   "title_style": "matchday_prefix+twist" if league else "twist_suffix", "hook": "twist_banner",
+                   "ending": "winner+question", "source": "variety.py", "novelty": "twist"},
+        "hypothesis": f"ツイスト『{' + '.join(names)}』（{sim}）。毎回ルールが変わることで同形式の過去動画より"
+                      "再生・維持率が上がるか（labels.twist で比較）",
+    }
+
+
+def plan(ids, seed=None, last_sim=None, prefer_new=None, state=None):
+    rng = random.Random(seed if seed is not None else dt.date.today().toordinal())
+    keys, titles, comments = state or used()
+    pool = [c for c in candidates() if key_of(*c) not in keys]
+    rng.shuffle(pool)
+    out, recent_tw = [], []
+    seen = {(it["sim"], it.get("labels", {}).get("twist")) for b, it in _items() if b == "queue"}
+    for iid in ids:
+        fresh = [c for c in pool if (c[0], "+".join(c[1])) not in seen]
+        if fresh:
+            pool = fresh + [c for c in pool if c not in fresh]
+        if prefer_new:   # explore: twists viewers have never seen first
+            never = [c for c in pool if "+".join(c[1]) not in prefer_new]
+            pool = never + [c for c in pool if c not in never]
+        # different format from the previous item; avoid repeating a twist used in the last 4 items
+        pick = next((c for c in pool if c[0] != last_sim and not set(c[1]) & set(recent_tw[-4:])), None) or \
+            next((c for c in pool if c[0] != last_sim), None)
+        if pick is None:
+            break
+        pool.remove(pick)
+        seen.add((pick[0], "+".join(pick[1])))
+        it = make_item(iid, *pick, rng, comments)
+        if it["meta"]["title"] in titles:   # same title as before: add the participant count to make it unique
+            it["meta"]["title"] += f" ({it['spec']['n']} {'colors' if pick[2] == 'colors' else 'flags'})"
+        titles.add(it["meta"]["title"])
+        out.append(it)
+        last_sim = pick[0]
+        recent_tw += list(pick[1])
+    return out
+
+
+# ------------------------------------------------------------------ explore / exploit
+ROLE_BY_SLOT = {"p": "exploit", "q": "explore", "r": "exploit", "s": "exploit"}
+EXPLOIT_SIMS = ("sword_battle", "shrinking_arena", "bomb_tag", "marble_race")   # sims this file can re-make
+COLOR_PAIRS = [("GREEN", "PURPLE"), ("ORANGE", "CYAN"), ("YELLOW", "PINK"), ("RED", "GREEN"), ("BLUE", "ORANGE"),
+               ("PURPLE", "YELLOW"), ("CYAN", "RED"), ("PINK", "LIME")]
+EXPLOIT_JOKES = {
+    "sword_battle": ["Losing makes you stronger. Like a sequel.", "Getting hit is a strategy now. Allegedly.",
+                     "Short sword, big dreams.", "Every hit is a free upgrade. Choose violence.",
+                     "The sword grows. The ego grows faster.", "Hit me again, I dare you. - the underdog"],
+    "shrinking_arena": ["The ring shrinks. The tension doesn't.", "One exit, zero manners.",
+                        "Stay inside. That's the whole rule. Good luck.", "The exit spins. Your pick panics.",
+                        "Less ring, more problems.", "Last one inside gets bragging rights. Nothing else."],
+    "bomb_tag": ["Hot potato, but the potato is a bomb.", "Sharing is caring. Especially bombs.",
+                 "Tag, you're toast.", "Never hold it longer than a second. Life advice."],
+    "marble_race": ["The lava does not do participation trophies.", "Run, marble, run.",
+                    "Floor is lava. Literally.", "Slow marbles get toasted."],
+}
+
+
+def performance():
+    """Mean views per posted video (>= 12 h old) by sim and by twist: {"sim": {...}, "twist": {...}}."""
+    try:
+        L = json.load(open(os.path.join(ROOT, "results", "latest.json")))
+    except Exception:
+        return {"sim": {}, "twist": {}}
+    acc = {"sim": {}, "twist": {}}
+    for v in L.get("videos", []):
+        f = os.path.join(ROOT, "videos", v["id"], "item.json")
+        if not os.path.exists(f) or v.get("age_hours", 0) < 12:
+            continue
+        it = json.load(open(f))
+        views = int(v.get("stats", {}).get("viewCount", 0))
+        acc["sim"].setdefault(it["sim"], []).append(views)
+        tw = it.get("labels", {}).get("twist")
+        if tw:
+            acc["twist"].setdefault(tw, []).append(views)
+    return {k: {x: sum(vs) / len(vs) for x, vs in d.items()} for k, d in acc.items()}
+
+
+def exploit_sims():
+    """Sims we can re-make, best first. Only formats that already have data count as proven."""
+    perf = performance()["sim"]
+    ranked = sorted((s for s in perf if s in EXPLOIT_SIMS), key=lambda s: -perf[s])
+    return ranked or ["sword_battle", "shrinking_arena"]
+
+
+def make_exploit(item_id, sim, rng, titles, comments, keys=None):
+    """A re-make of a proven format without a twist (new participants/question each time)."""
+    seed = rng.randint(1, 99999)
+    if sim == "shrinking_arena":
+        import variants
+        keys = keys if keys is not None else used()[0]
+        pool = [c for c in variants.candidates() if f"{c[1] or c[0]}:{c[4]['key']}" not in keys
+                and (c[0] == "colors" or c[1] in (None, "western_europe", "nordic_plus") or str(c[1]).startswith("random"))]
+        rng.shuffle(pool)
+        it = next((variants.make_item(item_id, *c, seed=seed) for c in pool
+                   if variants.TITLES[c[4]["key"]].format(who=c[3]) not in titles), None)
+        if it is None:
+            return None
+    elif sim == "sword_battle":
+        pairs = [p for p in COLOR_PAIRS if f"{p[0]} vs {p[1]}: every hit grows the sword" not in titles]
+        if pairs and rng.random() < 0.6:     # colour duels were our best sword video (2026-12-08p)
+            a, b = rng.choice(pairs)
+            spec = {"seed": seed, "participants": "colors", "colors": [a, b], "n": 2, "damage": None,
+                    "growth": 1.12, "target_seconds": 18}
+            title, grp = f"{a} vs {b}: every hit grows the sword", "colors"
+        else:
+            keys = pick_flags(rng, GROUPS["big5"], 4)
+            spec = {"seed": seed, "participants": "countries", "countries": keys, "n": 4}
+            from countries import names, pretty
+            title = ", ".join(pretty(names()[k]) for k in keys[:3]) + f" or {pretty(names()[keys[3]])}? Swords grow"
+            grp = "big5"
+        it = {"id": item_id, "sim": sim, "spec": spec, "variant_key": f"exploit:{sim}:{title}",
+              "meta": {"title": title, "tags": ["physics", "simulation", "satisfying", "sword battle", "battle"]},
+              "labels": {"participants": spec["participants"], "group": grp, "n": spec["n"], "rule": sim,
+                         "rule_detail": "growth x1.12", "hook": "who_wins+sword_rule", "ending": "winner+question"}}
+    else:   # bomb_tag / marble_race once they have proven themselves
+        grp = rng.choice(["big5", "west", "colors"])
+        spec = {"seed": seed, "n": 6 if sim == "bomb_tag" else 8}
+        if grp == "colors":
+            spec["participants"] = "colors"
+        else:
+            spec["participants"] = "countries"
+            spec["countries"] = pick_flags(rng, GROUPS[grp], spec["n"])
+            spec["n"] = len(spec["countries"])
+        if sim == "marble_race":
+            spec["target_seconds"] = 20
+        base = {"bomb_tag": "Don't hold the bomb", "marble_race": "Outrun the lava"}[sim]
+        title = f"{base}: {spec['n']} {'colors' if grp == 'colors' else 'flags'}, 1 survivor"
+        it = {"id": item_id, "sim": sim, "spec": spec, "variant_key": f"exploit:{sim}:{title}",
+              "meta": {"title": title, "tags": ["physics", "simulation", "satisfying"] + FORMATS[sim][4]},
+              "labels": {"participants": spec["participants"], "group": grp, "n": spec["n"], "rule": sim}}
+    if it["meta"]["title"] in titles:
+        return None
+    jokes = [j for j in EXPLOIT_JOKES[sim] if j not in comments]
+    if not jokes:
+        return None
+    it["meta"]["first_comment"] = rng.choice(jokes)
+    comments.add(it["meta"]["first_comment"])
+    it["labels"].update({"role": "exploit", "format": sim, "source": "variety.py", "novelty": "exploit"})
+    it["hypothesis"] = f"実績枠：これまで再生が良かった {sim} の作り直し（参加者・問いを変える）。冒険枠との差を labels.role で比較"
+    return it
+
+
+def posted_or_queued_twists():
+    return {it.get("labels", {}).get("twist") for _, it in _items() if it.get("labels", {}).get("twist")}
+
+
+def plan_days(ids, seed=None, last_sim=None):
+    """ids lettered by slot (p, q, r): q = explore (never-seen twist), others = exploit (best proven formats)."""
+    rng = random.Random(seed if seed is not None else dt.date.today().toordinal())
+    keys, titles, comments = used()
+    out = []
+    best = exploit_sims()
+    for k, iid in enumerate(ids):
+        role = ROLE_BY_SLOT.get(iid[10:], "exploit")
+        it = None
+        if role == "exploit":
+            # alternate between the top two proven formats, never the same format twice in a row
+            for sim in sorted(best[:2], key=lambda s: (s == last_sim, rng.random())):
+                if sim != last_sim:
+                    it = make_exploit(iid, sim, rng, titles, comments, keys)
+                    if it:
+                        break
+        if it is None:   # explore (or no exploit possible): a twist never posted/queued before, if any is left
+            new_tw = posted_or_queued_twists()
+            new_tw |= {x["labels"].get("twist") for x in out}
+            got = plan([iid], seed=rng.randint(0, 10**6), last_sim=last_sim, prefer_new=new_tw,
+                       state=(keys, titles, comments))
+            it = got[0] if got else None
+            if it:
+                it["labels"]["role"] = "explore"
+        if it is None:
+            break
+        titles.add(it["meta"]["title"])
+        keys.add(it["variant_key"])
+        out.append(it)
+        last_sim = it["sim"]
+    return out
+
+
+def last_queued():
+    ids = sorted(os.path.basename(os.path.dirname(f)) for f in glob.glob(os.path.join(ROOT, "queue", "*", "item.json")))
+    shorts = [i for i in ids if not i.endswith("l")]
+    if not shorts:
+        return None, None
+    it = json.load(open(os.path.join(ROOT, "queue", shorts[-1], "item.json")))
+    return shorts[-1], it["sim"]
+
+
+def next_ids(k, per_day=3, after=None):
+    """Ids after `after` (e.g. 2026-12-16p), per_day slots a day lettered p, q, r, s."""
+    letters = "pqrs"[:per_day]
+    if after:
+        d, s = dt.date.fromisoformat(after[:10]), after[10:]
+        pos = letters.index(s) if s in letters else per_day - 1
+    else:
+        d, pos = dt.date.today(), per_day - 1
+    out = []
+    while len(out) < k:
+        pos += 1
+        if pos >= per_day:
+            d, pos = d + dt.timedelta(days=1), 0
+        out.append(f"{d.isoformat()}{letters[pos]}")
+    return out
+
+
+def fill(ids, seed=None, write=True):
+    last_id, last_sim = last_queued()
+    items = plan_days(ids, seed, last_sim)
+    if write:
+        for it in items:
+            d = os.path.join(ROOT, "queue", it["id"])
+            os.makedirs(d, exist_ok=True)
+            json.dump(it, open(os.path.join(d, "item.json"), "w"), indent=1, ensure_ascii=False)
+    return [it["id"] for it in items]
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    k = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 6
+    per_day = int(os.environ.get("PA_SHORTS_PER_DAY", "3"))
+    last_id, last_sim = last_queued()
+    ids = next_ids(k, per_day, last_id)
+    if "--dry" in sys.argv:
+        for it in plan_days(ids, None, last_sim):
+            print(it["id"], it["labels"].get("role"), it["sim"], it["variant_key"], "|", it["meta"]["title"], "|", it["meta"]["first_comment"])
+    else:
+        print(fill(ids))

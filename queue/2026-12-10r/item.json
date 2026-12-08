@@ -1,0 +1,44 @@
+{
+ "id": "2026-12-10r",
+ "sim": "sword_battle",
+ "spec": {
+  "seed": 3026,
+  "participants": "countries",
+  "damage": null,
+  "growth": 1.25,
+  "target_seconds": 22,
+  "countries": [
+   "NL",
+   "NO",
+   "IE",
+   "US"
+  ],
+  "hook_sub": "Getting hit grows your sword 25%"
+ },
+ "meta": {
+  "title": "Get hit, grow FAST. Who survives?",
+  "tags": [
+   "physics",
+   "simulation",
+   "sword battle",
+   "ball battle",
+   "satisfying",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "Each hit = +25% sword. Revenge has never been this long ⚔️"
+ },
+ "labels": {
+  "participants": "countries",
+  "n": 4,
+  "rule": "comeback: hit ball's sword grows",
+  "rule_detail": "growth x1.25",
+  "hook": "who_wins+sword_rule",
+  "ending": "winner+question",
+  "length_target_s": 22,
+  "desc": "v2",
+  "countries_prev": "NG,TH,EE,HU",
+  "role": "exploit"
+ },
+ "hypothesis": "剣の伸びを速く（x1.25）すると盛り上がるか"
+}

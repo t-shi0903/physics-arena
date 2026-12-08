@@ -1,0 +1,213 @@
+{
+ "collected_at": "2026-12-08T08:35:58.767857+00:00",
+ "channel": [
+  {
+   "id": "UChE-TJVOCdX_7yWfbHtphPw",
+   "title": "Physics Arena",
+   "stats": {
+    "viewCount": "4627",
+    "subscriberCount": "4",
+    "hiddenSubscriberCount": false,
+    "videoCount": "6"
+   }
+  }
+ ],
+ "videos": [
+  {
+   "id": "2026-12-07a",
+   "video_id": "V0Li_iCbM4w",
+   "posted_at": "2026-12-06T10:27:03.166138+00:00",
+   "labels": {
+    "participants": "colors",
+    "n": 8,
+    "rule": "survival_ring",
+    "rule_detail": "1 exit",
+    "hook": "burst_start+pick_text",
+    "ending": "winner+question",
+    "length_target_s": 22
+   },
+   "title": "Which color survives the shrinking ring?",
+   "duration": 24.32,
+   "age_hours": 46.1,
+   "stats": {
+    "viewCount": "1240",
+    "likeCount": "6",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 4.84,
+    "comments_per_1k": 0.81,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {}
+  },
+  {
+   "id": "2026-12-07c",
+   "video_id": "Y84obozQt8A",
+   "posted_at": "2026-12-06T12:14:29+00:00",
+   "labels": {
+    "participants": "countries",
+    "n": 8,
+    "rule": "survival_ring",
+    "rule_detail": "1 exit",
+    "hook": "burst_start+pick_text",
+    "ending": "winner+question",
+    "length_target_s": 22
+   },
+   "title": "8 countries enter. Only 1 survives.",
+   "duration": 24.85,
+   "age_hours": 44.4,
+   "stats": {
+    "viewCount": "1210",
+    "likeCount": "8",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "6"
+   },
+   "rates": {
+    "likes_per_1k": 6.61,
+    "comments_per_1k": 4.96,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {}
+  },
+  {
+   "id": "2026-12-07p",
+   "video_id": "C4u3G5CGNTA",
+   "posted_at": "2026-12-06T22:02:54.535611+00:00",
+   "labels": {
+    "participants": "countries",
+    "n": 4,
+    "rule": "sword_battle",
+    "rule_detail": "growth x1.12",
+    "hook": "who_wins+sword_rule",
+    "ending": "winner+question",
+    "length_target_s": 28
+   },
+   "title": "4 countries, 4 swords. Every hit makes the sword longer",
+   "duration": 30.45,
+   "age_hours": 34.6,
+   "stats": {
+    "viewCount": "1139",
+    "likeCount": "7",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 6.15,
+    "comments_per_1k": 0.88,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {}
+  },
+  {
+   "id": "2026-12-07q",
+   "video_id": "LnAMvFJss0A",
+   "posted_at": "2026-12-07T01:24:33.169453+00:00",
+   "labels": {
+    "participants": "countries",
+    "n": 16,
+    "rule": "survival_ring",
+    "rule_detail": "2 exits",
+    "hook": "burst_start+pick_text",
+    "ending": "winner+question",
+    "length_target_s": 26
+   },
+   "title": "16 countries, 2 exits, 1 winner. Is yours the last one?",
+   "duration": 29.45,
+   "age_hours": 31.2,
+   "stats": {
+    "viewCount": "1041",
+    "likeCount": "3",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 2.88,
+    "comments_per_1k": 0.96,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {}
+  },
+  {
+   "id": "2026-12-08p",
+   "video_id": "2j7A2A0nfPQ",
+   "posted_at": "2026-12-07T21:51:41.622898+00:00",
+   "labels": {
+    "participants": "colors",
+    "n": 2,
+    "rule": "comeback: hit ball's sword grows",
+    "rule_detail": "growth x1.12",
+    "hook": "who_wins+sword_rule",
+    "ending": "winner+question",
+    "length_target_s": 18,
+    "desc": "v2"
+   },
+   "title": "RED vs BLUE: getting hit makes your sword longer",
+   "duration": 14.73,
+   "age_hours": 10.7,
+   "stats": {
+    "viewCount": "1220",
+    "likeCount": "11",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 9.02,
+    "comments_per_1k": 0.82,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {}
+  },
+  {
+   "id": "2026-12-08q",
+   "video_id": "2kBQqVO3dz0",
+   "posted_at": "2026-12-08T03:46:49.608245+00:00",
+   "labels": {
+    "participants": "colors",
+    "n": 8,
+    "rule": "survival_ring",
+    "rule_detail": "3 exits, low gravity",
+    "hook": "burst_start+pick_text",
+    "ending": "winner+question",
+    "length_target_s": 18,
+    "desc": "v2"
+   },
+   "title": "3 exits and low gravity. Pick your color!",
+   "duration": 16.63,
+   "age_hours": 4.8,
+   "stats": {
+    "viewCount": "952",
+    "likeCount": "12",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 12.61,
+    "comments_per_1k": 1.05,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {}
+  }
+ ],
+ "by_country_28d": [],
+ "by_traffic_source_28d": []
+}
