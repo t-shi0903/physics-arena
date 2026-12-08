@@ -116,6 +116,56 @@ def compare(rs, key, metric="views"):
     return f"- {key}（{metric}）: " + ", ".join(parts) + f" → {verdict}"
 
 
+def longform():
+    """Long-form (16:9) check, per chapter (CLAUDE.md 2b / ANALYSIS_METHOD.md 6):
+    - hold at 30 s (YouTube calls an intro good when >= 50 % are still watching at 30 s);
+    - retention at each chapter start and loss per minute inside it -> WHICH match/game/stage lost people;
+    - screen time per participant (owner 2026-12-08: "my country barely appears" -> a reason not to watch):
+      the median participant's share of the video is the number to raise."""
+    L = json.load(open(os.path.join(ROOT, "results", "latest.json")))
+    for v in L.get("videos", []):
+        f = os.path.join(ROOT, "videos", v["id"], "result.json")
+        rend = (json.load(open(f)).get("render") or {}) if os.path.exists(f) else {}
+        ch = v.get("chapters") or rend.get("chapters")
+        if not ch or len(ch) < 3:
+            continue
+        dur = v.get("duration") or rend.get("duration") or 600
+        curve = v.get("retention") if isinstance(v.get("retention"), list) else None
+        print(f"\n## 長尺 {v['id']}（{dur / 60:.1f}分, views={v.get('stats', {}).get('viewCount')}, "
+              f"avp={(v.get('analytics') or {}).get('averageViewPercentage')}）")
+        if curve:
+            r30 = ret_at(curve, 30 / dur)
+            print(f"- 30秒時点の維持 {r30}（0.5以上なら良い導入）")
+        bounds = [c[0] for c in ch[1:]] + [dur]
+        rows_ = []
+        for (t0, name), t1 in zip(ch, bounds):
+            if curve:
+                a, b = ret_at(curve, t0 / dur), ret_at(curve, t1 / dur)
+                loss = (a - b) / max((t1 - t0) / 60, 0.1) if a is not None and b is not None else None
+            else:
+                a = loss = None
+            rows_.append((t0, t1, name, a, loss))
+        for t0, t1, name, a, loss in rows_:
+            print(f"  {int(t0 // 60)}:{int(t0 % 60):02d} {name[:44]:44s} start={a} loss/min="
+                  f"{'-' if loss is None else round(loss, 3)}")
+        worst = sorted([r for r in rows_ if r[4] is not None], key=lambda r: -r[4])[:3]
+        if worst:
+            print("- 離脱が大きい章（その章の sheet/再描画を見る）: " + ", ".join(f"{r[2]}({r[4]:.3f}/分)" for r in worst))
+        else:
+            print("- 視聴維持がまだ無い：章ごとの離脱は次回")
+        names = rend.get("participants") or []
+        if names:
+            screen = {n: 0.0 for n in names}
+            for t0, t1, name, _, _ in rows_:
+                for n in names:
+                    if n.upper() in name.upper():
+                        screen[n] += t1 - t0
+            shares = sorted(x / dur for x in screen.values())
+            med = shares[len(shares) // 2]
+            print(f"- 参加者ごとの出番（動画に占める割合）：中央値 {med:.0%}、最小 {shares[0]:.0%}、最大 {shares[-1]:.0%}"
+                  "（推しの出番。上げたい数字）")
+
+
 def main():
     rs = rows()
     cols = ["id", "sim", "role", "twist", "parts", "hour_jst", "age_h", "views", "v24h", "stayed", "avp", "ret3s", "rel3s",
@@ -130,6 +180,7 @@ def main():
         print(compare(rs, key, metric))
     if not any(r["ret3s"] for r in rs):
         print("- 視聴維持の曲線がまだ無い（Analytics は1〜2日遅れ）。冒頭・離脱点の考察は sheet.jpg と体感で仮説に留める")
+    longform()
 
 
 if __name__ == "__main__":
