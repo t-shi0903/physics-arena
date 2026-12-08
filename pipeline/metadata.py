@@ -42,6 +42,12 @@ FORMAT["tournament_long"] = {
     "tags": ["#physics", "#simulation", "#tournament", "#satisfying", "#countries"],
     "series": "Physics Tournaments",
 }
+FORMAT["grand_prix_long"] = {
+    "phrase": "physics grand prix",
+    "rule": "All 16 countries play every event (escape ring, bomb tag, territory war, sword royale), each on a new stage. Points add up, the bottom of the table is cut after each phase, later events are worth double and triple, and the final four start again from zero.",
+    "tags": ["#physics", "#simulation", "#grandprix", "#satisfying", "#countries"],
+    "series": "Physics Grand Prix",
+}
 FORMAT["survival_ring"] = FORMAT["shrinking_arena"]
 DEFAULT = {"phrase": "physics battle", "rule": "A real physics simulation.",
            "tags": ["#physics", "#simulation", "#satisfying", "#shorts"], "series": "Physics Battles"}

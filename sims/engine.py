@@ -556,6 +556,8 @@ def text(ctx, s, x, y, size, rgb=(1, 1, 1), bold=True, alpha=1.0, anchor="c"):
 
 def cta(ctx, s, y=130):
     """Subscribe call-to-action pill in the Shorts-safe top area (not bottom 20% / right 15%)."""
+    if not s:   # long-form reuses the Shorts sims without their CTA (cta_text="")
+        return
     ctx.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
     ctx.set_font_size(36)
     e = ctx.text_extents(s)
