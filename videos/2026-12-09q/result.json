@@ -179,9 +179,8 @@
   },
   "title": "Matchday 1: 8 flags vs the lava"
  },
- "playlist_error": "409 Client Error: Conflict for url: https://www.googleapis.com/youtube/v3/playlistItems?part=snippet",
- "pending": [
-  "first_comment",
-  "playlist"
- ]
+ "pending": [],
+ "first_comment": "Ugx6T6bQbJEDz2lMg4V4AaABAg",
+ "playlist": "UExjR3g3NXZScDMtZy4yODlGNEE0NkRGMEEzMEQy",
+ "chore_tries": 1
 }
