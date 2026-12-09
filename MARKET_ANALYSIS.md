@@ -4,6 +4,20 @@
 
 ---
 
+## 2026-12-09 シリーズ（リーグ）は伸びるのか・どうすれば伸びるか（オーナー依頼）
+見たもの：YouTube の Shorts Series 発表（2026-09 Made on YouTube：Shorts をシーズン/話数で並べ、続けて見られる。YPP参加者から順次）、Shorts の関連動画リンクのヘルプ、Shorts シリーズで登録者を増やす方法の記事、Jelle's Marble Runs（Marble League、登録者100万超）の人気分析。
+分かったこと：
+- YouTube 自体が「バズより習慣」に寄せている（Shorts Series、長尺の Shows）。続き物は公式に後押しされる方向。ただし Shorts Series は YPP 参加後の機能 → 収益化したら使う（IDEAS へ）。
+- 伸びるシリーズの共通点：毎回同じ合図で始まる（"MATCHDAY N"）、話数が分かる題名、各回で小さな決着＋次への問い（開いたループ）、全話の再生リスト、予測できる投稿リズム、6〜8話は続けてから判断。
+- Marble League の人気の理由：国/チームを応援できる、全員が同じ条件で運が勝敗を決める（どの国のファンも納得）、順位表、種目の変化、実況のような演出、弱者の逆転物語。
+- Shorts の「関連動画」リンクは Studio の手作業のみで API では設定できない → 説明欄のリンクと再生リストで代用。
+だから作るもの：
+- 前回へのリンク（説明欄 ⏮）、公開後に前回の説明欄へ次回リンク（⏭）、リーグ再生リストのリンクを自動で入れる。
+- 順位表カードの最後に「次は明日 MATCHDAY N+1」「CAN ANYONE CATCH 〇〇?」（次回への問い）。
+- 逆転の仕掛けは「全員に同じルール」を冒頭で表示（LAVA BLAST：最下位に一度だけ2回目のチャンス、最大2回）。
+- 判断は第8節で（記事の「6〜8話は続ける」）。基準は CLAUDE.md リーグ欄。
+出典：mediapost.com（YouTube rolls out Shorts series subscriptions）、tubefilter.com 2026-09-24（Made on YouTube: Shorts series）、support.google.com/youtube/answer/14075157、influencers-time.com（YouTube Shorts series: how to turn viewers into subscribers）、tuni.fi/playlab（Marble League phenomenon）。
+
 ## 2026-12-07 長尺・数時間の「まとめ動画」（オーナー依頼の調査）
 
 ### 調べたもの

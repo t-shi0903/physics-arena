@@ -52,9 +52,13 @@ FINAL_N = 3   # banner "FINAL 3"/"FINAL 2"; the lava eliminates down to 2
 # the chosen eliminations, it erupts and fires that marble down the course instead ("SAVED!"): last place becomes a
 # contender and the marble it passed is next in line. Every lead change is announced ("NEW LEADER!") and the HUD
 # roster is sorted live by position, so the reversals the gates/pads/bumpers create are visible.
-BLAST_V = 1650
-ROCKET_S = 0.8
-SHIELD_S = 3.0     # after a LAVA BLAST the marble is lava-proof for this long and surfs the front
+# Fair-play rule (owner 2026-12-09 "救済が強すぎないように、どの国の人も納得できる公平なルールで"): exactly two blasts per
+# race at fixed moments (the 2nd and 4th elimination), never in the final stage (>= 5 marbles still in), each marble
+# at most once, and the blast only brings last place back to the pack: the shield ends as soon as it is no longer
+# last (or after SHIELD_S). The rule is shown in the hook so everyone knows it before the race starts.
+BLAST_V = 1250
+ROCKET_S = 0.0
+SHIELD_S = 2.0     # max time a blasted marble is lava-proof while it surfs back to the pack
 SAVES_DEFAULT = 2
 
 
@@ -205,7 +209,8 @@ class Race:
         self.final_t = None
         m_out = len(self.sched)
         # which eliminations get a LAVA BLAST rescue instead: one early, one when only a few are left
-        self.save_at = sorted({1, max(2, m_out - 2)})[:spec.get("saves", SAVES_DEFAULT)] if m_out >= 4 else []
+        n_start = len(self.w.balls)
+        self.save_at = [k for k in (1, 3) if n_start - k >= 5][:spec.get("saves", SAVES_DEFAULT)]
         self.saves = []
         self.w.on_contact(5, 1, self._pad)
         self.w.on_contact(6, 1, self._bump)
@@ -309,6 +314,10 @@ class Race:
             self.lava_y = max(self.lava_y, ny)
             for b in al:
                 if t - b.get("saved_t", -99) <= SHIELD_S:   # shielded: surfs the lava wave down the course
+                    others = [o for o in al if o is not b]
+                    if others and b["body"].position.y > min(o["body"].position.y for o in others) + 2 * b["r"]:
+                        # back in the pack (no longer last): the shield fades out 0.4 s later
+                        b["saved_t"] = min(b["saved_t"], t - SHIELD_S + 0.4)
                     v = b["body"].velocity
                     if b["body"].position.y - b["r"] < self.lava_y + 30 and v.y < self.lava_v + 350:
                         b["body"].velocity = (v.x, self.lava_v + 350)
@@ -333,9 +342,8 @@ class Race:
                         self.saves.append((t, b["idx"]))
                         w.events.append((t, "save", b["idx"], 1.0))
                         continue
-                    if len(self.outs) in self.save_at and b.get("saved") and len(self.outs) + 1 < len(self.sched):
-                        # already rescued once: this one burns, the rescue moves to the next elimination
-                        self.save_at = [k + 1 if k == len(self.outs) else k for k in self.save_at]
+                    if len(self.outs) in self.save_at and b.get("saved"):   # already had its blast: no second one
+                        self.save_at = [k for k in self.save_at if k != len(self.outs)]
                     b["out"] = True
                     b["done"] = True
                     b["finish_t"] = t
@@ -486,7 +494,7 @@ def prepare(spec):
     for k in range(12):
         for n_sec in range(5, 10):
             too_long = False
-            for lk in (0.80, 0.86):
+            for lk in (0.74, 0.80, 0.86):   # LAVA BLASTs delay eliminations: earlier schedules too
                 sp = {**spec, "seed": base + k, "sections": n_sec, "last_out_frac": lk}
                 r = simulate(sp, max_t=target + 15)
                 if r["winner_t"] and r["winner_t"] > target + 5:
@@ -498,7 +506,7 @@ def prepare(spec):
                     continue
                 # close finish, reversals late in the race and LAVA BLAST rescues that actually happened
                 score = abs(r["winner_t"] - target) + min(ev["margin"], 2.0) * 2 - min(ev["climax_ratio"], 3) * 0.4 \
-                    - min(ev["late_lead_changes"], 3) * 0.6 - min(ev["saves"], 2) * 0.8 + ev["wasted_saves"] * 3
+                    - min(ev["late_lead_changes"], 3) * 0.6
                 if best is None or score < best[0]:
                     best = (score, sp, r["winner_t"], ev)
             if too_long:
@@ -593,8 +601,8 @@ def render(spec, out_path):
                 fx.burst(x, y, [(1, 0.5, 0.1), (1, 0.85, 0.3), (1, 1, 1)], n=60, speed=(400, 1100), life=(0.3, 0.6))
                 fx.ring(x, y, (1, 0.6, 0.1), r1=280, life=0.5, width=12)
                 fx.shake(12, 0.25)
-                popup(f"LAVA BLAST! {b['part']['name']} SAVED!", E.W / 2, min(max(y + 110, VIEW_TOP + 90), 1400),
-                      (1, 0.75, 0.2), 1.0, 46)
+                popup(f"LAVA BLAST! {b['part']['name']}: 2ND CHANCE", E.W / 2, min(max(y + 110, VIEW_TOP + 90), 1400),
+                      (1, 0.75, 0.2), 1.0, 44)
                 vev.append((tv, "save", idx, 1))
             elif kind == "gate_hold":
                 vev.append((tv, "gate_hold", 0, 1))
@@ -785,6 +793,8 @@ def render(spec, out_path):
         elif tv < 2.0:  # hook
             E.text(ctx, "OUTRUN THE LAVA!", E.W / 2, 305, 88, (1, 0.5, 0.15))
             E.text(ctx, hook, E.W / 2, 380, 54)
+            if race.save_at or race.saves:   # the rule, up front, same for every country
+                E.text(ctx, "LAVA BLAST: last place gets a 2nd chance (max 2, once each)", E.W / 2, 438, 36, (1, 0.8, 0.4), bold=False)
         elif fin_on and n_alive <= FINAL_N:
             E.text(ctx, f"FINAL {n_alive}!", E.W / 2, 320, 100 * (1 + 0.06 * math.sin(tv * 12)), (1, 0.35, 0.3))
         elif fin_on:

@@ -189,7 +189,8 @@ def _card_frames(prev, new, gained, md, path):
         ctx.fill()
         a_in = min(1.0, t / 0.15)
         E.text(ctx, "WORLD LEAGUE", W / 2, 165, 74, (1, 0.85, 0.25), alpha=a_in)
-        E.text(ctx, f"STANDINGS AFTER MATCHDAY {md}", W / 2, 232, 40, (0.85, 0.9, 1), bold=False, alpha=a_in)
+        nxt = "SEASON FINALE NEXT" if md >= SEASON_MATCHDAYS else f"MATCHDAY {md + 1} TOMORROW"
+        E.text(ctx, f"AFTER MATCHDAY {md}  ·  {nxt}", W / 2, 232, 38, (0.85, 0.9, 1), bold=False, alpha=a_in)
         # rows slide from the old position to the new one between 0.25 s and 0.85 s
         u = min(1.0, max(0.0, (t - 0.25) / 0.6))
         u = u * u * (3 - 2 * u)
@@ -221,6 +222,9 @@ def _card_frames(prev, new, gained, md, path):
             E.text(ctx, f"{row['pts']}", x1 - 45, y + 55, 44, (1, 0.9, 0.4))
         if leader_changed and u >= 1:
             E.text(ctx, "NEW LEADER!", W / 2, top + 12 * rh + 60, 64, (1, 0.85, 0.25), alpha=0.6 + 0.4 * pulse)
+        elif u >= 1 and prev["matchday"] > 0:   # open loop for the next episode (series research 2026-12-09)
+            E.text(ctx, f"CAN ANYONE CATCH {FLAGS[new_ord[0]]['name']}?", W / 2, top + 12 * rh + 60, 50,
+                   (1, 0.85, 0.25), alpha=0.75 + 0.25 * pulse)
         E.cta(ctx, "SUBSCRIBE to see who tops the table", y=top + 12 * rh + 110)
         vw.write(snapshot_key="card" if f == int(1.6 * FPS) else None)
     au = E.Audio(CARD_SECONDS + 0.5)
@@ -264,6 +268,17 @@ def finish(item, info, mp4, md):
     return new
 
 
+def episode_video(md):
+    """YouTube video id of matchday md (as posted), or None."""
+    for h in replay()["history"]:
+        if h["matchday"] == md:
+            try:
+                return json.load(open(os.path.join(ROOT, "videos", h["video"], "result.json")))["youtube"]["video_id"]
+            except Exception:
+                return None
+    return None
+
+
 def description_lines(info):
     """Standings lines for the description (league items)."""
     lg = (info or {}).get("league")
@@ -272,6 +287,11 @@ def description_lines(info):
     import countries
     out = [f"🏆 Physics Arena World League, Matchday {lg['matchday']} of {SEASON_MATCHDAYS}. "
            f"Points: {'/'.join(map(str, POINTS))} for places 1-{len(POINTS)}. The new table is at the end of the video."]
+    prev = episode_video(lg["matchday"] - 1) if lg["matchday"] > 1 else None
+    if prev:   # series navigation (owner 2026-12-09): previous episode + the whole season in order
+        out.append(f"⏮ Previous: Matchday {lg['matchday'] - 1} → https://youtube.com/shorts/{prev}")
+    if lg.get("playlist"):
+        out.append(f"📺 Every matchday in order: https://www.youtube.com/playlist?list={lg['playlist']}")
     if lg.get("table_before"):   # the table going INTO this matchday (no spoiler of today's result)
         out.append(f"Table before Matchday {lg['matchday']}:")
         for i, (k, p) in enumerate(lg["table_before"]):

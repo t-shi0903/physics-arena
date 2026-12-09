@@ -19,7 +19,7 @@ FORMAT = {
     },
     "marble_race": {
         "phrase": "marble race",
-        "rule": "Marbles race down a neon course while the lava chases them. Touch the lava and you are OUT. Gates, boost pads and bumpers keep it close. First across the line wins.",
+        "rule": "Marbles race down a neon course while the lava chases them. Touch the lava and you are OUT. Gates, boost pads and bumpers keep it close, and up to twice a race a lava blast gives last place one 2nd chance (same rule for everyone, once per marble). First across the line wins.",
         "tags": ["#physics", "#marblerace", "#simulation", "#satisfying", "#shorts"],
         "series": "Marble Races",
     },
@@ -160,7 +160,7 @@ def description(item, render=None):
         lines += [""] + [f"{fmt_ts(t)} {c}" for t, c in ch]
     lines += [
         "",
-        ("🔔 Subscribe to follow the league: a new matchday every few days, the table updates every time."
+        ("🔔 Subscribe to follow the league: a new matchday every day, the table updates every time."
          if (render or {}).get("league") else
          "🔔 Subscribe for a new physics battle every day: countries, colors, swords and races."),
         f"💬 Comment your {noun} and I'll reply with where it finished.",

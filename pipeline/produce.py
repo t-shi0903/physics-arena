@@ -258,6 +258,23 @@ def uploads_last_24h(now):
     return n
 
 
+def link_next(r):
+    """Series navigation (owner 2026-12-09 "前回の動画も遡れたら"): once matchday N is public, add a
+    "Next: Matchday N" link to matchday N-1's description (N's own description already links back to N-1)."""
+    import league
+    import youtube
+    md = r["render"]["league"]["matchday"]
+    prev = league.episode_video(md - 1)
+    if not prev:
+        return {"skipped": "no previous matchday"}
+    line = f"⏭ Next: Matchday {md} → https://youtube.com/shorts/{r['youtube']['video_id']}"
+    out = {"next_on_prev": youtube.update_description(prev, lambda d: d if line in d else line + "\n\n" + d)}
+    back = f"⏮ Previous: Matchday {md - 1} → https://youtube.com/shorts/{prev}"   # older uploads lack it
+    out["prev_on_this"] = youtube.update_description(r["youtube"]["video_id"],
+                                                     lambda d: d if "⏮ Previous" in d else back + "\n\n" + d)
+    return out
+
+
 def finish_published(now):
     """First comment and long->Shorts funnel for scheduled videos that have gone public."""
     files = pending_chores(now)
@@ -282,6 +299,8 @@ def finish_published(now):
                     r.pop("playlist_error", None)
                 elif chore == "funnel":
                     r["funnel"] = promote_long()
+                elif chore == "link_next":
+                    r["link_next"] = link_next(r)
             except Exception as e:  # noqa: BLE001
                 r[chore + "_error"] = str(e)[:300]
                 left.append(chore)
@@ -399,6 +418,12 @@ def post_one(item_id, publish_at=None):
     if md:
         meta["title"] = meta["title"].replace("{md}", str(md))
         item["meta"] = dict(item["meta"], title=meta["title"])
+    if md:   # series navigation: the league playlist link goes into the description
+        try:
+            import youtube
+            info["league"]["playlist"] = youtube.ensure_playlist(metadata.series(item), "Physics Arena series")
+        except Exception as e:  # noqa: BLE001
+            print("league playlist lookup failed:", e)
     meta["description"] = metadata.description(item, info)
     meta.setdefault("privacy", os.environ.get("PA_PRIVACY", "public"))
     now = dt.datetime.now(dt.timezone.utc)
@@ -479,9 +504,16 @@ def post_one(item_id, publish_at=None):
     keep_sheet(info, dst)
     if publish_at:   # comments and links need a public video: finish_published() does these after publishAt
         result["pending"] = (["first_comment"] + (["funnel"] if item.get("format") == "long" else []) +
-                             (["playlist"] if "playlist_error" in result else []))
-    elif item.get("format") == "long" and "note" not in result["youtube"]:
-        result["funnel"] = promote_long()   # point recent Shorts at this new long video
+                             (["playlist"] if "playlist_error" in result else []) +
+                             (["link_next"] if md else []))
+    else:
+        if item.get("format") == "long" and "note" not in result["youtube"]:
+            result["funnel"] = promote_long()   # point recent Shorts at this new long video
+        if md:
+            try:
+                result["link_next"] = link_next(result)
+            except Exception as e:  # noqa: BLE001
+                result["link_next_error"] = str(e)[:300]
     json.dump(result, open(os.path.join(dst, "result.json"), "w"), indent=1, ensure_ascii=False)
     print(json.dumps({k: v for k, v in result.items() if k != "render"}, indent=1, ensure_ascii=False))
     return "posted"

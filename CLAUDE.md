@@ -106,6 +106,12 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   is only a copy (produce.yml commits it). One matchday per day in the `q` slot → 20-matchday season ≈ 20 days, then
   the long-form season finale. A wrong scheduled (not yet public) upload is fixed with `triggers/withdraw.txt`
   (ops-withdraw.yml → `pipeline/withdraw.py`: keeps the old upload private, re-renders into the same slot).
+  Navigation: each matchday's description links the previous one + the league playlist; when it goes public,
+  `link_next` adds "⏭ Next" to the previous one. **Season decision (owner 2026-12-09: run it at least to a
+  compilation, then cut what doesn't work)**: at Matchday 8, compare series (`labels.role=series`) with the other
+  Shorts of the same days: if median views < 80% of theirs AND subs_per_1k not higher → end season 1 at Matchday 10
+  and make the finale long-form from it; otherwise run to 20. Either way, then decide by the numbers whether a
+  season 2 runs (maybe in a different form). Comebacks must follow one fair rule for every country, shown on screen.
   **Built 2026-12-07** (`pipeline/league.py`): queue a league item with `spec.league: true` + `n`, no countries, and
   `{md}` in the title; produce.py picks the countries (fewest matches first) from the 12-country ROSTER, injects
   MATCHDAY N, appends a 2.2 s animated standings card, and saves standings only after a successful upload.
