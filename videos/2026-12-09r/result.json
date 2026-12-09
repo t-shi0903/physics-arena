@@ -195,7 +195,16 @@
  },
  "playlist": "UExjR3g3NXZScDMtZy4wMTcyMDhGQUE4NTIzM0Y5",
  "pending": [
-  "first_comment",
-  "link_next"
- ]
+  "first_comment"
+ ],
+ "first_comment_error": "403 Client Error: Forbidden for url: https://www.googleapis.com/youtube/v3/commentThreads?part=snippet",
+ "link_next": {
+  "next_on_prev": {
+   "updated": true
+  },
+  "prev_on_this": {
+   "updated": true
+  }
+ },
+ "chore_tries": 1
 }
