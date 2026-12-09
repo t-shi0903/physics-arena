@@ -70,9 +70,19 @@ jobs:
           path: out
           key: render-${{ github.run_id }}
           restore-keys: render-
+      - name: Restore Shorts waiting to be cross-posted to Facebook/Instagram (pipeline/social.py)
+        if: steps.slot.outputs.post == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: social
+          key: social-${{ github.run_id }}
+          restore-keys: social-
       - name: Produce and post
         if: steps.slot.outputs.post == 'true'
         env:
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
@@ -87,6 +97,12 @@ jobs:
         with:
           path: out
           key: render-${{ github.run_id }}
+      - name: Keep Shorts waiting to be cross-posted (posted when the YouTube video goes public)
+        if: always() && steps.slot.outputs.post == 'true' && hashFiles('social/*.mp4') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: social
+          key: social-${{ github.run_id }}
       - name: Commit result
         if: always() && steps.slot.outputs.post == 'true'
         run: |
