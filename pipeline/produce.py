@@ -331,6 +331,7 @@ def finish_published(now):
                         if st and st[0]["privacy"] == "private" and r.get("scheduled") \
                                 and now >= dt.datetime.fromisoformat(r["posted_at"]) + dt.timedelta(minutes=30):
                             r["status_check"]["set_public"] = youtube.set_public(vid)
+                            r["chore_tries"] = -1   # now public: give the first comment fresh tries
                     except Exception as e2:  # noqa: BLE001
                         r["status_check"] = {"error": str(e2)[:200]}
         r["pending"] = left if left and r.get("chore_tries", 0) < 3 else []
