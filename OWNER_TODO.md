@@ -3,7 +3,10 @@
 Claudeが代わりにできない作業だけを、ここに書きます。終わったらチャットで「できた」と伝えてください。
 
 ---
-## ⑤ Facebook・Instagram にも自動投稿する準備（2026-12-09 オーナー了承「そっちで全部やって」）
+## ⑤ Facebook・Instagram にも自動投稿する準備（2026-12-09 オーナー了承「そっちで全部やって」）【✅ 2026-12-09 完了：試し投稿で両方に出ることを確認】
+- 作ったもの：Facebookページ facebook.com/PhysicsArenaShorts（ID 1554161387775140）、Instagram @physicsarena.shorts（ID 17841476306650278）とリンク済み、Meta開発者アプリ「Physics Arena Poster」（ID 1457108289932999、開発モードのままでOK）。ページ用の鍵は期限なし。
+- ⚠ Meta の「データアクセス期限」が約90日（2027-03-09ごろ）。投稿が失敗し始めたら、グラフAPIエクスプローラで鍵を作り直して `META_PAGE_TOKEN` を差し替える（Claudeが案内します）。
+- 任意：Facebookページと Instagram のアイコンを YouTube と同じ画像に（スマホアプリから1分）。
 仕組み（pipeline/social.py）は完成済み。YouTube で公開された時刻に、同じ Short を Facebook ページと Instagram に自動で出します（無料・公式API）。本人にしかできないのは次の2つだけです。
 
 1. **Facebook アカウントを作る（約5分）**：Claude デスクトップアプリ内のブラウザで https://www.facebook.com/r.php を開いて登録（本名・生年月日。メールは YouTube 用の Gmail で可）。届いた確認コードを入れて、ログインしたままにしてください。
