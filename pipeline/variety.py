@@ -8,9 +8,12 @@ question. Used by produce.py when the queue runs dry and by the planner to refil
     python pipeline/variety.py 6            # append 6 items after the last queued id
     python pipeline/variety.py 6 --dry      # print only
 
-Daily mix (owner 2026-12-08): each day = 1 EXPLORE (something viewers have never seen: a new format or a
-never-posted twist) + 2 EXPLOIT (re-make what performed best so far, from results/latest.json). Items carry
-labels.role = "explore" | "exploit"; per-day order is exploit, explore, exploit (ids p, q, r).
+Daily mix (owner 2026-12-09, replaces 12-08's 1 explore + 2 exploit): each day =
+  p EXPLOIT  - a re-make of what performed best so far (results/latest.json, performance()),
+  q SERIES   - one World League matchday (spec.league; produce.py picks countries + matchday at post time),
+               format rotating so the league never repeats the previous matchday's format,
+  r EXPLORE  - something viewers have never seen (new format or never-posted twist).
+labels.role = "exploit" | "series" | "explore". The series sits in the 00:47 UTC slot (US evening, best market).
 The planner keeps the explore stream alive by building new sims (CLAUDE.md step 6) and adds their first items
 with labels.role = "explore"; once a format/twist has data, performance() decides whether it becomes exploit.
 
@@ -163,10 +166,10 @@ def make_item(item_id, sim, tw, grp, n, rng, comments_used):
     }
 
 
-def plan(ids, seed=None, last_sim=None, prefer_new=None, state=None):
+def plan(ids, seed=None, last_sim=None, prefer_new=None, state=None, league=True):
     rng = random.Random(seed if seed is not None else dt.date.today().toordinal())
     keys, titles, comments = state or used()
-    pool = [c for c in candidates() if key_of(*c) not in keys]
+    pool = [c for c in candidates() if key_of(*c) not in keys and (league or c[2] != "league")]
     rng.shuffle(pool)
     out, recent_tw = [], []
     seen = {(it["sim"], it.get("labels", {}).get("twist")) for b, it in _items() if b == "queue"}
@@ -195,7 +198,9 @@ def plan(ids, seed=None, last_sim=None, prefer_new=None, state=None):
 
 
 # ------------------------------------------------------------------ explore / exploit
-ROLE_BY_SLOT = {"p": "exploit", "q": "explore", "r": "exploit", "s": "exploit"}
+ROLE_BY_SLOT = {"p": "exploit", "q": "series", "r": "explore", "s": "exploit"}
+SERIES_SIMS = ("marble_race", "bomb_tag", "sword_battle")   # league-capable sims this file can build (territory_war:
+# the planner queues it by hand); n >= 6 so most of the 12-country roster plays each matchday
 EXPLOIT_SIMS = ("sword_battle", "shrinking_arena", "bomb_tag", "marble_race")   # sims this file can re-make
 COLOR_PAIRS = [("GREEN", "PURPLE"), ("ORANGE", "CYAN"), ("YELLOW", "PINK"), ("RED", "GREEN"), ("BLUE", "ORANGE"),
                ("PURPLE", "YELLOW"), ("CYAN", "RED"), ("PINK", "LIME")]
@@ -302,15 +307,62 @@ def posted_or_queued_twists():
     return {it.get("labels", {}).get("twist") for _, it in _items() if it.get("labels", {}).get("twist")}
 
 
+def league_sims_recent():
+    """League formats, oldest first -> most recent last (posted, then queued)."""
+    out = []
+    for base in ("videos", "queue"):
+        for f in sorted(glob.glob(os.path.join(ROOT, base, "*", "item.json"))):
+            try:
+                it = json.load(open(f))
+            except Exception:
+                continue
+            if it.get("spec", {}).get("league"):
+                out.append(it["sim"])
+    return out
+
+
+def make_series(iid, rng, last_sim, state, recent):
+    """One league matchday: the league format used longest ago (never the previous item's or the previous
+    matchday's format), with a fresh twist when one is left."""
+    keys, titles, comments = state
+    last_league = recent[-1] if recent else None
+    order = sorted(SERIES_SIMS, key=lambda s_: (max([i for i, x in enumerate(recent) if x == s_], default=-1),
+                                                rng.random()))
+    tries = [s_ for s_ in order if s_ not in (last_sim, last_league)] + \
+        [s_ for s_ in order if s_ != last_sim and s_ == last_league]   # relax "not the previous matchday's" last
+    for sim in tries:
+        pool = [c for c in candidates() if c[0] == sim and c[2] == "league" and c[3] >= 6 and key_of(*c) not in keys]
+        rng.shuffle(pool)
+        it = None
+        for c in pool:
+            it = make_item(iid, *c, rng, set(comments))
+            if it["meta"]["title"] not in titles:
+                break
+            it = None
+        if it is None:
+            continue
+        comments.add(it["meta"]["first_comment"])
+        it["labels"]["role"] = "series"
+        it["hypothesis"] = ("シリーズ枠（ワールドリーグ第N節、形式は毎回ローテーション）。単発と比べて subs_per_1k と"
+                            "完走率が上がるか（labels.league / role=series）")
+        return it
+    return None
+
+
 def plan_days(ids, seed=None, last_sim=None):
-    """ids lettered by slot (p, q, r): q = explore (never-seen twist), others = exploit (best proven formats)."""
+    """ids lettered by slot: p = exploit (best proven format), q = series (league matchday), r = explore."""
     rng = random.Random(seed if seed is not None else dt.date.today().toordinal())
     keys, titles, comments = used()
     out = []
     best = exploit_sims()
+    recent = league_sims_recent()
     for k, iid in enumerate(ids):
         role = ROLE_BY_SLOT.get(iid[10:], "exploit")
         it = None
+        if role == "series":
+            it = make_series(iid, rng, last_sim, (keys, titles, comments), recent)
+            if it:
+                recent.append(it["sim"])
         if role == "exploit":
             # alternate between the top two proven formats, never the same format twice in a row
             for sim in sorted(best[:2], key=lambda s: (s == last_sim, rng.random())):
@@ -322,7 +374,7 @@ def plan_days(ids, seed=None, last_sim=None):
             new_tw = posted_or_queued_twists()
             new_tw |= {x["labels"].get("twist") for x in out}
             got = plan([iid], seed=rng.randint(0, 10**6), last_sim=last_sim, prefer_new=new_tw,
-                       state=(keys, titles, comments))
+                       state=(keys, titles, comments), league=False)   # matchdays come only from the series slot
             it = got[0] if got else None
             if it:
                 it["labels"]["role"] = "explore"

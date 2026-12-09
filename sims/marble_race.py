@@ -8,6 +8,9 @@ How it follows the core of every video (PLAYBOOK 動画づくりの本質):
   gates, and eliminations by the lava (every ~2-4 s). pacing() is measured on all of them.
 - Comebacks (real, physical): GATES hold the whole field until a short countdown ends -> leaders lose their lead
   and stragglers catch up (or get caught by the lava while still rolling in). Boost pads and pop bumpers reshuffle.
+- Comebacks (2026-12-09, owner "逆転が起こるように"): LAVA BLAST rescues twice a race (the caught marble is fired
+  down the course and surfs the lava front for SHIELD_S), "NEW LEADER!" on every lead change, HUD roster sorted live.
+  prepare() prefers late lead changes and rescues that pay off (wasted_saves).
 - Climax: the lava accelerates, "FINAL 3" banner, red pulsing edge, faster beat, last gate right before the final
   bumper gauntlet, slow motion on the winning moment. climax() >= 1.2x is required (eliminations weigh 1/alive).
 - Speed feel: high gravity, steep ramps, motion trails, sparks on hits, zooming camera that keeps leader + lava in
@@ -45,6 +48,14 @@ KICK_V = 1200
 GATE_HOLD = 0.9
 OUT_GAP = 0.9  # min seconds between two eliminations (each one gets its own moment)
 FINAL_N = 3   # banner "FINAL 3"/"FINAL 2"; the lava eliminates down to 2
+# Comeback devices (owner 2026-12-09 "逆転が起こるように"): LAVA BLAST = the first time the lava catches a marble at
+# the chosen eliminations, it erupts and fires that marble down the course instead ("SAVED!"): last place becomes a
+# contender and the marble it passed is next in line. Every lead change is announced ("NEW LEADER!") and the HUD
+# roster is sorted live by position, so the reversals the gates/pads/bumpers create are visible.
+BLAST_V = 1650
+ROCKET_S = 0.8
+SHIELD_S = 3.0     # after a LAVA BLAST the marble is lava-proof for this long and surfs the front
+SAVES_DEFAULT = 2
 
 
 class Course:
@@ -192,6 +203,10 @@ class Race:
         self.pending = []
         self.cool = {}
         self.final_t = None
+        m_out = len(self.sched)
+        # which eliminations get a LAVA BLAST rescue instead: one early, one when only a few are left
+        self.save_at = sorted({1, max(2, m_out - 2)})[:spec.get("saves", SAVES_DEFAULT)] if m_out >= 4 else []
+        self.saves = []
         self.w.on_contact(5, 1, self._pad)
         self.w.on_contact(6, 1, self._bump)
 
@@ -249,6 +264,11 @@ class Race:
                 self.kicks.append((t, i))
                 w.events.append((t, "bump", i, 1.0))
         self.pending.clear()
+        for b in w.balls:   # LAVA BLAST rocket: holds full speed along wherever the course sends it
+            if b.get("rocket_until", 0) > t and not b["done"]:
+                v = b["body"].velocity
+                if 100 < v.length < BLAST_V and v.y > 0.2 * v.length:   # only while heading down the course
+                    b["body"].velocity = v * (BLAST_V / v.length)
         for g in self.c.gates:  # gates: closed until GATE_HOLD after the first marble arrives
             if g["open"] is None:
                 if g["first"] is None and any(g["top"] + 250 < b["body"].position.y < g["y"] + 40 for b in self.alive()):
@@ -269,7 +289,9 @@ class Race:
         if al and not self.finishers:
             # lava: hunts the last marble on a schedule (one elimination every few seconds, down to the final 2),
             # then trails the final 2 closely. Speed changes are rate-limited so it reads as one accelerating wall.
-            last_y = min(b["body"].position.y - b["r"] for b in al)
+            # a marble with a fresh LAVA BLAST shield is not hunted: it rides the lava front instead (see below)
+            hunt = [b for b in al if t - b.get("saved_t", -99) > SHIELD_S] or al
+            last_y = min(b["body"].position.y - b["r"] for b in hunt)
             k = len(self.outs)
             if k < len(self.sched):
                 T = self.sched[k]
@@ -286,8 +308,34 @@ class Race:
                 self.lava_v = (ny - self.lava_y) / H_STEP if ny > self.lava_y else 0.0
             self.lava_y = max(self.lava_y, ny)
             for b in al:
+                if t - b.get("saved_t", -99) <= SHIELD_S:   # shielded: surfs the lava wave down the course
+                    v = b["body"].velocity
+                    if b["body"].position.y - b["r"] < self.lava_y + 30 and v.y < self.lava_v + 350:
+                        b["body"].velocity = (v.x, self.lava_v + 350)
+                    continue
                 if b["body"].position.y - b["r"] * 0.2 < self.lava_y and self.n_alive_total() > 2 and \
-                        t - (self.outs[-1][0] if self.outs else -9) >= OUT_GAP:
+                        t - (self.outs[-1][0] if self.outs else -9) >= OUT_GAP and \
+                        t - (self.saves[-1][0] if self.saves else -9) >= OUT_GAP:
+                    if len(self.outs) in self.save_at and \
+                            not b.get("saved") and (not self.saves or t - self.saves[-1][0] > 1.5):
+                        # LAVA BLAST: the eruption fires the caught marble down the course (once per marble)
+                        b["saved"], b["saved_t"] = True, t
+                        self.save_at = [k for k in self.save_at if k != len(self.outs)]
+                        body = b["body"]
+                        v = body.velocity
+                        # along its roll if it is heading down the course, else straight down
+                        d = (v.x / v.length, v.y / v.length) if v.length > 150 and v.y > 0.2 * v.length else (0.0, 1.0)
+                        L = math.hypot(*d)
+                        body.velocity = (d[0] / L * BLAST_V, d[1] / L * BLAST_V)
+                        b["rocket_until"] = t + ROCKET_S   # keeps full speed along the course for a moment
+                        self.lava_y -= 120          # the lava sinks back as it erupts
+                        self.lava_v = 150.0
+                        self.saves.append((t, b["idx"]))
+                        w.events.append((t, "save", b["idx"], 1.0))
+                        continue
+                    if len(self.outs) in self.save_at and b.get("saved") and len(self.outs) + 1 < len(self.sched):
+                        # already rescued once: this one burns, the rescue moves to the next elimination
+                        self.save_at = [k + 1 if k == len(self.outs) else k for k in self.save_at]
                     b["out"] = True
                     b["done"] = True
                     b["finish_t"] = t
@@ -404,6 +452,7 @@ def evaluate(r):
     ev = [(t, 3.0 * n0 / max(2, n)) for (t, _, n) in race.outs]   # eliminations, bigger when few are left
     ev += [(t, 1.5) for (t, _) in r["leads"]]
     ev += [(t, 1.0) for t in race.gate_events]
+    ev += [(t, 2.0) for (t, _) in race.saves]
     ev += [(t, 0.4) for (t, _) in race.boosts + race.kicks]
     ev = [(t, wt) for t, wt in ev if t <= end_t]
     rep = E.pacing([t for t, _ in ev], end_t, start=1.0)
@@ -413,6 +462,11 @@ def evaluate(r):
     rep["outs"] = len(outs)
     rep["max_quiet_outs"] = round(max(b - a for a, b in zip([1.0] + outs, outs + [end_t])), 2) if outs else 99
     rep["lead_changes"] = len(r["leads"])
+    rep["late_lead_changes"] = sum(1 for (t, _) in r["leads"] if t > 0.6 * end_t)
+    rep["saves"] = len(race.saves)
+    out_t = {i: t for (t, i, _) in race.outs}
+    # a rescue only pays off if the saved marble then lives on (not eaten again within 4 s)
+    rep["wasted_saves"] = sum(1 for (t, i) in race.saves if out_t.get(i, 999) - t < 4.0)
     fin = race.finishers
     rep["margin"] = round(race.w.balls[fin[1]]["finish_t"] - race.w.balls[fin[0]]["finish_t"], 2) if len(fin) > 1 else 9.9
     rep["pacing_ok"] = bool(rep["pacing_ok"] and cl["climax_ok"] and rep["max_quiet"] <= 3.5
@@ -442,7 +496,9 @@ def prepare(spec):
                 ev = evaluate(r)
                 if not ev["pacing_ok"]:
                     continue
-                score = abs(r["winner_t"] - target) + min(ev["margin"], 2.0) * 2 - min(ev["climax_ratio"], 3) * 0.4
+                # close finish, reversals late in the race and LAVA BLAST rescues that actually happened
+                score = abs(r["winner_t"] - target) + min(ev["margin"], 2.0) * 2 - min(ev["climax_ratio"], 3) * 0.4 \
+                    - min(ev["late_lead_changes"], 3) * 0.6 - min(ev["saves"], 2) * 0.8 + ev["wasted_saves"] * 3
                 if best is None or score < best[0]:
                     best = (score, sp, r["winner_t"], ev)
             if too_long:
@@ -453,7 +509,8 @@ def prepare(spec):
         raise RuntimeError("no valid course found")
     spec = best[1]
     spec["_tuned"] = {"winner_t": round(best[2], 4), **{k: best[3][k] for k in
-                                                       ("max_quiet", "climax_ratio", "outs", "lead_changes", "margin")}}
+                                                       ("max_quiet", "climax_ratio", "outs", "lead_changes",
+                                                        "late_lead_changes", "saves", "wasted_saves", "margin")}}
     return spec
 
 
@@ -512,7 +569,7 @@ def render(spec, out_path):
         w = race.w
         for e in w.events[st["ev"]:]:
             et, kind, idx, s = e
-            b = w.balls[idx] if kind in ("boost", "bump", "out", "finish") else None
+            b = w.balls[idx] if kind in ("boost", "bump", "out", "finish", "save", "lead") else None
             if b is not None:
                 p = b["body"].position
                 x, y = cam.sx(p.x), cam.sy(p.y)
@@ -530,6 +587,15 @@ def render(spec, out_path):
                 vev.append((tv, "bump", idx, 1))
             elif kind == "lead":
                 vev.append((tv, "lead", idx, 1))
+                st["lead_pending"] = (tv, idx)   # shown a moment later, only if nothing else is on screen
+            elif kind == "save":
+                st["save_v"] = tv
+                fx.burst(x, y, [(1, 0.5, 0.1), (1, 0.85, 0.3), (1, 1, 1)], n=60, speed=(400, 1100), life=(0.3, 0.6))
+                fx.ring(x, y, (1, 0.6, 0.1), r1=280, life=0.5, width=12)
+                fx.shake(12, 0.25)
+                popup(f"LAVA BLAST! {b['part']['name']} SAVED!", E.W / 2, min(max(y + 110, VIEW_TOP + 90), 1400),
+                      (1, 0.75, 0.2), 1.0, 46)
+                vev.append((tv, "save", idx, 1))
             elif kind == "gate_hold":
                 vev.append((tv, "gate_hold", 0, 1))
             elif kind == "gate_open":
@@ -537,6 +603,7 @@ def render(spec, out_path):
                 gx, gy = cam.sx(g["cx"]), cam.sy(g["y"])
                 fx.ring(gx, gy, (0.3, 1, 0.5), r1=260, life=0.45, width=10)
                 popup("GO!", gx, gy - 90, (0.3, 1, 0.5), 0.7, 70)
+                st["gate_v"] = tv
                 fx.shake(6, 0.15)
                 vev.append((tv, "gate_open", 0, 1))
             elif kind == "out":
@@ -561,6 +628,19 @@ def render(spec, out_path):
                 fx.shake(16, 0.35)
                 vev.append((tv, "win", idx, 1))
         st["ev"] = len(w.events)
+        lp = st.get("lead_pending")
+        if lp and not race.finishers:
+            busy = max(list(st["out_v"].values()) + [st.get("save_v", -9), st.get("gate_v", -9), st.get("lead_pop", -9)])
+            cur = rank[0] if rank else None
+            if tv - lp[0] > 1.0 or cur != lp[1] or w.balls[lp[1]]["done"]:
+                st["lead_pending"] = None
+            elif tv > 2.0 and tv - lp[0] >= 0.2 and tv - busy > 0.8 and not (
+                    len(race.outs) < len(race.sched) and 0 < race.sched[len(race.outs)] - w.t < 0.8):  # an OUT is due
+                st["lead_pending"], st["lead_pop"] = None, tv
+                p_ = w.balls[lp[1]]["body"].position
+                x, y = cam.sx(p_.x), cam.sy(p_.y)
+                fx.ring(x, y, GOLD, r1=150, life=0.35, width=8)
+                popup("NEW LEADER!", min(max(x, 230), E.W - 230), max(y - 90, VIEW_TOP + 60), GOLD, 0.7, 50)
         fx.update(1 / E.FPS)
         dx, dy = fx.offset()
         # ---- background: gradient + parallax speed lines
@@ -655,6 +735,12 @@ def render(spec, out_path):
             if b["out"]:
                 continue
             p = b["body"].position
+            sh = w.t - b.get("saved_t", -99)
+            if sh <= SHIELD_S:   # LAVA BLAST shield: flickering fire aura while it surfs the lava
+                a_ = 0.35 + 0.25 * math.sin(tv * 30) if sh > SHIELD_S - 0.8 else 0.55
+                ctx.new_path(); ctx.set_source_rgba(1, 0.55, 0.1, a_); ctx.arc(p.x, p.y, b["r"] * 1.7, 0, 2 * math.pi); ctx.fill()
+                ctx.new_path(); ctx.set_source_rgba(1, 0.9, 0.4, 0.9); ctx.set_line_width(4)
+                ctx.arc(p.x, p.y, b["r"] * 1.7, 0, 2 * math.pi); ctx.stroke()
             if b["idx"] == lead_idx and tv > 1.8:
                 ctx.new_path(); ctx.set_source_rgba(*GOLD, 0.95); ctx.set_line_width(7)
                 ctx.arc(p.x, p.y, b["r"] + 10, 0, 2 * math.pi); ctx.stroke()
@@ -710,8 +796,16 @@ def render(spec, out_path):
             rr = 26 if n <= 8 else 21
             gapx = min(110, (E.W - 120) / n)
             x0 = E.W / 2 - gapx * (n - 1) / 2
-            for i, b in enumerate(w.balls):
-                x, y = x0 + i * gapx, 410
+            # live order: finishers, then the alive marbles by progress, then the eliminated (latest out first)
+            fin = [w.balls[i] for i in race.finishers]
+            alive_ = sorted(race.alive(), key=lambda q: -q["body"].position.y)
+            outs_ = [w.balls[i] for (_, i, _) in reversed(race.outs)]
+            pos_x = st.setdefault("roster_x", {})
+            for i, b in enumerate(fin + alive_ + outs_):
+                tx = x0 + i * gapx
+                cur = pos_x.get(b["idx"], tx)
+                pos_x[b["idx"]] = cur + (tx - cur) * 0.25          # slides to its new place (overtakes visible)
+                x, y = pos_x[b["idx"]], 410
                 E.disc(ctx, b["part"], x, y, rr, 0.22 if b["out"] else 1.0)
                 if b["idx"] == lead_idx:
                     ctx.new_path(); ctx.set_source_rgba(*GOLD, 1); ctx.set_line_width(5)
@@ -732,6 +826,8 @@ def render(spec, out_path):
             E.cta(ctx, cta_text, y=1400)
         key = None
         marks = [0.2, 1.0, 2.5] + [round(v + 0.15, 2) for v in st["out_v"].values()]
+        if st.get("save_v"):
+            marks.append(round(st["save_v"] + 0.2, 2))
         if st["final_v"]:
             marks.append(round(st["final_v"] + 0.5, 2))
         if st["win_v"]:
@@ -774,6 +870,13 @@ def render(spec, out_path):
         elif kind == "lead":
             au.add(t, E.tone(E.midi(84), 0.25, 0.2, 9))
             au.add(t + 0.06, E.tone(E.midi(91), 0.25, 0.18, 9))
+        elif kind == "save":
+            n_s = int(E.SR * 0.5)
+            sw = np.sin(2 * np.pi * np.cumsum(np.linspace(180, 1600, n_s)) / E.SR).astype(np.float32)
+            au.add(t, sw * np.linspace(0.32, 0, n_s).astype(np.float32))
+            au.add(t, _noise(n_s, nrng) * np.exp(-np.linspace(0, 5, n_s)).astype(np.float32) * 0.3)
+            for j, nn in enumerate([72, 79, 84]):
+                au.add(t + 0.12 + 0.07 * j, E.tone(E.midi(nn), 0.3, 0.2, 8, True))
         elif kind == "gate_hold":
             for j in range(3):
                 au.add(t + j * GATE_HOLD / 3, E.tone(E.midi(76), 0.1, 0.22, 20, True))
@@ -797,6 +900,7 @@ def render(spec, out_path):
     return {"duration": round(dur, 2), "winner": names[race.finishers[0]] if race.finishers else None,
             "finish_order": [names[i] for i in race.finishers],
             "out_order": [names[i] for (_, i, _) in race.outs],
+            "saved": [names[i] for (_, i) in race.saves],
             "participants": names, "sections": race.order,
             "world_check": res["report"], "pacing": evaluate(res), "contact_sheet": sheet}
 

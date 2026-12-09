@@ -1,0 +1,41 @@
+{
+ "id": "2026-12-16-spare-sword_battle-1",
+ "sim": "sword_battle",
+ "spec": {
+  "seed": 8388,
+  "participants": "countries",
+  "damage": null,
+  "growth": 1.12,
+  "target_seconds": 18,
+  "countries": [
+   "US",
+   "GB"
+  ]
+ },
+ "meta": {
+  "title": "USA vs UK: the sword duel",
+  "tags": [
+   "physics",
+   "simulation",
+   "sword battle",
+   "ball battle",
+   "satisfying",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "USA vs UK 🇺🇸⚔️🇬🇧 Neutral answers will be ignored 😄"
+ },
+ "labels": {
+  "participants": "countries",
+  "n": 2,
+  "rule": "sword_battle",
+  "rule_detail": "growth x1.12",
+  "hook": "who_wins+sword_rule",
+  "ending": "winner+question",
+  "length_target_s": 18,
+  "matchup": "US vs GB",
+  "desc": "v2",
+  "role": "exploit"
+ },
+ "hypothesis": "ターゲット国（米英）同士の1対1は、米英の視聴者の応援・コメントが増えるか"
+}

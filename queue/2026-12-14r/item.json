@@ -2,41 +2,49 @@
  "id": "2026-12-14r",
  "sim": "sword_battle",
  "spec": {
-  "seed": 70688,
-  "participants": "colors",
-  "colors": [
-   "PURPLE",
-   "YELLOW"
+  "seed": 77487,
+  "twists": [
+   "bumpers"
   ],
-  "n": 2,
-  "damage": null,
-  "growth": 1.12,
-  "target_seconds": 18
+  "n": 4,
+  "participants": "countries",
+  "countries": [
+   "PL",
+   "FR",
+   "SE",
+   "DE"
+  ],
+  "hook_sub": "Hits grow your sword | Twist: Bumper Arena"
  },
- "variant_key": "exploit:sword_battle:PURPLE vs YELLOW: every hit grows the sword",
+ "variant_key": "variety:sword_battle:bumpers:big5:4",
  "meta": {
-  "title": "PURPLE vs YELLOW: every hit grows the sword",
+  "title": "Sword battle with bumpers everywhere",
   "tags": [
    "physics",
    "simulation",
    "satisfying",
    "sword battle",
-   "battle"
+   "battle",
+   "countries",
+   "flags"
   ],
-  "first_comment": "Every hit is a free upgrade. Choose violence."
+  "first_comment": "Pinball, but with national pride."
  },
  "labels": {
-  "participants": "colors",
-  "group": "colors",
-  "n": 2,
+  "participants": "countries",
+  "group": "big5",
+  "n": 4,
   "rule": "sword_battle",
-  "rule_detail": "growth x1.12",
-  "hook": "who_wins+sword_rule",
-  "ending": "winner+question",
-  "role": "exploit",
   "format": "sword_battle",
+  "twist": "bumpers",
+  "rule_detail": "BUMPER ARENA",
+  "league": false,
+  "title_style": "twist_suffix",
+  "hook": "twist_banner",
+  "ending": "winner+question",
   "source": "variety.py",
-  "novelty": "exploit"
+  "novelty": "twist",
+  "role": "explore"
  },
- "hypothesis": "実績枠：これまで再生が良かった sword_battle の作り直し（参加者・問いを変える）。冒険枠との差を labels.role で比較"
+ "hypothesis": "ツイスト『BUMPER ARENA』（sword_battle）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
 }

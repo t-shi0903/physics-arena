@@ -1,0 +1,42 @@
+{
+ "id": "2026-12-16-spare-sword_battle-3",
+ "sim": "sword_battle",
+ "spec": {
+  "seed": 70688,
+  "participants": "colors",
+  "colors": [
+   "PURPLE",
+   "YELLOW"
+  ],
+  "n": 2,
+  "damage": null,
+  "growth": 1.12,
+  "target_seconds": 18
+ },
+ "variant_key": "exploit:sword_battle:PURPLE vs YELLOW: every hit grows the sword",
+ "meta": {
+  "title": "PURPLE vs YELLOW: every hit grows the sword",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "sword battle",
+   "battle"
+  ],
+  "first_comment": "Every hit is a free upgrade. Choose violence."
+ },
+ "labels": {
+  "participants": "colors",
+  "group": "colors",
+  "n": 2,
+  "rule": "sword_battle",
+  "rule_detail": "growth x1.12",
+  "hook": "who_wins+sword_rule",
+  "ending": "winner+question",
+  "role": "exploit",
+  "format": "sword_battle",
+  "source": "variety.py",
+  "novelty": "exploit"
+ },
+ "hypothesis": "実績枠：これまで再生が良かった sword_battle の作り直し（参加者・問いを変える）。冒険枠との差を labels.role で比較"
+}

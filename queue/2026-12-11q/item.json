@@ -37,7 +37,7 @@
   "novelty": "new",
   "title_style": "matchday_prefix",
   "cta": "league_table",
-  "role": "explore"
+  "role": "series"
  },
  "hypothesis": "リーグ戦（試合日・最後に順位表・『順位を見るために登録』CTA）。単発の同形式と比べて subs_per_1k と完走率が上がるか。 元の仮説: 新形式（爆弾タッチ）。数秒ごとの爆発＋毎秒のパスで見せ場の密度が最も高い。最後の1対1は小さいリングでパスの応酬になり結果が読めない。完走率と再視聴を剣バトルと比較"
 }

@@ -1,41 +1,55 @@
 {
  "id": "2026-12-13r",
- "sim": "sword_battle",
+ "sim": "marble_race",
  "spec": {
-  "seed": 8388,
+  "seed": 29659,
+  "twists": [
+   "low_gravity"
+  ],
+  "n": 8,
   "participants": "countries",
-  "damage": null,
-  "growth": 1.12,
-  "target_seconds": 18,
   "countries": [
+   "BE",
+   "IE",
+   "DE",
    "US",
-   "GB"
-  ]
+   "NL",
+   "GB",
+   "AT",
+   "CH"
+  ],
+  "target_seconds": 20
  },
+ "variant_key": "variety:marble_race:low_gravity:west:10",
  "meta": {
-  "title": "USA vs UK: the sword duel",
+  "title": "Lava race but gravity switches off",
   "tags": [
    "physics",
    "simulation",
-   "sword battle",
-   "ball battle",
    "satisfying",
+   "marble race",
+   "lava",
+   "race",
    "countries",
    "flags"
   ],
-  "first_comment": "USA vs UK 🇺🇸⚔️🇬🇧 Neutral answers will be ignored 😄"
+  "first_comment": "Floating is not a strategy. Or is it?"
  },
  "labels": {
   "participants": "countries",
-  "n": 2,
-  "rule": "sword_battle",
-  "rule_detail": "growth x1.12",
-  "hook": "who_wins+sword_rule",
+  "group": "west",
+  "n": 8,
+  "rule": "marble_race",
+  "format": "marble_race",
+  "twist": "low_gravity",
+  "rule_detail": "LOW GRAVITY ZONE",
+  "league": false,
+  "title_style": "twist_suffix",
+  "hook": "twist_banner",
   "ending": "winner+question",
-  "length_target_s": 18,
-  "matchup": "US vs GB",
-  "desc": "v2",
-  "role": "exploit"
+  "source": "variety.py",
+  "novelty": "twist",
+  "role": "explore"
  },
- "hypothesis": "ターゲット国（米英）同士の1対1は、米英の視聴者の応援・コメントが増えるか"
+ "hypothesis": "ツイスト『LOW GRAVITY ZONE』（marble_race）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
 }

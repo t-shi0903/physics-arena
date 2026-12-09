@@ -1,42 +1,53 @@
 {
  "id": "2026-12-15r",
- "sim": "sword_battle",
+ "sim": "bomb_tag",
  "spec": {
-  "seed": 42176,
-  "participants": "colors",
-  "colors": [
-   "GREEN",
-   "PURPLE"
+  "seed": 57800,
+  "twists": [
+   "items"
   ],
-  "n": 2,
-  "damage": null,
-  "growth": 1.12,
-  "target_seconds": 18
+  "n": 7,
+  "participants": "countries",
+  "countries": [
+   "SE",
+   "US",
+   "DE",
+   "PL",
+   "FR",
+   "GB",
+   "IT"
+  ],
+  "hook_sub": "Touch to pass it | Twist: Mystery Items"
  },
- "variant_key": "exploit:sword_battle:GREEN vs PURPLE: every hit grows the sword",
+ "variant_key": "variety:bomb_tag:items:big5:7",
  "meta": {
-  "title": "GREEN vs PURPLE: every hit grows the sword",
+  "title": "Bomb tag but mystery items drop in",
   "tags": [
    "physics",
    "simulation",
    "satisfying",
-   "sword battle",
-   "battle"
+   "hot potato",
+   "bomb",
+   "countries",
+   "flags"
   ],
-  "first_comment": "Short sword, big dreams."
+  "first_comment": "Luck is a skill now. Officially."
  },
  "labels": {
-  "participants": "colors",
-  "group": "colors",
-  "n": 2,
-  "rule": "sword_battle",
-  "rule_detail": "growth x1.12",
-  "hook": "who_wins+sword_rule",
+  "participants": "countries",
+  "group": "big5",
+  "n": 7,
+  "rule": "bomb_tag",
+  "format": "bomb_tag",
+  "twist": "items",
+  "rule_detail": "MYSTERY ITEMS",
+  "league": false,
+  "title_style": "twist_suffix",
+  "hook": "twist_banner",
   "ending": "winner+question",
-  "role": "exploit",
-  "format": "sword_battle",
   "source": "variety.py",
-  "novelty": "exploit"
+  "novelty": "twist",
+  "role": "explore"
  },
- "hypothesis": "実績枠：これまで再生が良かった sword_battle の作り直し（参加者・問いを変える）。冒険枠との差を labels.role で比較"
+ "hypothesis": "ツイスト『MYSTERY ITEMS』（bomb_tag）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
 }

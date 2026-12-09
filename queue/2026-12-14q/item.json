@@ -1,55 +1,42 @@
 {
  "id": "2026-12-14q",
- "sim": "marble_race",
+ "sim": "bomb_tag",
  "spec": {
-  "seed": 3943,
-  "twists": [
-   "bouncy",
-   "wind"
-  ],
-  "n": 7,
-  "participants": "countries",
-  "countries": [
-   "US",
-   "NL",
-   "SE",
-   "GB",
-   "IT",
-   "PL",
-   "DE"
-  ],
-  "target_seconds": 20
+  "seed": 0,
+  "n": 6,
+  "league": true,
+  "participants": "countries"
  },
- "variant_key": "variety:marble_race:bouncy+wind:big5:8",
  "meta": {
-  "title": "Lava race: BOUNCY MARBLES + WIND GUSTS",
+  "title": "Matchday {md}: one bomb, six title hopes",
   "tags": [
    "physics",
    "simulation",
    "satisfying",
-   "marble race",
-   "lava",
-   "race",
-   "countries",
-   "flags"
+   "hot potato",
+   "bomb",
+   "colors"
   ],
-  "first_comment": "We removed the brakes and added springs."
+  "first_comment": "Short fuse, big points ⏱️ Comment your country, I'll report its fate."
  },
  "labels": {
-  "participants": "countries",
-  "group": "big5",
-  "n": 7,
-  "rule": "marble_race",
-  "format": "marble_race",
-  "twist": "bouncy+wind",
-  "rule_detail": "BOUNCY MARBLES + WIND GUSTS",
-  "league": false,
-  "title_style": "twist_suffix",
-  "hook": "twist_banner",
+  "hook": "burst_start+question",
   "ending": "winner+question",
-  "source": "variety.py",
-  "novelty": "twist",
-  "role": "explore"
+  "source": "claude-thread-2026-12-07",
+  "desc": "v2",
+  "league": true,
+  "participants": "countries",
+  "group": "league_roster",
+  "n": 6,
+  "rule": "bomb_tag",
+  "rule_detail": "same rule as 12-12q, 6 colors (shorter ~22 s)",
+  "length_target_s": 22,
+  "format_family": "bomb_tag",
+  "format": "bomb_tag",
+  "novelty": "new",
+  "title_style": "matchday_prefix",
+  "cta": "league_table",
+  "role": "series"
  },
- "hypothesis": "ツイスト『BOUNCY MARBLES + WIND GUSTS』（marble_race）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
+ "hypothesis": "リーグ戦（試合日・最後に順位表・『順位を見るために登録』CTA）。単発の同形式と比べて subs_per_1k と完走率が上がるか。 元の仮説: 爆弾タッチ2本目。12-12q（国8・約32秒）と参加者と長さを変える（色6・約22秒）。短い方が完走率で勝つか"
 }

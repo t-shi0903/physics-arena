@@ -1,53 +1,45 @@
 {
  "id": "2026-12-15q",
- "sim": "bomb_tag",
+ "sim": "sword_battle",
  "spec": {
-  "seed": 57800,
+  "seed": 15274,
   "twists": [
-   "items"
+   "chaos"
   ],
-  "n": 7,
+  "n": 6,
   "participants": "countries",
-  "countries": [
-   "SE",
-   "US",
-   "DE",
-   "PL",
-   "FR",
-   "GB",
-   "IT"
-  ],
-  "hook_sub": "Touch to pass it | Twist: Mystery Items"
+  "league": true,
+  "hook_sub": "Hits grow your sword | Twist: Chaos Kicks"
  },
- "variant_key": "variety:bomb_tag:items:big5:7",
+ "variant_key": "variety:sword_battle:chaos:league:4",
  "meta": {
-  "title": "Bomb tag but mystery items drop in",
+  "title": "Matchday {md}: swords with random chaos kicks",
   "tags": [
    "physics",
    "simulation",
    "satisfying",
-   "hot potato",
-   "bomb",
+   "sword battle",
+   "battle",
    "countries",
    "flags"
   ],
-  "first_comment": "Luck is a skill now. Officially."
+  "first_comment": "Chaos picks no sides. Mostly."
  },
  "labels": {
   "participants": "countries",
-  "group": "big5",
-  "n": 7,
-  "rule": "bomb_tag",
-  "format": "bomb_tag",
-  "twist": "items",
-  "rule_detail": "MYSTERY ITEMS",
-  "league": false,
-  "title_style": "twist_suffix",
+  "group": "league",
+  "n": 6,
+  "rule": "sword_battle",
+  "format": "sword_battle",
+  "twist": "chaos",
+  "rule_detail": "CHAOS KICKS",
+  "league": true,
+  "title_style": "matchday_prefix+twist",
   "hook": "twist_banner",
   "ending": "winner+question",
   "source": "variety.py",
   "novelty": "twist",
-  "role": "explore"
+  "role": "series"
  },
- "hypothesis": "ツイスト『MYSTERY ITEMS』（bomb_tag）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
+ "hypothesis": "ツイスト『CHAOS KICKS』（sword_battle）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
 }

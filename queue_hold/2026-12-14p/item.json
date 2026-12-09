@@ -14,17 +14,7 @@
    "GB",
    "NL"
   ],
-  "target_seconds": 20,
-  "sections": 6,
-  "last_out_frac": 0.86,
-  "_tuned": {
-   "winner_t": 19.0111,
-   "max_quiet": 1.29,
-   "climax_ratio": 1.22,
-   "outs": 6,
-   "lead_changes": 16,
-   "margin": 0.06
-  }
+  "target_seconds": 20
  },
  "meta": {
   "title": "Nordic lava race: which flag survives?",

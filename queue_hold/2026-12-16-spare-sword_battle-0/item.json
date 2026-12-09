@@ -1,0 +1,42 @@
+{
+ "id": "2026-12-16-spare-sword_battle-0",
+ "sim": "sword_battle",
+ "spec": {
+  "seed": 9624,
+  "participants": "countries",
+  "damage": null,
+  "growth": 1.12,
+  "target_seconds": 22,
+  "countries": [
+   "IT",
+   "DK",
+   "GB",
+   "CO"
+  ]
+ },
+ "meta": {
+  "title": "Sword battle royale: Italy, Denmark, UK, Colombia",
+  "tags": [
+   "physics",
+   "simulation",
+   "sword battle",
+   "ball battle",
+   "satisfying",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "Italy, Denmark, UK, Colombia. Zero alliances 🌍 Your country missing? Comment it."
+ },
+ "labels": {
+  "participants": "countries",
+  "n": 4,
+  "rule": "sword_battle",
+  "rule_detail": "growth x1.12",
+  "hook": "who_wins+sword_rule",
+  "ending": "winner+question",
+  "length_target_s": 22,
+  "desc": "v2",
+  "role": "exploit"
+ },
+ "hypothesis": "国名をタイトルに入れると検索・クリックが増えるか"
+}
