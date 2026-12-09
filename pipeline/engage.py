@@ -434,6 +434,12 @@ def main():
         rest = []
         for m in json.load(open(ob)):
             try:
+                if m.get("delete_mine_text"):  # owner-approved: delete our reply in this thread that starts with this text
+                    for c in youtube.thread_replies(m["thread"]):
+                        if (c["snippet"].get("authorChannelId", {}).get("value") == me
+                                and c["snippet"].get("textDisplay", "").startswith(m["delete_mine_text"])):
+                            youtube.delete_comment(c["id"])
+                    continue
                 if m.get("replace_mine"):  # owner-approved: remove our earlier reply in this thread first
                     ours = sorted((c for c in youtube.thread_replies(m["thread"])
                                    if c["snippet"].get("authorChannelId", {}).get("value") == me),
