@@ -103,7 +103,10 @@ def update_description(video_id, fn):
 
 def set_public(video_id):
     tok = access_token()
-    body = {"id": video_id, "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
+    # part=status replaces the whole status: fields left out fall back to defaults (2026-12-09r came back with
+    # embeddable=false and publicStatsViewable=false, i.e. hidden like counts), so send the upload's values too
+    body = {"id": video_id, "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
+                                        "embeddable": True, "publicStatsViewable": True, "license": "youtube"}}
     r = requests.put(f"{API}/videos", params={"part": "status"},
                      headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"},
                      data=json.dumps(body), timeout=60)
