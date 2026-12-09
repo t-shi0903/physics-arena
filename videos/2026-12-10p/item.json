@@ -31,7 +31,8 @@
   "ending": "winner+question",
   "length_target_s": 26,
   "desc": "v2",
-  "role": "exploit"
+  "role": "exploit",
+  "cta": "daily"
  },
  "hypothesis": "最大規模（20か国、似た国旗なし）の効果（09aの差し替え）"
 }

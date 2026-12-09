@@ -206,5 +206,25 @@
    "updated": true
   }
  },
- "chore_tries": 2
+ "chore_tries": 0,
+ "status_check": {
+  "id": "JoIk6kjVZvw",
+  "title": "Matchday 2: six flags, six growing swords",
+  "privacy": "private",
+  "stats": {
+   "viewCount": "0",
+   "likeCount": "0",
+   "dislikeCount": "0",
+   "favoriteCount": "0",
+   "commentCount": "0"
+  },
+  "set_public": {
+   "uploadStatus": "processed",
+   "privacyStatus": "public",
+   "license": "youtube",
+   "embeddable": false,
+   "publicStatsViewable": false,
+   "selfDeclaredMadeForKids": false
+  }
+ }
 }
