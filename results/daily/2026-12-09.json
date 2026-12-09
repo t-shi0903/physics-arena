@@ -1,0 +1,906 @@
+{
+ "collected_at": "2026-12-09T07:58:01.252768+00:00",
+ "channel": [
+  {
+   "id": "UChE-TJVOCdX_7yWfbHtphPw",
+   "title": "Physics Arena",
+   "stats": {
+    "viewCount": "7974",
+    "subscriberCount": "6",
+    "hiddenSubscriberCount": false,
+    "videoCount": "9"
+   }
+  }
+ ],
+ "videos": [
+  {
+   "id": "2026-12-07a",
+   "video_id": "V0Li_iCbM4w",
+   "posted_at": "2026-12-06T10:27:03.166138+00:00",
+   "labels": {
+    "participants": "colors",
+    "n": 8,
+    "rule": "survival_ring",
+    "rule_detail": "1 exit",
+    "hook": "burst_start+pick_text",
+    "ending": "winner+question",
+    "length_target_s": 22
+   },
+   "title": "Which color survives the shrinking ring?",
+   "duration": 24.32,
+   "age_hours": 69.5,
+   "stats": {
+    "viewCount": "1250",
+    "likeCount": "6",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 4.8,
+    "comments_per_1k": 0.8,
+    "subs_per_1k": 0.8,
+    "shares_per_1k": 0.0,
+    "stayed_pct": 42.5,
+    "subs_per_1k_engaged": 1.88
+   },
+   "privacy": "public",
+   "analytics": {
+    "views": 1240,
+    "engagedViews": 531,
+    "averageViewDuration": 25,
+    "averageViewPercentage": 110.13999999999999,
+    "likes": 6,
+    "comments": 1,
+    "shares": 0,
+    "subscribersGained": 1
+   },
+   "quality": {},
+   "retention": [
+    [
+     0.05,
+     1.537,
+     0.608
+    ],
+    [
+     0.1,
+     1.473,
+     0.577
+    ],
+    [
+     0.15,
+     1.45,
+     0.572
+    ],
+    [
+     0.2,
+     1.394,
+     0.574
+    ],
+    [
+     0.25,
+     1.249,
+     0.581
+    ],
+    [
+     0.3,
+     1.154,
+     0.593
+    ],
+    [
+     0.35,
+     1.096,
+     0.612
+    ],
+    [
+     0.4,
+     1.07,
+     0.637
+    ],
+    [
+     0.45,
+     1.04,
+     0.67
+    ],
+    [
+     0.5,
+     1.026,
+     0.71
+    ],
+    [
+     0.55,
+     1.015,
+     0.748
+    ],
+    [
+     0.6,
+     1.002,
+     0.78
+    ],
+    [
+     0.65,
+     0.998,
+     0.803
+    ],
+    [
+     0.7,
+     0.987,
+     0.82
+    ],
+    [
+     0.75,
+     0.981,
+     0.833
+    ],
+    [
+     0.8,
+     0.981,
+     0.842
+    ],
+    [
+     0.85,
+     0.975,
+     0.848
+    ],
+    [
+     0.9,
+     0.962,
+     0.852
+    ],
+    [
+     0.95,
+     0.84,
+     0.854
+    ],
+    [
+     1,
+     0.774,
+     0.855
+    ]
+   ]
+  },
+  {
+   "id": "2026-12-07c",
+   "video_id": "Y84obozQt8A",
+   "posted_at": "2026-12-06T12:14:29+00:00",
+   "labels": {
+    "participants": "countries",
+    "n": 8,
+    "rule": "survival_ring",
+    "rule_detail": "1 exit",
+    "hook": "burst_start+pick_text",
+    "ending": "winner+question",
+    "length_target_s": 22
+   },
+   "title": "8 countries enter. Only 1 survives.",
+   "duration": 24.85,
+   "age_hours": 67.7,
+   "stats": {
+    "viewCount": "1222",
+    "likeCount": "8",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "6"
+   },
+   "rates": {
+    "likes_per_1k": 6.55,
+    "comments_per_1k": 4.91,
+    "subs_per_1k": 1.64,
+    "shares_per_1k": 0.0,
+    "stayed_pct": 47.5,
+    "subs_per_1k_engaged": 3.44
+   },
+   "privacy": "public",
+   "analytics": {
+    "views": 1207,
+    "engagedViews": 581,
+    "averageViewDuration": 18,
+    "averageViewPercentage": 72.48,
+    "likes": 9,
+    "comments": 2,
+    "shares": 0,
+    "subscribersGained": 2
+   },
+   "quality": {},
+   "retention": [
+    [
+     0.05,
+     1.203,
+     0.471
+    ],
+    [
+     0.1,
+     1.151,
+     0.406
+    ],
+    [
+     0.15,
+     1.127,
+     0.368
+    ],
+    [
+     0.2,
+     1.034,
+     0.342
+    ],
+    [
+     0.25,
+     0.91,
+     0.327
+    ],
+    [
+     0.3,
+     0.857,
+     0.32
+    ],
+    [
+     0.35,
+     0.783,
+     0.323
+    ],
+    [
+     0.4,
+     0.732,
+     0.332
+    ],
+    [
+     0.45,
+     0.671,
+     0.349
+    ],
+    [
+     0.5,
+     0.633,
+     0.376
+    ],
+    [
+     0.55,
+     0.613,
+     0.412
+    ],
+    [
+     0.6,
+     0.584,
+     0.454
+    ],
+    [
+     0.65,
+     0.573,
+     0.495
+    ],
+    [
+     0.7,
+     0.565,
+     0.53
+    ],
+    [
+     0.75,
+     0.561,
+     0.56
+    ],
+    [
+     0.8,
+     0.558,
+     0.589
+    ],
+    [
+     0.85,
+     0.552,
+     0.619
+    ],
+    [
+     0.9,
+     0.547,
+     0.653
+    ],
+    [
+     0.95,
+     0.415,
+     0.69
+    ],
+    [
+     1,
+     0.33,
+     0.716
+    ]
+   ]
+  },
+  {
+   "id": "2026-12-07l",
+   "video_id": "gS1hKlRNzyo",
+   "posted_at": "2026-12-08T14:16:28.320978+00:00",
+   "labels": {
+    "format": "long",
+    "participants": "countries",
+    "n": 16,
+    "rule": "knockout bracket, every match best of 3 (sword/race/sword), games at 1.2x/1.6x speed, COMEBACK card",
+    "hook": "bracket fills with 16 flags + WHO WINS IT ALL?",
+    "ending": "champion card + comment question",
+    "length_target_s": 600,
+    "thumbnail": "flags ring + gold ?",
+    "chapters": true
+   },
+   "title": "16 Countries, 1 Crown: The Physics Tournament",
+   "duration": 630.34,
+   "age_hours": 17.7,
+   "stats": {
+    "viewCount": "71",
+    "likeCount": "0",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 0.0,
+    "comments_per_1k": 14.08,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {},
+   "quality": {}
+  },
+  {
+   "id": "2026-12-07p",
+   "video_id": "C4u3G5CGNTA",
+   "posted_at": "2026-12-06T22:02:54.535611+00:00",
+   "labels": {
+    "participants": "countries",
+    "n": 4,
+    "rule": "sword_battle",
+    "rule_detail": "growth x1.12",
+    "hook": "who_wins+sword_rule",
+    "ending": "winner+question",
+    "length_target_s": 28
+   },
+   "title": "4 countries, 4 swords. Every hit makes the sword longer",
+   "duration": 30.45,
+   "age_hours": 57.9,
+   "stats": {
+    "viewCount": "1413",
+    "likeCount": "7",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 4.95,
+    "comments_per_1k": 0.71,
+    "subs_per_1k": 0.71,
+    "shares_per_1k": 0.0,
+    "stayed_pct": 38.6,
+    "subs_per_1k_engaged": 1.83
+   },
+   "privacy": "public",
+   "analytics": {
+    "views": 1131,
+    "engagedViews": 546,
+    "averageViewDuration": 23,
+    "averageViewPercentage": 76.89,
+    "likes": 5,
+    "comments": 1,
+    "shares": 0,
+    "subscribersGained": 1
+   },
+   "quality": {},
+   "retention": [
+    [
+     0.05,
+     1.266,
+     0.506
+    ],
+    [
+     0.1,
+     1.247,
+     0.467
+    ],
+    [
+     0.15,
+     1.189,
+     0.461
+    ],
+    [
+     0.2,
+     1.05,
+     0.464
+    ],
+    [
+     0.25,
+     0.927,
+     0.471
+    ],
+    [
+     0.3,
+     0.839,
+     0.479
+    ],
+    [
+     0.35,
+     0.791,
+     0.488
+    ],
+    [
+     0.4,
+     0.76,
+     0.496
+    ],
+    [
+     0.45,
+     0.733,
+     0.505
+    ],
+    [
+     0.5,
+     0.707,
+     0.517
+    ],
+    [
+     0.55,
+     0.689,
+     0.533
+    ],
+    [
+     0.6,
+     0.667,
+     0.557
+    ],
+    [
+     0.65,
+     0.643,
+     0.593
+    ],
+    [
+     0.7,
+     0.628,
+     0.64
+    ],
+    [
+     0.75,
+     0.617,
+     0.681
+    ],
+    [
+     0.8,
+     0.61,
+     0.704
+    ],
+    [
+     0.85,
+     0.599,
+     0.714
+    ],
+    [
+     0.9,
+     0.592,
+     0.717
+    ],
+    [
+     0.95,
+     0.425,
+     0.715
+    ],
+    [
+     1,
+     0.348,
+     0.712
+    ]
+   ]
+  },
+  {
+   "id": "2026-12-07q",
+   "video_id": "LnAMvFJss0A",
+   "posted_at": "2026-12-07T01:24:33.169453+00:00",
+   "labels": {
+    "participants": "countries",
+    "n": 16,
+    "rule": "survival_ring",
+    "rule_detail": "2 exits",
+    "hook": "burst_start+pick_text",
+    "ending": "winner+question",
+    "length_target_s": 26
+   },
+   "title": "16 countries, 2 exits, 1 winner. Is yours the last one?",
+   "duration": 29.45,
+   "age_hours": 54.6,
+   "stats": {
+    "viewCount": "1333",
+    "likeCount": "6",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 4.5,
+    "comments_per_1k": 0.75,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0,
+    "stayed_pct": 33.4,
+    "subs_per_1k_engaged": 0.0
+   },
+   "privacy": "public",
+   "analytics": {
+    "views": 1055,
+    "engagedViews": 445,
+    "averageViewDuration": 15,
+    "averageViewPercentage": 53.290000000000006,
+    "likes": 3,
+    "comments": 1,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "quality": {},
+   "retention": [
+    [
+     0.05,
+     1.101,
+     0.329
+    ],
+    [
+     0.1,
+     1.081,
+     0.253
+    ],
+    [
+     0.15,
+     1.038,
+     0.218
+    ],
+    [
+     0.2,
+     0.849,
+     0.202
+    ],
+    [
+     0.25,
+     0.701,
+     0.197
+    ],
+    [
+     0.3,
+     0.623,
+     0.195
+    ],
+    [
+     0.35,
+     0.56,
+     0.193
+    ],
+    [
+     0.4,
+     0.51,
+     0.189
+    ],
+    [
+     0.45,
+     0.447,
+     0.185
+    ],
+    [
+     0.5,
+     0.425,
+     0.187
+    ],
+    [
+     0.55,
+     0.405,
+     0.198
+    ],
+    [
+     0.6,
+     0.382,
+     0.219
+    ],
+    [
+     0.65,
+     0.355,
+     0.258
+    ],
+    [
+     0.7,
+     0.337,
+     0.323
+    ],
+    [
+     0.75,
+     0.326,
+     0.389
+    ],
+    [
+     0.8,
+     0.317,
+     0.432
+    ],
+    [
+     0.85,
+     0.315,
+     0.459
+    ],
+    [
+     0.9,
+     0.321,
+     0.484
+    ],
+    [
+     0.95,
+     0.263,
+     0.521
+    ],
+    [
+     1,
+     0.18,
+     0.567
+    ]
+   ]
+  },
+  {
+   "id": "2026-12-08p",
+   "video_id": "2j7A2A0nfPQ",
+   "posted_at": "2026-12-07T21:51:41.622898+00:00",
+   "labels": {
+    "participants": "colors",
+    "n": 2,
+    "rule": "comeback: hit ball's sword grows",
+    "rule_detail": "growth x1.12",
+    "hook": "who_wins+sword_rule",
+    "ending": "winner+question",
+    "length_target_s": 18,
+    "desc": "v2"
+   },
+   "title": "RED vs BLUE: getting hit makes your sword longer",
+   "duration": 14.73,
+   "age_hours": 34.1,
+   "stats": {
+    "viewCount": "1242",
+    "likeCount": "11",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 8.86,
+    "comments_per_1k": 0.81,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {},
+   "quality": {
+    "max_quiet": 9.97,
+    "max_no_hit": 1.04,
+    "climax_ratio": 1.37
+   }
+  },
+  {
+   "id": "2026-12-08q",
+   "video_id": "2kBQqVO3dz0",
+   "posted_at": "2026-12-08T03:46:49.608245+00:00",
+   "labels": {
+    "participants": "colors",
+    "n": 8,
+    "rule": "survival_ring",
+    "rule_detail": "3 exits, low gravity",
+    "hook": "burst_start+pick_text",
+    "ending": "winner+question",
+    "length_target_s": 18,
+    "desc": "v2"
+   },
+   "title": "3 exits and low gravity. Pick your color!",
+   "duration": 16.63,
+   "age_hours": 28.2,
+   "stats": {
+    "viewCount": "1297",
+    "likeCount": "12",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 9.25,
+    "comments_per_1k": 0.77,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {},
+   "quality": {
+    "max_quiet": 4.2,
+    "climax_ratio": 1.49
+   }
+  },
+  {
+   "id": "2026-12-09p",
+   "video_id": "vsmGoPETpl0",
+   "posted_at": "2026-12-08T17:47:00+00:00",
+   "labels": {
+    "participants": "countries",
+    "n": 8,
+    "rule": "survival_ring",
+    "rule_detail": "1 exit, fast spin",
+    "hook": "burst_start+pick_text",
+    "ending": "winner+question",
+    "length_target_s": 19,
+    "desc": "v2",
+    "role": "exploit"
+   },
+   "title": "Northern Europe showdown. Which flag survives?",
+   "duration": 16.15,
+   "age_hours": 14.2,
+   "stats": {
+    "viewCount": "207",
+    "likeCount": "2",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 9.66,
+    "comments_per_1k": 4.83,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {},
+   "quality": {
+    "max_quiet": 3.0,
+    "climax_ratio": 1.63
+   }
+  },
+  {
+   "id": "2026-12-09q",
+   "video_id": "WKbxztFq7AY",
+   "posted_at": "2026-12-09T00:47:00+00:00",
+   "labels": {
+    "participants": "countries",
+    "n": 8,
+    "rule": "marble_race",
+    "rule_detail": "lava chase + gates + boost pads + bumpers",
+    "hook": "outrun_lava+pick_text",
+    "ending": "winner+question+cta",
+    "length_target_s": 20,
+    "desc": "v2",
+    "league": true,
+    "group": "league_roster",
+    "title_style": "matchday_prefix",
+    "cta": "league_table",
+    "role": "explore"
+   },
+   "title": "Matchday 1: 8 flags vs the lava",
+   "duration": 26.48,
+   "age_hours": 7.2,
+   "stats": {
+    "viewCount": "989",
+    "likeCount": "3",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "3"
+   },
+   "rates": {
+    "likes_per_1k": 3.03,
+    "comments_per_1k": 3.03,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {},
+   "quality": {
+    "max_quiet": 2.44,
+    "climax_ratio": 1.63,
+    "lead_changes": 9
+   }
+  }
+ ],
+ "by_country_28d": [
+  {
+   "country": "US",
+   "views": 1685,
+   "estimatedMinutesWatched": 360
+  },
+  {
+   "country": "ID",
+   "views": 569,
+   "estimatedMinutesWatched": 81
+  },
+  {
+   "country": "VN",
+   "views": 423,
+   "estimatedMinutesWatched": 67
+  },
+  {
+   "country": "PH",
+   "views": 246,
+   "estimatedMinutesWatched": 76
+  },
+  {
+   "country": "BR",
+   "views": 131,
+   "estimatedMinutesWatched": 20
+  },
+  {
+   "country": "IN",
+   "views": 83,
+   "estimatedMinutesWatched": 9
+  },
+  {
+   "country": "JP",
+   "views": 79,
+   "estimatedMinutesWatched": 14
+  },
+  {
+   "country": "KR",
+   "views": 79,
+   "estimatedMinutesWatched": 10
+  },
+  {
+   "country": "MY",
+   "views": 78,
+   "estimatedMinutesWatched": 10
+  },
+  {
+   "country": "AR",
+   "views": 70,
+   "estimatedMinutesWatched": 10
+  },
+  {
+   "country": "BD",
+   "views": 64,
+   "estimatedMinutesWatched": 11
+  },
+  {
+   "country": "TW",
+   "views": 57,
+   "estimatedMinutesWatched": 9
+  },
+  {
+   "country": "KG",
+   "views": 52,
+   "estimatedMinutesWatched": 6
+  },
+  {
+   "country": "GB",
+   "views": 48,
+   "estimatedMinutesWatched": 31
+  },
+  {
+   "country": "IQ",
+   "views": 48,
+   "estimatedMinutesWatched": 5
+  }
+ ],
+ "by_traffic_source_28d": [
+  {
+   "insightTrafficSourceType": "SHORTS",
+   "views": 4507,
+   "estimatedMinutesWatched": 840
+  },
+  {
+   "insightTrafficSourceType": "YT_SEARCH",
+   "views": 82,
+   "estimatedMinutesWatched": 14
+  },
+  {
+   "insightTrafficSourceType": "YT_OTHER_PAGE",
+   "views": 18,
+   "estimatedMinutesWatched": 3
+  },
+  {
+   "insightTrafficSourceType": "EXT_URL",
+   "views": 16,
+   "estimatedMinutesWatched": 4
+  },
+  {
+   "insightTrafficSourceType": "YT_CHANNEL",
+   "views": 8,
+   "estimatedMinutesWatched": 0
+  },
+  {
+   "insightTrafficSourceType": "NO_LINK_OTHER",
+   "views": 1,
+   "estimatedMinutesWatched": 0
+  },
+  {
+   "insightTrafficSourceType": "SUBSCRIBER",
+   "views": 1,
+   "estimatedMinutesWatched": 0
+  }
+ ]
+}
