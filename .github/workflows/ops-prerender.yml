@@ -28,8 +28,10 @@ jobs:
           python-version: "3.12"
       - run: pip install numpy pycairo requests pymunk
       - name: Render (no upload)
+        env:
+          INPUT_ID: ${{ github.event.inputs.item }}   # via env, never inlined into the script (public repo)
         run: |
-          id="${{ github.event.inputs.item }}"
+          id="$INPUT_ID"
           [ -n "$id" ] || id=$(grep -v '^#' triggers/prerender.txt | head -1 | tr -d ' \r')
           echo "pre-rendering $id"
           python pipeline/prerender.py "$id"

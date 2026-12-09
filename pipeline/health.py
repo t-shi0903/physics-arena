@@ -159,8 +159,15 @@ def checks(now):
         day = now.day
         days_in_month = ((now.replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1)).day
         projected = used / max(day - 0.5, 0.5) * days_in_month if day > 1 else used * days_in_month
-        info.append(f"今月の Actions 使用：約 {used} 分（月末予測 約 {projected:.0f} 分 / 無料枠 {MINUTES_QUOTA} 分）")
-        if projected > MINUTES_QUOTA * MINUTES_WARN and day >= 5:
+        try:  # public repos (since 2026-12-09) have unlimited free Actions minutes on standard runners
+            private = bool(api(f"repos/{REPO}").get("private", True))
+        except Exception:  # noqa: BLE001
+            private = True
+        if private:
+            info.append(f"今月の Actions 使用：約 {used} 分（月末予測 約 {projected:.0f} 分 / 無料枠 {MINUTES_QUOTA} 分）")
+        else:
+            info.append(f"今月の Actions 使用：約 {used} 分（公開リポジトリのため無制限・無料）")
+        if private and projected > MINUTES_QUOTA * MINUTES_WARN and day >= 5:
             problems.append(f"GitHub Actions の使用時間が月末に約 {projected:.0f} 分になる見込みです（無料枠 {MINUTES_QUOTA} 分）。超えると月末まで投稿が止まります。")
         recent = [r for r in runs if r["name"] == "produce" and r.get("conclusion") == "failure"
                   and (now - parse(r["created_at"])).total_seconds() < 86400]
