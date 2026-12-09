@@ -318,6 +318,48 @@ def main():
             top = th["snippet"]["topLevelComment"]["snippet"]
             author = top.get("authorChannelId", {}).get("value")
             if author == me:
+                # viewers replying under OUR comment (e.g. the channel's first comment) — owner 2026-12-09: these were
+                # skipped before. Answer each new viewer reply once, addressed with @name (replies are flat).
+                n_rep = th["snippet"].get("totalReplyCount", 0)
+                if not n_rep:
+                    continue
+                reps = th.get("replies", {}).get("comments", [])
+                if n_rep > len(reps):
+                    try:
+                        reps = youtube.thread_replies(th["id"])
+                    except Exception as e:
+                        summary["errors"].append(f"replies {th['id']}: {str(e)[:200]}")
+                reps = sorted(reps, key=lambda c: c["snippet"].get("publishedAt", ""))
+                answered = state.setdefault("answered_replies", [])
+                convo = [{"by": "us", "text": top.get("textDisplay", "")[:300]}]
+                for c in reps:
+                    sn = c["snippet"]
+                    mine_c = sn.get("authorChannelId", {}).get("value") == me
+                    convo.append({"by": "us" if mine_c else "viewer", "text": sn.get("textDisplay", "")[:300]})
+                    if mine_c or c["id"] in answered:
+                        continue
+                    v["viewer_comments"].append({"thread": th["id"], "reply": c["id"], "text": convo[-1]["text"],
+                                                 "under": "our comment"})
+                    if (spammy(convo[-1]["text"]) or replied >= MAX_PER_RUN or day_total + replied >= MAX_PER_DAY):
+                        answered.append(c["id"]) if spammy(convo[-1]["text"]) else None
+                        continue
+                    msg = smartreply.reply(convo[-5:], facts) or compose(convo[-1]["text"], ranks, parts, c["id"])
+                    if not msg:
+                        pending[c["id"]] = {"thread": th["id"], "video": res["id"], "kind": "reply-to-our-comment",
+                                            "conversation": convo[-5:]}
+                        answered.append(c["id"])
+                        continue
+                    name = sn.get("authorDisplayName", "").strip()
+                    if name and not name.startswith("@"):
+                        name = "@" + name
+                    try:
+                        youtube.reply(th["id"], f"{name} {msg}".strip())
+                        convo.append({"by": "us", "text": msg})
+                        answered.append(c["id"])
+                        replied += 1
+                        v["replied"] += 1
+                    except Exception as e:
+                        summary["errors"].append(f"reply {th['id']}: {str(e)[:200]}")
                 continue
             v["comments"] += 1
             text = top.get("textDisplay", "")
