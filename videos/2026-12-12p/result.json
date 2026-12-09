@@ -1,0 +1,75 @@
+{
+ "id": "2026-12-12p",
+ "posted_at": "2026-12-11T17:47:00+00:00",
+ "uploaded_at": "2026-12-09T23:36:27.629860+00:00",
+ "render": {
+  "duration": 17.92,
+  "winner": "PINK",
+  "elimination_order": [
+   "YELLOW",
+   "CYAN",
+   "RED",
+   "PURPLE",
+   "BLUE",
+   "ORANGE",
+   "GREEN"
+  ],
+  "participants": [
+   "RED",
+   "ORANGE",
+   "YELLOW",
+   "GREEN",
+   "CYAN",
+   "BLUE",
+   "PURPLE",
+   "PINK"
+  ],
+  "spec": {
+   "seed": 49470,
+   "participants": "colors",
+   "exits": 3,
+   "gravity": 300,
+   "spin_deg_per_s": 55,
+   "target_seconds": 22,
+   "gap_deg": 13.88,
+   "_tuned": {
+    "end_t": 14.74,
+    "first_out": 3.41,
+    "max_quiet": 3.02,
+    "pacing_ok": true,
+    "climax_ratio": 1.47,
+    "climax_ok": true
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "max_extra_jump_px": 0.08,
+   "pulled_back": 0,
+   "end_t": 14.74,
+   "max_quiet": 3.02,
+   "pacing_ok": true,
+   "climax_ratio": 1.47,
+   "climax_ok": true
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-12p.mp4.sheet.png"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "plEhm2ip-NQ",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-11T17:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "Low gravity, three exits. 8 colors fight to stay in"
+ },
+ "playlist": "UExOblAzMEMtLUw2WS5DQUNERDQ2NkIzRUQxNTY1",
+ "pending": [
+  "first_comment",
+  "social"
+ ]
+}

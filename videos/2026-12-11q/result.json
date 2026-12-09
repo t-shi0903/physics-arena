@@ -1,0 +1,221 @@
+{
+ "id": "2026-12-11q",
+ "posted_at": "2026-12-11T00:47:00+00:00",
+ "uploaded_at": "2026-12-09T23:29:47.597144+00:00",
+ "render": {
+  "duration": 29.35,
+  "winner": "UK",
+  "participants": [
+   "GERMANY",
+   "USA",
+   "POLAND",
+   "DENMARK",
+   "NORWAY",
+   "SWEDEN",
+   "UK",
+   "IRELAND"
+  ],
+  "ranking": [
+   "UK",
+   "IRELAND",
+   "DENMARK",
+   "USA",
+   "POLAND",
+   "NORWAY",
+   "GERMANY",
+   "SWEDEN"
+  ],
+  "ko_order": [
+   "SWEDEN",
+   "GERMANY",
+   "NORWAY",
+   "POLAND",
+   "USA",
+   "DENMARK",
+   "IRELAND"
+  ],
+  "passes": 30,
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 1778
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-11q.mp4.sheet.png",
+  "spec": {
+   "seed": 6,
+   "participants": "countries",
+   "league": true,
+   "n": 8,
+   "matchday": 4,
+   "countries": [
+    "DE",
+    "US",
+    "PL",
+    "DK",
+    "NO",
+    "SE",
+    "GB",
+    "IE"
+   ],
+   "cta_text": "SUBSCRIBE to see who tops the table",
+   "_tuned": {
+    "winner_t": 24.97,
+    "max_quiet": 4.2,
+    "pacing_ok": true,
+    "max_no_hit": 0.3,
+    "climax_ratio": 2.85,
+    "climax_ok": true,
+    "passes": 30,
+    "final_passes": 4
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 1778,
+   "winner_t": 24.966666666664196,
+   "max_quiet": 4.2,
+   "pacing_ok": true,
+   "max_no_hit": 0.3,
+   "climax_ratio": 2.85,
+   "climax_ok": true,
+   "passes": 30,
+   "final_passes": 4
+  },
+  "league": {
+   "matchday": 4,
+   "gained": {
+    "GB": 10,
+    "IE": 6,
+    "DK": 4,
+    "US": 2,
+    "PL": 1,
+    "NO": 0,
+    "DE": 0,
+    "SE": 0
+   },
+   "card": "/home/runner/work/physics-arena/physics-arena/out/2026-12-11q.mp4.card.mp4.png",
+   "table": [
+    [
+     "IE",
+     22
+    ],
+    [
+     "NO",
+     14
+    ],
+    [
+     "AT",
+     12
+    ],
+    [
+     "GB",
+     10
+    ],
+    [
+     "FI",
+     7
+    ],
+    [
+     "DK",
+     6
+    ],
+    [
+     "FR",
+     6
+    ],
+    [
+     "PL",
+     5
+    ],
+    [
+     "SE",
+     4
+    ],
+    [
+     "BE",
+     3
+    ],
+    [
+     "US",
+     2
+    ],
+    [
+     "DE",
+     1
+    ]
+   ],
+   "table_before": [
+    [
+     "IE",
+     16
+    ],
+    [
+     "NO",
+     14
+    ],
+    [
+     "AT",
+     12
+    ],
+    [
+     "FI",
+     7
+    ],
+    [
+     "FR",
+     6
+    ],
+    [
+     "PL",
+     4
+    ],
+    [
+     "SE",
+     4
+    ],
+    [
+     "BE",
+     3
+    ],
+    [
+     "DK",
+     2
+    ],
+    [
+     "DE",
+     1
+    ],
+    [
+     "US",
+     0
+    ],
+    [
+     "GB",
+     0
+    ]
+   ],
+   "playlist": "PLcGx75vRp3-g"
+  }
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "RRFaD4QTlEE",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-11T00:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "Don't hold the bomb · Matchday 4"
+ },
+ "playlist": "UExjR3g3NXZScDMtZy4wOTA3OTZBNzVEMTUzOTMy",
+ "pending": [
+  "first_comment",
+  "link_next",
+  "social"
+ ]
+}
