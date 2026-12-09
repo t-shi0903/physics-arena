@@ -6,6 +6,7 @@ on:
     - cron: "15 */2 * * *"
   workflow_dispatch:
   push:
+    branches: [main]   # a push to a work branch must never post/delete/withdraw
     paths: ["triggers/engage-now.txt"]
 
 permissions:

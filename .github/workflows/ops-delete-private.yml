@@ -4,6 +4,7 @@ name: ops-delete-private
 # 2026-12-09: 0dEy3JH9ohY = withdrawn duplicate "Matchday 1" sword video (owner OK 2026-12-09).
 on:
   push:
+    branches: [main]   # a push to a work branch must never post/delete/withdraw
     paths: ["triggers/delete-private.txt"]
 permissions:
   contents: write

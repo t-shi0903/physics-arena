@@ -6,6 +6,7 @@ on:
     - cron: "41 23 * * *"   # 08:41 JST, second daily snapshot (idempotent)
   workflow_dispatch:
   push:
+    branches: [main]   # a push to a work branch must never post/delete/withdraw
     paths: ["triggers/collect-now.txt"]
 
 permissions:

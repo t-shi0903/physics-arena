@@ -4,6 +4,7 @@ name: ops-withdraw
 # The old uploads stay private on the channel (never deleted). Push a change to triggers/withdraw.txt to run.
 on:
   push:
+    branches: [main]   # a push to a work branch must never post/delete/withdraw
     paths: ["triggers/withdraw.txt"]
   workflow_dispatch:
 permissions:

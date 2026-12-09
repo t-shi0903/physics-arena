@@ -15,6 +15,7 @@ on:
     - cron: "47 10,12 * * *"      # 3rd Shorts slot 10:47 UTC (from 2026-12-09, EXTRA_SLOTS_UTC) + long slot 12:47
   workflow_dispatch:
   push:
+    branches: [main]   # a push to a work branch must never post/delete/withdraw
     paths: ["triggers/produce-now.txt"]
 
 permissions:

@@ -2,6 +2,7 @@ name: ops-branding
 # Apply channel description / keywords / banner when ops/branding/apply.json changes.
 on:
   push:
+    branches: [main]   # a push to a work branch must never post/delete/withdraw
     paths: ["ops/branding/apply.json"]
   workflow_dispatch:
 permissions:

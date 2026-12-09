@@ -2,6 +2,7 @@ name: ops-reply-test
 # Dry run of pipeline/smartreply.py on sample comments (posts nothing). Push triggers/reply-test.txt to run.
 on:
   push:
+    branches: [main]   # a push to a work branch must never post/delete/withdraw
     paths: ["triggers/reply-test.txt"]
   workflow_dispatch:
 permissions:

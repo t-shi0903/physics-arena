@@ -4,6 +4,7 @@ name: ops-prerender
 # Push a change to triggers/prerender.txt (one item id) or dispatch with the item id.
 on:
   push:
+    branches: [main]   # a push to a work branch must never post/delete/withdraw
     paths: ["triggers/prerender.txt"]
   workflow_dispatch:
     inputs:
