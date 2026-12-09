@@ -1,0 +1,41 @@
+name: ops-delete-private
+# Deletes PRIVATE videos listed in triggers/delete-private.txt (one id per line; public/unlisted are skipped by
+# scripts/youtube.py delete_if_private). Only for ids the owner explicitly OK'd (CLAUDE.md hard rule).
+# 2026-12-09: 0dEy3JH9ohY = withdrawn duplicate "Matchday 1" sword video (owner OK 2026-12-09).
+on:
+  push:
+    paths: ["triggers/delete-private.txt"]
+permissions:
+  contents: write
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - name: Delete (private only) and record
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          ids=$(grep -v '^#' triggers/delete-private.txt | tr -s ' \n' ' ')
+          python scripts/youtube.py delete-private $ids | tee /tmp/deleted.json
+          python3 - <<'PY'
+          import glob, json, datetime as dt
+          res = {d["id"]: d["result"] for d in json.load(open("/tmp/deleted.json"))}
+          for f in glob.glob("withdrawn/*/result.json"):
+              r = json.load(open(f))
+              vid = r.get("youtube", {}).get("video_id")
+              if vid in res:
+                  r.setdefault("withdrawn", {})["deleted"] = {"at": dt.datetime.now(dt.timezone.utc).isoformat(), "result": res[vid]}
+                  json.dump(r, open(f, "w"), indent=1, ensure_ascii=False)
+          PY
+      - name: Commit record
+        run: |
+          git config user.name "physics-arena-bot"
+          git config user.email "physics-arena-bot@users.noreply.github.com"
+          git add -A withdrawn
+          git commit -m "ops: delete withdrawn private video" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
