@@ -113,16 +113,30 @@ def set_public(video_id):
 
 
 def unschedule(video_id):
-    """Keep a scheduled private video private for good (clears publishAt). Reversible; never deletes."""
+    """Keep a scheduled private video private for good (clears publishAt). Reversible; never deletes.
+    Omitting publishAt in an update keeps it (seen 2026-12-09), so: explicit null first, then a private ->
+    unlisted -> private round trip (a non-private status cannot carry publishAt). Verified with a GET each time."""
     tok = access_token()
     h = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
-    body = {"id": video_id, "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}}
-    r = requests.put(f"{API}/videos", params={"part": "status"}, headers=h, data=json.dumps(body), timeout=60)
-    check(r)
-    g = requests.get(f"{API}/videos", params={"part": "status", "id": video_id}, headers=h, timeout=30)
-    check(g)
-    items = g.json().get("items", [])
-    return items[0]["status"] if items else {}
+
+    def put(st):
+        body = {"id": video_id, "status": {**st, "selfDeclaredMadeForKids": False}}
+        r = requests.put(f"{API}/videos", params={"part": "status"}, headers=h, data=json.dumps(body), timeout=60)
+        check(r)
+        g = requests.get(f"{API}/videos", params={"part": "status", "id": video_id}, headers=h, timeout=30)
+        check(g)
+        items = g.json().get("items", [])
+        return items[0]["status"] if items else {}
+
+    st = put({"privacyStatus": "private", "publishAt": None})
+    print("after publishAt=null:", st)
+    if st.get("publishAt"):
+        st = put({"privacyStatus": "unlisted"})
+        print("after unlisted:", st)
+        if st.get("privacyStatus") == "unlisted" and not st.get("publishAt"):
+            st = put({"privacyStatus": "private"})
+            print("after private:", st)
+    return st
 
 
 def remove_playlist_item(playlist_item_id):
