@@ -197,7 +197,6 @@
  "pending": [
   "first_comment"
  ],
- "first_comment_error": "403 Client Error: Forbidden for url: https://www.googleapis.com/youtube/v3/commentThreads?part=snippet",
  "link_next": {
   "next_on_prev": {
    "updated": true
@@ -226,5 +225,6 @@
    "publicStatsViewable": false,
    "selfDeclaredMadeForKids": false
   }
- }
+ },
+ "first_comment": "UgwWLq87oSlxCMRZ1p14AaABAg"
 }
