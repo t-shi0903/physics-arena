@@ -8,10 +8,10 @@ import engage, metadata  # noqa: E402
 MAX_REPLY, MAX_FIRST = 60, 110   # characters (with placeholders filled by a long name)
 bad = []
 lists = [engage.WIN, engage.SECOND, engage.LAST, engage.MID, engage.RIGGED, engage.REQUEST, engage.AI_REPLIES,
-         engage.GREET, engage.FIRST, engage.EMOJI_ONLY] + [r for _, r in engage.INTENTS] + [r for _, r in engage.FAQ]
+         engage.GREET, engage.FIRST, engage.EMOJI_ONLY, engage.ENTRY_REPLY] + [r for _, r in engage.INTENTS] + [r for _, r in engage.FAQ]
 for opts in lists:
     for o in opts:
-        t = o.format(p="Netherlands", n="10th", w="Netherlands")
+        t = o.format(p="Netherlands", n="10th", w="Netherlands", c="Netherlands")
         if len(t) > MAX_REPLY:
             bad.append(f"reply too long ({len(t)}): {t}")
 for o in metadata.FALLBACK_COMMENTS:
@@ -24,5 +24,9 @@ for f in sorted(glob.glob(os.path.join(ROOT, "queue", "*", "item.json"))):
 # replies must still answer what the viewer said
 assert engage.compose("Ahh almost almost", {}, []) in engage.INTENTS[0][1]
 assert engage.compose("I can tell your an ai lmao", {}, []) in engage.AI_REPLIES
+import entries  # noqa: E402
+for o in entries.TEMPLATES:
+    if len(o.format(c="Netherlands")) > MAX_REPLY:
+        bad.append(f"entry notice too long: {o}")
 print("\n".join(bad) or "reply style OK")
 sys.exit(1 if bad else 0)

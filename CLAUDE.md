@@ -13,7 +13,7 @@ contribution to revenue. Reach and subscribers matter because they lead to reven
 - Long-form RPM is roughly 10x Shorts RPM, and long-form watch hours are an easier, more stable YPP route for this
   niche. So: Shorts = discovery and subscribers; long-form (e.g. a full 32/64-country tournament, "every country
   battles", relaxing/satisfying long runs) = watch hours and revenue. Test long-form early (16:9, 8–20 min).
-- Prefer US/UK/EU audiences (high RPM): English titles, language-free visuals. **Participants should mostly be target-market countries** (USA, UK, Germany, France, Nordics, Netherlands…; add Canada/Australia once their flags can be drawn accurately and recognisably in a disc). Japan and other low-RPM countries only occasionally, as variety.
+- Prefer US/UK/EU audiences (high RPM): English titles, language-free visuals. **Participants should mostly be target-market countries** (USA, UK, Germany, France, Nordics, Netherlands, Canada, Australia…; CA/AU flags drawn since 2026-12-09, `variety.py` group `anglo`). Japan and other low-RPM countries only occasionally, as variety.
 - Track progress toward YPP thresholds in every ANALYSIS.md entry and say how far we are.
 
 ## Core of every video (owner, 2026-12-07) — applies to ANY format, read PLAYBOOK "動画づくりの本質"
@@ -60,6 +60,7 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   id date; owner OK 2026-12-07 for all long videos); a render that failed to upload is kept by actions/cache and reused.
   YouTube `uploadLimitExceeded` (channel daily cap) pauses all uploads for 6 h (`queue/upload_block.json`) without
   using up the item's 3 tries.
+- **"Comment your country to enter" loop (2026-12-09, `pipeline/entries.py`)**: engage logs a comment naming a drawable country that was not in that video (`engage/entries.json`); produce puts up to 2 of them into the next stand-alone countries Short and, once it is public, replies to those commenters. Stand-alone countries Shorts alternate the end CTA (`labels.cta` daily/join) — compare subs_per_1k and comments_per_1k by `labels.cta`. Don't name a region or country in titles/hooks of items that should take entries.
 - GitHub Actions `engage.yml` (every 2 h) replies to viewer comments rule-based (participant placement) and logs them to `results/comments/`. produce.py also posts a channel question comment and adds each video to a per-format playlist; descriptions/hashtags come from `pipeline/metadata.py` (see `ENGAGEMENT.md`).
 - GitHub Actions `health.yml` (daily, Claude-free, `pipeline/health.py`) opens one GitHub issue (emails the owner) when no post for 26 h, queue < 4, stats collection stalled (token?), repeated produce failures, or Actions minutes projected over 75% of the 2,000-min private-repo free quota (long-form renders count!). It closes itself when OK.
 - GitHub Actions `collect.yml` writes `results/latest.json` and `results/daily/<date>.json` every day.

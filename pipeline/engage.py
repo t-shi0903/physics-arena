@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 sys.path.insert(0, os.path.join(ROOT, "pipeline"))
 import countries  # noqa: E402
 import smartreply  # noqa: E402
+import entries  # noqa: E402
 
 # Quota: YouTube Data API = 10,000 units/day. Upload ~1,600 x2, first comment + playlist ~150 x2,
 # each reply = 50, each thread list = 1. Caps keep replies <= 3,000 units/day with headroom.
@@ -118,6 +119,10 @@ REQUEST_RX = (r"\b(CAN|COULD|WOULD) YOU (DO|MAKE|TRY|ADD|SIMULATE)\b|\bDO ONE WI
               r"\b(DO|MAKE|TRY|ADD|NEXT)\b.*\b(WITH|VS|NEXT|PLEASE|PLS)\b|\bPLEASE\b|\bPLS\b|\bNEXT TIME\b")
 
 
+ENTRY_REPLY = ["Noted! {c} enters an upcoming battle 📝",
+               "{c} is on the list. I'll ping you when it fights ⚔️"]
+
+
 def is_request(t):
     return bool(re.search(REQUEST_RX, t))
 
@@ -171,7 +176,16 @@ ALIASES = {"AMERICA": "USA", "UNITED STATES": "USA", "U.S.": "USA", "BRITAIN": "
            "NORWEGIAN": "NORWAY", "FINNISH": "FINLAND", "FINN": "FINLAND", "ICELANDIC": "ICELAND",
            "POLISH": "POLAND", "SWISS": "SWITZERLAND", "BELGIAN": "BELGIUM", "AUSTRIAN": "AUSTRIA",
            "IRISH": "IRELAND", "JAPANESE": "JAPAN", "HUNGARIAN": "HUNGARY", "ESTONIAN": "ESTONIA",
-           "COLOMBIAN": "COLOMBIA", "NIGERIAN": "NIGERIA", "THAI": "THAILAND", "INDONESIAN": "INDONESIA"}
+           "COLOMBIAN": "COLOMBIA", "NIGERIAN": "NIGERIA", "THAI": "THAILAND", "INDONESIAN": "INDONESIA",
+           # flags added 2026-12-09 (sims/flags.py)
+           "CANADIAN": "CANADA", "CANADIANS": "CANADA", "AUSSIE": "AUSTRALIA", "AUSSIES": "AUSTRALIA",
+           "AUSTRALIAN": "AUSTRALIA", "BRASIL": "BRAZIL", "BRAZILIAN": "BRAZIL", "BRAZILIANS": "BRAZIL",
+           "VIET NAM": "VIETNAM", "VIỆT NAM": "VIETNAM", "VIETNAMESE": "VIETNAM", "PINOY": "PHILIPPINES",
+           "FILIPINO": "PHILIPPINES", "FILIPINA": "PHILIPPINES", "PILIPINAS": "PHILIPPINES", "PH": "PHILIPPINES",
+           "INDIAN": "INDIA", "BHARAT": "INDIA", "ESPAÑA": "SPAIN", "SPANISH": "SPAIN", "GREEK": "GREECE",
+           "HELLAS": "GREECE", "TURKEY": "TÜRKIYE", "TURKIYE": "TÜRKIYE", "TURKISH": "TÜRKIYE",
+           "CZECH": "CZECHIA", "CZECH REPUBLIC": "CZECHIA", "ROMANIAN": "ROMANIA", "ROMÂNIA": "ROMANIA",
+           "ARGENTINE": "ARGENTINA", "ARGENTINIAN": "ARGENTINA"}
 
 
 def normalize(text):
@@ -380,6 +394,14 @@ def main():
             if state["seen"].get(th["id"]) != n_now:          # log each comment / new reply only once
                 v["viewer_comments"].append({"thread": th["id"], "text": text[:300], "replies": n_now})
                 state["seen"][th["id"]] = n_now
+            entry = None
+            if not already and not spammy(text):
+                # "comment your country to enter" (pipeline/entries.py): a country that was not in this video
+                try:
+                    entry = entries.add_from_comment(normalize(text), th["id"], res["id"], parts,
+                                                     top.get("authorDisplayName", ""), now)
+                except Exception as e:  # noqa: BLE001
+                    summary["errors"].append(f"entry {th['id']}: {str(e)[:200]}")
             if already and reps and reps[-1]["snippet"].get("authorChannelId", {}).get("value") != me:
                 # the viewer answered our reply -> a real conversation; Claude (planner) answers it personally
                 convo = [{"by": "viewer", "text": text[:300]}] + [
@@ -415,8 +437,14 @@ def main():
                 requests.append({"thread": th["id"], "video": res["id"], "text": text[:300],
                                  "at": now.isoformat(), "done": False})
             try:
-                msg = (None if spammy(text) else smartreply.reply([{"by": "viewer", "text": text}], facts)) \
-                    or compose(text, ranks, parts, th["id"])
+                if entry:
+                    c = countries.pretty(countries.names()[entry["code"]])
+                    msg = (smartreply.reply([{"by": "viewer", "text": text}], facts + (
+                        f" | {c} was not in this video; it is now on the list for an upcoming battle and we will "
+                        f"reply here when it fights. Say so.")) or ENTRY_REPLY[sum(map(ord, th["id"])) % len(ENTRY_REPLY)].format(c=c))
+                else:
+                    msg = (None if spammy(text) else smartreply.reply([{"by": "viewer", "text": text}], facts)) \
+                        or compose(text, ranks, parts, th["id"])
                 if not msg:
                     pending.setdefault(th["id"], {"thread": th["id"], "video": res["id"], "kind": "unanswered",
                                                   "text": text[:300]})

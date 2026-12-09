@@ -68,6 +68,7 @@ GROUPS = {
     "big5": ["US", "GB", "DE", "FR", "IT", "NL", "SE", "PL"],
     "nordic": ["SE", "NO", "FI", "DK", "IS", "DE", "NL", "GB"],
     "west": ["US", "GB", "IE", "FR", "BE", "CH", "AT", "DE", "NL", "IT"],
+    "anglo": ["US", "GB", "CA", "AU", "IE", "DE", "FR", "NL", "SE"],   # CA/AU drawable since 2026-12-09
     "colors": None,
 }
 

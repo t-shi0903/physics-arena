@@ -164,7 +164,8 @@ def description(item, render=None):
         ("🔔 Subscribe to follow the league: a new matchday every day, the table updates every time."
          if (render or {}).get("league") else
          "🔔 Subscribe for a new physics battle every day: countries, colors, swords and races."),
-        f"💬 Comment your {noun} and I'll reply with where it finished.",
+        (__import__("entries").JOIN_LINE if item.get("labels", {}).get("cta") == "join" else
+         f"💬 Comment your {noun} and I'll reply with where it finished."),
         "🧪 Want a matchup? Comment it. Viewer requests become future videos.",
         f"▶️ More like this: the {series(item)} playlist on the channel.",
         "",

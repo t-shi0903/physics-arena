@@ -76,7 +76,8 @@ def rows():
         out.append({
             "id": v["id"], "sim": it.get("sim", lab.get("rule")), "role": lab.get("role", "-"),
             "twist": lab.get("twist") or "-", "parts": f"{lab.get('participants', '?')}{lab.get('n', '')}",
-            "league": bool(lab.get("league")),
+            "league": bool(lab.get("league")), "cta": lab.get("cta") or "-",
+            "comments_1k": (v.get("rates") or {}).get("comments_per_1k"),
             "hour_jst": dt.datetime.fromisoformat(v["posted_at"]).astimezone(JST).hour,
             "age_h": v.get("age_hours"), "views": views, "v24h": views_at(v["id"]),
             "avp": (v.get("analytics") or {}).get("averageViewPercentage"),
@@ -178,6 +179,10 @@ def main():
     metric = "v24h" if sum(r["v24h"] is not None for r in rs) >= 4 else "views"   # same-age comparison when possible
     for key in ("sim", "role", "twist", "parts", "league", "hour_jst"):
         print(compare(rs, key, metric))
+    # end-CTA A/B (pipeline/entries.py): the metrics it is meant to move
+    sub = [r for r in rs if r["cta"] != "-" and r["subs_1k"] is not None]
+    for m in ("subs_1k", "comments_1k"):
+        print(compare(sub, "cta", m))
     if not any(r["ret3s"] for r in rs):
         print("- 視聴維持の曲線がまだ無い（Analytics は1〜2日遅れ）。冒頭・離脱点の考察は sheet.jpg と体感で仮説に留める")
     longform()

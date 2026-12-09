@@ -302,6 +302,9 @@ def finish_published(now):
                     r["funnel"] = promote_long()
                 elif chore == "link_next":
                     r["link_next"] = link_next(r)
+                elif chore == "notify_entries":
+                    import entries
+                    r["notify_entries"] = entries.notify(r, item)
             except Exception as e:  # noqa: BLE001
                 r[chore + "_error"] = str(e)[:300]
                 left.append(chore)
@@ -365,6 +368,27 @@ def fill(kind, publish_at):
     return "rejected"
 
 
+TARGET_FILL = ["US", "GB", "CA", "AU", "DE", "FR", "SE", "NO", "FI", "DK", "NL", "BE", "AT", "IE", "CH", "IT", "PL", "IS"]
+
+
+def apply_entries(item, spec):
+    """Stand-alone countries Shorts: CTA A/B + up to 2 viewer-entered countries (pipeline/entries.py)."""
+    import entries
+    import flags
+    import numpy as np
+    rng = np.random.default_rng(sum(map(ord, item["id"])))
+
+    def fill(n, exclude):
+        pool = [k for k in TARGET_FILL if k not in exclude and not flags.conflicts(list(exclude) + [k])]
+        return flags.pick_distinct(rng, n, pool)
+    try:
+        took = entries.apply(item, spec, flags.SIMILAR, fill)
+        if took:
+            print("viewer entries in this video:", [e["code"] for e in took])
+    except Exception as e:  # noqa: BLE001  (never block a post over this)
+        print("entries skipped:", e)
+
+
 def post_one(item_id, publish_at=None):
     src = os.path.join(ROOT, "queue", item_id)
     item = json.load(open(os.path.join(src, "item.json")))
@@ -388,6 +412,14 @@ def post_one(item_id, publish_at=None):
         if md:
             import league
             league_new, _ = league.apply(league.load(), league.ranking_from_info(info), md)
+        for k in ("entries", "cta_text"):           # the render's line-up/CTA, not the queue file's
+            if info["spec"].get(k):
+                item["spec"][k] = info["spec"][k]
+        import entries
+        if entries.cta_variant(item):
+            item.setdefault("labels", {})["cta"] = entries.cta_variant(item)
+        if item["spec"].get("entries"):
+            item["labels"]["requested"] = [e["code"] for e in item["spec"]["entries"]]
         print("reusing cached render", mp4)
     else:
         if item.get("format") == "long":
@@ -407,6 +439,8 @@ def post_one(item_id, publish_at=None):
             tries.append(dt.datetime.now(dt.timezone.utc).isoformat())
             json.dump(tries, open(af, "w"), indent=1)
         try:
+            if not spec.get("league"):
+                apply_entries(item, spec)   # CTA A/B + "comment your country to enter" (pipeline/entries.py)
             if spec.get("league"):
                 import league
                 spec, md = league.prepare_spec(item, spec)
@@ -511,7 +545,8 @@ def post_one(item_id, publish_at=None):
     if league_new:
         import league
         league.save(league_new)
-        json.dump(item, open(os.path.join(src, "item.json"), "w"), indent=1, ensure_ascii=False)  # title with {md} resolved
+    # title with {md} resolved, labels.cta / requested entries as rendered
+    json.dump(item, open(os.path.join(src, "item.json"), "w"), indent=1, ensure_ascii=False)
     if os.path.exists(BLOCK_FILE):
         os.remove(BLOCK_FILE)
     ensure_sheet(info, mp4)
@@ -524,10 +559,14 @@ def post_one(item_id, publish_at=None):
     if publish_at:   # comments and links need a public video: finish_published() does these after publishAt
         result["pending"] = (["first_comment"] + (["funnel"] if item.get("format") == "long" else []) +
                              (["playlist"] if "playlist_error" in result else []) +
-                             (["link_next"] if md else []))
+                             (["link_next"] if md else []) +
+                             (["notify_entries"] if item["spec"].get("entries") else []))
     else:
         if item.get("format") == "long" and "note" not in result["youtube"]:
             result["funnel"] = promote_long()   # point recent Shorts at this new long video
+        if item["spec"].get("entries"):
+            import entries
+            result["notify_entries"] = entries.notify(result, item)
         if md:
             try:
                 result["link_next"] = link_next(result)
