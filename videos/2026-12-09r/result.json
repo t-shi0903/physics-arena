@@ -194,9 +194,7 @@
   "title": "Matchday 2: six flags, six growing swords"
  },
  "playlist": "UExjR3g3NXZScDMtZy4wMTcyMDhGQUE4NTIzM0Y5",
- "pending": [
-  "first_comment"
- ],
+ "pending": [],
  "link_next": {
   "next_on_prev": {
    "updated": true
@@ -205,7 +203,7 @@
    "updated": true
   }
  },
- "chore_tries": 0,
+ "chore_tries": 1,
  "status_check": {
   "id": "JoIk6kjVZvw",
   "title": "Matchday 2: six flags, six growing swords",
@@ -226,5 +224,5 @@
    "selfDeclaredMadeForKids": false
   }
  },
- "first_comment": "UgwWLq87oSlxCMRZ1p14AaABAg"
+ "first_comment": "UgxgM5myWatZrOpIbBd4AaABAg"
 }

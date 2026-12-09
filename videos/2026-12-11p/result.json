@@ -1,0 +1,71 @@
+{
+ "id": "2026-12-11p",
+ "posted_at": "2026-12-10T17:47:00+00:00",
+ "uploaded_at": "2026-12-09T20:02:21.423329+00:00",
+ "render": {
+  "duration": 13.95,
+  "winner": "NORWAY",
+  "participants": [
+   "NETHERLANDS",
+   "NORWAY",
+   "IRELAND",
+   "USA"
+  ],
+  "ko_order": [
+   "NETHERLANDS",
+   "IRELAND",
+   "USA"
+  ],
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 776
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-11p.mp4.sheet.png",
+  "spec": {
+   "seed": 3026,
+   "participants": "countries",
+   "damage": 22,
+   "growth": 1.25,
+   "target_seconds": 22,
+   "countries": [
+    "NL",
+    "NO",
+    "IE",
+    "US"
+   ],
+   "hook_sub": "Getting hit grows your sword 25%",
+   "cta_text": "SUBSCRIBE + COMMENT YOUR COUNTRY TO ENTER",
+   "damage_ramp": 0.06,
+   "_tuned": {
+    "winner_t": 11.17,
+    "max_quiet": 5.29,
+    "pacing_ok": true,
+    "max_no_hit": 0.62,
+    "climax_ratio": 1.6,
+    "climax_ok": true
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 776,
+   "winner_t": 11.17222222222333,
+   "max_quiet": 5.29,
+   "pacing_ok": true,
+   "max_no_hit": 0.62,
+   "climax_ratio": 1.6,
+   "climax_ok": true
+  }
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "WG81l-NCAoQ",
+  "status": {},
+  "title": "Get hit, grow FAST. Who survives?",
+  "note": "already on channel; not uploaded again"
+ },
+ "pending": [
+  "first_comment"
+ ]
+}

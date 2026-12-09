@@ -13,7 +13,8 @@
    "IE",
    "US"
   ],
-  "hook_sub": "Getting hit grows your sword 25%"
+  "hook_sub": "Getting hit grows your sword 25%",
+  "cta_text": "SUBSCRIBE + COMMENT YOUR COUNTRY TO ENTER"
  },
  "meta": {
   "title": "Get hit, grow FAST. Who survives?",
@@ -38,7 +39,8 @@
   "length_target_s": 22,
   "desc": "v2",
   "countries_prev": "NG,TH,EE,HU",
-  "role": "exploit"
+  "role": "exploit",
+  "cta": "join"
  },
  "hypothesis": "剣の伸びを速く（x1.25）すると盛り上がるか"
 }
