@@ -13,7 +13,7 @@
  },
  "variant_key": "variety:marble_race:tiny:league:8",
  "meta": {
-  "title": "Matchday {md}: lava race with tiny marbles",
+  "title": "Lava race with tiny marbles · Matchday {md}",
   "tags": [
    "physics",
    "simulation",
@@ -35,7 +35,7 @@
   "twist": "tiny",
   "rule_detail": "TINY MARBLES",
   "league": true,
-  "title_style": "matchday_prefix+twist",
+  "title_style": "matchup_first",
   "hook": "twist_banner",
   "ending": "winner+question",
   "source": "variety.py",

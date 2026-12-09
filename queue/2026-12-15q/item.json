@@ -13,7 +13,7 @@
  },
  "variant_key": "variety:sword_battle:chaos:league:4",
  "meta": {
-  "title": "Matchday {md}: swords with random chaos kicks",
+  "title": "Swords with random chaos kicks · Matchday {md}",
   "tags": [
    "physics",
    "simulation",
@@ -34,7 +34,7 @@
   "twist": "chaos",
   "rule_detail": "CHAOS KICKS",
   "league": true,
-  "title_style": "matchday_prefix+twist",
+  "title_style": "matchup_first",
   "hook": "twist_banner",
   "ending": "winner+question",
   "source": "variety.py",

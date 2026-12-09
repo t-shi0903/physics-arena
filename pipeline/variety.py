@@ -50,11 +50,11 @@ TWIST_TEXT = {
 FORMATS = {
     # sim: (twists allowed, n choices, base title for stand-alone, base title for league, tags)
     "bomb_tag": (["bumpers", "shockwave", "magnet", "vortex", "giant", "chaos", "items"], [6, 7, 8],
-                 "Bomb tag", "Matchday {md}: bomb tag", ["hot potato", "bomb"]),
+                 "Bomb tag", "Bomb tag · Matchday {md}", ["hot potato", "bomb"]),
     "sword_battle": (["shockwave", "vortex", "chaos", "bumpers", "items"], [2, 4, 6],
-                     "Sword battle", "Matchday {md}: swords", ["sword battle", "battle"]),
+                     "Sword battle", "Sword battle · Matchday {md}", ["sword battle", "battle"]),
     "marble_race": (["bouncy", "low_gravity", "heavy_end", "wind", "tiny"], [8, 10],
-                    "Lava race", "Matchday {md}: lava race", ["marble race", "lava", "race"]),
+                    "Lava race", "Lava race · Matchday {md}", ["marble race", "lava", "race"]),
 }
 # compatible twist pairs (a second twist doubles the number of distinct videos)
 PAIRS = {
@@ -148,7 +148,9 @@ def make_item(item_id, sim, tw, grp, n, rng, comments_used):
     else:   # the first 3 s say what is different today
         rule = {"bomb_tag": "Touch to pass it", "sword_battle": "Hits grow your sword"}[sim]
         spec["hook_sub"] = f"{rule} | Twist: " + " + ".join(n.title() for n in names)
-    title = (t_league if league else t_solo) + ("" if phrase.startswith(":") else " ") + phrase
+    title = t_solo + ("" if phrase.startswith(":") else " ") + phrase
+    if league:   # matchup first, series second (2026-12-09: Studio's view + new viewers lack the series context)
+        title += " · Matchday {md}"
     jokes = [j for t in tw for j in TWIST_TEXT[t][1] if j not in comments_used] or \
         [f"Today's twist: {' + '.join(names).lower()}. Pick fast, no refunds."]
     fc = rng.choice(jokes)
@@ -159,7 +161,7 @@ def make_item(item_id, sim, tw, grp, n, rng, comments_used):
                  (["countries", "flags"] if grp != "colors" else ["colors"]), "first_comment": fc},
         "labels": {"participants": spec["participants"], "group": grp, "n": spec["n"], "rule": sim, "format": sim,
                    "twist": "+".join(tw), "rule_detail": " + ".join(names), "league": league,
-                   "title_style": "matchday_prefix+twist" if league else "twist_suffix", "hook": "twist_banner",
+                   "title_style": "twist+matchday_suffix" if league else "twist_suffix", "hook": "twist_banner",
                    "ending": "winner+question", "source": "variety.py", "novelty": "twist"},
         "hypothesis": f"ツイスト『{' + '.join(names)}』（{sim}）。毎回ルールが変わることで同形式の過去動画より"
                       "再生・維持率が上がるか（labels.twist で比較）",

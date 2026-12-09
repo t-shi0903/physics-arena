@@ -217,8 +217,10 @@ def render(spec, out_path):
     ctx = vw.ctx
     fx = E.FX(spec.get("seed", 0))
     md = spec.get("matchday")
-    hook = spec.get("hook_text") or ("DON'T HOLD THE BOMB" if not md else f"MATCHDAY {md}: BOMB TAG")
+    hook = spec.get("hook_text") or "DON'T HOLD THE BOMB"   # the matchup first, the series second (2026-12-09)
     sub = spec.get("hook_sub", "Touch someone to pass it on")
+    if md:
+        sub = f"Matchday {md} · {sub}"
     S = {"ev": 0, "win_tv": None, "snaps": [0.2, 1.5, 3.0], "trails": {}, "tv": 0.0}
 
     def draw(w, st):

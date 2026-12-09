@@ -8,7 +8,7 @@
   "participants": "countries"
  },
  "meta": {
-  "title": "Matchday {md}: 8 flags fight for the map",
+  "title": "8 flags fight for the map · Matchday {md}",
   "tags": [
    "physics",
    "simulation",
@@ -34,7 +34,7 @@
   "format_family": "territory",
   "format": "territory_war",
   "novelty": "new",
-  "title_style": "matchday_prefix",
+  "title_style": "matchup_first",
   "cta": "league_table",
   "role": "series"
  },

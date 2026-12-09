@@ -9,7 +9,7 @@
   "league": true
  },
  "meta": {
-  "title": "Matchday {md}: 10 flags race the lava",
+  "title": "10 flags race the lava · Matchday {md}",
   "tags": [
    "physics",
    "simulation",
@@ -31,7 +31,7 @@
   "desc": "v2",
   "league": true,
   "group": "league_roster",
-  "title_style": "matchday_prefix",
+  "title_style": "matchup_first",
   "cta": "league_table"
  },
  "hypothesis": "リーグ戦（試合日・最後に順位表・『順位を見るために登録』CTA）。単発の同形式と比べて subs_per_1k と完走率が上がるか。 元の仮説: 参加者数8→10で脱落回数が増えると維持率が上がるか"

@@ -14,7 +14,7 @@
  },
  "variant_key": "variety:marble_race:wind+heavy_end:league:8",
  "meta": {
-  "title": "Matchday {md}: lava race: WIND GUSTS + HEAVY FINISH",
+  "title": "Lava race: WIND GUSTS + HEAVY FINISH · Matchday {md}",
   "tags": [
    "physics",
    "simulation",
@@ -36,7 +36,7 @@
   "twist": "wind+heavy_end",
   "rule_detail": "WIND GUSTS + HEAVY FINISH",
   "league": true,
-  "title_style": "matchday_prefix+twist",
+  "title_style": "matchup_first",
   "hook": "twist_banner",
   "ending": "winner+question",
   "source": "variety.py",

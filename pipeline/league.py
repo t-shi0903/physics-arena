@@ -120,7 +120,9 @@ def prepare_spec(item, spec):
     spec["participants"] = "countries"
     if not spec.get("countries"):
         spec["countries"] = pick(st, spec.get("n", 6), spec.get("seed", 0))
-    if item["sim"] not in NATIVE:
+    if item["sim"] == "sword_battle":   # keep the big "WHO WINS?" hook; the matchday goes in the sub line
+        spec["hook_sub"] = f"Matchday {md} · " + spec.get("hook_sub", "Hits make your sword longer")
+    elif item["sim"] not in NATIVE:      # marble_race: big "OUTRUN THE LAVA!" + this as the sub line
         spec.setdefault("hook_text", f"MATCHDAY {md}")
     spec.setdefault("cta_text", "SUBSCRIBE to see who tops the table")
     return spec, md

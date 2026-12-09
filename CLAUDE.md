@@ -97,7 +97,7 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   A recurring "Physics Arena World League": a fixed roster of ~12–16 mostly target-market countries; each league
   Short is one matchday in any format (sword, ring, marble race… keep formats rotating), awards points
   (e.g. 10/6/4/2…), and shows the standings table for ~1.5 s at the end with movers highlighted, plus "Matchday N"
-  in the hook. Standings persist in `league/standings.json` (updated by produce.py from result.json), are listed in
+  in the hook (small line under the matchup; titles "<matchup> · Matchday {md}", 2026-12-09). Standings persist in `league/standings.json` (updated by produce.py from result.json), are listed in
   the description, and the end CTA says why to subscribe ("subscribe to see who tops the table"). Season = ~20
   matchdays → a long-form "season finale / full season recap" with new scenes. Mix: about half of Shorts are league
   matchdays, the rest stand-alone. Measure subs_per_1k league vs. stand-alone (`labels.league`).

@@ -546,6 +546,13 @@ def text(ctx, s, x, y, size, rgb=(1, 1, 1), bold=True, alpha=1.0, anchor="c"):
     ctx.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL)
     ctx.set_font_size(size)
     e = ctx.text_extents(s)
+    try:
+        fw = ctx.get_target().get_width() or W
+    except Exception:  # noqa: BLE001
+        fw = W
+    if anchor == "c" and e.width > fw * 0.94:   # never run off the frame (long hook/sub lines): shrink to fit
+        ctx.set_font_size(size * fw * 0.94 / e.width)
+        e = ctx.text_extents(s)
     ctx.new_path()
     xx = x - e.width / 2 - e.x_bearing if anchor == "c" else x
     ctx.move_to(xx, y)

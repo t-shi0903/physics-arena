@@ -319,8 +319,10 @@ def render(spec, out_path):
     ctx = vw.ctx
     fx = E.FX(spec.get("seed", 0))
     md = spec.get("matchday")
-    hook = spec.get("hook_text") or ("WHO CONQUERS THE MAP?" if not md else f"MATCHDAY {md}: TERRITORY")
+    hook = spec.get("hook_text") or "WHO CONQUERS THE MAP?"   # the matchup first, the series second (2026-12-09)
     sub = spec.get("hook_sub", "Least land is OUT every few seconds")
+    if md:
+        sub = f"Matchday {md} · {sub}"
     hold = 2.2
     snaps = [0.2, 1.5, 3.0]
     ev_i = 0
