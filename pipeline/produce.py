@@ -149,6 +149,7 @@ def long_due(now):
 SHORT_AHEAD_DAYS = float(os.environ.get("PA_SHORT_AHEAD_DAYS", "3"))   # keep Shorts uploaded+scheduled this far ahead
 LONG_AHEAD_DAYS = float(os.environ.get("PA_LONG_AHEAD_DAYS", "7"))     # long-form: a week ahead (weekly, ~1 h render)
 LOOKAHEAD_HOURS = SHORT_AHEAD_DAYS * 24
+LONG_RENDER_TRIES = 2   # runs in which a long render may start without finishing (see post_one)
 MAX_UPLOADS_24H = int(os.environ.get("PA_MAX_UPLOADS_24H", "5"))      # YouTube daily upload cap (hit once 12-07):
 # build the stock up gradually (2 extra a day on top of the 3 that publish) instead of uploading a week at once
 # Owner 2026-12-08: videos must go public exactly on time, not when a (late/dropped) GitHub cron starts the render.
@@ -389,6 +390,22 @@ def post_one(item_id, publish_at=None):
             league_new, _ = league.apply(league.load(), league.ranking_from_info(info), md)
         print("reusing cached render", mp4)
     else:
+        if item.get("format") == "long":
+            # A long render (~1.5 h on Actions) that hits the step timeout dies without an error being recorded,
+            # and every later run would start it again (150 Actions min each, 2,000/month free). Count attempts
+            # in the queue folder (committed by the always() step) and give up after LONG_RENDER_TRIES.
+            af = os.path.join(src, "render_attempts.json")
+            tries = json.load(open(af)) if os.path.exists(af) else []
+            if len(tries) >= LONG_RENDER_TRIES:
+                dst = os.path.join(ROOT, "queue_rejected", item_id)
+                os.makedirs(os.path.join(ROOT, "queue_rejected"), exist_ok=True)
+                shutil.move(src, dst)
+                json.dump({"problems": [f"long render did not finish in {len(tries)} runs (timeout?)"],
+                           "attempts": tries}, open(os.path.join(dst, "rejected.json"), "w"), indent=1)
+                print("REJECTED long item after unfinished renders", tries)
+                return "rejected"
+            tries.append(dt.datetime.now(dt.timezone.utc).isoformat())
+            json.dump(tries, open(af, "w"), indent=1)
         try:
             if spec.get("league"):
                 import league
@@ -402,6 +419,8 @@ def post_one(item_id, publish_at=None):
                 league_new = league.finish(item, info, mp4, md)
             if not problems:
                 json.dump(info, open(cached, "w"), ensure_ascii=False)
+                if os.path.exists(os.path.join(src, "render_attempts.json")):   # it finished: not a stuck render
+                    os.remove(os.path.join(src, "render_attempts.json"))
         except Exception as e:  # a crashing sim must not block the queue forever
             import traceback
             info, problems = {"error": traceback.format_exc()[-2000:]}, [f"render crashed: {e}"]

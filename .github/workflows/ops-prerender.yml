@@ -1,0 +1,48 @@
+name: ops-prerender
+# Render a long-form queue item days before its slot (no upload) and keep it in actions/cache ("render-" key),
+# which produce.yml restores, so the slot's produce run only uploads it. Also measures the render time on Actions.
+# Push a change to triggers/prerender.txt (one item id) or dispatch with the item id.
+on:
+  push:
+    paths: ["triggers/prerender.txt"]
+  workflow_dispatch:
+    inputs:
+      item:
+        description: "queue item id (long-form)"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: physics-arena-prerender
+  cancel-in-progress: false
+jobs:
+  prerender:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fonts-inter
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pycairo requests pymunk
+      - name: Render (no upload)
+        run: |
+          id="${{ github.event.inputs.item }}"
+          [ -n "$id" ] || id=$(grep -v '^#' triggers/prerender.txt | head -1 | tr -d ' \r')
+          echo "pre-rendering $id"
+          python pipeline/prerender.py "$id"
+      - name: Keep it for produce.yml (restore-keys "render-")
+        if: success() && hashFiles('out/*.info.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: out
+          key: render-prerender-${{ github.run_id }}
+      - name: Commit timing report
+        if: always()
+        run: |
+          git config user.name "physics-arena-bot"
+          git config user.email "physics-arena-bot@users.noreply.github.com"
+          git add results/prerender || true
+          git commit -m "prerender: timing report" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

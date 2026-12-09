@@ -77,7 +77,9 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           # a deliberate manual trigger (push of triggers/produce-now.txt) posts immediately
           PA_MIN_GAP_HOURS: ${{ github.event_name == 'push' && '0' || '3' }}
-        run: python pipeline/produce.py
+        # stop before the job timeout so "Commit result" still runs and records a long render's attempt
+        # (produce.py gives up on a long item after 2 unfinished renders instead of burning 150 min every run)
+        run: timeout 130m python pipeline/produce.py
       - name: Keep the render if the upload failed (produce.py deletes it after a successful post)
         if: always() && steps.slot.outputs.post == 'true' && hashFiles('out/*.info.json') != ''
         uses: actions/cache/save@v4
