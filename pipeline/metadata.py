@@ -92,7 +92,7 @@ def _who(item, render):
 # ---- Shorts -> long-form funnel (owner 2026-12-07: automatic, no manual steps) ----
 # The API cannot set a Short's "related video", so every Short links the newest long video in line 3 of its
 # description and in its first comment; when a new long video posts, produce.py rewrites recent Shorts' lines.
-PROMO_PREFIX = "🏆 Full tournament"
+PROMO_PREFIX = "🏆 Full"   # matches the old "🏆 Full tournament" lines too, so they get replaced
 
 
 def _now_iso():
@@ -123,7 +123,8 @@ def latest_long(root=None):
 
 
 def promo_line(lv):
-    return f"{PROMO_PREFIX} ({lv['minutes']} min, every match): https://youtu.be/{lv['video_id']}"
+    # the title says what it is (a tournament, a grand prix...); "every match" was wrong for the grand prix
+    return f"{PROMO_PREFIX} video ({lv['minutes']} min): {lv['title']} https://youtu.be/{lv['video_id']}"
 
 
 def with_promo(desc, lv):
@@ -190,7 +191,7 @@ def first_comment(item):
     text = _first_comment(item)
     lv = latest_long() if item.get("format") != "long" else None
     if lv:
-        text += f"\n\n🏆 Want the full version? Every match of our latest tournament: https://youtu.be/{lv['video_id']}"
+        text += f"\n\n🏆 Want more? {lv['title']} ({lv['minutes']} min): https://youtu.be/{lv['video_id']}"
     return text
 
 

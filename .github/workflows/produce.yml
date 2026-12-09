@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
-      - name: Kick engage if it hasn't run for 100+ min (its cron barely fires; replies matter most early)
+      - name: Kick engage (100+ min) and health (20+ h) if their crons were dropped
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -39,6 +39,11 @@ jobs:
           age=$(( ( $(date +%s) - $(date -d "${last:-1970-01-01}" +%s) ) / 60 ))
           echo "engage last ran ${age} min ago"
           if [ "$age" -ge 100 ]; then gh workflow run engage.yml --ref main || echo "dispatch failed"; fi
+          # health.yml's own cron never fired after 12-08, so the owner's alert e-mails depended on luck
+          last=$(gh api "repos/${{ github.repository }}/actions/workflows/health.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at' || echo "")
+          age=$(( ( $(date +%s) - $(date -d "${last:-1970-01-01}" +%s) ) / 60 ))
+          echo "health last ran ${age} min ago"
+          if [ "$age" -ge 1200 ]; then gh workflow run health.yml --ref main || echo "dispatch failed"; fi
       - name: Is a posting slot open? (cheap check before installing anything)
         id: slot
         env:

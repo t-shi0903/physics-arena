@@ -19,6 +19,8 @@ TOKEN = os.environ.get("GITHUB_TOKEN", "")
 HEALTH_TITLE = "⚠️ Physics Arena: 自動運転の点検で問題が見つかりました"
 MINUTES_QUOTA = int(os.environ.get("PA_ACTIONS_QUOTA", "2000"))   # GitHub Free, private repos
 MINUTES_WARN = 0.75
+STOCK_ALARM_H = 3          # a slot this close must already have its scheduled video
+PLANNER_MAX_DAYS = 3.5     # planner runs every 2 days
 
 
 def api(path, method="GET", body=None):
@@ -56,6 +58,76 @@ def run_minutes(r):
     return max(1, math.ceil((parse(r["updated_at"]) - parse(r["run_started_at"])).total_seconds() / 60))
 
 
+def stock_checks(now, info):
+    """Render-ahead stock (owner 2026-12-08: videos are uploaded ahead and go public on the minute).
+    A slot starting within STOCK_ALARM_H with no uploaded video means the dispatcher or uploads are stuck."""
+    out = []
+    posts = produce.post_times("short")
+    slots = []
+    for days in range(0, 4):
+        d = (now + dt.timedelta(days=days)).date()
+        for h, m in produce.slots_on(d):
+            t = dt.datetime(d.year, d.month, d.day, h, m, tzinfo=dt.timezone.utc)
+            if now < t <= now + dt.timedelta(hours=72):
+                slots.append(t)
+    filled = [t for t in sorted(slots) if produce._filled(t, posts)]
+    ahead = max(filled) if filled else None
+    info.append(f"予約済みのショート：今後72時間の {len(slots)} 枠のうち {len(filled)} 枠" +
+                (f"（最後は {ahead:%m/%d %H:%M} UTC）" if ahead else ""))
+    soon = [t for t in slots if t - now <= dt.timedelta(hours=STOCK_ALARM_H) and not produce._filled(t, posts)]
+    if soon:
+        out.append(f"{soon[0]:%m/%d %H:%M} UTC の枠（あと {(soon[0] - now).total_seconds() / 3600:.1f} 時間）に予約済みの動画がありません。"
+                   "produce が動いていないか、アップロードが止まっています（Actions の produce の記録を確認）。")
+    return out
+
+
+def loop_checks(now, info):
+    """The machine around the uploads: replies, the Claude planner (improvement loop), league consistency,
+    chores after publishing. Each of these failed silently once (2026-12-08/09)."""
+    out = []
+    try:
+        for wf, limit_h, what in (("engage.yml", 12, "コメントの自動返信"), ("produce.yml", 10, "投稿（produce）"),
+                                  ("collect.yml", 36, "成績の収集")):
+            runs = api(f"repos/{REPO}/actions/workflows/{wf}/runs?per_page=1").get("workflow_runs", [])
+            if runs:
+                age = (now - parse(runs[0]["created_at"])).total_seconds() / 3600
+                info.append(f"{what}：最後の実行 {age:.0f} 時間前")
+                if age > limit_h:
+                    out.append(f"{what}が {age:.0f} 時間動いていません（GitHub の定時実行が止まり、"
+                               "Claude の定期タスク「Physics Arena 投稿枠の起動」も動いていない可能性）。")
+    except Exception as e:  # noqa: BLE001
+        info.append(f"（ワークフローの記録を読めませんでした：{e}）")
+    try:   # the improvement loop: the Claude planner commits ANALYSIS.md every 2 days
+        c = api(f"repos/{REPO}/commits?path=ANALYSIS.md&per_page=1")
+        if c:
+            age = (now - parse(c[0]["commit"]["committer"]["date"])).total_seconds() / 86400
+            info.append(f"分析（ANALYSIS.md）の更新：{age:.1f} 日前")
+            if age > PLANNER_MAX_DAYS:
+                out.append(f"分析・企画（Claude の定期タスク、2日ごと）が {age:.1f} 日動いていません。"
+                           "改善のループが止まっています（claude.ai の定期タスク「Physics Arena 企画・分析」を確認）。")
+    except Exception as e:  # noqa: BLE001
+        info.append(f"（分析の更新日を読めませんでした：{e}）")
+    try:
+        import league
+        probs = league.check(league.replay())
+        if probs:
+            out.append("リーグの順位表に食い違いがあります：" + "; ".join(probs[:3]))
+    except Exception as e:  # noqa: BLE001
+        info.append(f"（リーグを確認できませんでした：{e}）")
+    stuck = []
+    for f in glob.glob(os.path.join(produce.ROOT, "videos", "*", "result.json")):
+        r = json.load(open(f))
+        if (now - parse(r["posted_at"])).total_seconds() > 3 * 86400 or parse(r["posted_at"]) > now:
+            continue
+        errs = [k[:-6] for k in r if k.endswith("_error") and k[:-6] not in r and k != "youtube_error"]
+        late = r.get("pending") and (now - parse(r["posted_at"])).total_seconds() > 12 * 3600
+        if errs or late:
+            stuck.append(f"{r['id']}（{', '.join(errs or r['pending'])}）")
+    if stuck:
+        out.append("公開後の作業（最初のコメント・再生リスト・前後の回へのリンクなど）が終わっていない動画：" + "、".join(stuck))
+    return out
+
+
 def checks(now):
     problems, info = [], []
     posts = produce.post_times(until=now)   # published ones (scheduled stock is in the future)
@@ -63,14 +135,16 @@ def checks(now):
         gap = (now - posts[-1]).total_seconds() / 3600
         info.append(f"最後の投稿：{gap:.0f} 時間前")
         if gap > 26:
-            problems.append(f"{gap:.0f} 時間、動画が投稿されていません（1日2本の予定）。Actions の produce の記録を確認してください。")
+            problems.append(f"{gap:.0f} 時間、動画が投稿されていません（1日3本の予定）。Actions の produce の記録を確認してください。")
     blocked = produce.upload_blocked(now)
     if blocked:
         info.append("YouTubeの1日のアップロード上限に達したため一時停止中（自動で再開）：" + blocked)
     queue = sorted(glob.glob("queue/*/item.json"))
     info.append(f"投稿待ち：{len(queue)} 本")
-    if len(queue) < 4:
+    if len(queue) < 6:
         problems.append(f"投稿待ちが {len(queue)} 本しかありません。空になると予備の企画（質が低め）で投稿が続きます。")
+    problems += stock_checks(now, info)
+    problems += loop_checks(now, info)
     try:
         collected = parse(json.load(open("results/latest.json"))["collected_at"])
         age = (now - collected).total_seconds() / 3600
