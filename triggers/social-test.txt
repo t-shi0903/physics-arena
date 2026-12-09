@@ -1,0 +1,2 @@
+# one published stand-alone Short id per change (ops-social-test.yml)
+2026-12-08p

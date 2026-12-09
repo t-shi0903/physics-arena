@@ -1,0 +1,45 @@
+name: ops-social-test
+# One-off check of Facebook/Instagram cross-posting with an already-public Short (pipeline/social_test.py).
+# Push a change to triggers/social-test.txt (one video id) or dispatch with the id.
+on:
+  push:
+    branches: [main]   # a push to a work branch must never post/delete/withdraw
+    paths: ["triggers/social-test.txt"]
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "published stand-alone Short id (videos/<id>)"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: physics-arena-social-test
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fonts-inter
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pycairo requests pymunk
+      - name: Re-render and cross-post
+        env:
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+        run: |
+          id="${{ github.event.inputs.video }}"
+          [ -n "$id" ] || id=$(grep -v '^#' triggers/social-test.txt | head -1 | tr -d ' \r')
+          python pipeline/social_test.py "$id"
+      - name: Commit result
+        if: always()
+        run: |
+          git config user.name "physics-arena-bot"
+          git config user.email "physics-arena-bot@users.noreply.github.com"
+          git add videos || true
+          git commit -m "social-test: record cross-post" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
