@@ -332,10 +332,14 @@ def main():
                 reps = sorted(reps, key=lambda c: c["snippet"].get("publishedAt", ""))
                 answered = state.setdefault("answered_replies", [])
                 convo = [{"by": "us", "text": top.get("textDisplay", "")[:300]}]
-                for c in reps:
+                for i, c in enumerate(reps):
                     sn = c["snippet"]
                     mine_c = sn.get("authorChannelId", {}).get("value") == me
                     convo.append({"by": "us" if mine_c else "viewer", "text": sn.get("textDisplay", "")[:300]})
+                    handle = "@" + sn.get("authorDisplayName", "").lstrip("@")
+                    if not mine_c and any(r["snippet"].get("authorChannelId", {}).get("value") == me
+                                          and r["snippet"].get("textDisplay", "").startswith(handle) for r in reps[i + 1:]):
+                        answered.append(c["id"]) if c["id"] not in answered else None   # already answered (any run)
                     if mine_c or c["id"] in answered:
                         continue
                     v["viewer_comments"].append({"thread": th["id"], "reply": c["id"], "text": convo[-1]["text"],
@@ -360,6 +364,7 @@ def main():
                         v["replied"] += 1
                     except Exception as e:
                         summary["errors"].append(f"reply {th['id']}: {str(e)[:200]}")
+                convos[th["id"]] = {"video": res["id"], "under": "our comment", "conversation": convo}
                 continue
             v["comments"] += 1
             text = top.get("textDisplay", "")
