@@ -249,7 +249,8 @@ def should_post(now=None):
 def uploads_last_24h(now):
     import glob
     n = 0
-    for f in glob.glob(os.path.join(ROOT, "videos", "*", "result.json")):
+    for f in glob.glob(os.path.join(ROOT, "videos", "*", "result.json")) + \
+            glob.glob(os.path.join(ROOT, "withdrawn", "*", "result.json")):   # withdrawn uploads still count
         r = json.load(open(f))
         if "youtube" in r and "note" not in r["youtube"]:
             t = dt.datetime.fromisoformat(r.get("uploaded_at", r["posted_at"]))
@@ -353,6 +354,13 @@ def post_one(item_id, publish_at=None):
     mp4 = os.path.join(ROOT, "out", f"{item_id}.mp4")
     cached = mp4 + ".info.json"          # a render kept by actions/cache after a failed upload (long renders ~1 h)
     league_new, md = None, None
+    if os.path.exists(mp4) and os.path.exists(cached):
+        md_c = (json.load(open(cached)).get("league") or {}).get("matchday")
+        if md_c:
+            import league
+            if md_c != league.load()["matchday"] + 1:   # another matchday went up meanwhile: card is stale
+                print(f"cached render is matchday {md_c}, next is {league.load()['matchday'] + 1}: re-rendering")
+                os.remove(cached)
     if os.path.exists(mp4) and os.path.exists(cached):
         info = json.load(open(cached))
         spec, problems = info["spec"], []

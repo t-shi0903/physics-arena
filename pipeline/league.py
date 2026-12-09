@@ -25,11 +25,71 @@ NATIVE = {"territory_war", "bomb_tag"}   # sims that draw "MATCHDAY N" themselve
 CARD_SECONDS = 2.2
 
 
-def load():
-    if os.path.exists(PATH):
-        return json.load(open(PATH))
+def empty():
     return {"season": 1, "matchday": 0, "table": {k: {"pts": 0, "played": 0, "wins": 0} for k in ROSTER},
             "history": []}
+
+
+def replay(videos_dir=None):
+    """Standings rebuilt from what viewers actually saw: every uploaded league video's result.json
+    (render.league.gained), in matchday order. One video per matchday (the earliest; a withdrawn duplicate is
+    moved out of videos/). This is the source of truth; league/standings.json is a readable copy."""
+    import glob
+    vd = videos_dir or os.path.join(ROOT, "videos")
+    eps = {}
+    for f in glob.glob(os.path.join(vd, "*", "result.json")):
+        try:
+            r = json.load(open(f))
+        except Exception:
+            continue
+        lg = (r.get("render") or {}).get("league")
+        if not lg or "youtube" not in r:
+            continue
+        md = int(lg["matchday"])
+        if md in eps and eps[md]["posted_at"] <= r["posted_at"]:
+            print(f"league: duplicate matchday {md} in {r['id']} (kept {eps[md]['id']})", file=sys.stderr)
+            continue
+        eps[md] = {"id": r["id"], "posted_at": r["posted_at"], "gained": lg["gained"]}
+    st = empty()
+    for md in sorted(eps):
+        g = eps[md]["gained"]
+        top = max(g.values()) if g else 0
+        for k, p in g.items():
+            row = st["table"].setdefault(k, {"pts": 0, "played": 0, "wins": 0})
+            row["pts"] += p
+            row["played"] += 1
+            row["wins"] += int(p == top and p == POINTS[0])
+        st["matchday"] = md
+        st["history"].append({"matchday": md, "video": eps[md]["id"],
+                              "ranking": sorted(g, key=lambda k: -g[k]), "points": g})
+    return st
+
+
+def check(st):
+    """Problems that would make the series inconsistent (empty list = OK)."""
+    probs = []
+    mds = [h["matchday"] for h in st["history"]]
+    if mds != list(range(1, len(mds) + 1)):
+        probs.append(f"matchdays not 1..N without gaps/duplicates: {mds}")
+    if st["matchday"] != len(mds):
+        probs.append(f"matchday {st['matchday']} != episodes {len(mds)}")
+    for k, row in st["table"].items():
+        pts = sum(h["points"].get(k, 0) for h in st["history"])
+        played = sum(k in h["points"] for h in st["history"])
+        if (pts, played) != (row["pts"], row["played"]):
+            probs.append(f"{k}: table {row['pts']} pts/{row['played']} played != history {pts}/{played}")
+    for h in st["history"]:
+        if sorted(h["points"].values(), reverse=True)[:len(POINTS)] != POINTS[:min(len(POINTS), len(h["points"]))]:
+            probs.append(f"matchday {h['matchday']}: points {h['points']} are not {POINTS}")
+    return probs
+
+
+def load():
+    """Current standings = replay of posted league videos (falls back to the saved file if videos/ has none)."""
+    st = replay()
+    if st["matchday"] == 0 and os.path.exists(PATH):
+        return json.load(open(PATH))
+    return st
 
 
 def save(st):
@@ -72,7 +132,8 @@ def ranking_from_info(info):
         r = list(info["ranking"])
     elif info.get("finish_order"):
         r = list(info["finish_order"])
-        r += [n for n in reversed(info.get("elimination_order") or info.get("ko_order") or []) if n not in r]
+        out = info.get("out_order") or info.get("elimination_order") or info.get("ko_order") or []
+        r += [n for n in reversed(out) if n not in r]   # last one out = best of the rest
     else:
         out = info.get("elimination_order") or info.get("ko_order") or []
         r = ([info["winner"]] if info.get("winner") else []) + [n for n in reversed(out) if n != info.get("winner")]
@@ -97,6 +158,8 @@ def apply(st, ranking_names, md):
         gained[k] = p
     new["matchday"] = md
     new["history"].append({"matchday": md, "ranking": [by_name.get(n, n) for n in ranking_names], "points": gained})
+    if md != st["matchday"] + 1:
+        raise ValueError(f"league: matchday {md} does not follow {st['matchday']}")
     return new, gained
 
 

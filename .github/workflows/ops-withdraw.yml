@@ -1,0 +1,50 @@
+name: ops-withdraw
+# Withdraw scheduled-but-not-yet-public uploads listed in triggers/withdraw.txt (one id per line), then let
+# produce.py re-render them into their slot right away (one extra upload allowed). See pipeline/withdraw.py.
+# The old uploads stay private on the channel (never deleted). Push a change to triggers/withdraw.txt to run.
+on:
+  push:
+    paths: ["triggers/withdraw.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: physics-arena-produce
+  cancel-in-progress: false
+jobs:
+  withdraw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fonts-inter
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pycairo requests pymunk
+      - name: Withdraw (keeps the old upload private) and re-queue
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          ids=$(grep -v '^#' triggers/withdraw.txt | tr -s ' \n' ' ')
+          echo "withdrawing: $ids"
+          python pipeline/withdraw.py $ids
+      - name: Re-render into the freed slot(s)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          PA_MAX_UPLOADS_24H: "6"
+          PA_MIN_GAP_HOURS: "3"
+        run: python pipeline/produce.py
+      - name: Commit result
+        if: always()
+        run: |
+          git config user.name "physics-arena-bot"
+          git config user.email "physics-arena-bot@users.noreply.github.com"
+          for d in queue videos queue_rejected league withdrawn; do if [ -e "$d" ]; then git add -A "$d"; fi; done
+          git add -u
+          git commit -m "ops: withdraw and re-render" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
