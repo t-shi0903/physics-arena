@@ -159,6 +159,10 @@
    "madeForKids": false,
    "selfDeclaredMadeForKids": false
   },
-  "playlist_removed": true
+  "playlist_removed": true,
+  "deleted": {
+   "at": "2026-12-09T01:57:11.505152+00:00",
+   "result": "deleted"
+  }
  }
 }
