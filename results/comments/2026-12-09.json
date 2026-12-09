@@ -20,6 +20,14 @@
    ],
    "replied": 1,
    "errors": []
+  },
+  {
+   "run_at": "2026-12-09T12:02:23.037347+00:00",
+   "videos": [],
+   "replied": 0,
+   "errors": [
+    "backfill JoIk6kjVZvw: 403 Client Error: Forbidden for url: https://www.googleapis.com/youtube/v3/commentThreads?part=snippet"
+   ]
   }
  ]
 }
