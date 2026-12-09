@@ -1,0 +1,47 @@
+{
+ "id": "2026-12-16q",
+ "sim": "marble_race",
+ "spec": {
+  "seed": 57478,
+  "twists": [
+   "bouncy",
+   "heavy_end"
+  ],
+  "n": 8,
+  "participants": "countries",
+  "league": true,
+  "target_seconds": 20
+ },
+ "variant_key": "variety:marble_race:bouncy+heavy_end:league:8",
+ "meta": {
+  "title": "Lava race: BOUNCY MARBLES + HEAVY FINISH · Matchday {md}",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "marble race",
+   "lava",
+   "race",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "Every bounce is a chance to blow the lead."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "league",
+  "n": 8,
+  "rule": "marble_race",
+  "format": "marble_race",
+  "twist": "bouncy+heavy_end",
+  "rule_detail": "BOUNCY MARBLES + HEAVY FINISH",
+  "league": true,
+  "title_style": "twist+matchday_suffix",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "variety.py",
+  "novelty": "twist",
+  "role": "series"
+ },
+ "hypothesis": "シリーズ枠（ワールドリーグ第N節、形式は毎回ローテーション）。単発と比べて subs_per_1k と完走率が上がるか（labels.league / role=series）"
+}

@@ -1,0 +1,53 @@
+{
+ "id": "2026-12-16r",
+ "sim": "bomb_tag",
+ "spec": {
+  "seed": 101,
+  "twists": [
+   "laser"
+  ],
+  "n": 7,
+  "participants": "countries",
+  "countries": [
+   "US",
+   "GB",
+   "DE",
+   "FR",
+   "SE",
+   "CA",
+   "NO"
+  ],
+  "hook_sub": "Touch to pass it | Twist: Laser Sweep"
+ },
+ "variant_key": "variety:bomb_tag:laser:anglo:7",
+ "meta": {
+  "title": "Bomb tag but a laser sweeps the arena",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "hot potato",
+   "bomb",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "The laser has no favorites. It just has a schedule."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "anglo",
+  "n": 7,
+  "rule": "bomb_tag",
+  "format": "bomb_tag",
+  "twist": "laser",
+  "rule_detail": "LASER SWEEP",
+  "league": false,
+  "title_style": "twist_suffix",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "variety.py",
+  "novelty": "new_twist",
+  "role": "explore"
+ },
+ "hypothesis": "新ツイスト LASER SWEEP（回る光線に触れると弾かれる＝誰にでも当たる追跡型ハザード、終盤2倍速）。初出のツイストが同形式のツイストなし回・他ツイスト回より v24h／stayed が高いか。seed 101 は試し描画済み（22.9秒、pacing/climax 合格）"
+}

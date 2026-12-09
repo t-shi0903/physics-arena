@@ -322,6 +322,17 @@ def finish_published(now):
             except Exception as e:  # noqa: BLE001
                 r[chore + "_error"] = str(e)[:300]
                 left.append(chore)
+                if chore == "first_comment" and "403" in str(e):
+                    # 2026-12-09r: commentThreads 403 after publishAt. Record why (still private? made
+                    # for kids?) and publish a scheduled video YouTube left private past its slot.
+                    try:
+                        st = youtube.stats([vid])
+                        r["status_check"] = st[0] if st else {"missing": True}
+                        if st and st[0]["privacy"] == "private" and r.get("scheduled") \
+                                and now >= dt.datetime.fromisoformat(r["posted_at"]) + dt.timedelta(minutes=30):
+                            r["status_check"]["set_public"] = youtube.set_public(vid)
+                    except Exception as e2:  # noqa: BLE001
+                        r["status_check"] = {"error": str(e2)[:200]}
         r["pending"] = left if left and r.get("chore_tries", 0) < 3 else []
         r["chore_tries"] = r.get("chore_tries", 0) + 1
         json.dump(r, open(f, "w"), indent=1, ensure_ascii=False)

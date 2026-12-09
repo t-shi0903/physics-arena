@@ -221,6 +221,10 @@ TWISTS = {
     "chaos":     {"kinds": ("arena",), "name": "CHAOS KICKS", "title": "with random chaos kicks",
                   "events": [(0.33, "kick", "CHAOS KICK!"), (0.52, "kick", "CHAOS KICK!"), (0.70, "kick", "CHAOS KICK!"),
                              (0.86, "kick", "FINAL CHAOS!")]},
+    # rotating laser beam through the centre: touching it knocks a ball sideways (a chasing hazard that
+    # hits leaders and trailers alike); spins faster for the final stretch (climax).
+    "laser":     {"kinds": ("arena",), "name": "LASER SWEEP", "title": "but a laser sweeps the arena",
+                  "events": [(0.20, "announce", "LASER ON!"), (0.70, "announce", "LASER x2!")], "laser": (0.20, 1.3, 0.70)},
     # --- course (gravity race) ---
     "bouncy":    {"kinds": ("course",), "name": "BOUNCY MARBLES", "title": "but the marbles are super bouncy",
                   "events": [(0.03, "announce", "SUPER BOUNCY!")], "elasticity": 0.86},
@@ -253,6 +257,8 @@ def apply_twists(w, spec, arena=None, T=None):
             tw["elasticity"] = d["elasticity"]
         if "pull" in d:
             tw["pull"] = (d["pull"][0] * T, d["pull"][1])
+        if "laser" in d:
+            tw["laser"] = {"t0": d["laser"][0] * T, "w": d["laser"][1], "tf": d["laser"][2] * T, "ang": 0.0, "cool": {}}
         if "swirl" in d:
             tw["swirl"] = (d["swirl"][0] * T, d["swirl"][1], d["swirl"][2] * T)
         for f in d.get("items", ()):
@@ -305,6 +311,8 @@ def _twist_tick(w, h):
                 b["body"].velocity += (330 * arg, -60)
     if tw["item_sched"] or tw["items"]:
         _items_tick(w, tw, t)
+    if tw.get("laser") and tw["arena"] and t >= tw["laser"]["t0"]:
+        _laser_tick(w, tw, t, h)
     if tw["arena"] and (tw["pull"] or tw["swirl"]):
         cx, cy, _ = tw["arena"]
         for b in _live(w):
@@ -323,6 +331,42 @@ def _twist_tick(w, h):
                                            or w.R < 0.75 * tw["arena"][2]):   # small final ring: clear the floor
                 w.space.remove(p["shape"])
                 p["shape"] = None
+
+
+def _laser_tick(w, tw, t, h):
+    L = tw["laser"]
+    k = 2.0 if t >= L["tf"] else 1.0
+    L["ang"] += L["w"] * k * h
+    cx, cy, _ = tw["arena"]
+    ux, uy = math.cos(L["ang"]), math.sin(L["ang"])
+    for b in _live(w):
+        p = b["body"].position
+        dx, dy = p.x - cx, p.y - cy
+        side = dx * -uy + dy * ux               # signed distance to the beam (a full diameter)
+        if abs(side) < b["r"] + 10 and t - L["cool"].get(b["idx"], -9) > 0.6:
+            L["cool"][b["idx"]] = t
+            along = dx * ux + dy * uy           # push in the beam's direction of motion
+            sgn = 1.0 if along >= 0 else -1.0
+            b["body"].velocity += (-uy * sgn * 620 * k ** 0.5, ux * sgn * 620 * k ** 0.5)
+            w.events.append((t, "twist", b["idx"], f"{b['part']['name']}: ZAP!"))
+
+
+def _draw_laser(ctx, w, tw, t):
+    L = tw.get("laser")
+    if not L or w.t < L["t0"] or len(_live(w)) <= 1:   # off once the winner is decided
+        return
+    cx, cy, R = tw["arena"]
+    R = getattr(w, "R", R)
+    ux, uy = math.cos(L["ang"]), math.sin(L["ang"])
+    for width, a in ((26, 0.18), (12, 0.45), (4, 1.0)):
+        ctx.set_source_rgba(1.0, 0.15 if width > 4 else 0.8, 0.25 if width > 4 else 0.8, a)
+        ctx.set_line_width(width)
+        ctx.move_to(cx - ux * R, cy - uy * R)
+        ctx.line_to(cx + ux * R, cy + uy * R)
+        ctx.stroke()
+    ctx.set_source_rgb(1.0, 0.3, 0.3)
+    ctx.arc(cx, cy, 16 + 3 * math.sin(t * 20), 0, 2 * math.pi)
+    ctx.fill()
 
 
 ITEM_LIFE = 4.5   # s a dropped item stays before it fades
@@ -401,6 +445,7 @@ def draw_twists(ctx, w, t=0.0):
     if not tw:
         return
     _draw_items(ctx, tw, w.t)
+    _draw_laser(ctx, w, tw, t)
     for p in tw["pegs"]:
         if p["shape"] is None:
             continue

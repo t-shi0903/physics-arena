@@ -40,6 +40,8 @@ TWIST_TEXT = {
     "items": ("but mystery items drop in", ["Free item in the middle. What could go wrong?",
                                              "Luck is a skill now. Officially."]),
     "chaos": ("with random chaos kicks", ["The kicks are random. Your excuses aren't.", "Chaos picks no sides. Mostly."]),
+    "laser": ("but a laser sweeps the arena", ["The laser has no favorites. It just has a schedule.",
+                                               "Duck. Dodge. Get zapped anyway."]),
     "bouncy": ("but the marbles are super bouncy", ["We removed the brakes and added springs.", "Every bounce is a chance to blow the lead."]),
     "low_gravity": ("but gravity switches off", ["Gravity took a lunch break mid-race.", "Floating is not a strategy. Or is it?"]),
     "heavy_end": ("and gravity doubles at the end", ["Last stretch weighs double. Like Mondays.", "The final drop hits different."]),
@@ -49,9 +51,9 @@ TWIST_TEXT = {
 
 FORMATS = {
     # sim: (twists allowed, n choices, base title for stand-alone, base title for league, tags)
-    "bomb_tag": (["bumpers", "shockwave", "magnet", "vortex", "giant", "chaos", "items"], [6, 7, 8],
+    "bomb_tag": (["bumpers", "shockwave", "magnet", "vortex", "giant", "chaos", "items", "laser"], [6, 7, 8],
                  "Bomb tag", "Bomb tag · Matchday {md}", ["hot potato", "bomb"]),
-    "sword_battle": (["shockwave", "vortex", "chaos", "bumpers", "items"], [2, 4, 6],
+    "sword_battle": (["shockwave", "vortex", "chaos", "bumpers", "items", "laser"], [2, 4, 6],
                      "Sword battle", "Sword battle · Matchday {md}", ["sword battle", "battle"]),
     "marble_race": (["bouncy", "low_gravity", "heavy_end", "wind", "tiny"], [8, 10],
                     "Lava race", "Lava race · Matchday {md}", ["marble race", "lava", "race"]),
@@ -85,7 +87,7 @@ def similar():
     import ast
     import re
     src = open(os.path.join(ROOT, "sims", "flags.py"), encoding="utf-8").read()
-    return [set(g) for g in ast.literal_eval(re.search(r"^SIMILAR = (\[.*\])$", src, re.M).group(1))]
+    return [set(g) for g in ast.literal_eval(re.search(r"^SIMILAR = (\[.*?\])\n\n", src, re.M | re.S).group(1))]
 
 
 def pick_flags(rng, pool, n):
