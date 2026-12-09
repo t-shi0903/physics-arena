@@ -3,6 +3,18 @@
 Claudeが代わりにできない作業だけを、ここに書きます。終わったらチャットで「できた」と伝えてください。
 
 ---
+## ⑤ Facebook・Instagram にも自動投稿する準備（2026-12-09 オーナー了承「そっちで全部やって」）
+仕組み（pipeline/social.py）は完成済み。YouTube で公開された時刻に、同じ Short を Facebook ページと Instagram に自動で出します（無料・公式API）。本人にしかできないのは次の2つだけです。
+
+1. **Facebook アカウントを作る（約5分）**：Claude デスクトップアプリ内のブラウザで https://www.facebook.com/r.php を開いて登録（本名・生年月日。メールは YouTube 用の Gmail で可）。届いた確認コードを入れて、ログインしたままにしてください。
+   - ここから先（Facebook ページ作成、Instagram physicsarena.shorts のプロアカウント化とリンク、開発者アプリとトークンの発行）は Claude がそのブラウザで行います。途中でログインや本人確認が出たらお願いします。
+2. **GitHub に3つの値を登録（約3分）**：Claude が表示した値を https://github.com/t-shi0903/physics-arena/settings/secrets/actions →「New repository secret」で登録。
+   - `META_PAGE_ID`、`META_PAGE_TOKEN`、`META_IG_USER_ID`
+   - トークンは秘密情報です。チャットに貼らず、GitHub にだけ入れてください。
+
+登録が済むと、次に公開される Short から Facebook／Instagram にも出ます（失敗しても YouTube には影響しません。結果は videos/<id>/result.json の `social`）。
+
+---
 ## ① YouTubeの許可を更新（コメント投稿・自動返信のため）【✅ 2026-12-07 完了】
 所要時間は約5〜10分です。PCでの作業をおすすめします。
 

@@ -302,13 +302,40 @@ def finish_published(now):
                     r["funnel"] = promote_long()
                 elif chore == "link_next":
                     r["link_next"] = link_next(r)
+                elif chore == "social":
+                    import social
+                    if not social.enabled():
+                        r["social"] = {"skipped": "META_PAGE_ID/META_PAGE_TOKEN not set"}
+                    else:
+                        p = social.stash_path(r["id"])
+                        if not os.path.exists(p):
+                            raise RuntimeError("stashed mp4 missing (Actions cache evicted?)")
+                        try:
+                            r["social"] = social.publish(p, item, r.get("social"))
+                        except Exception as e:
+                            r["social"] = getattr(e, "partial", r.get("social") or {})
+                            raise
+                    r.pop("social_error", None)
             except Exception as e:  # noqa: BLE001
                 r[chore + "_error"] = str(e)[:300]
                 left.append(chore)
         r["pending"] = left if left and r.get("chore_tries", 0) < 3 else []
         r["chore_tries"] = r.get("chore_tries", 0) + 1
         json.dump(r, open(f, "w"), indent=1, ensure_ascii=False)
-        print("finished published video", r["id"], {k: r.get(k) for k in ("first_comment", "funnel")})
+        print("finished published video", r["id"], {k: r.get(k) for k in ("first_comment", "funnel", "social")})
+    prune_social()
+
+
+def prune_social():
+    """Keep only stashed cross-post files whose chore is still pending (small Actions cache)."""
+    import glob
+    import social
+    keep = set()
+    for f in glob.glob(os.path.join(ROOT, "videos", "*", "result.json")):
+        r = json.load(open(f))
+        if "social" in (r.get("pending") or []):
+            keep.add(r["id"])
+    social.prune(keep)
 
 
 def main():
@@ -484,12 +511,21 @@ def post_one(item_id, publish_at=None):
             except Exception as e:  # e.g. missing youtube.force-ssl scope: posting still succeeded
                 result[name + "_error"] = str(e)[:300]
 
-    if os.environ.get("IG_ACCESS_TOKEN"):
-        try:
-            import instagram
-            result["instagram"] = instagram.publish_reel(mp4, meta)
-        except Exception as e:
-            result["instagram_error"] = str(e)
+    # Facebook Page + Instagram reels (owner 2026-12-09, pipeline/social.py). Kept in social/ (Actions cache) and
+    # posted when the YouTube video goes public; a Short posted right now is cross-posted right away.
+    social_pending = False
+    if "youtube" in result and "note" not in result["youtube"] and item.get("format") != "long":
+        import social
+        if social.enabled():
+            social.stash(mp4, item_id)
+            social_pending = True
+            if not publish_at:
+                try:
+                    result["social"] = social.publish(mp4, item, title=meta["title"])
+                    social_pending = False
+                except Exception as e:  # noqa: BLE001  (YouTube post stands; retried as a pending chore)
+                    result["social"] = getattr(e, "partial", {})
+                    result["social_error"] = str(e)[:500]
 
     if "youtube" not in result:
         # upload failed (quota, network...): keep the item queued and retry next run; give up after 3 tries
@@ -524,8 +560,10 @@ def post_one(item_id, publish_at=None):
     if publish_at:   # comments and links need a public video: finish_published() does these after publishAt
         result["pending"] = (["first_comment"] + (["funnel"] if item.get("format") == "long" else []) +
                              (["playlist"] if "playlist_error" in result else []) +
-                             (["link_next"] if md else []))
+                             (["link_next"] if md else []) + (["social"] if social_pending else []))
     else:
+        if social_pending:
+            result["pending"] = ["social"]
         if item.get("format") == "long" and "note" not in result["youtube"]:
             result["funnel"] = promote_long()   # point recent Shorts at this new long video
         if md:
