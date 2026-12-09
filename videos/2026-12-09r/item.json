@@ -11,7 +11,7 @@
   "league": true
  },
  "meta": {
-  "title": "Matchday 1: six flags, six growing swords",
+  "title": "Matchday 2: six flags, six growing swords",
   "tags": [
    "physics",
    "simulation",
@@ -35,7 +35,8 @@
   "group": "league_roster",
   "title_style": "matchday_prefix",
   "cta": "league_table",
-  "role": "exploit"
+  "role": "exploit",
+  "redo_of": "0dEy3JH9ohY"
  },
  "hypothesis": "リーグ戦（試合日・最後に順位表・『順位を見るために登録』CTA）。単発の同形式と比べて subs_per_1k と完走率が上がるか。 元の仮説: 参加数6の乱戦は分かりやすさを保てるか"
 }

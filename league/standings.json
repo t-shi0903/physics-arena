@@ -1,6 +1,6 @@
 {
  "season": 1,
- "matchday": 1,
+ "matchday": 2,
  "table": {
   "US": {
    "pts": 0,
@@ -9,12 +9,12 @@
   },
   "GB": {
    "pts": 0,
-   "played": 0,
+   "played": 1,
    "wins": 0
   },
   "DE": {
-   "pts": 0,
-   "played": 0,
+   "pts": 1,
+   "played": 1,
    "wins": 0
   },
   "FR": {
@@ -28,9 +28,9 @@
    "wins": 0
   },
   "NO": {
-   "pts": 4,
-   "played": 1,
-   "wins": 0
+   "pts": 14,
+   "played": 2,
+   "wins": 1
   },
   "FI": {
    "pts": 6,
@@ -43,8 +43,8 @@
    "wins": 0
   },
   "AT": {
-   "pts": 0,
-   "played": 0,
+   "pts": 2,
+   "played": 1,
    "wins": 0
   },
   "BE": {
@@ -53,13 +53,13 @@
    "wins": 0
   },
   "PL": {
-   "pts": 0,
-   "played": 0,
+   "pts": 4,
+   "played": 1,
    "wins": 0
   },
   "IE": {
-   "pts": 10,
-   "played": 1,
+   "pts": 16,
+   "played": 2,
    "wins": 1
   }
  },
@@ -86,6 +86,25 @@
     "FR": 0,
     "US": 0,
     "SE": 0
+   }
+  },
+  {
+   "matchday": 2,
+   "ranking": [
+    "NO",
+    "IE",
+    "PL",
+    "AT",
+    "DE",
+    "GB"
+   ],
+   "points": {
+    "NO": 10,
+    "IE": 6,
+    "PL": 4,
+    "AT": 2,
+    "DE": 1,
+    "GB": 0
    }
   }
  ]
