@@ -1,228 +1,229 @@
 {
- "id": "2026-12-09r",
- "posted_at": "2026-12-09T10:47:00+00:00",
- "uploaded_at": "2026-12-09T01:18:58.682194+00:00",
- "render": {
-  "duration": 16.5,
-  "winner": "NORWAY",
-  "participants": [
-   "POLAND",
-   "GERMANY",
-   "UK",
-   "AUSTRIA",
-   "NORWAY",
-   "IRELAND"
-  ],
-  "ko_order": [
-   "UK",
-   "GERMANY",
-   "AUSTRIA",
-   "POLAND",
-   "IRELAND"
-  ],
-  "world_check": {
-   "ok": true,
-   "problems": [],
-   "max_speed": 762
+  "id": "2026-12-09r",
+  "posted_at": "2026-12-09T10:47:00+00:00",
+  "uploaded_at": "2026-12-09T01:18:58.682194+00:00",
+  "render": {
+    "duration": 16.5,
+    "winner": "NORWAY",
+    "participants": [
+      "POLAND",
+      "GERMANY",
+      "UK",
+      "AUSTRIA",
+      "NORWAY",
+      "IRELAND"
+    ],
+    "ko_order": [
+      "UK",
+      "GERMANY",
+      "AUSTRIA",
+      "POLAND",
+      "IRELAND"
+    ],
+    "world_check": {
+      "ok": true,
+      "problems": [],
+      "max_speed": 762
+    },
+    "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-09r.mp4.sheet.png",
+    "spec": {
+      "seed": 3120,
+      "participants": "countries",
+      "damage": 27,
+      "growth": 1.12,
+      "target_seconds": 20,
+      "n": 6,
+      "league": true,
+      "matchday": 2,
+      "countries": [
+        "PL",
+        "DE",
+        "GB",
+        "AT",
+        "NO",
+        "IE"
+      ],
+      "hook_text": "MATCHDAY 2",
+      "cta_text": "SUBSCRIBE to see who tops the table",
+      "damage_ramp": 0.15,
+      "_tuned": {
+        "winner_t": 11.51,
+        "max_quiet": 3.43,
+        "pacing_ok": true,
+        "max_no_hit": 0.69,
+        "climax_ratio": 1.27,
+        "climax_ok": true
+      }
+    },
+    "sanity": {
+      "ok": true,
+      "problems": [],
+      "max_speed": 762,
+      "winner_t": 11.511111111112271,
+      "max_quiet": 3.43,
+      "pacing_ok": true,
+      "max_no_hit": 0.69,
+      "climax_ratio": 1.27,
+      "climax_ok": true
+    },
+    "league": {
+      "matchday": 2,
+      "gained": {
+        "NO": 10,
+        "IE": 6,
+        "PL": 4,
+        "AT": 2,
+        "DE": 1,
+        "GB": 0
+      },
+      "card": "/home/runner/work/physics-arena/physics-arena/out/2026-12-09r.mp4.card.mp4.png",
+      "table": [
+        [
+          "IE",
+          16
+        ],
+        [
+          "NO",
+          14
+        ],
+        [
+          "FI",
+          6
+        ],
+        [
+          "PL",
+          4
+        ],
+        [
+          "AT",
+          2
+        ],
+        [
+          "DK",
+          2
+        ],
+        [
+          "BE",
+          1
+        ],
+        [
+          "DE",
+          1
+        ],
+        [
+          "FR",
+          0
+        ],
+        [
+          "GB",
+          0
+        ],
+        [
+          "SE",
+          0
+        ],
+        [
+          "US",
+          0
+        ]
+      ],
+      "table_before": [
+        [
+          "IE",
+          10
+        ],
+        [
+          "FI",
+          6
+        ],
+        [
+          "NO",
+          4
+        ],
+        [
+          "DK",
+          2
+        ],
+        [
+          "BE",
+          1
+        ],
+        [
+          "AT",
+          0
+        ],
+        [
+          "DE",
+          0
+        ],
+        [
+          "GB",
+          0
+        ],
+        [
+          "PL",
+          0
+        ],
+        [
+          "FR",
+          0
+        ],
+        [
+          "SE",
+          0
+        ],
+        [
+          "US",
+          0
+        ]
+      ]
+    }
   },
-  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-09r.mp4.sheet.png",
-  "spec": {
-   "seed": 3120,
-   "participants": "countries",
-   "damage": 27,
-   "growth": 1.12,
-   "target_seconds": 20,
-   "n": 6,
-   "league": true,
-   "matchday": 2,
-   "countries": [
-    "PL",
-    "DE",
-    "GB",
-    "AT",
-    "NO",
-    "IE"
-   ],
-   "hook_text": "MATCHDAY 2",
-   "cta_text": "SUBSCRIBE to see who tops the table",
-   "damage_ramp": 0.15,
-   "_tuned": {
-    "winner_t": 11.51,
-    "max_quiet": 3.43,
-    "pacing_ok": true,
-    "max_no_hit": 0.69,
-    "climax_ratio": 1.27,
-    "climax_ok": true
-   }
+  "scheduled": true,
+  "youtube": {
+    "video_id": "JoIk6kjVZvw",
+    "status": {
+      "uploadStatus": "uploaded",
+      "privacyStatus": "private",
+      "publishAt": "2026-12-09T10:47:00Z",
+      "license": "youtube",
+      "embeddable": true,
+      "publicStatsViewable": true,
+      "selfDeclaredMadeForKids": false
+    },
+    "title": "Matchday 2: six flags, six growing swords"
   },
-  "sanity": {
-   "ok": true,
-   "problems": [],
-   "max_speed": 762,
-   "winner_t": 11.511111111112271,
-   "max_quiet": 3.43,
-   "pacing_ok": true,
-   "max_no_hit": 0.69,
-   "climax_ratio": 1.27,
-   "climax_ok": true
+  "playlist": "UExjR3g3NXZScDMtZy4wMTcyMDhGQUE4NTIzM0Y5",
+  "pending": [],
+  "link_next": {
+    "next_on_prev": {
+      "updated": true
+    },
+    "prev_on_this": {
+      "updated": true
+    }
   },
-  "league": {
-   "matchday": 2,
-   "gained": {
-    "NO": 10,
-    "IE": 6,
-    "PL": 4,
-    "AT": 2,
-    "DE": 1,
-    "GB": 0
-   },
-   "card": "/home/runner/work/physics-arena/physics-arena/out/2026-12-09r.mp4.card.mp4.png",
-   "table": [
-    [
-     "IE",
-     16
-    ],
-    [
-     "NO",
-     14
-    ],
-    [
-     "FI",
-     6
-    ],
-    [
-     "PL",
-     4
-    ],
-    [
-     "AT",
-     2
-    ],
-    [
-     "DK",
-     2
-    ],
-    [
-     "BE",
-     1
-    ],
-    [
-     "DE",
-     1
-    ],
-    [
-     "FR",
-     0
-    ],
-    [
-     "GB",
-     0
-    ],
-    [
-     "SE",
-     0
-    ],
-    [
-     "US",
-     0
-    ]
-   ],
-   "table_before": [
-    [
-     "IE",
-     10
-    ],
-    [
-     "FI",
-     6
-    ],
-    [
-     "NO",
-     4
-    ],
-    [
-     "DK",
-     2
-    ],
-    [
-     "BE",
-     1
-    ],
-    [
-     "AT",
-     0
-    ],
-    [
-     "DE",
-     0
-    ],
-    [
-     "GB",
-     0
-    ],
-    [
-     "PL",
-     0
-    ],
-    [
-     "FR",
-     0
-    ],
-    [
-     "SE",
-     0
-    ],
-    [
-     "US",
-     0
-    ]
-   ]
-  }
- },
- "scheduled": true,
- "youtube": {
-  "video_id": "JoIk6kjVZvw",
-  "status": {
-   "uploadStatus": "uploaded",
-   "privacyStatus": "private",
-   "publishAt": "2026-12-09T10:47:00Z",
-   "license": "youtube",
-   "embeddable": true,
-   "publicStatsViewable": true,
-   "selfDeclaredMadeForKids": false
+  "chore_tries": 1,
+  "status_check": {
+    "id": "JoIk6kjVZvw",
+    "title": "Matchday 2: six flags, six growing swords",
+    "privacy": "private",
+    "stats": {
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
+    "set_public": {
+      "uploadStatus": "processed",
+      "privacyStatus": "public",
+      "license": "youtube",
+      "embeddable": false,
+      "publicStatsViewable": false,
+      "selfDeclaredMadeForKids": false
+    }
   },
-  "title": "Matchday 2: six flags, six growing swords"
- },
- "playlist": "UExjR3g3NXZScDMtZy4wMTcyMDhGQUE4NTIzM0Y5",
- "pending": [],
- "link_next": {
-  "next_on_prev": {
-   "updated": true
-  },
-  "prev_on_this": {
-   "updated": true
-  }
- },
- "chore_tries": 1,
- "status_check": {
-  "id": "JoIk6kjVZvw",
-  "title": "Matchday 2: six flags, six growing swords",
-  "privacy": "private",
-  "stats": {
-   "viewCount": "0",
-   "likeCount": "0",
-   "dislikeCount": "0",
-   "favoriteCount": "0",
-   "commentCount": "0"
-  },
-  "set_public": {
-   "uploadStatus": "processed",
-   "privacyStatus": "public",
-   "license": "youtube",
-   "embeddable": false,
-   "publicStatsViewable": false,
-   "selfDeclaredMadeForKids": false
-  }
- },
- "first_comment": "UgxgM5myWatZrOpIbBd4AaABAg"
+  "first_comment": "UgxgM5myWatZrOpIbBd4AaABAg",
+  "related_video": "WKbxztFq7AY"
 }

@@ -1,216 +1,217 @@
 {
- "id": "2026-12-10q",
- "posted_at": "2026-12-10T00:47:00+00:00",
- "uploaded_at": "2026-12-09T19:55:01.963580+00:00",
- "render": {
-  "duration": 24.72,
-  "winner": "AUSTRIA",
-  "participants": [
-   "BELGIUM",
-   "FRANCE",
-   "FINLAND",
-   "SWEDEN",
-   "UK",
-   "AUSTRIA"
-  ],
-  "ranking": [
-   "AUSTRIA",
-   "FRANCE",
-   "SWEDEN",
-   "BELGIUM",
-   "FINLAND",
-   "UK"
-  ],
-  "land_share": {
-   "BELGIUM": 0.0,
-   "FRANCE": 0.396,
-   "FINLAND": 0.0,
-   "SWEDEN": 0.0,
-   "UK": 0.0,
-   "AUSTRIA": 0.526
+  "id": "2026-12-10q",
+  "posted_at": "2026-12-10T00:47:00+00:00",
+  "uploaded_at": "2026-12-09T19:55:01.963580+00:00",
+  "render": {
+    "duration": 24.72,
+    "winner": "AUSTRIA",
+    "participants": [
+      "BELGIUM",
+      "FRANCE",
+      "FINLAND",
+      "SWEDEN",
+      "UK",
+      "AUSTRIA"
+    ],
+    "ranking": [
+      "AUSTRIA",
+      "FRANCE",
+      "SWEDEN",
+      "BELGIUM",
+      "FINLAND",
+      "UK"
+    ],
+    "land_share": {
+      "BELGIUM": 0.0,
+      "FRANCE": 0.396,
+      "FINLAND": 0.0,
+      "SWEDEN": 0.0,
+      "UK": 0.0,
+      "AUSTRIA": 0.526
+    },
+    "cut_order": [
+      "UK",
+      "FINLAND",
+      "BELGIUM",
+      "SWEDEN"
+    ],
+    "world_check": {
+      "ok": true,
+      "problems": []
+    },
+    "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-10q.mp4.sheet.png",
+    "spec": {
+      "seed": 2,
+      "participants": "countries",
+      "league": true,
+      "n": 6,
+      "matchday": 3,
+      "countries": [
+        "BE",
+        "FR",
+        "FI",
+        "SE",
+        "GB",
+        "AT"
+      ],
+      "cta_text": "SUBSCRIBE to see who tops the table",
+      "_tuned": {
+        "end_t": 20.3,
+        "final_margin": 0.131,
+        "max_quiet": 4.29,
+        "pacing_ok": true,
+        "max_no_hit": 0.8,
+        "climax_ratio": 2.51,
+        "climax_ok": true,
+        "lead_changes": 11,
+        "escapes": 3
+      }
+    },
+    "sanity": {
+      "ok": true,
+      "problems": [],
+      "end_t": 20.302083333336007,
+      "max_step_px": 3.84,
+      "max_quiet": 4.29,
+      "pacing_ok": true,
+      "max_no_hit": 0.8,
+      "climax_ratio": 2.51,
+      "climax_ok": true,
+      "lead_changes": 11,
+      "escapes": 3
+    },
+    "league": {
+      "matchday": 3,
+      "gained": {
+        "AT": 10,
+        "FR": 6,
+        "SE": 4,
+        "BE": 2,
+        "FI": 1,
+        "GB": 0
+      },
+      "card": "/home/runner/work/physics-arena/physics-arena/out/2026-12-10q.mp4.card.mp4.png",
+      "table": [
+        [
+          "IE",
+          16
+        ],
+        [
+          "NO",
+          14
+        ],
+        [
+          "AT",
+          12
+        ],
+        [
+          "FI",
+          7
+        ],
+        [
+          "FR",
+          6
+        ],
+        [
+          "PL",
+          4
+        ],
+        [
+          "SE",
+          4
+        ],
+        [
+          "BE",
+          3
+        ],
+        [
+          "DK",
+          2
+        ],
+        [
+          "DE",
+          1
+        ],
+        [
+          "US",
+          0
+        ],
+        [
+          "GB",
+          0
+        ]
+      ],
+      "table_before": [
+        [
+          "IE",
+          16
+        ],
+        [
+          "NO",
+          14
+        ],
+        [
+          "FI",
+          6
+        ],
+        [
+          "PL",
+          4
+        ],
+        [
+          "AT",
+          2
+        ],
+        [
+          "DK",
+          2
+        ],
+        [
+          "BE",
+          1
+        ],
+        [
+          "DE",
+          1
+        ],
+        [
+          "FR",
+          0
+        ],
+        [
+          "GB",
+          0
+        ],
+        [
+          "SE",
+          0
+        ],
+        [
+          "US",
+          0
+        ]
+      ],
+      "playlist": "PLcGx75vRp3-g"
+    }
   },
-  "cut_order": [
-   "UK",
-   "FINLAND",
-   "BELGIUM",
-   "SWEDEN"
-  ],
-  "world_check": {
-   "ok": true,
-   "problems": []
+  "scheduled": true,
+  "youtube": {
+    "video_id": "nlAg_Yf5XJY",
+    "status": {},
+    "title": "Least land is OUT · Matchday 3",
+    "note": "already on channel; not uploaded again"
   },
-  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-10q.mp4.sheet.png",
-  "spec": {
-   "seed": 2,
-   "participants": "countries",
-   "league": true,
-   "n": 6,
-   "matchday": 3,
-   "countries": [
-    "BE",
-    "FR",
-    "FI",
-    "SE",
-    "GB",
-    "AT"
-   ],
-   "cta_text": "SUBSCRIBE to see who tops the table",
-   "_tuned": {
-    "end_t": 20.3,
-    "final_margin": 0.131,
-    "max_quiet": 4.29,
-    "pacing_ok": true,
-    "max_no_hit": 0.8,
-    "climax_ratio": 2.51,
-    "climax_ok": true,
-    "lead_changes": 11,
-    "escapes": 3
-   }
+  "pending": [],
+  "first_comment": "UgxLtNCmkpKbEKFMdmF4AaABAg",
+  "link_next": {
+    "next_on_prev": {
+      "updated": true
+    },
+    "prev_on_this": {
+      "updated": true
+    }
   },
-  "sanity": {
-   "ok": true,
-   "problems": [],
-   "end_t": 20.302083333336007,
-   "max_step_px": 3.84,
-   "max_quiet": 4.29,
-   "pacing_ok": true,
-   "max_no_hit": 0.8,
-   "climax_ratio": 2.51,
-   "climax_ok": true,
-   "lead_changes": 11,
-   "escapes": 3
-  },
-  "league": {
-   "matchday": 3,
-   "gained": {
-    "AT": 10,
-    "FR": 6,
-    "SE": 4,
-    "BE": 2,
-    "FI": 1,
-    "GB": 0
-   },
-   "card": "/home/runner/work/physics-arena/physics-arena/out/2026-12-10q.mp4.card.mp4.png",
-   "table": [
-    [
-     "IE",
-     16
-    ],
-    [
-     "NO",
-     14
-    ],
-    [
-     "AT",
-     12
-    ],
-    [
-     "FI",
-     7
-    ],
-    [
-     "FR",
-     6
-    ],
-    [
-     "PL",
-     4
-    ],
-    [
-     "SE",
-     4
-    ],
-    [
-     "BE",
-     3
-    ],
-    [
-     "DK",
-     2
-    ],
-    [
-     "DE",
-     1
-    ],
-    [
-     "US",
-     0
-    ],
-    [
-     "GB",
-     0
-    ]
-   ],
-   "table_before": [
-    [
-     "IE",
-     16
-    ],
-    [
-     "NO",
-     14
-    ],
-    [
-     "FI",
-     6
-    ],
-    [
-     "PL",
-     4
-    ],
-    [
-     "AT",
-     2
-    ],
-    [
-     "DK",
-     2
-    ],
-    [
-     "BE",
-     1
-    ],
-    [
-     "DE",
-     1
-    ],
-    [
-     "FR",
-     0
-    ],
-    [
-     "GB",
-     0
-    ],
-    [
-     "SE",
-     0
-    ],
-    [
-     "US",
-     0
-    ]
-   ],
-   "playlist": "PLcGx75vRp3-g"
-  }
- },
- "scheduled": true,
- "youtube": {
-  "video_id": "nlAg_Yf5XJY",
-  "status": {},
-  "title": "Least land is OUT · Matchday 3",
-  "note": "already on channel; not uploaded again"
- },
- "pending": [],
- "first_comment": "UgxLtNCmkpKbEKFMdmF4AaABAg",
- "link_next": {
-  "next_on_prev": {
-   "updated": true
-  },
-  "prev_on_this": {
-   "updated": true
-  }
- },
- "chore_tries": 1,
- "playlist": "UExjR3g3NXZScDMtZy41MzJCQjBCNDIyRkJDN0VD"
+  "chore_tries": 1,
+  "playlist": "UExjR3g3NXZScDMtZy41MzJCQjBCNDIyRkJDN0VD",
+  "related_video": "JoIk6kjVZvw"
 }
