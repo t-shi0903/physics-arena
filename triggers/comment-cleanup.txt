@@ -1,3 +1,3 @@
 # dry | delete (see scripts/comment_cleanup.py)
-# 2026-12-10: deleted 9 duplicate first comments (12-09r x5, 12-10p x4); this dry run verifies
+# 2026-12-10 01:20: verify 12-10q after the fix (two produce runs 00:52/01:07)
 dry
