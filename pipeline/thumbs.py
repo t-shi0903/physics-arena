@@ -164,19 +164,96 @@ HUES = [(1.0, 0.55, 0.1), (0.95, 0.15, 0.35), (0.1, 0.65, 1.0), (0.55, 0.2, 0.95
         (1.0, 0.8, 0.1), (0.0, 0.85, 0.85)]
 
 
+# What THIS video promises (owner 2026-12-10: "なんとなく一緒のじゃなくて、この動画見てみたいってなるように"):
+# the thumbnail headline names the video's own hook, in this order: hand-written meta.thumb_text > its twist(s)
+# ("LOW GRAVITY ZONE!") > its special rule (labels.rule "comeback: ...") > league stakes ("#1 vs #2") > the
+# format's promise (SIM_HOOK). A kicker pill says the series context ("MATCHDAY 5", "NEW TWIST", "16 COUNTRIES").
+# The source is stored per video (thumb_test.hook.source) and report() compares CTR by source, so a kind of
+# headline that does not get clicks is found and rewritten.
+SIM_HOOK = {
+    "marble_race": ["OUTRUN THE LAVA!", "LAVA IS COMING!", "RACE THE LAVA!"],
+    "bomb_tag": ["DON'T HOLD THE BOMB!", "WHO GETS BLOWN UP?", "PASS IT OR POP!"],
+    "sword_battle": ["EVERY HIT = BIGGER SWORD", "SWORDS GROW ON HIT!", "WHOSE SWORD WINS?"],
+    "territory_war": ["PAINT THE WHOLE MAP!", "WHO CONQUERS THE MAP?", "STEAL THEIR LAND!"],
+    "shrinking_arena": ["THE ARENA SHRINKS!", "DON'T FALL OUT!", "LAST ONE INSIDE WINS"],
+    "survival_ring": ["DON'T FALL OUT!", "LAST BALL INSIDE WINS", "THE GAP IS HUNGRY!"],
+    "grand_prix_long": ["15 EVENTS. 1 CHAMPION", "EVERY COUNTRY. EVERY EVENT.", "WHO SURVIVES THE CUTS?"],
+    "tournament_long": ["KNOCKOUT TOURNAMENT", "LOSE ONCE = OUT", "WHO TAKES THE CROWN?"],
+}
+RULE_HOOK = [("comeback", "LOSING = STRONGER!"), ("grow", "HITS MAKE IT GROW!"), ("revenge", "REVENGE MODE!")]
+
+
+def hook_of(item, info, rng):
+    """(headline, kicker, source) for this video."""
+    sys.path.insert(0, os.path.join(ROOT, "sims"))
+    meta, labels = item.get("meta") or {}, item.get("labels") or {}
+    spec = item.get("spec") or {}
+    rspec = info.get("spec") or {}
+    keys = [k for k in rspec.get("countries") or [] if k]
+    md = (info.get("league") or {}).get("matchday")
+    kicker = f"MATCHDAY {md}" if md else (f"{len(keys)} COUNTRIES" if kind_of(item) == "long" and keys else None)
+    if meta.get("thumb_text"):
+        return meta["thumb_text"], kicker, "custom"
+    tw = spec.get("twists") or rspec.get("twists") or []
+    tw = [tw] if isinstance(tw, str) else list(tw)
+    if tw:
+        try:
+            from engine import TWISTS
+            names = [TWISTS[t]["name"] for t in tw if t in TWISTS]
+        except Exception:  # noqa: BLE001
+            names = [t.replace("_", " ").upper() for t in tw]
+        if names:
+            return " + ".join(names) + "!", kicker or "NEW TWIST", "twist"
+    rule = str(labels.get("rule") or "").lower() if kind_of(item) == "short" else ""
+    for word, line in RULE_HOOK:
+        if word in rule:
+            return line, kicker, "rule"
+    before = (info.get("league") or {}).get("table_before") or []
+    leader = before[0][0] if md and before and isinstance(before[0], (list, tuple)) else None
+    if leader in keys and before[0][1] > 0:   # the table leader plays today: will it hold on?
+        from flags import FLAGS
+        return f"CAN ANYONE STOP {FLAGS[leader]['name'].upper()}?", kicker, "league"
+    sim = item.get("sim", "")
+    if sim in SIM_HOOK:
+        return rng.choice(SIM_HOOK[sim]), kicker, "format"
+    return rng.choice(HEADLINES[kind_of(item)]).format(n=len(keys)), kicker, "generic"
+
+
+def _pill(c, text, x, y, size=40, fill=(0.86, 0.1, 0.15)):
+    """Small red label (series context) in a corner."""
+    import cairo
+    if not text:
+        return
+    c.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    c.set_font_size(size)
+    e = c.text_extents(text)
+    w, h = e.width + size, size * 1.6
+    c.new_path()
+    c.rectangle(x, y, w, h)
+    c.set_source_rgb(*fill)
+    c.fill()
+    c.move_to(x + size / 2 - e.x_bearing, y + h / 2 + e.height / 2)
+    c.set_source_rgb(1, 1, 1)
+    c.show_text(text)
+    c.new_path()
+
+
 class Look:
     """Per-video design choices (deterministic from the video id; `salt` re-rolls when a look repeats)."""
-    def __init__(self, item, keys, salt=0):
+    def __init__(self, item, keys, salt=0, info=None):
         import random
         rng = random.Random(f"{item.get('id', '')}/{salt}")
-        kind = kind_of(item)
-        n = len(keys)
-        self.headline = ((item.get("meta") or {}).get("thumb_text") or rng.choice(HEADLINES[kind])).format(n=n)
+        self.headline, self.kicker, self.source = hook_of(item, info or {}, rng)
         self.sub = rng.choice(SUBS)
         self.hue = rng.choice(HUES)
         top = [k for k in keys if k in TOP]
         pool = top if len(top) >= 2 else list(keys)
         self.pair = rng.sample(pool, 2) if len(pool) >= 2 else list(pool)
+        table = [row[0] if isinstance(row, (list, tuple)) else row.get("code") if isinstance(row, dict) else row
+                 for row in ((info or {}).get("league") or {}).get("table_before") or []]
+        rivals = [k for k in table if k in keys][:2]
+        if len(rivals) == 2:   # league: the two best-placed teams in this matchday = the rivalry to show
+            self.pair = rivals
         self.order = rng.sample(list(keys), len(keys))
         self.tilt = rng.uniform(-0.25, 0.25)
         self.flip = rng.random() < 0.5
@@ -243,6 +320,7 @@ def _versus(path, keys, look, frame=None):
     c.set_source_rgb(1, 1, 1); c.fill_preserve(); c.set_source_rgb(0, 0, 0); c.set_line_width(8); c.stroke()
     _outlined(c, "VS", 645, 420, 150, fill=(1, 1, 1), width=18)
     _outlined(c, look.headline, W / 2, 680, 120, fill=look.ink, max_w=W * 0.92, width=20)
+    _pill(c, look.kicker, 14, 14, size=28)
     s.write_to_png(path)
 
 
@@ -259,7 +337,10 @@ def _big_number(path, keys, look, frame=None):
         E.disc(c, p, 125 + gx + col * 128, 85 + row * 128, 60, angle=0.15 * (col - 1.5) + look.tilt)
     _outlined(c, str(len(ps)), nx, 520, 470, fill=look.ink, width=30)
     _outlined(c, "COUNTRIES" if all(p["flag"] for p in ps) else "PLAYERS", nx, 640, 92, fill=(1, 1, 1), width=14)
-    _outlined(c, look.sub, gx + 317, 680, 96, fill=(1, 0.3, 0.25), width=14, max_w=540)
+    _outlined(c, look.headline if look.source != "generic" else look.sub, gx + 317, 680, 80,
+              fill=(1, 0.3, 0.25), width=12, max_w=560)
+    if look.kicker and not look.kicker.endswith("COUNTRIES"):
+        _pill(c, look.kicker, 24, 24)
     s.write_to_png(path)
 
 
@@ -279,6 +360,7 @@ def _question(path, keys, look, frame=None):
     c.arc(W / 2, 400, 125, 0, 2 * math.pi); c.fill()
     _outlined(c, "?", W / 2, 465, 180, fill=E.BG, stroke=(1.0, 0.82, 0.25), width=2)
     _outlined(c, look.headline, W / 2, 105, 84, fill=(1, 1, 1), width=12, max_w=W * 0.9)
+    _pill(c, look.kicker, 24, 640, size=34)
     s.write_to_png(path)
 
 
@@ -316,7 +398,7 @@ def best_moments(mp4, lo, hi, k=4, region=(0.0, 1.0, 0.0, 1.0), gap=6.0):
     return out
 
 
-def _action(path, mp4, at, text, size, zoom=1.0, focus=(0.5, 0.5)):
+def _action(path, mp4, at, text, size, zoom=1.0, focus=(0.5, 0.5), kicker=None):
     """Real frame, zoomed on the action (long-form: the game sits small in the middle of the 16:9 layout)."""
     import cairo
     _frame(mp4, at, path)
@@ -335,6 +417,7 @@ def _action(path, mp4, at, text, size, zoom=1.0, focus=(0.5, 0.5)):
     g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.75)
     c.set_source(g); c.paint()
     _outlined(c, text, W / 2, H * (0.9 if W > H else 0.86), W * (0.11 if W > H else 0.13), max_w=W * 0.92)
+    _pill(c, kicker, 24, 24, size=40 if W > H else 54)
     s.write_to_png(path)
 
 
@@ -401,19 +484,20 @@ def make_all(item, info, mp4, outdir):
             print("frame failed:", t, e)
     others = recent_hashes(outdir)
     if kind == "long":
-        styles = [("action", lambda p, lk, fr, t: _action(p, mp4, t, lk.headline, (1280, 720), zoom=1.9, focus=(0.5, 0.56)))]
+        styles = [("action", lambda p, lk, fr, t: _action(p, mp4, t, lk.headline, (1280, 720), zoom=1.9, focus=(0.5, 0.56),
+                                                                   kicker=lk.kicker))]
         if len(keys) >= 2:
             styles += [("versus", lambda p, lk, fr, t: _versus(p, keys, lk, fr)),
                        ("big_number", lambda p, lk, fr, t: _big_number(p, keys, lk, fr)),
                        ("question", lambda p, lk, fr, t: _question(p, keys, lk, fr))]
     else:
         styles = [("hook", lambda p, lk, fr, t: _frame(mp4, 1.0, p)),
-                  ("action", lambda p, lk, fr, t: _action(p, mp4, t, lk.headline, (1080, 1920)))]
+                  ("action", lambda p, lk, fr, t: _action(p, mp4, t, lk.headline, (1080, 1920), kicker=lk.kicker))]
     out = {}
     for si, (name, fn) in enumerate(styles):
         for salt in range(3):
             mi = (si + salt * len(styles)) % max(1, len(moments))   # each style its own moment
-            look = Look(item, keys, salt)
+            look = Look(item, keys, salt, info)
             try:
                 png = os.path.join(outdir, name + ".png")
                 fn(png, look, frames[mi] if mi < len(frames) else None, moments[mi] if moments else dur * 0.45)
@@ -457,7 +541,10 @@ def start_test(item, info, mp4, folder):
     if not made:
         return None, None
     arms = plan(kind, made, tested_count(kind))
+    keys = [k for k in (info.get("spec") or {}).get("countries") or [] if k]
+    lk = Look(item, keys, 0, info)
     test = {"kind": kind, "arms": arms, "current": arms[0], "log": [],
+            "hook": {"headline": lk.headline, "kicker": lk.kicker, "source": lk.source},
             "files": {a: os.path.relpath(made[a], folder) for a in made}}   # relative to the video folder
     return test, made[arms[0]]
 
@@ -670,10 +757,50 @@ def evaluate(write=True):
     return rep
 
 
+def hook_ctr(min_impr=500):
+    """Per kind: each tested video's overall CTR with its headline + source, the CTR by source, and the videos
+    well below the median (< 70 %) = headlines that did not make people want THIS video."""
+    import statistics
+    reach = json.load(open(REACH)) if os.path.exists(REACH) else {}
+    vids = {"long": [], "short": []}
+    for f in sorted(glob.glob(os.path.join(ROOT, "videos", "*", "result.json"))):
+        r = json.load(open(f))
+        t = r.get("thumb_test")
+        if not t or "youtube" not in r:
+            continue
+        rows = (reach.get("videos") or {}).get(r["youtube"]["video_id"]) or {}
+        impr = sum(x.get("impr", 0) for x in rows.values())
+        if impr < min_impr:
+            continue
+        clicks = sum(x.get("impr", 0) * x.get("ctr", 0) for x in rows.values())
+        h = t.get("hook") or {}
+        vids[t["kind"]].append({"id": r["id"], "ctr": round(clicks / impr, 4), "impr": impr,
+                                "headline": h.get("headline"), "source": h.get("source", "?")})
+    out = {}
+    for kind, vs in vids.items():
+        if not vs:
+            continue
+        med = statistics.median(v["ctr"] for v in vs)
+        by = {}
+        for v in vs:
+            by.setdefault(v["source"], []).append(v["ctr"])
+        out[kind] = {"median": med, "by_source": {k: (len(x), round(statistics.median(x), 4)) for k, x in by.items()},
+                     "weak": [v for v in vs if len(vs) >= 4 and v["ctr"] < 0.7 * med],
+                     "best": sorted(vs, key=lambda v: -v["ctr"])[:3]}
+    return out
+
+
 def report():
     rep = evaluate(write=False)
     st = load_state()
     lines = ["## Thumbnail tests (pipeline/thumbs.py)"]
+    for kind, x in hook_ctr().items():
+        lines.append(f"- {kind} headline sources (n, median CTR): {x['by_source']}; channel median {x['median']}")
+        lines.append("  - best: " + "; ".join(f"{v['id']} '{v['headline']}' {v['ctr']}" for v in x["best"]))
+        if x["weak"]:
+            lines.append("  - WEAK (<70 % of median) -> rewrite that source's wording (SIM_HOOK/RULE_HOOK/twist "
+                         "names) or add a new source: " + "; ".join(f"{v['id']} '{v['headline']}' ({v['source']}) "
+                                                                    f"{v['ctr']}" for v in x["weak"]))
     for kind, x in rep.items():
         lines.append(f"- {kind}: champion **{x['champion']}** vs challenger **{x['challenger']}** — "
                      f"{x['videos']} videos, pooled {x['pooled'] or 'no reach data yet'}, verdict {x['verdict']}")
