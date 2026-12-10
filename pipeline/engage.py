@@ -295,12 +295,13 @@ def main():
             continue
         vid = res["youtube"]["video_id"]
         # backfill: channel question comment + playlist for videos posted before the scope existed
-        if not res.get("first_comment") or not res.get("playlist"):
+        # (not while produce still owns it as a pending chore: both posting it gave 2026-12-09r/10p several copies)
+        if (not res.get("first_comment") or not res.get("playlist")) and not res.get("pending"):
             import metadata
             item = json.load(open(os.path.join(os.path.dirname(f), "item.json")))
             try:
                 if not res.get("first_comment"):
-                    res["first_comment"] = youtube.post_comment(vid, metadata.first_comment(item))
+                    res["first_comment"] = youtube.post_comment_once(vid, metadata.first_comment(item))
                     res.pop("first_comment_error", None)
                 if not res.get("playlist"):
                     res["playlist"] = youtube.add_to_playlist(
@@ -315,7 +316,7 @@ def main():
         except Exception:
             facts = smartreply.facts_for(res)
         try:
-            items = youtube.threads(vid)
+            items = youtube.all_threads(vid)   # all pages + all replies (the 5 inlined can hide ours)
         except Exception as e:
             summary["errors"].append(f"{vid}: {str(e)[:200]}")
             if "insufficient" in str(e).lower() or "403" in str(e):

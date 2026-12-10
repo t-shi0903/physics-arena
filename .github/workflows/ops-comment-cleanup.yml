@@ -1,0 +1,34 @@
+name: ops-comment-cleanup
+# Removes the channel's surplus self-comments (owner 2026-12-10). triggers/comment-cleanup.txt: first non-# line is
+# "dry" (report only) or "delete". Report: results/comment_cleanup/. See scripts/comment_cleanup.py.
+on:
+  push:
+    branches: [main]   # a push to a work branch must never post/delete/withdraw
+    paths: ["triggers/comment-cleanup.txt"]
+permissions:
+  contents: write
+concurrency:
+  group: physics-arena-repo-writes   # same group as engage: never at the same time as the reply bot
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: git pull -q --ff-only origin main || true
+      - run: pip install requests
+      - name: Clean up
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python scripts/comment_cleanup.py "$(grep -v '^#' triggers/comment-cleanup.txt | head -1 | tr -d ' ')"
+      - name: Commit report
+        run: |
+          git config user.name "physics-arena-bot"
+          git config user.email "physics-arena-bot@users.noreply.github.com"
+          git add -A results/comment_cleanup videos
+          git commit -m "ops: comment cleanup" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q -X theirs origin main && git push && exit 0; git rebase --abort 2>/dev/null; sleep 7; done
+          exit 1

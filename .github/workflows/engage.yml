@@ -49,4 +49,7 @@ jobs:
           git config user.email "physics-arena-bot@users.noreply.github.com"
           git add -A results/comments engage videos || true
           git commit -m "engage: comment replies" || exit 0
-          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          # on a conflict with produce (both touch videos/*/result.json) keep this run's version instead of losing
+          # the whole commit (2026-12-09 18:04: lost commit -> the next run re-posted every first comment)
+          for i in 1 2 3 4; do git pull --rebase -q -X theirs origin main && git push && exit 0; git rebase --abort 2>/dev/null; sleep 7; done
+          echo "::error::could not push the result"; exit 1

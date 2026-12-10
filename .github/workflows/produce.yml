@@ -32,6 +32,9 @@ jobs:
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
+      # a run queued behind another (concurrency group) is checked out at the commit it was DISPATCHED at; without
+      # this it redid the previous run's chores (2026-12-09: first comments posted 4-5 times per video)
+      - run: git pull -q --ff-only origin main || true
       - name: Kick engage (100+ min) and health (20+ h) if their crons were dropped
         env:
           GH_TOKEN: ${{ github.token }}
@@ -111,4 +114,7 @@ jobs:
           for d in queue videos queue_rejected league withdrawn; do if [ -e "$d" ]; then git add -A "$d"; fi; done
           git add -u
           git commit -m "produce: post next video" || exit 0
-          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          # on a conflict with engage (both touch videos/*/result.json) keep this run's version instead of losing
+          # the whole commit (2026-12-09 18:04: lost commit -> the next run re-posted every first comment)
+          for i in 1 2 3 4; do git pull --rebase -q -X theirs origin main && git push && exit 0; git rebase --abort 2>/dev/null; sleep 7; done
+          echo "::error::could not push the result"; exit 1

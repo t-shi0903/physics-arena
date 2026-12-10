@@ -291,7 +291,7 @@ def finish_published(now):
         for chore in r["pending"]:
             try:
                 if chore == "first_comment":
-                    r["first_comment"] = youtube.post_comment(vid, metadata.first_comment(item))
+                    r["first_comment"] = youtube.post_comment_once(vid, metadata.first_comment(item))
                     r.pop("first_comment_error", None)
                 elif chore == "playlist":
                     import metadata as md_
@@ -549,7 +549,7 @@ def post_one(item_id, publish_at=None):
         extra = []
         if info.get("thumbnail") and os.path.exists(info["thumbnail"]):  # long-form: custom thumbnail
             extra.append(("thumbnail", lambda: youtube.set_thumbnail(vid, info["thumbnail"])))
-        later = () if publish_at else (("first_comment", lambda: youtube.post_comment(vid, metadata.first_comment(item))),)
+        later = () if publish_at else (("first_comment", lambda: youtube.post_comment_once(vid, metadata.first_comment(item))),)
         for name, fn in tuple(extra) + later + (("playlist", lambda: youtube.add_to_playlist(
                              youtube.ensure_playlist(metadata.series(item), "Physics Arena series"), vid)),):
             try:

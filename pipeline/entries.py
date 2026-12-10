@@ -172,7 +172,7 @@ def notify(result, item):
             msg = None
         msg = msg or TEMPLATES[(sum(map(ord, e["thread"])) + i) % len(TEMPLATES)].format(c=c)
         try:
-            out[e["thread"]] = youtube.reply(e["thread"], msg) or msg
+            out[e["thread"]] = youtube.reply_once(e["thread"], msg, since=result.get("posted_at")) or msg
         except Exception as ex:  # noqa: BLE001
             out[e["thread"]] = f"error: {str(ex)[:200]}"
     return out

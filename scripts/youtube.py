@@ -192,6 +192,59 @@ def reply(parent_id, text):
     return r.json()["id"]
 
 
+_ME = []
+
+
+def me():
+    if not _ME:
+        _ME.append(my_channel_id())
+    return _ME[0]
+
+
+def all_threads(video_id):
+    """Every comment thread of a video (all pages), each with all its replies loaded."""
+    out, page = [], None
+    while True:
+        params = {"part": "snippet,replies", "videoId": video_id, "maxResults": 100, "textFormat": "plainText"}
+        if page:
+            params["pageToken"] = page
+        r = requests.get(f"{API}/commentThreads", params=params, headers=_h(), timeout=30)
+        if r.status_code == 403 and "commentsDisabled" in r.text:
+            return []
+        check(r)
+        d = r.json()
+        out += d.get("items", [])
+        page = d.get("nextPageToken")
+        if not page:
+            break
+    for th in out:
+        if th["snippet"].get("totalReplyCount", 0) > len(th.get("replies", {}).get("comments", [])):
+            th.setdefault("replies", {})["comments"] = thread_replies(th["id"])
+    return out
+
+
+def is_mine(c):
+    return c["snippet"].get("authorChannelId", {}).get("value") == me()
+
+
+def post_comment_once(video_id, text):
+    """Owner 2026-12-10 ("自分のコメントつきすぎ"): the channel's own top-level comment is posted at most ONCE per
+    video, checked against YouTube itself (not result.json, which a lost commit or a stale queued run can roll back:
+    2026-12-09r got 5 copies). Returns the existing comment's id instead of posting a second one."""
+    for th in all_threads(video_id):
+        if is_mine(th["snippet"]["topLevelComment"]):
+            return th["id"]
+    return post_comment(video_id, text)
+
+
+def reply_once(thread_id, text, since=None):
+    """Reply unless the channel already replied in this thread (after `since`, an ISO time, if given)."""
+    for c in thread_replies(thread_id):
+        if is_mine(c) and (since is None or c["snippet"].get("publishedAt", "") >= since[:19]):
+            return c["id"]
+    return reply(thread_id, text)
+
+
 def delete_comment(comment_id):
     r = requests.delete(f"{API}/comments", params={"id": comment_id}, headers=_h(), timeout=30)
     check(r)
