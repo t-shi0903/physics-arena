@@ -45,17 +45,19 @@ MIN_IMPR = {"long": 2000, "short": 3000}   # per arm, pooled, before any decisio
 MAX_VIDEOS = {"long": 4, "short": 8}       # a challenger gets this many videos to prove itself
 WIN_LIFT, WIN_Z, AVD_GUARD = 0.10, 1.64, 0.90
 
-# style -> one line on what it tests (keep in sync with the renderers below)
+# style -> one line on what it tests (keep in sync with the renderers below). A style is a LAYOUT; the picture is
+# always this video's own: background = its busiest moments (best_moments), headline/colour/flags per video (Look),
+# and make_all re-rolls anything that looks like a recent video's thumbnail (ahash).
 STYLES = {
     "long": {
-        "question": "flags ring around a golden '?', white headline on dark (the original)",
-        "versus": "two giant tilted flags + lightning VS on an orange/red burst, yellow outlined 'WHO WINS?'",
-        "action": "a real high-action frame from the video, saturated, + huge yellow outlined headline",
-        "big_number": "giant yellow participant count ('16') on purple, flags stacked behind, '1 WINNER'",
+        "question": "flags ring around a golden '?', white headline (the original layout)",
+        "versus": "two giant tilted flags + lightning VS, big outlined headline",
+        "action": "the video's busiest moment, zoomed, + huge yellow outlined headline",
+        "big_number": "giant participant count ('16') beside a flag grid + '1 WINNER'-type line",
     },
     "short": {
         "hook": "the ~1 s hook frame (question + every participant)",
-        "action": "a mid-video action frame (45 %) + yellow outlined 'WHO WINS?'",
+        "action": "the Short's busiest mid-video moment + big outlined headline",
     },
 }
 DEFAULT_STATE = {
@@ -132,6 +134,15 @@ def _burst(ctx, cx, cy, w, h, inner, outer, rays=18):
         ctx.fill()
 
 
+def action_time(info, dur):
+    """Middle of a game in the middle chapter (fallback when frame analysis fails)."""
+    ch = [c[0] for c in info.get("chapters") or [] if isinstance(c, (list, tuple))] + [dur]
+    if len(ch) >= 4:
+        i = (len(ch) - 1) // 2
+        return ch[i] + 0.45 * (ch[i + 1] - ch[i])
+    return dur * 0.42
+
+
 def _parts(keys):
     sys.path.insert(0, os.path.join(ROOT, "sims"))
     import engine as E
@@ -139,19 +150,89 @@ def _parts(keys):
     return E, [{"name": FLAGS[k]["name"], "flag": k, "rgb": E.hex2rgb(FLAGS[k]["accent"])} for k in keys if k in FLAGS]
 
 
-TOP = ["US", "GB", "CA", "AU", "DE", "FR", "SE", "NO", "NL", "DK", "FI", "IE"]   # biggest target markets first
+TOP = ["US", "GB", "CA", "AU", "DE", "FR", "SE", "NO", "NL", "DK", "FI", "IE"]   # biggest target markets
+# Every video gets its own picture (owner 2026-12-10: "毎回違うサムネ／動画内のいいシーンを"): the background is this
+# video's own best moment, and headline / colour / featured flags are drawn per video (seeded by the item id), so
+# two videos never share a thumbnail. Within one video the headline is the same for every style (fair A/B).
+HEADLINES = {
+    "long": ["WHO WINS?", "ONLY 1 SURVIVES", "WHO TAKES THE CROWN?", "LAST ONE STANDING?", "PICK YOUR COUNTRY",
+             "{n} ENTER. 1 WINS.", "NOBODY SAW THIS COMING", "WHO GOES ALL THE WAY?"],
+    "short": ["WHO WINS?", "PICK ONE!", "PICK YOURS!", "WAIT FOR IT...", "WHO MAKES IT?"],   # true for any format
+}
+SUBS = ["1 WINNER", "1 CHAMPION", "1 CROWN", "0 MERCY"]
+HUES = [(1.0, 0.55, 0.1), (0.95, 0.15, 0.35), (0.1, 0.65, 1.0), (0.55, 0.2, 0.95), (0.1, 0.85, 0.45),
+        (1.0, 0.8, 0.1), (0.0, 0.85, 0.85)]
 
 
-def _versus(path, keys, text):
+class Look:
+    """Per-video design choices (deterministic from the video id; `salt` re-rolls when a look repeats)."""
+    def __init__(self, item, keys, salt=0):
+        import random
+        rng = random.Random(f"{item.get('id', '')}/{salt}")
+        kind = kind_of(item)
+        n = len(keys)
+        self.headline = ((item.get("meta") or {}).get("thumb_text") or rng.choice(HEADLINES[kind])).format(n=n)
+        self.sub = rng.choice(SUBS)
+        self.hue = rng.choice(HUES)
+        top = [k for k in keys if k in TOP]
+        pool = top if len(top) >= 2 else list(keys)
+        self.pair = rng.sample(pool, 2) if len(pool) >= 2 else list(pool)
+        self.order = rng.sample(list(keys), len(keys))
+        self.tilt = rng.uniform(-0.25, 0.25)
+        self.flip = rng.random() < 0.5
+        self.ink = rng.choice([(1, 0.86, 0.1), (1, 1, 1), (0.3, 0.95, 1.0), (1, 0.45, 0.2)])
+
+
+def _bg_frame(c, frame_png, W, H, hue, dark=0.55):
+    """This video's own best moment as the background, darkened and tinted in the video's colour."""
     import cairo
-    E, ps = _parts(sorted(keys, key=lambda k: TOP.index(k) if k in TOP else 99))
+    if frame_png and os.path.exists(frame_png):
+        s = cairo.ImageSurface.create_from_png(frame_png)
+        # zoom into the game area (centre) and soften it, so the flags/headline in front stay readable
+        sm = cairo.ImageSurface(cairo.FORMAT_RGB24, W // 8, H // 8)
+        cs = cairo.Context(sm)
+        k = max(W / s.get_width(), H / s.get_height()) * 2.3 / 8
+        cs.translate(W / 16 - s.get_width() * 0.5 * k, H / 16 - s.get_height() * 0.55 * k)
+        cs.scale(k, k)
+        cs.set_source_surface(s)
+        cs.paint()
+        c.save()
+        c.scale(8, 8)
+        c.set_source_surface(sm)
+        c.get_source().set_filter(cairo.FILTER_GOOD)
+        c.paint()
+        c.restore()
+    else:
+        c.set_source_rgb(0.05, 0.05, 0.1)
+        c.paint()
+    g = cairo.RadialGradient(W / 2, H / 2, 50, W / 2, H / 2, W * 0.8)
+    g.add_color_stop_rgba(0, *hue, 0.35)
+    g.add_color_stop_rgba(1, 0, 0, 0, dark + 0.25)
+    c.set_source(g)
+    c.paint()
+    c.set_source_rgba(0, 0, 0, dark * 0.5)
+    c.paint()
+    c.set_source_rgba(1, 1, 1, 0.07)   # light rays
+    for i in range(16):
+        a0 = 2 * math.pi * i / 16
+        c.move_to(W / 2, H / 2)
+        c.arc(W / 2, H / 2, 2 * W, a0, a0 + math.pi / 16)
+        c.close_path()
+        c.fill()
+
+
+def _versus(path, keys, look, frame=None):
+    import cairo
+    E, _ = _parts(keys)
+    _, pair = _parts(look.pair)
+    _, rest = _parts([k for k in look.order if k not in look.pair])
     W, H = 1280, 720
     s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
     c = cairo.Context(s)
-    _burst(c, W / 2, H / 2, W, H, (1.0, 0.55, 0.1), (0.55, 0.02, 0.05))
-    for i, p in enumerate(ps[2:10]):   # the rest of the field, small, along the top
+    _bg_frame(c, frame, W, H, look.hue)
+    for i, p in enumerate(rest[:8]):   # the rest of the field, small, along the top
         E.disc(c, p, W / 2 + (i - 3.5) * 92, 70, 38)
-    for p, x, ang in ((ps[0], 330, -0.18), (ps[1], 950, 0.18)):
+    for p, x, ang in ((pair[0], 330, -0.18 + look.tilt), (pair[1], 950, 0.18 - look.tilt)):
         c.save(); c.set_source_rgba(0, 0, 0, 0.45); c.arc(x + 12, 382, 215, 0, 2 * math.pi); c.fill(); c.restore()
         E.disc(c, p, x, 370, 215, angle=ang)
     pts = [(640, 210), (585, 380), (650, 360), (600, 540), (720, 330), (655, 350), (700, 210)]  # lightning bolt
@@ -161,29 +242,77 @@ def _versus(path, keys, text):
     c.close_path()
     c.set_source_rgb(1, 1, 1); c.fill_preserve(); c.set_source_rgb(0, 0, 0); c.set_line_width(8); c.stroke()
     _outlined(c, "VS", 645, 420, 150, fill=(1, 1, 1), width=18)
-    _outlined(c, text, W / 2, 680, 120, max_w=W * 0.92, width=20)
+    _outlined(c, look.headline, W / 2, 680, 120, fill=look.ink, max_w=W * 0.92, width=20)
     s.write_to_png(path)
 
 
-def _big_number(path, keys, text):
+def _big_number(path, keys, look, frame=None):
     import cairo
-    E, ps = _parts(keys)
+    E, ps = _parts(look.order)
     W, H = 1280, 720
     s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
     c = cairo.Context(s)
-    _burst(c, 380, 380, W, H, (0.55, 0.15, 0.85), (0.08, 0.02, 0.2), rays=14)
-    for i, p in enumerate(ps):
+    _bg_frame(c, frame, W, H, look.hue)
+    nx, gx = (950, 0) if look.flip else (330, 640)   # number left or right, flag grid on the other side
+    for i, p in enumerate(ps[:16]):
         col, row = i % 4, i // 4
-        E.disc(c, p, 765 + col * 128, 85 + row * 128, 60, angle=0.15 * (col - 1.5))
-    _outlined(c, str(len(ps)), 330, 520, 470, width=30)
-    _outlined(c, "COUNTRIES", 330, 640, 92, fill=(1, 1, 1), width=14)
-    _outlined(c, text, 957, 680, 96, fill=(1, 0.3, 0.25), width=14, max_w=540)
+        E.disc(c, p, 125 + gx + col * 128, 85 + row * 128, 60, angle=0.15 * (col - 1.5) + look.tilt)
+    _outlined(c, str(len(ps)), nx, 520, 470, fill=look.ink, width=30)
+    _outlined(c, "COUNTRIES" if all(p["flag"] for p in ps) else "PLAYERS", nx, 640, 92, fill=(1, 1, 1), width=14)
+    _outlined(c, look.sub, gx + 317, 680, 96, fill=(1, 0.3, 0.25), width=14, max_w=540)
+    s.write_to_png(path)
+
+
+def _question(path, keys, look, frame=None):
+    """The original style (flags ring + golden '?'), now over this video's own best moment."""
+    import cairo
+    E, ps = _parts(look.order)
+    W, H = 1280, 720
+    s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
+    c = cairo.Context(s)
+    _bg_frame(c, frame, W, H, look.hue, dark=0.7)
+    n = len(ps)
+    for i, p in enumerate(ps):
+        a = -math.pi / 2 + 2 * math.pi * i / n + look.tilt
+        E.disc(c, p, W / 2 + 470 * math.cos(a), 400 + 215 * math.sin(a), 50)
+    c.set_source_rgb(1.0, 0.82, 0.25)
+    c.arc(W / 2, 400, 125, 0, 2 * math.pi); c.fill()
+    _outlined(c, "?", W / 2, 465, 180, fill=E.BG, stroke=(1.0, 0.82, 0.25), width=2)
+    _outlined(c, look.headline, W / 2, 105, 84, fill=(1, 1, 1), width=12, max_w=W * 0.9)
     s.write_to_png(path)
 
 
 def _frame(mp4, at, out):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{at:.2f}", "-i", mp4, "-frames:v", "1",
                     "-vf", "eq=saturation=1.35:contrast=1.08", out], check=True, timeout=120)
+    return out
+
+
+def best_moments(mp4, lo, hi, k=4, region=(0.0, 1.0, 0.0, 1.0), gap=6.0):
+    """Times of the k busiest moments between lo and hi seconds: sustained motion (a frame differs from BOTH its
+    neighbours, so a cut to a title/standings card does not count) + colour contrast. Never the ending (spoiler):
+    callers keep hi before the final."""
+    import numpy as np
+    fps, w, h = 4, 96, 54
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{lo:.2f}", "-t", f"{max(hi - lo, 1):.2f}",
+                          "-i", mp4, "-vf", f"fps={fps},scale={w}:{h},format=gray", "-f", "rawvideo", "-"],
+                         capture_output=True, check=True, timeout=600).stdout
+    f = np.frombuffer(raw, np.uint8).reshape(-1, h, w).astype(np.float32)
+    x0, x1, y0, y1 = int(region[0] * w), int(region[1] * w), int(region[2] * h), int(region[3] * h)
+    f = f[:, y0:y1, x0:x1]
+    if len(f) < 3:
+        return [lo]
+    d = np.abs(np.diff(f, axis=0)).mean(axis=(1, 2))
+    motion = np.minimum(d[:-1], d[1:])                 # frame i+1 vs both neighbours
+    contrast = f[1:-1].std(axis=(1, 2))
+    score = motion / (motion.mean() + 1e-6) + 0.3 * contrast / (contrast.mean() + 1e-6)
+    out = []
+    for i in np.argsort(-score):
+        t = lo + (i + 1) / fps
+        if all(abs(t - u) >= gap for u in out):
+            out.append(round(float(t), 2))
+        if len(out) >= k:
+            break
     return out
 
 
@@ -215,50 +344,94 @@ def _jpg(png, jpg):
     return jpg if os.path.getsize(jpg) < 2_000_000 else None   # API limit 2 MB
 
 
-def headline(item, n):
-    t = (item.get("meta") or {}).get("thumb_text")
-    return t or ("WHO WINS?" if n <= 2 else "ONLY 1 WINS")
+def ahash(img):
+    """16x16 average hash (256 bools) of an image file."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", img, "-vf", "scale=16:16,format=gray", "-f",
+                          "rawvideo", "-"], capture_output=True, check=True, timeout=60).stdout
+    a = np.frombuffer(raw, np.uint8).astype(np.float32)
+    return a > a.mean()
 
 
-def action_time(info, dur):
-    """Middle of a game in the middle chapter (chapter starts are title cards, ends are score/standings cards)."""
-    ch = [c[0] for c in info.get("chapters") or [] if isinstance(c, (list, tuple))] + [dur]
-    if len(ch) >= 4:
-        i = (len(ch) - 1) // 2
-        return ch[i] + 0.45 * (ch[i + 1] - ch[i])
-    return dur * 0.42
+SAME = 30   # hash distance (of 256) below which two thumbnails count as "the same picture"
+
+
+def recent_hashes(exclude_dir, n=40):
+    out = []
+    for d in sorted(glob.glob(os.path.join(ROOT, "videos", "*", "thumbs")))[-n:]:
+        if os.path.abspath(d) == os.path.abspath(exclude_dir):
+            continue
+        for f in glob.glob(os.path.join(d, "*.jpg")):
+            try:
+                out.append((f, ahash(f)))
+            except Exception:  # noqa: BLE001
+                pass
+    return out
+
+
+def too_similar(img, others):
+    h = ahash(img)
+    for f, o in others:
+        if int((h != o).sum()) < SAME:
+            return f
+    return None
 
 
 def make_all(item, info, mp4, outdir):
-    """Render every style of this video's kind into outdir/<style>.jpg; returns {style: path}. Never raises."""
+    """Render every style of this video's kind into outdir/<style>.jpg; returns {style: path}. Never raises.
+    Each style uses a different one of this video's best moments, and any picture that looks like a recent
+    video's thumbnail is re-rolled (other moment, colour, flags, headline) up to 3 times."""
     kind = kind_of(item)
     os.makedirs(outdir, exist_ok=True)
     keys = [k for k in (info.get("spec") or {}).get("countries") or [] if k]
     dur = float(info.get("duration") or 0)
-    out = {}
-    jobs = []
-    if kind == "long":
-        if info.get("thumbnail") and os.path.exists(info["thumbnail"]):
-            jobs.append(("question", lambda p: subprocess.run(["cp", info["thumbnail"], p], check=True)))
-        if len(keys) >= 2:
-            jobs.append(("versus", lambda p: _versus(p, keys, "WHO WINS?")))
-            jobs.append(("big_number", lambda p: _big_number(p, keys, "1 WINNER")))
-        if dur > 60:   # a busy moment in the middle (not the final: no spoiler)
-            jobs.append(("action", lambda p: _action(p, mp4, action_time(info, dur), headline(item, len(keys) or 3), (1280, 720),
-                                                       zoom=1.9, focus=(0.5, 0.56))))
-    else:
-        jobs.append(("hook", lambda p: _frame(mp4, 1.0, p)))
-        if dur > 8:
-            jobs.append(("action", lambda p: _action(p, mp4, dur * 0.45, "WHO WINS?", (1080, 1920))))
-    for name, fn in jobs:
+    try:   # busy moments in the middle of the video (never the ending: no winner spoiler)
+        if kind == "long":
+            moments = best_moments(mp4, dur * 0.12, dur * 0.72, k=8, region=(0.3, 0.7, 0.15, 0.95))
+        else:
+            moments = best_moments(mp4, max(2.0, dur * 0.2), dur * 0.72, k=6, region=(0.0, 1.0, 0.25, 0.85), gap=2.0)
+    except Exception as e:  # noqa: BLE001
+        print("best_moments failed:", e)
+        moments = [action_time(info, dur) if kind == "long" else dur * 0.45]
+    frames = []
+    for i, t in enumerate(moments):
         try:
-            png = os.path.join(outdir, name + ".png")
-            fn(png)
-            j = _jpg(png, os.path.join(outdir, name + ".jpg"))
-            if j:
+            frames.append(_frame(mp4, t, os.path.join(outdir, f"_m{i}.png")))
+        except Exception as e:  # noqa: BLE001
+            print("frame failed:", t, e)
+    others = recent_hashes(outdir)
+    if kind == "long":
+        styles = [("action", lambda p, lk, fr, t: _action(p, mp4, t, lk.headline, (1280, 720), zoom=1.9, focus=(0.5, 0.56)))]
+        if len(keys) >= 2:
+            styles += [("versus", lambda p, lk, fr, t: _versus(p, keys, lk, fr)),
+                       ("big_number", lambda p, lk, fr, t: _big_number(p, keys, lk, fr)),
+                       ("question", lambda p, lk, fr, t: _question(p, keys, lk, fr))]
+    else:
+        styles = [("hook", lambda p, lk, fr, t: _frame(mp4, 1.0, p)),
+                  ("action", lambda p, lk, fr, t: _action(p, mp4, t, lk.headline, (1080, 1920)))]
+    out = {}
+    for si, (name, fn) in enumerate(styles):
+        for salt in range(3):
+            mi = (si + salt * len(styles)) % max(1, len(moments))   # each style its own moment
+            look = Look(item, keys, salt)
+            try:
+                png = os.path.join(outdir, name + ".png")
+                fn(png, look, frames[mi] if mi < len(frames) else None, moments[mi] if moments else dur * 0.45)
+                j = _jpg(png, os.path.join(outdir, name + ".jpg"))
+            except Exception as e:  # noqa: BLE001  (a missing style just isn't tested on this video)
+                print("thumbnail style failed:", name, e)
+                break
+            clash = too_similar(j, others) if j else None
+            if j and (not clash or name == "hook" or salt == 2):
                 out[name] = j
-        except Exception as e:  # noqa: BLE001  (a missing style just isn't tested on this video)
-            print("thumbnail style failed:", name, e)
+                if clash:
+                    print("thumbnail still close to", clash)
+                others.append((j, ahash(j)))
+                break
+            print(f"thumbnail {name} looks like {clash}; re-rolling")
+    for f in frames:
+        if os.path.exists(f):
+            os.remove(f)
     return out
 
 
@@ -517,8 +690,11 @@ def report():
 def demo(out):
     os.makedirs(out, exist_ok=True)
     keys = ["US", "GB", "DE", "FR", "SE", "NO", "FI", "DK", "NL", "BE", "AT", "IE", "CA", "AU", "IS", "JP"]
-    _versus(os.path.join(out, "versus.png"), keys, "WHO WINS?")
-    _big_number(os.path.join(out, "big_number.png"), keys, "1 WINNER")
+    for salt in range(2):
+        look = Look({"id": "demo", "format": "long"}, keys, salt)
+        _versus(os.path.join(out, f"versus{salt}.png"), keys, look)
+        _big_number(os.path.join(out, f"big_number{salt}.png"), keys, look)
+        _question(os.path.join(out, f"question{salt}.png"), keys, look)
     print("wrote", out)
 
 

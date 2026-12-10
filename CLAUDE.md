@@ -64,7 +64,7 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
 - **Cross-posting (owner 2026-12-09)**: every Short is also posted to the Facebook Page (reels, monetizable in Japan, invite-only) and Instagram @physicsarena.shorts via `pipeline/social.py` (Meta Graph API, secrets META_PAGE_ID/META_PAGE_TOKEN/META_IG_USER_ID). The mp4 waits in `social/` (Actions cache) and is posted by the first produce run after the YouTube publish time (`pending: social`); result in result.json `social`. Track FB/IG reach separately (their views do not count toward YPP). TikTok/X/Snapchat were rejected (paid or unreachable thresholds; MARKET_ANALYSIS 2026-12-09).
 - **Thumbnail experiments (owner 2026-12-10: "サムネも収益につながるように試行錯誤していこう", `pipeline/thumbs.py`)**:
   Test & Compare is not in the API, so every video runs a **switchback test**: at upload produce renders every style
-  (`thumbs.STYLES`; long: question/versus/action/big_number, Shorts: hook/action) into `videos/<id>/thumbs/`, and for
+  (`thumbs.STYLES`; long: question/versus/action/big_number, Shorts: hook/action) into `videos/<id>/thumbs/` — a style is only a layout: every picture is built from that video's own busiest moments (motion analysis, never the ending), with per-video headline/colour/flags, and anything resembling a recent thumbnail is re-rolled (owner 2026-12-10: "毎回違うサムネ") — and for
   the first 10 (Shorts 6) Pacific days the thumbnail alternates daily between the CHAMPION and one CHALLENGER
   (`thumbs.rotate()` in every produce run; order alternates by video). `pipeline/reach.py` (collect.yml) pulls daily
   per-video thumbnail impressions + CTR (Reporting API `channel_reach_basic_a1`) and daily avg view duration into
