@@ -3,7 +3,7 @@
 Claudeが代わりにできない作業だけを、ここに書きます。終わったらチャットで「できた」と伝えてください。
 
 ---
-## ⑥ サムネのクリック率を測るAPIを有効にする（2026-12-10、約1分）【未】
+## ⑥ サムネのクリック率を測るAPIを有効にする（2026-12-10、約1分）【✅ 2026-12-10 完了】
 サムネの自動実験（pipeline/thumbs.py）は動いています（12-07l の長尺でサムネが日替わりで切り替わり中）。勝ち負けを決めるクリック率を取るには、Google Cloud で「YouTube Reporting API」を1回オンにする必要があります。
 1. YouTube用のGoogleアカウントで https://console.developers.google.com/apis/api/youtubereporting.googleapis.com/overview?project=943017862032 を開く。
 2. 「有効にする」を押す。以上です（鍵や許可の作り直しは不要）。
