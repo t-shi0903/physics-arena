@@ -69,6 +69,19 @@ domino chain reactions · tournaments (bracket of 1v1 duels, long-form) · plane
 - Gravity courses: measure `max_slow` (longest stretch with median speed < 200 px/s, must be ≤ 1.2 s) and penalise
   unjams in `prepare()` so the chosen course flows by itself; avoid wedge shapes (gaps < 3 ball diameters).
 
+## Framing rule (mandatory, 2026-12-10 owner: league MD1 "真ん中ズレて全体が見えへん")
+- Every `ctx.save()` has its `ctx.restore()` in the same frame; camera `apply()` functions never save themselves
+  (the caller wraps them). `VideoWriter.write()` counts frames that end with a leftover transform
+  (`engine.LAST_FRAMING_ERRORS`, reset to identity so it cannot drift) and `produce.gate()` rejects such a render.
+  Cause found: marble_race's Cam.apply saved a 2nd time, so every frame kept its shake offset -> sideways drift.
+
+## Stage design rule (2026-12-10 owner: "ステージ自体に工夫", "ステージ毎回違う・新しいシステム")
+- Stalls are prevented by the shape first, Unjam is only the safety net: fillet every ramp/wall corner
+  (`marble_race.corner_fillet`), throats wider than 2 balls (gate 4.6 r), prefer surfaces that move (belts).
+- Courses are drawn per race from `STAGE_POOL` (pins, ramps, spinners, belts, portals, springs; spec `stages` to
+  force a list) with at least one of the new systems, and a colour theme (`THEMES`, spec `theme`). The render
+  result records `sections` and `theme` so the planner can compare them.
+
 ## Twist legibility rule (2026-12-10 owner: "ギミックが一回見ただけじゃわからん")
 - Every twist needs, WITHOUT words (owner: global audience, "文字じゃなく視覚的に"): a pictogram in
   `E.draw_icon` (shown big as the banner via `twist_fx`, and as the "active twist" badge), a drawing of the force

@@ -65,6 +65,7 @@ SAVES_DEFAULT = 2
 class Course:
     def __init__(self):
         self.pads, self.bumpers, self.gates = [], [], []
+        self.belts, self.portals, self.springs = [], [], []   # stage systems added 2026-12-10 (owner: new systems)
         self.stages = []
 
 
@@ -105,20 +106,90 @@ def add_pad(w, c, a, b, r):
     c.pads.append({"a": a, "b": b, "u": (ux, uy), "n": (nx, ny), "flash": -9})
 
 
+def corner_fillet(w, a, b, d=95):
+    """Steep deflector where a ramp meets the wall: no V-pocket for marbles to sit in (12-10: most AIR BLASTs
+    happened in that corner, so the stage itself now prevents it)."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    L = math.hypot(dx, dy)
+    on = (a[0] + dx / L * d, a[1] + dy / L * d)
+    w.add_segment((a[0], a[1] - d * 1.1), on, 7)
+
+
+def add_belt(w, c, a, b, speed):
+    """Conveyor belt from a (high) to b (low): a solid ramp whose surface runs downhill, so nothing can rest on it
+    (owner 2026-12-10 "途中で止まりがち -> ステージ自体に工夫"). Drawn as a moving belt with rollers."""
+    seg = w.add_segment(a, b, 9, elasticity=0.3, friction=0.9)
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    L = math.hypot(dx, dy)
+    seg.surface_velocity = (dx / L * speed, dy / L * speed)   # checked 12-10: this sign carries marbles downhill
+    c.belts.append({"a": a, "b": b, "speed": speed})
+    return seg
+
+
+def add_portal(w, c, entry, exit_, rad=58):
+    """Warp portal: a marble that flies into the ring pops out of its twin further down (same rule for everyone;
+    luck in the pins decides who finds one -> sudden comebacks)."""
+    s = pymunk.Circle(w.space.static_body, rad, entry)
+    s.sensor = True
+    s.collision_type = 7
+    s.pa_portal = len(c.portals)
+    w.space.add(s)
+    c.portals.append({"in": entry, "out": exit_, "r": rad, "flash": -9})
+
+
+def add_spring(w, c, a, b, kick):
+    """Spring pad (solid): whatever lands on it is launched along `kick` (across and down the course)."""
+    seg = w.add_segment(a, b, 9, elasticity=0.5, friction=0.4)
+    seg.collision_type = 8
+    seg.pa_spring = len(c.springs)
+    c.springs.append({"a": a, "b": b, "kick": kick, "flash": -9})
+    return seg
+
+
+# Stage looks (owner 2026-12-10 "ステージ毎回違う"): chosen per race from the seed, never changes the physics.
+THEMES = {
+    "neon":   {"wall": (0.35, 0.85, 1.0), "bg": ((0.03, 0.03, 0.09), (0.07, 0.03, 0.12)), "pin": (0.85, 0.95, 1.0)},
+    "toxic":  {"wall": (0.45, 1.0, 0.35), "bg": ((0.02, 0.07, 0.04), (0.03, 0.12, 0.07)), "pin": (0.9, 1.0, 0.8)},
+    "candy":  {"wall": (1.0, 0.45, 0.8), "bg": ((0.09, 0.02, 0.08), (0.14, 0.03, 0.12)), "pin": (1.0, 0.9, 0.97)},
+    "ice":    {"wall": (0.75, 0.95, 1.0), "bg": ((0.02, 0.06, 0.12), (0.05, 0.12, 0.2)), "pin": (1.0, 1.0, 1.0)},
+    "gold":   {"wall": (1.0, 0.8, 0.3), "bg": ((0.07, 0.05, 0.02), (0.12, 0.07, 0.03)), "pin": (1.0, 0.97, 0.85)},
+    "violet": {"wall": (0.7, 0.55, 1.0), "bg": ((0.05, 0.02, 0.1), (0.1, 0.04, 0.16)), "pin": (0.95, 0.9, 1.0)},
+}
+
+
+def theme_of(spec):
+    t = spec.get("theme")
+    if t in THEMES:
+        return t
+    keys = sorted(THEMES)
+    return keys[(int(spec.get("seed", 0)) * 7 + 3) % len(keys)]
+
+
+STAGE_POOL = ["pins", "ramps", "spinners", "belts", "portals", "springs"]
+
+
 def build(spec):
     rng = np.random.default_rng(spec["seed"])
     parts = E.participants(spec, rng)
     r = spec.get("ball_radius", 30.0 if len(parts) <= 8 else 25.0)
     n_mid = max(1, spec["sections"] - 3)
-    pool = ["pins", "ramps", "spinners", "ramps", "pins"]
-    mid = [pool[int(i)] for i in rng.permutation(len(pool))][:n_mid]
+    # every race draws its own stage list (owner 2026-12-10: "ステージ毎回違う、新しいシステム"): the new systems
+    # (belts, portals, springs) come first in the draw so each race shows at least one of them
+    pool = list(spec.get("stages") or STAGE_POOL)
+    new_sys = [k for k in ("belts", "portals", "springs") if k in pool]
+    first = [new_sys[int(rng.integers(len(new_sys)))]] if new_sys else []
+    rest = [pool[int(i)] for i in rng.permutation(len(pool)) if pool[int(i)] not in first]
+    mid = (first + rest)[:n_mid]
+    mid = [mid[int(i)] for i in rng.permutation(len(mid))]
     while len(mid) < n_mid:
         mid.append(pool[int(rng.integers(len(pool)))])
-    order = ["ramps"] + mid[: n_mid // 2] + ["gate"] + mid[n_mid // 2:] + ["gate", "final"]
+    opener = "belts" if spec.get("stages") is None and rng.random() < 0.4 else "ramps"
+    order = [opener] + mid[: n_mid // 2] + ["gate"] + mid[n_mid // 2:] + ["gate", "final"]
     for i in range(1, len(order)):  # no two identical stages in a row
         if order[i] == order[i - 1] and order[i] not in ("gate", "final"):
-            order[i] = "spinners" if order[i] != "spinners" else "pins"
-    heights = {"ramps": 1000, "pins": 900, "gate": 760, "spinners": 900, "final": 1150}
+            order[i] = next(k for k in pool + ["pins", "spinners"] if k not in (order[i - 1], order[min(i + 1, len(order) - 1)]))
+    heights = {"ramps": 1000, "pins": 900, "gate": 760, "spinners": 900, "final": 1150,
+               "belts": 1000, "portals": 1000, "springs": 1000}
     finish_y = START_Y + 260 + sum(heights[k] for k in order)
     w = E.World(gravity=(0, GRAV), bounds=(LEFT - 20, -3000, RIGHT + 20, finish_y + 700))
     E.apply_twists(w, spec)
@@ -137,6 +208,7 @@ def build(spec):
                 else:                                                # 3 marbles wide, so no two-marble wedge (12-10)
                     a, b = (RIGHT, yy), (LEFT + 300, yy + 270)
                 w.add_segment(a, b, 8)
+                corner_fillet(w, a, b)
                 f0 = float(rng.uniform(0.3, 0.5))
                 pa = (a[0] + (b[0] - a[0]) * f0, a[1] + (b[1] - a[1]) * f0)
                 pb = (a[0] + (b[0] - a[0]) * (f0 + 0.25), a[1] + (b[1] - a[1]) * (f0 + 0.25))
@@ -152,11 +224,47 @@ def build(spec):
                 off = 0 if row % 2 == 0 else 65
                 peg_row(w, yy, LEFT + 80 + off, RIGHT - 40, 130, 11, r, skip)
         elif k == "spinners":
+            xs = [[320, 760, 540], [540, 320, 760], [760, 540, 320]][int(rng.integers(3))]
+            ln = float(rng.uniform(300, 380))
             for j in range(3):
-                cx = [320, 760, 540][j]
-                w.add_spinner((cx, y + 190 + j * 260), 340, (1 if j % 2 else -1) * float(rng.uniform(3.4, 4.6)), 9)
+                w.add_spinner((xs[j], y + 190 + j * 260), ln, (1 if j % 2 else -1) * float(rng.uniform(3.4, 4.6)), 9)
+        elif k == "belts":
+            # switchback conveyors: steeper and faster than ramps, the belt itself carries every marble on
+            flip = bool(rng.integers(2))
+            sp = float(rng.uniform(650, 900))
+            for j in range(3):
+                yy = y + 80 + j * 310
+                if (j % 2 == 0) != flip:
+                    a, b = (LEFT, yy), (RIGHT - 300, yy + 250)
+                else:
+                    a, b = (RIGHT, yy), (LEFT + 300, yy + 250)
+                add_belt(w, c, a, b, sp)
+                corner_fillet(w, a, b)
+        elif k == "portals":
+            # pin field with two warp portals: whoever bounces into one skips ahead (luck = comeback)
+            ex = [(float(rng.uniform(360, 460)), y + 860), (float(rng.uniform(620, 720)), y + 860)]
+            ins = [(float(rng.uniform(250, 380)), y + 360), (float(rng.uniform(700, 830)), y + 360)]
+            if rng.integers(2):
+                ex = ex[::-1]
+            for e_in, e_out in zip(ins, ex):
+                add_portal(w, c, e_in, e_out)
+            skip = [(px, py, 58 + 11 + 2 * r + 10) for (px, py) in ins + ex]
+            for row in range(7):
+                yy = y + 120 + row * 110
+                off = 0 if row % 2 == 0 else 65
+                peg_row(w, yy, LEFT + 80 + off, RIGHT - 40, 130, 11, r, skip)
+        elif k == "springs":
+            # spring pads on alternate walls: each launches the marble across and down onto the next one
+            w.add_segment((540 - 120, y + 70), (540, y + 20), 8)    # splitter: nobody drops through the middle
+            w.add_segment((540, y + 20), (540 + 120, y + 70), 8)
+            for j in range(4):
+                yy = y + 200 + j * 200
+                if j % 2 == 0:
+                    add_spring(w, c, (LEFT, yy - 60), (LEFT + 240, yy), (1200.0, -300.0))
+                else:
+                    add_spring(w, c, (RIGHT, yy - 60), (RIGHT - 240, yy), (-1200.0, -300.0))
         elif k == "gate":
-            gap = 3.8 * r
+            gap = 4.6 * r   # > 2 marble widths: two marbles can no longer arch across the throat (12-10)
             cx = float(rng.uniform(440, 640))
             hy = y + 430
             w.add_segment((LEFT, y + 60), (cx - gap / 2, hy), 8)
@@ -216,6 +324,9 @@ class Race:
         self.unjam = E.Unjam("course", seed=spec["seed"])
         self.w.on_contact(5, 1, self._pad)
         self.w.on_contact(6, 1, self._bump)
+        self.w.on_contact(7, 1, self._warp)
+        self.w.on_contact(8, 1, self._spring)
+        self.warps, self.springs = [], []
 
     @staticmethod
     def _get(arb, attr):
@@ -230,6 +341,12 @@ class Race:
 
     def _bump(self, arb, w):
         self.pending.append(("bump", self._get(arb, "pa_idx"), self._get(arb, "pa_bumper")))
+
+    def _warp(self, arb, w):
+        self.pending.append(("warp", self._get(arb, "pa_idx"), self._get(arb, "pa_portal")))
+
+    def _spring(self, arb, w):
+        self.pending.append(("spring", self._get(arb, "pa_idx"), self._get(arb, "pa_spring")))
 
     def _held(self, b):
         y = b["body"].position.y
@@ -256,6 +373,25 @@ class Race:
                 continue
             self.cool[(kind, i, p)] = t
             body = b["body"]
+            if kind == "warp":
+                pt = self.c.portals[p]
+                if b.get("warped_" + str(p)):
+                    continue
+                b["warped_" + str(p)] = True
+                body.position = pt["out"]
+                v = body.velocity
+                body.velocity = (v.x * 0.3, max(700.0, abs(v.y)))
+                pt["flash"] = t
+                self.warps.append((t, i))
+                w.events.append((t, "warp", i, p))
+                continue
+            if kind == "spring":
+                sp_ = self.c.springs[p]
+                body.velocity = sp_["kick"]
+                sp_["flash"] = t
+                self.springs.append((t, i))
+                w.events.append((t, "spring", i, 1.0))
+                continue
             if kind == "pad":
                 ux, uy = self.c.pads[p]["u"]
                 v = body.velocity
@@ -408,7 +544,7 @@ class Cam:
         return VIEW_TOP + (y - self.top) * self.scale
 
     def apply(self, ctx):
-        ctx.save()
+        """Caller owns save()/restore() around this."""
         ctx.translate(E.W / 2, VIEW_TOP)
         ctx.scale(self.scale, self.scale)
         ctx.translate(-(LEFT + RIGHT) / 2, -self.top)
@@ -472,7 +608,8 @@ def evaluate(r):
     ev += [(t, 1.5) for (t, _) in r["leads"]]
     ev += [(t, 1.0) for t in race.gate_events]
     ev += [(t, 2.0) for (t, _) in race.saves]
-    ev += [(t, 0.4) for (t, _) in race.boosts + race.kicks + race.unjam.kicks]
+    ev += [(t, 0.4) for (t, _) in race.boosts + race.kicks + race.unjam.kicks + race.springs]
+    ev += [(t, 1.2) for (t, _) in race.warps]
     ev = [(t, wt) for t, wt in ev if t <= end_t]
     rep = E.pacing([t for t, _ in ev], end_t, start=1.0)
     cl = E.climax([t for t, _ in ev], end_t, start=1.0, weights=[wt for _, wt in ev])
@@ -485,6 +622,8 @@ def evaluate(r):
     rep["saves"] = len(race.saves)
     rep["max_slow"] = r.get("max_slow", 0.0)
     rep["unjams"] = len(race.unjam.kicks)
+    rep["warps"] = len(race.warps)
+    rep["stages"] = list(race.order)
     out_t = {i: t for (t, i, _) in race.outs}
     # a rescue only pays off if the saved marble then lives on (not eaten again within 4 s)
     rep["wasted_saves"] = sum(1 for (t, i) in race.saves if out_t.get(i, 999) - t < 4.0)
@@ -630,6 +769,8 @@ def render(spec, out_path):
     st = {"ev": 0, "trail": {}, "win_v": None, "final_v": None, "snapped": set(), "out_v": {}}
     twk = list(spec.get("twists") or [])
     bouncy = "bouncy" in twk
+    th = THEMES[theme_of(spec)]
+    wall = th["wall"]
     vev = []
     pops = []
 
@@ -644,12 +785,17 @@ def render(spec, out_path):
 
     tv_now = [0.0]
 
+    belt_keys, spring_keys = set(), set()
+
     def frame(race, cam, rank, slow, tv):
         tv_now[0] = tv
         w = race.w
+        if not belt_keys and not spring_keys:
+            belt_keys.update((bt["a"], bt["b"], 9) for bt in race.c.belts)
+            spring_keys.update((sp["a"], sp["b"], 9) for sp in race.c.springs)
         for e in w.events[st["ev"]:]:
             et, kind, idx, s = e
-            b = w.balls[idx] if kind in ("boost", "bump", "out", "finish", "save", "lead", "unjam", "hit") else None
+            b = w.balls[idx] if kind in ("boost", "bump", "out", "finish", "save", "lead", "unjam", "hit", "warp", "spring") else None
             if b is not None:
                 p = b["body"].position
                 x, y = cam.sx(p.x), cam.sy(p.y)
@@ -673,6 +819,17 @@ def render(spec, out_path):
                     st["boost_pop"] = tv
                     popup("BOOST!", min(max(x, 200), E.W - 220), y - 60, GOLD, 0.55, 40)
                 vev.append((tv, "boost", idx, 1))
+            elif kind == "warp":
+                pt = race.c.portals[s]
+                ix, iy = cam.sx(pt["in"][0]), cam.sy(pt["in"][1])
+                fx.ring(ix, iy, (1.0, 0.55, 0.1), r0=10, r1=150, life=0.35, width=8)
+                fx.ring(x, y, (0.3, 0.75, 1.0), r0=150, r1=10, life=0.35, width=8)
+                fx.burst(x, y, [(0.3, 0.75, 1.0), (1, 1, 1)], n=22, speed=(250, 700), life=(0.25, 0.5), size=(3, 7), gravity=0)
+                fx.shake(5, 0.12)
+                vev.append((tv, "warp", idx, 1))
+            elif kind == "spring":
+                fx.burst(x, y, [(1.0, 0.7, 0.2), (1, 1, 1)], n=10, speed=(200, 500), life=(0.2, 0.35), size=(3, 6), gravity=0)
+                vev.append((tv, "spring", idx, 1))
             elif kind == "bump":
                 fx.burst(x, y, [(1, 0.3, 0.8), (1, 1, 1)], n=12, speed=(250, 650), life=(0.2, 0.4), size=(3, 6), gravity=0)
                 fx.shake(4, 0.12)
@@ -738,8 +895,8 @@ def render(spec, out_path):
         dx, dy = fx.offset()
         # ---- background: gradient + parallax speed lines
         g = E.cairo.LinearGradient(0, 0, 0, E.H)
-        g.add_color_stop_rgb(0, 0.03, 0.03, 0.09)
-        g.add_color_stop_rgb(1, 0.07, 0.03, 0.12)
+        g.add_color_stop_rgb(0, *th["bg"][0])
+        g.add_color_stop_rgb(1, *th["bg"][1])
         ctx.set_source(g); ctx.paint()
         ctx.set_line_width(3)
         off = (cam.top * cam.scale * 0.5) % 160
@@ -748,19 +905,79 @@ def render(spec, out_path):
             ctx.set_source_rgba(0.5, 0.6, 1.0, 0.06)
             ctx.new_path(); ctx.move_to(0, yy); ctx.line_to(E.W, yy + 60); ctx.stroke()
         _twist_screen(ctx, w, tv)
-        ctx.save()
-        ctx.translate(dx, dy)
+        ctx.save()            # ONE save per restore below (12-10: cam.apply used to save a 2nd time, so every frame
+        ctx.translate(dx, dy)  # leaked its shake offset and the whole video drifted sideways: "真ん中ズレてる")
         cam.apply(ctx)
         t = w.t
         view0, view1 = cam.top - VIEW_TOP / cam.scale - 100, cam.top + (E.H - VIEW_TOP) / cam.scale + 100
         for (a, b_, rad) in w.statics:
             if max(a[1], b_[1]) < view0 or min(a[1], b_[1]) > view1:
                 continue
-            _glow_line(ctx, a, b_, 2 * rad, NEON)
+            if (a, b_, rad) in belt_keys or (a, b_, rad) in spring_keys:
+                continue   # drawn below as a belt / spring
+            _glow_line(ctx, a, b_, 2 * rad, wall)
         for (cc, rad) in getattr(w, "pegs", []):
             if view0 < cc[1] < view1:
-                ctx.new_path(); ctx.set_source_rgba(*NEON, 0.25); ctx.arc(cc[0], cc[1], rad + 6, 0, 2 * math.pi); ctx.fill()
-                ctx.new_path(); ctx.set_source_rgb(0.85, 0.95, 1.0); ctx.arc(cc[0], cc[1], rad, 0, 2 * math.pi); ctx.fill()
+                ctx.new_path(); ctx.set_source_rgba(*wall, 0.25); ctx.arc(cc[0], cc[1], rad + 6, 0, 2 * math.pi); ctx.fill()
+                ctx.new_path(); ctx.set_source_rgb(*th["pin"]); ctx.arc(cc[0], cc[1], rad, 0, 2 * math.pi); ctx.fill()
+        for bt in race.c.belts:   # conveyor: dark belt, bright treads running downhill, rollers at both ends
+            (ax, ay), (bx, by) = bt["a"], bt["b"]
+            if max(ay, by) < view0 or min(ay, by) > view1:
+                continue
+            L = math.hypot(bx - ax, by - ay)
+            ux, uy = (bx - ax) / L, (by - ay) / L
+            ctx.set_line_cap(1)
+            ctx.set_source_rgba(*wall, 0.25); ctx.set_line_width(40)
+            ctx.new_path(); ctx.move_to(ax, ay); ctx.line_to(bx, by); ctx.stroke()
+            ctx.set_source_rgb(0.12, 0.12, 0.16); ctx.set_line_width(26)
+            ctx.new_path(); ctx.move_to(ax, ay); ctx.line_to(bx, by); ctx.stroke()
+            ph = (t * bt["speed"]) % 60
+            ctx.set_source_rgb(*wall); ctx.set_line_width(6)
+            d = ph
+            while d < L:
+                px, py = ax + ux * d, ay + uy * d
+                ctx.new_path(); ctx.move_to(px - uy * 11, py + ux * 11); ctx.line_to(px + uy * 11 + ux * 8, py - ux * 11 + uy * 8)
+                ctx.stroke()
+                d += 60
+            for (rx, ry) in ((ax, ay), (bx, by)):
+                ctx.new_path(); ctx.set_source_rgb(0.85, 0.85, 0.9); ctx.arc(rx, ry, 16, 0, 2 * math.pi); ctx.fill()
+                ang = t * bt["speed"] / 16
+                ctx.new_path(); ctx.set_source_rgb(0.2, 0.2, 0.25); ctx.set_line_width(4)
+                ctx.move_to(rx - 12 * math.cos(ang), ry - 12 * math.sin(ang)); ctx.line_to(rx + 12 * math.cos(ang), ry + 12 * math.sin(ang)); ctx.stroke()
+        for sp_ in race.c.springs:   # spring pad: coil under a bright plate that kicks when hit
+            (ax, ay), (bx, by) = sp_["a"], sp_["b"]
+            if max(ay, by) < view0 or min(ay, by) > view1:
+                continue
+            fl = max(0.0, 1 - (t - sp_["flash"]) / 0.25)
+            L = math.hypot(bx - ax, by - ay)
+            ux, uy = (bx - ax) / L, (by - ay) / L
+            nx, ny = -uy, ux
+            if ny > 0:
+                nx, ny = -nx, -ny
+            depth = 40 * (1 - 0.45 * fl)   # coil (side view: loops) squashes when it fires
+            ctx.set_source_rgb(0.8, 0.82, 0.9); ctx.set_line_width(5)
+            for q in range(6):
+                f = (q + 0.5) / 6
+                px, py = ax + (bx - ax) * f - nx * depth * 0.5, ay + (by - ay) * f - ny * depth * 0.5
+                ctx.save(); ctx.translate(px, py); ctx.rotate(math.atan2(ny, nx)); ctx.scale(depth / 2, 13)
+                ctx.new_path(); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore(); ctx.stroke()
+            ctx.set_source_rgb(0.3, 0.3, 0.36); ctx.set_line_width(10)
+            ctx.new_path(); ctx.move_to(ax - nx * depth, ay - ny * depth); ctx.line_to(bx - nx * depth, by - ny * depth); ctx.stroke()
+            col = (1.0, 0.55 + 0.45 * fl, 0.15 + 0.85 * fl)
+            _glow_line(ctx, (ax + nx * 4, ay + ny * 4), (bx + nx * 4, by + ny * 4), 16, col)
+        for pt in race.c.portals:   # warp portals: swirling rings, entry orange -> exit blue
+            for (key, (px, py), col) in (("in", pt["in"], (1.0, 0.55, 0.1)), ("out", pt["out"], (0.3, 0.75, 1.0))):
+                if not (view0 < py < view1):
+                    continue
+                fl = max(0.0, 1 - (t - pt["flash"]) / 0.35)
+                R = pt["r"] * (1 + 0.15 * fl)
+                ctx.new_path(); ctx.set_source_rgba(0.02, 0.0, 0.06, 0.9); ctx.arc(px, py, R, 0, 2 * math.pi); ctx.fill()
+                for q in range(3):
+                    a0 = t * (6 if key == "in" else -6) + q * 2.1
+                    ctx.new_path(); ctx.set_source_rgba(*col, 0.9 - 0.25 * q); ctx.set_line_width(8 - 2 * q)
+                    ctx.arc(px, py, R - 6 - q * 14, a0, a0 + 4.2); ctx.stroke()
+                ctx.new_path(); ctx.set_source_rgba(*col, 0.35 + 0.5 * fl); ctx.set_line_width(5)
+                ctx.arc(px, py, R + 6, 0, 2 * math.pi); ctx.stroke()
         for pd in race.c.pads:  # boost pads: animated chevrons pointing downhill
             (ax, ay), (bx, by) = pd["a"], pd["b"]
             ux, uy = pd["u"]
@@ -964,6 +1181,16 @@ def render(spec, out_path):
             au.add(t, sw * np.linspace(0.25, 0, n_b).astype(np.float32))
         elif kind == "bump":
             au.add(t, E.tone(E.midi(88), 0.12, 0.2, 25, True))
+        elif kind == "warp":   # descending-then-rising "vwoop"
+            n_w = int(E.SR * 0.28)
+            f = np.concatenate([np.linspace(1500, 300, n_w // 2), np.linspace(300, 1800, n_w - n_w // 2)])
+            sw = np.sin(2 * np.pi * np.cumsum(f) / E.SR).astype(np.float32)
+            au.add(t, sw * np.linspace(0.26, 0, n_w).astype(np.float32))
+        elif kind == "spring":
+            n_b = int(E.SR * 0.18)
+            f = 220 + 700 * np.linspace(0, 1, n_b) ** 0.5
+            sw = np.sin(2 * np.pi * np.cumsum(f) / E.SR).astype(np.float32)
+            au.add(t, sw * np.linspace(0.2, 0, n_b).astype(np.float32))
         elif kind == "twist":
             E.twist_sound(au, t)
         elif kind == "unjam":
@@ -1007,7 +1234,7 @@ def render(spec, out_path):
             "finish_order": [names[i] for i in race.finishers],
             "out_order": [names[i] for (_, i, _) in race.outs],
             "saved": [names[i] for (_, i) in race.saves],
-            "participants": names, "sections": race.order,
+            "participants": names, "sections": race.order, "theme": theme_of(spec),
             "world_check": res["report"], "pacing": evaluate(res), "contact_sheet": sheet}
 
 

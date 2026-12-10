@@ -1,3 +1,4 @@
 # ids of scheduled (not yet public) uploads to withdraw and re-render (ops-withdraw.yml)
-2026-12-09r
+# 2026-12-09r (done)
 # retry 2 (publishAt must be cleared explicitly)
+2026-12-12q

@@ -824,7 +824,7 @@ class Camera:
         self.y += (goal - self.y) * min(1.0, stiffness * dt)
 
     def apply(self, ctx):
-        ctx.save()
+        """Caller owns save()/restore() around this (a hidden save() leaks the transform into the next frame)."""
         ctx.scale(self.scale, self.scale)
         ctx.translate(0, -self.y)
 
@@ -908,6 +908,9 @@ def disc(ctx, part, x, y, r, alpha=1.0, angle=0.0):
     ctx.new_path()
 
 
+LAST_FRAMING_ERRORS = 0
+
+
 class VideoWriter:
     def __init__(self, path, w=W, h=H, fps=FPS):
         self.path = path
@@ -915,6 +918,7 @@ class VideoWriter:
         self.surf = cairo.ImageSurface(cairo.FORMAT_RGB24, w, h)
         self.ctx = cairo.Context(self.surf)
         self.frames = 0
+        self.framing_errors = 0
         self.snapshots = {}
         self.ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra",
                                     "-s", f"{w}x{h}", "-r", str(fps), "-i", "-", "-c:v", "libx264",
@@ -922,6 +926,15 @@ class VideoWriter:
                                    stdin=subprocess.PIPE)
 
     def write(self, snapshot_key=None):
+        # FRAMING GUARD (owner 2026-12-10, league MD1 "真ん中ズレて全体が見えへん"): every frame must end with the
+        # identity transform. A leftover translate/scale (unbalanced save/restore, shake offset never undone) moves
+        # the NEXT frame and accumulates into a sideways drift. Count it (render gate fails on it) and reset.
+        m = tuple(round(v, 3) for v in self.ctx.get_matrix())
+        if m != (1.0, 0.0, 0.0, 1.0, 0.0, 0.0):
+            self.framing_errors += 1
+            if self.framing_errors == 1:
+                print(f"FRAMING: frame {self.frames} ends with transform {m} (unbalanced save/restore)", file=sys.stderr)
+            self.ctx.identity_matrix()
         self.surf.flush()
         self.ff.stdin.write(bytes(self.surf.get_data()))
         if snapshot_key is not None:
@@ -932,6 +945,8 @@ class VideoWriter:
         self.frames += 1
 
     def finish(self, audio_wav):
+        global LAST_FRAMING_ERRORS
+        LAST_FRAMING_ERRORS = self.framing_errors   # produce.gate() rejects a render whose frames leaked a transform
         self.ff.stdin.close()
         self.ff.wait()
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", self.tmp, "-i", audio_wav,

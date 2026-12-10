@@ -60,6 +60,12 @@ def gate(mod, spec, info, fmt="short"):
             problems.append(f"physics sanity failed: {s}")
         if "pacing_ok" not in s:  # every format must measure boring stretches (engine.pacing)
             problems.append("sanity() does not report pacing (max_quiet); add engine.pacing to this sim")
+    try:  # framing (owner 2026-12-10): a frame that ends with a leftover transform shifts the next one sideways
+        import engine
+        if getattr(engine, "LAST_FRAMING_ERRORS", 0):
+            problems.append(f"framing: {engine.LAST_FRAMING_ERRORS} frames leaked a camera transform (picture drifts)")
+    except Exception as e:
+        print("framing check skipped:", e)
     if not (MIN_S <= info["duration"] <= MAX_S):
         problems.append(f"duration {info['duration']}s outside {MIN_S}-{MAX_S}s")
     return problems
@@ -460,7 +466,7 @@ def apply_entries(item, spec):
 
 # Bump when on-screen rules change so renders kept in actions/cache are made again (flag respect rule 2026-12-10:
 # flags upright and whole, no flag-coloured debris, no X over a flag).
-RENDER_RULES = "unjam-twist-fx-2026-12-10"
+RENDER_RULES = "framing-stages-2026-12-10"
 
 
 def post_one(item_id, publish_at=None):
