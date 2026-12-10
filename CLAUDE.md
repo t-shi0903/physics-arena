@@ -87,6 +87,11 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
    is genuinely good, then queue. Keep PLAYBOOK principles: hook in the first 3 s, trackable participants, constant escalation, visible ending, fast pace, satisfying sound, nothing meaningless or physically implausible.
 7. Run `python tests/physics_sanity.py` and render-check at least one new item. Then commit and push to `main`.
    (Posting happens automatically via produce.yml; a manual post: push a change to `triggers/produce-now.txt`.)
+7b. **Shorts "related video" = previous matchday (owner chose 2026-12-10; API cannot set it, Studio only)**: with
+   Claude in Chrome (owner's Chrome, signed in to the channel), open YouTube Studio for every league video in
+   `videos/` (public or scheduled) whose result.json has no `related_video`, set its related video to the previous
+   matchday (`league.episode_video(md - 1)`), save, and record `"related_video": "<id>"` in its result.json.
+   If the extension is not connected, say so in the final message (the description/first comment links still work).
 8. Usage budget: the owner also uses Claude for coursework, so be economical. Do the analysis and queue refill every
    run; do heavy work (web research, new sims) only when it is likely to pay off, and prefer improving existing sims.
    Look at frames only for new or changed sims (render one locally and check a contact sheet), not every video.
