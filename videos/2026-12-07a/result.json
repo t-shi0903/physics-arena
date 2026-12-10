@@ -1,31 +1,32 @@
 {
- "id": "2026-12-07a",
- "posted_at": "2026-12-06T10:27:03.166138+00:00",
- "render": {
-  "duration": 24.32,
-  "spec": {
-   "seed": 104,
-   "participants": "colors",
-   "n": 8,
-   "exits": 1,
-   "target_seconds": 22,
-   "gap_deg": 16.5,
-   "_tuned": {
-    "end_t": 21.72,
-    "first_out": 2.38
-   }
+  "id": "2026-12-07a",
+  "posted_at": "2026-12-06T10:27:03.166138+00:00",
+  "render": {
+    "duration": 24.32,
+    "spec": {
+      "seed": 104,
+      "participants": "colors",
+      "n": 8,
+      "exits": 1,
+      "target_seconds": 22,
+      "gap_deg": 16.5,
+      "_tuned": {
+        "end_t": 21.72,
+        "first_out": 2.38
+      }
+    },
+    "note": "reconstructed: original record lost by a commit-step bug"
   },
-  "note": "reconstructed: original record lost by a commit-step bug"
- },
- "youtube": {
-  "video_id": "V0Li_iCbM4w",
-  "status": {
-   "uploadStatus": "uploaded",
-   "privacyStatus": "public",
-   "selfDeclaredMadeForKids": false
+  "youtube": {
+    "video_id": "V0Li_iCbM4w",
+    "status": {
+      "uploadStatus": "uploaded",
+      "privacyStatus": "public",
+      "selfDeclaredMadeForKids": false
+    },
+    "title": "Which color survives the shrinking ring?"
   },
-  "title": "Which color survives the shrinking ring?"
- },
- "first_comment": "UgxQvXt1aJBf_zDWrO54AaABAg",
- "playlist": "UExOblAzMEMtLUw2WS4yODlGNEE0NkRGMEEzMEQy"
+  "first_comment": "UgxQvXt1aJBf_zDWrO54AaABAg",
+  "playlist": "UExOblAzMEMtLUw2WS4yODlGNEE0NkRGMEEzMEQy",
+  "related_video": "gS1hKlRNzyo"
 }

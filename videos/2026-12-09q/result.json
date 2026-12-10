@@ -1,186 +1,187 @@
 {
- "id": "2026-12-09q",
- "posted_at": "2026-12-09T00:47:00+00:00",
- "uploaded_at": "2026-12-08T14:57:47.124242+00:00",
- "render": {
-  "duration": 26.48,
-  "winner": "IRELAND",
-  "finish_order": [
-   "IRELAND",
-   "FINLAND"
-  ],
-  "out_order": [
-   "USA",
-   "DENMARK",
-   "FRANCE",
-   "BELGIUM",
-   "SWEDEN",
-   "NORWAY"
-  ],
-  "participants": [
-   "NORWAY",
-   "DENMARK",
-   "BELGIUM",
-   "IRELAND",
-   "FRANCE",
-   "USA",
-   "SWEDEN",
-   "FINLAND"
-  ],
-  "sections": [
-   "ramps",
-   "pins",
-   "ramps",
-   "spinners",
-   "gate",
-   "pins",
-   "spinners",
-   "pins",
-   "gate",
-   "final"
-  ],
-  "world_check": {
-   "ok": true,
-   "problems": [],
-   "max_speed": 2456
+  "id": "2026-12-09q",
+  "posted_at": "2026-12-09T00:47:00+00:00",
+  "uploaded_at": "2026-12-08T14:57:47.124242+00:00",
+  "render": {
+    "duration": 26.48,
+    "winner": "IRELAND",
+    "finish_order": [
+      "IRELAND",
+      "FINLAND"
+    ],
+    "out_order": [
+      "USA",
+      "DENMARK",
+      "FRANCE",
+      "BELGIUM",
+      "SWEDEN",
+      "NORWAY"
+    ],
+    "participants": [
+      "NORWAY",
+      "DENMARK",
+      "BELGIUM",
+      "IRELAND",
+      "FRANCE",
+      "USA",
+      "SWEDEN",
+      "FINLAND"
+    ],
+    "sections": [
+      "ramps",
+      "pins",
+      "ramps",
+      "spinners",
+      "gate",
+      "pins",
+      "spinners",
+      "pins",
+      "gate",
+      "final"
+    ],
+    "world_check": {
+      "ok": true,
+      "problems": [],
+      "max_speed": 2456
+    },
+    "pacing": {
+      "max_quiet": 2.44,
+      "pacing_ok": true,
+      "climax_ratio": 1.63,
+      "climax_ok": true,
+      "outs": 6,
+      "max_quiet_outs": 3.63,
+      "lead_changes": 9,
+      "margin": 0.18
+    },
+    "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-09q.mp4.sheet.png",
+    "spec": {
+      "seed": 910,
+      "participants": "countries",
+      "target_seconds": 20,
+      "league": true,
+      "n": 8,
+      "matchday": 1,
+      "countries": [
+        "NO",
+        "DK",
+        "BE",
+        "IE",
+        "FR",
+        "US",
+        "SE",
+        "FI"
+      ],
+      "hook_text": "MATCHDAY 1",
+      "cta_text": "SUBSCRIBE to see who tops the table",
+      "sections": 9,
+      "last_out_frac": 0.86,
+      "_tuned": {
+        "winner_t": 20.5778,
+        "max_quiet": 2.44,
+        "climax_ratio": 1.63,
+        "outs": 6,
+        "lead_changes": 9,
+        "margin": 0.18
+      }
+    },
+    "sanity": {
+      "ok": true,
+      "problems": [],
+      "max_speed": 2456,
+      "winner_t": 20.577777777777428,
+      "max_quiet": 2.44,
+      "pacing_ok": true,
+      "climax_ratio": 1.63,
+      "climax_ok": true,
+      "outs": 6,
+      "max_quiet_outs": 3.63,
+      "lead_changes": 9,
+      "margin": 0.18
+    },
+    "league": {
+      "matchday": 1,
+      "gained": {
+        "IE": 10,
+        "FI": 6,
+        "NO": 4,
+        "DK": 2,
+        "BE": 1,
+        "FR": 0,
+        "US": 0,
+        "SE": 0
+      },
+      "card": "/home/runner/work/physics-arena/physics-arena/out/2026-12-09q.mp4.card.mp4.png",
+      "table": [
+        [
+          "IE",
+          10
+        ],
+        [
+          "FI",
+          6
+        ],
+        [
+          "NO",
+          4
+        ],
+        [
+          "DK",
+          2
+        ],
+        [
+          "BE",
+          1
+        ],
+        [
+          "AT",
+          0
+        ],
+        [
+          "DE",
+          0
+        ],
+        [
+          "GB",
+          0
+        ],
+        [
+          "PL",
+          0
+        ],
+        [
+          "FR",
+          0
+        ],
+        [
+          "SE",
+          0
+        ],
+        [
+          "US",
+          0
+        ]
+      ],
+      "table_before": []
+    }
   },
-  "pacing": {
-   "max_quiet": 2.44,
-   "pacing_ok": true,
-   "climax_ratio": 1.63,
-   "climax_ok": true,
-   "outs": 6,
-   "max_quiet_outs": 3.63,
-   "lead_changes": 9,
-   "margin": 0.18
+  "scheduled": true,
+  "youtube": {
+    "video_id": "WKbxztFq7AY",
+    "status": {
+      "uploadStatus": "uploaded",
+      "privacyStatus": "private",
+      "publishAt": "2026-12-09T00:47:00Z",
+      "license": "youtube",
+      "embeddable": true,
+      "publicStatsViewable": true,
+      "selfDeclaredMadeForKids": false
+    },
+    "title": "Matchday 1: 8 flags vs the lava"
   },
-  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-09q.mp4.sheet.png",
-  "spec": {
-   "seed": 910,
-   "participants": "countries",
-   "target_seconds": 20,
-   "league": true,
-   "n": 8,
-   "matchday": 1,
-   "countries": [
-    "NO",
-    "DK",
-    "BE",
-    "IE",
-    "FR",
-    "US",
-    "SE",
-    "FI"
-   ],
-   "hook_text": "MATCHDAY 1",
-   "cta_text": "SUBSCRIBE to see who tops the table",
-   "sections": 9,
-   "last_out_frac": 0.86,
-   "_tuned": {
-    "winner_t": 20.5778,
-    "max_quiet": 2.44,
-    "climax_ratio": 1.63,
-    "outs": 6,
-    "lead_changes": 9,
-    "margin": 0.18
-   }
-  },
-  "sanity": {
-   "ok": true,
-   "problems": [],
-   "max_speed": 2456,
-   "winner_t": 20.577777777777428,
-   "max_quiet": 2.44,
-   "pacing_ok": true,
-   "climax_ratio": 1.63,
-   "climax_ok": true,
-   "outs": 6,
-   "max_quiet_outs": 3.63,
-   "lead_changes": 9,
-   "margin": 0.18
-  },
-  "league": {
-   "matchday": 1,
-   "gained": {
-    "IE": 10,
-    "FI": 6,
-    "NO": 4,
-    "DK": 2,
-    "BE": 1,
-    "FR": 0,
-    "US": 0,
-    "SE": 0
-   },
-   "card": "/home/runner/work/physics-arena/physics-arena/out/2026-12-09q.mp4.card.mp4.png",
-   "table": [
-    [
-     "IE",
-     10
-    ],
-    [
-     "FI",
-     6
-    ],
-    [
-     "NO",
-     4
-    ],
-    [
-     "DK",
-     2
-    ],
-    [
-     "BE",
-     1
-    ],
-    [
-     "AT",
-     0
-    ],
-    [
-     "DE",
-     0
-    ],
-    [
-     "GB",
-     0
-    ],
-    [
-     "PL",
-     0
-    ],
-    [
-     "FR",
-     0
-    ],
-    [
-     "SE",
-     0
-    ],
-    [
-     "US",
-     0
-    ]
-   ],
-   "table_before": []
-  }
- },
- "scheduled": true,
- "youtube": {
-  "video_id": "WKbxztFq7AY",
-  "status": {
-   "uploadStatus": "uploaded",
-   "privacyStatus": "private",
-   "publishAt": "2026-12-09T00:47:00Z",
-   "license": "youtube",
-   "embeddable": true,
-   "publicStatsViewable": true,
-   "selfDeclaredMadeForKids": false
-  },
-  "title": "Matchday 1: 8 flags vs the lava"
- },
- "pending": [],
- "first_comment": "Ugx6T6bQbJEDz2lMg4V4AaABAg",
- "playlist": "UExjR3g3NXZScDMtZy4yODlGNEE0NkRGMEEzMEQy",
- "chore_tries": 1
+  "pending": [],
+  "first_comment": "Ugx6T6bQbJEDz2lMg4V4AaABAg",
+  "playlist": "UExjR3g3NXZScDMtZy4yODlGNEE0NkRGMEEzMEQy",
+  "chore_tries": 1,
+  "related_video": "gS1hKlRNzyo"
 }

@@ -1,79 +1,80 @@
 {
- "id": "2026-12-11r",
- "posted_at": "2026-12-11T10:47:00+00:00",
- "uploaded_at": "2026-12-09T23:34:31.616225+00:00",
- "render": {
-  "duration": 17.93,
-  "winner": "BLUE",
-  "participants": [
-   "RED",
-   "ORANGE",
-   "YELLOW",
-   "GREEN",
-   "CYAN",
-   "BLUE"
+  "id": "2026-12-11r",
+  "posted_at": "2026-12-11T10:47:00+00:00",
+  "uploaded_at": "2026-12-09T23:34:31.616225+00:00",
+  "render": {
+    "duration": 17.93,
+    "winner": "BLUE",
+    "participants": [
+      "RED",
+      "ORANGE",
+      "YELLOW",
+      "GREEN",
+      "CYAN",
+      "BLUE"
+    ],
+    "ko_order": [
+      "CYAN",
+      "ORANGE",
+      "RED",
+      "GREEN",
+      "YELLOW"
+    ],
+    "world_check": {
+      "ok": true,
+      "problems": [],
+      "max_speed": 716
+    },
+    "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-11r.mp4.sheet.png",
+    "spec": {
+      "seed": 33798,
+      "twists": [
+        "shockwave"
+      ],
+      "n": 6,
+      "participants": "colors",
+      "hook_sub": "Hits grow your sword | Twist: Shockwaves",
+      "damage": 33,
+      "damage_ramp": 0.15,
+      "_tuned": {
+        "winner_t": 15.13,
+        "max_quiet": 4.91,
+        "pacing_ok": true,
+        "max_no_hit": 0.64,
+        "climax_ratio": 1.42,
+        "climax_ok": true
+      }
+    },
+    "sanity": {
+      "ok": true,
+      "problems": [],
+      "max_speed": 716,
+      "winner_t": 15.127777777779503,
+      "max_quiet": 4.91,
+      "pacing_ok": true,
+      "max_no_hit": 0.64,
+      "climax_ratio": 1.42,
+      "climax_ok": true
+    }
+  },
+  "scheduled": true,
+  "youtube": {
+    "video_id": "GD6epBCQnzo",
+    "status": {
+      "uploadStatus": "uploaded",
+      "privacyStatus": "private",
+      "publishAt": "2026-12-11T10:47:00Z",
+      "license": "youtube",
+      "embeddable": true,
+      "publicStatsViewable": true,
+      "selfDeclaredMadeForKids": false
+    },
+    "title": "Sword battle but shockwaves keep hitting"
+  },
+  "playlist": "UExIZFMweTJoQm43RS41MjE1MkI0OTQ2QzJGNzNG",
+  "pending": [
+    "first_comment",
+    "social"
   ],
-  "ko_order": [
-   "CYAN",
-   "ORANGE",
-   "RED",
-   "GREEN",
-   "YELLOW"
-  ],
-  "world_check": {
-   "ok": true,
-   "problems": [],
-   "max_speed": 716
-  },
-  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-11r.mp4.sheet.png",
-  "spec": {
-   "seed": 33798,
-   "twists": [
-    "shockwave"
-   ],
-   "n": 6,
-   "participants": "colors",
-   "hook_sub": "Hits grow your sword | Twist: Shockwaves",
-   "damage": 33,
-   "damage_ramp": 0.15,
-   "_tuned": {
-    "winner_t": 15.13,
-    "max_quiet": 4.91,
-    "pacing_ok": true,
-    "max_no_hit": 0.64,
-    "climax_ratio": 1.42,
-    "climax_ok": true
-   }
-  },
-  "sanity": {
-   "ok": true,
-   "problems": [],
-   "max_speed": 716,
-   "winner_t": 15.127777777779503,
-   "max_quiet": 4.91,
-   "pacing_ok": true,
-   "max_no_hit": 0.64,
-   "climax_ratio": 1.42,
-   "climax_ok": true
-  }
- },
- "scheduled": true,
- "youtube": {
-  "video_id": "GD6epBCQnzo",
-  "status": {
-   "uploadStatus": "uploaded",
-   "privacyStatus": "private",
-   "publishAt": "2026-12-11T10:47:00Z",
-   "license": "youtube",
-   "embeddable": true,
-   "publicStatsViewable": true,
-   "selfDeclaredMadeForKids": false
-  },
-  "title": "Sword battle but shockwaves keep hitting"
- },
- "playlist": "UExIZFMweTJoQm43RS41MjE1MkI0OTQ2QzJGNzNG",
- "pending": [
-  "first_comment",
-  "social"
- ]
+  "related_video": "gS1hKlRNzyo"
 }

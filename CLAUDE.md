@@ -105,6 +105,12 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
    Claude in Chrome (owner's Chrome, signed in to the channel), open YouTube Studio for every league video in
    `videos/` (public or scheduled) whose result.json has no `related_video`, set its related video to the previous
    matchday (`league.episode_video(md - 1)`), save, and record `"related_video": "<id>"` in its result.json.
+   **Every other Short too (owner 2026-12-10)**: related video = the newest public long-form (revenue route: watch
+   hours + ~10x RPM; currently gS1hKlRNzyo); a future long-form of the same format wins over a newer one of another
+   format. Matchday 1 also gets the long-form. Only public/unlisted videos appear in the picker, so a matchday waits
+   until the previous one is public; scheduled videos themselves can be edited. Fast path in Studio: on
+   /video/<id>/edit run JS: click `#linked-video-editor-link ytcp-dropdown-trigger`, click the `ytcp-entity-card`
+   whose text has the target title, click `ytcp-button#save`, done when it becomes disabled.
    If the extension is not connected, say so in the final message (the description/first comment links still work).
 8. Usage budget: the owner also uses Claude for coursework, so be economical. Do the analysis and queue refill every
    run; do heavy work (web research, new sims) only when it is likely to pay off, and prefer improving existing sims.

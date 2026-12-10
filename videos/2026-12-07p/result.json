@@ -1,61 +1,62 @@
 {
- "id": "2026-12-07p",
- "posted_at": "2026-12-06T22:02:54.535611+00:00",
- "render": {
-  "duration": 30.45,
-  "winner": "GERMANY",
-  "participants": [
-   "JAPAN",
-   "FRANCE",
-   "GERMANY",
-   "SWEDEN"
-  ],
-  "ko_order": [
-   "JAPAN",
-   "FRANCE",
-   "SWEDEN"
-  ],
-  "world_check": {
-   "ok": true,
-   "problems": [],
-   "max_speed": 520
+  "id": "2026-12-07p",
+  "posted_at": "2026-12-06T22:02:54.535611+00:00",
+  "render": {
+    "duration": 30.45,
+    "winner": "GERMANY",
+    "participants": [
+      "JAPAN",
+      "FRANCE",
+      "GERMANY",
+      "SWEDEN"
+    ],
+    "ko_order": [
+      "JAPAN",
+      "FRANCE",
+      "SWEDEN"
+    ],
+    "world_check": {
+      "ok": true,
+      "problems": [],
+      "max_speed": 520
+    },
+    "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-07p.mp4.sheet.png",
+    "spec": {
+      "seed": 7403,
+      "participants": "countries",
+      "damage": 12,
+      "growth": 1.12,
+      "target_seconds": 28,
+      "countries": [
+        "JP",
+        "FR",
+        "DE",
+        "SE"
+      ],
+      "_tuned": {
+        "winner_t": 27.45
+      }
+    },
+    "sanity": {
+      "ok": true,
+      "problems": [],
+      "max_speed": 520,
+      "winner_t": 27.44999999999633
+    }
   },
-  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-07p.mp4.sheet.png",
-  "spec": {
-   "seed": 7403,
-   "participants": "countries",
-   "damage": 12,
-   "growth": 1.12,
-   "target_seconds": 28,
-   "countries": [
-    "JP",
-    "FR",
-    "DE",
-    "SE"
-   ],
-   "_tuned": {
-    "winner_t": 27.45
-   }
+  "youtube": {
+    "video_id": "C4u3G5CGNTA",
+    "status": {
+      "uploadStatus": "uploaded",
+      "privacyStatus": "public",
+      "license": "youtube",
+      "embeddable": true,
+      "publicStatsViewable": true,
+      "selfDeclaredMadeForKids": false
+    },
+    "title": "4 countries, 4 swords. Every hit makes the sword longer"
   },
-  "sanity": {
-   "ok": true,
-   "problems": [],
-   "max_speed": 520,
-   "winner_t": 27.44999999999633
-  }
- },
- "youtube": {
-  "video_id": "C4u3G5CGNTA",
-  "status": {
-   "uploadStatus": "uploaded",
-   "privacyStatus": "public",
-   "license": "youtube",
-   "embeddable": true,
-   "publicStatsViewable": true,
-   "selfDeclaredMadeForKids": false
-  },
-  "title": "4 countries, 4 swords. Every hit makes the sword longer"
- },
- "first_comment": "UgzW5IBfWS5aPYfvOkt4AaABAg",
- "playlist": "UExIZFMweTJoQm43RS41NkI0NEY2RDEwNTU3Q0M2"
+  "first_comment": "UgzW5IBfWS5aPYfvOkt4AaABAg",
+  "playlist": "UExIZFMweTJoQm43RS41NkI0NEY2RDEwNTU3Q0M2",
+  "related_video": "gS1hKlRNzyo"
 }

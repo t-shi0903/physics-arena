@@ -1,75 +1,76 @@
 {
- "id": "2026-12-08p",
- "posted_at": "2026-12-07T21:51:41.622898+00:00",
- "render": {
-  "duration": 14.73,
-  "winner": "RED",
-  "participants": [
-   "RED",
-   "BLUE"
-  ],
-  "ko_order": [
-   "BLUE"
-  ],
-  "world_check": {
-   "ok": true,
-   "problems": [],
-   "max_speed": 650
+  "id": "2026-12-08p",
+  "posted_at": "2026-12-07T21:51:41.622898+00:00",
+  "render": {
+    "duration": 14.73,
+    "winner": "RED",
+    "participants": [
+      "RED",
+      "BLUE"
+    ],
+    "ko_order": [
+      "BLUE"
+    ],
+    "world_check": {
+      "ok": true,
+      "problems": [],
+      "max_speed": 650
+    },
+    "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-08p.mp4.sheet.png",
+    "spec": {
+      "seed": 8322,
+      "participants": "colors",
+      "damage": 27,
+      "growth": 1.12,
+      "target_seconds": 18,
+      "n": 2,
+      "colors": [
+        "RED",
+        "BLUE"
+      ],
+      "damage_ramp": 0.15,
+      "_tuned": {
+        "winner_t": 11.97,
+        "max_quiet": 9.97,
+        "pacing_ok": true,
+        "max_no_hit": 1.04,
+        "climax_ratio": 1.37,
+        "climax_ok": true
+      }
+    },
+    "sanity": {
+      "ok": true,
+      "problems": [],
+      "max_speed": 650,
+      "winner_t": 11.966666666667898,
+      "max_quiet": 9.97,
+      "pacing_ok": true,
+      "max_no_hit": 1.04,
+      "climax_ratio": 1.37,
+      "climax_ok": true
+    }
   },
-  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-08p.mp4.sheet.png",
-  "spec": {
-   "seed": 8322,
-   "participants": "colors",
-   "damage": 27,
-   "growth": 1.12,
-   "target_seconds": 18,
-   "n": 2,
-   "colors": [
-    "RED",
-    "BLUE"
-   ],
-   "damage_ramp": 0.15,
-   "_tuned": {
-    "winner_t": 11.97,
-    "max_quiet": 9.97,
-    "pacing_ok": true,
-    "max_no_hit": 1.04,
-    "climax_ratio": 1.37,
-    "climax_ok": true
-   }
+  "youtube": {
+    "video_id": "2j7A2A0nfPQ",
+    "status": {
+      "uploadStatus": "uploaded",
+      "privacyStatus": "public",
+      "license": "youtube",
+      "embeddable": true,
+      "publicStatsViewable": true,
+      "selfDeclaredMadeForKids": false
+    },
+    "title": "RED vs BLUE: getting hit makes your sword longer"
   },
-  "sanity": {
-   "ok": true,
-   "problems": [],
-   "max_speed": 650,
-   "winner_t": 11.966666666667898,
-   "max_quiet": 9.97,
-   "pacing_ok": true,
-   "max_no_hit": 1.04,
-   "climax_ratio": 1.37,
-   "climax_ok": true
-  }
- },
- "youtube": {
-  "video_id": "2j7A2A0nfPQ",
-  "status": {
-   "uploadStatus": "uploaded",
-   "privacyStatus": "public",
-   "license": "youtube",
-   "embeddable": true,
-   "publicStatsViewable": true,
-   "selfDeclaredMadeForKids": false
+  "first_comment": "UgwU0_6fpXXI7cF9HvV4AaABAg",
+  "playlist": "UExIZFMweTJoQm43RS4yODlGNEE0NkRGMEEzMEQy",
+  "social": {
+    "facebook": {
+      "video_id": "1658921209066501"
+    },
+    "instagram": {
+      "media_id": "18117160027866726"
+    }
   },
-  "title": "RED vs BLUE: getting hit makes your sword longer"
- },
- "first_comment": "UgwU0_6fpXXI7cF9HvV4AaABAg",
- "playlist": "UExIZFMweTJoQm43RS4yODlGNEE0NkRGMEEzMEQy",
- "social": {
-  "facebook": {
-   "video_id": "1658921209066501"
-  },
-  "instagram": {
-   "media_id": "18117160027866726"
-  }
- }
+  "related_video": "gS1hKlRNzyo"
 }
