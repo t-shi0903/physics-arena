@@ -1,4 +1,8 @@
 {
- "status": "reach report error: HTTP 403 https://youtubereporting.googleapis.com/v1/jobs: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Reporting API has not been used in project 943017862032 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubereporting.googleapis.com/overview?project=943017862032 then retry. If you enabled this; daily views for 1 tested videos",
- "updated": "2026-12-10T02:30+00:00"
+ "job": "a3cf64d4-8238-46f3-98a4-bc1bf5082be3",
+ "job_created": "2026-12-10T02:39+00:00",
+ "seen": [],
+ "status": "0 new reach reports; daily views for 1 tested videos",
+ "updated": "2026-12-10T02:39+00:00",
+ "videos": {}
 }
