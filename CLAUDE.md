@@ -81,7 +81,8 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   style (one factor at a time: layout, headline wording, colour, emotion/face-like emoji, number) to `STYLES` +
   `make_all()`; render it with `python pipeline/thumbs.py demo` and look at it. Thumbnails must be honest (only
   things that happen in the video, no winner spoiler) and flashy (owner taste: kids who want speed and thrills).
-- GitHub Actions `engage.yml` (every 2 h) replies to viewer comments rule-based (participant placement) and logs them to `results/comments/`. produce.py also posts a channel question comment; descriptions/hashtags come from `pipeline/metadata.py` (see `ENGAGEMENT.md`).
+- **Clock (2026-12-10, `ticker.yml`)**: cron is unreliable, so a Claude-free ticker run dispatches produce.yml every ~30 min for ~5.7 h and then dispatches the next ticker; produce.yml restarts it when none is active and kicks engage when its last run is 55+ min old (comments answered within ~1 h; health alarms after 4 h without engage). Restart by hand: push `triggers/ticker-now.txt`.
+- GitHub Actions `engage.yml` (about hourly via produce) replies to viewer comments rule-based (participant placement) and logs them to `results/comments/`. produce.py also posts a channel question comment; descriptions/hashtags come from `pipeline/metadata.py` (see `ENGAGEMENT.md`).
 - **Playlists (2026-12-10, `pipeline/playlists.py`)**: one per format (newest first), "World League" (matchday order)
   and "Full-Length Physics Battles" (every long video, newest first). A video goes in when it is public (produce
   pending chore `playlist`); collect.yml runs `playlists.py sync` (adds missing, fixes order, translated playlist

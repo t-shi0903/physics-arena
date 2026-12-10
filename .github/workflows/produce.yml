@@ -33,14 +33,18 @@ jobs:
       # a run queued behind another (concurrency group) is checked out at the commit it was DISPATCHED at; without
       # this it redid the previous run's chores (2026-12-09: first comments posted 4-5 times per video)
       - run: git pull -q --ff-only origin main || true
-      - name: Kick engage (100+ min), collect (13+ h) and health (20+ h) if their crons were dropped
+      - name: Kick engage (55+ min), collect (13+ h) and health (20+ h) if their crons were dropped
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           last=$(gh api "repos/${{ github.repository }}/actions/workflows/engage.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at' || echo "")
           age=$(( ( $(date +%s) - $(date -d "${last:-1970-01-01}" +%s) ) / 60 ))
           echo "engage last ran ${age} min ago"
-          if [ "$age" -ge 100 ]; then gh workflow run engage.yml --ref main || echo "dispatch failed"; fi
+          # 55 min (was 100): with the ticker produce runs every ~30 min, so comments get an answer within ~1 h
+          if [ "$age" -ge 55 ]; then gh workflow run engage.yml --ref main || echo "dispatch failed"; fi
+          # the ticker (Claude-free 30-min clock) must always be alive: restart it if no run is active
+          live=$(gh api "repos/${{ github.repository }}/actions/workflows/ticker.yml/runs?per_page=5" --jq '[.workflow_runs[] | select(.status != "completed")] | length' || echo 1)
+          if [ "${live:-1}" = "0" ]; then gh workflow run ticker.yml --ref main && echo "ticker restarted" || echo "ticker dispatch failed"; fi
           # health.yml's own cron never fired after 12-08, so the owner's alert e-mails depended on luck
           last=$(gh api "repos/${{ github.repository }}/actions/workflows/health.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at' || echo "")
           age=$(( ( $(date +%s) - $(date -d "${last:-1970-01-01}" +%s) ) / 60 ))

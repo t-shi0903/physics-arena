@@ -1,0 +1,40 @@
+name: ticker
+# Claude-free clock (2026-12-10). GitHub cron barely fires for this repo and the Claude scheduled task only dispatches
+# produce 6x/day, leaving a 10 h hole (02:52 -> 12:52 UTC) in which comments went unanswered. This run dispatches
+# produce.yml every ~30 min for ~5.7 h (produce kicks engage/collect/health and checks the posting slot), then
+# dispatches the next ticker. produce.yml restarts the chain if it ever breaks. Read-only: no repo writes, no secrets.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["triggers/ticker-now.txt"]
+
+permissions:
+  actions: write
+
+concurrency:
+  group: physics-arena-ticker
+  cancel-in-progress: true   # exactly one clock: a newer ticker replaces the running one
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Tick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          end=$(( $(date +%s) + 340*60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            busy=$(gh api "repos/$REPO/actions/workflows/produce.yml/runs?per_page=5" \
+                   --jq '[.workflow_runs[] | select(.status != "completed")] | length' || echo 0)
+            if [ "${busy:-0}" = "0" ]; then
+              gh workflow run produce.yml --ref main -R "$REPO" && echo "$(date -u +%H:%M) produce dispatched" || echo "dispatch failed"
+            else
+              echo "$(date -u +%H:%M) produce already running"
+            fi
+            sleep 1800
+          done
+          gh workflow run ticker.yml --ref main -R "$REPO" || echo "::error::could not dispatch the next ticker"

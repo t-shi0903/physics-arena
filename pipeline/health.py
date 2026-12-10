@@ -86,7 +86,7 @@ def loop_checks(now, info):
     chores after publishing. Each of these failed silently once (2026-12-08/09)."""
     out = []
     try:
-        for wf, limit_h, what in (("engage.yml", 12, "コメントの自動返信"), ("produce.yml", 10, "投稿（produce）"),
+        for wf, limit_h, what in (("engage.yml", 4, "コメントの自動返信"), ("produce.yml", 10, "投稿（produce）"),
                                   ("collect.yml", 36, "成績の収集")):
             runs = api(f"repos/{REPO}/actions/workflows/{wf}/runs?per_page=1").get("workflow_runs", [])
             if runs:
