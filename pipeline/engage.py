@@ -301,7 +301,8 @@ def main():
             item = json.load(open(os.path.join(os.path.dirname(f), "item.json")))
             try:
                 if not res.get("first_comment"):
-                    res["first_comment"] = youtube.post_comment_once(vid, metadata.first_comment(item))
+                    import produce
+                    res["first_comment"] = youtube.post_comment_once(vid, produce.first_comment_text(item, res))
                     res.pop("first_comment_error", None)
                 if not res.get("playlist"):
                     res["playlist"] = youtube.add_to_playlist(

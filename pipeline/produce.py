@@ -259,6 +259,20 @@ def uploads_last_24h(now):
     return n
 
 
+def first_comment_text(item, r):
+    """The joke + (league) a link back to the previous matchday: the API cannot set the Shorts "related video"
+    field (Studio only, checked 2026-12-10), so the description and the first comment carry the link."""
+    import metadata
+    text = metadata.first_comment(item)
+    md = ((r.get("render") or {}).get("league") or {}).get("matchday")
+    if md and md > 1:
+        import league
+        prev = league.episode_video(md - 1)
+        if prev:
+            text += f"\n⏮ Missed Matchday {md - 1}? https://youtube.com/shorts/{prev}"
+    return text
+
+
 def link_next(r):
     """Series navigation (owner 2026-12-09 "前回の動画も遡れたら"): once matchday N is public, add a
     "Next: Matchday N" link to matchday N-1's description (N's own description already links back to N-1)."""
@@ -271,8 +285,8 @@ def link_next(r):
     line = f"⏭ Next: Matchday {md} → https://youtube.com/shorts/{r['youtube']['video_id']}"
     out = {"next_on_prev": youtube.update_description(prev, lambda d: d if line in d else line + "\n\n" + d)}
     back = f"⏮ Previous: Matchday {md - 1} → https://youtube.com/shorts/{prev}"   # older uploads lack it
-    out["prev_on_this"] = youtube.update_description(r["youtube"]["video_id"],
-                                                     lambda d: d if "⏮ Previous" in d else back + "\n\n" + d)
+    out["prev_on_this"] = youtube.update_description(   # previous-episode link always on the first line
+        r["youtube"]["video_id"], lambda d: back + "\n" + "\n".join(x for x in d.split("\n") if not x.startswith("⏮")))
     return out
 
 
@@ -291,7 +305,7 @@ def finish_published(now):
         for chore in r["pending"]:
             try:
                 if chore == "first_comment":
-                    r["first_comment"] = youtube.post_comment_once(vid, metadata.first_comment(item))
+                    r["first_comment"] = youtube.post_comment_once(vid, first_comment_text(item, r))
                     r.pop("first_comment_error", None)
                 elif chore == "playlist":
                     import metadata as md_
@@ -549,7 +563,7 @@ def post_one(item_id, publish_at=None):
         extra = []
         if info.get("thumbnail") and os.path.exists(info["thumbnail"]):  # long-form: custom thumbnail
             extra.append(("thumbnail", lambda: youtube.set_thumbnail(vid, info["thumbnail"])))
-        later = () if publish_at else (("first_comment", lambda: youtube.post_comment_once(vid, metadata.first_comment(item))),)
+        later = () if publish_at else (("first_comment", lambda: youtube.post_comment_once(vid, first_comment_text(item, result))),)
         for name, fn in tuple(extra) + later + (("playlist", lambda: youtube.add_to_playlist(
                              youtube.ensure_playlist(metadata.series(item), "Physics Arena series"), vid)),):
             try:

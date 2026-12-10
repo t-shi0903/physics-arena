@@ -174,6 +174,9 @@ def description(item, render=None):
     out = "\n".join(lines)
     if not long_form:
         out = with_promo(out, latest_long())
+    prev = [x for x in out.split("\n") if x.startswith("⏮")]
+    if prev:   # series: previous episode first, so it shows without expanding (owner 2026-12-10)
+        out = "\n".join(prev + [x for x in out.split("\n") if not x.startswith("⏮")])
     return out
 
 
