@@ -1,119 +1,119 @@
 {
-  "id": "2026-12-10r",
-  "posted_at": "2026-12-10T10:47:00+00:00",
-  "uploaded_at": "2026-12-09T19:56:02.159886+00:00",
-  "render": {
-    "duration": 22.92,
-    "winner": "UK",
-    "finish_order": [
-      "UK",
-      "POLAND"
-    ],
-    "out_order": [
-      "SWEDEN",
-      "GERMANY",
-      "NETHERLANDS",
-      "USA",
-      "ITALY"
-    ],
-    "saved": [
-      "UK"
-    ],
-    "participants": [
-      "USA",
-      "NETHERLANDS",
-      "SWEDEN",
-      "UK",
-      "ITALY",
-      "POLAND",
-      "GERMANY"
-    ],
-    "sections": [
-      "ramps",
-      "spinners",
-      "gate",
-      "pins",
-      "gate",
-      "final"
-    ],
-    "world_check": {
-      "ok": true,
-      "problems": [],
-      "max_speed": 2106
-    },
-    "pacing": {
-      "max_quiet": 3.24,
-      "pacing_ok": true,
-      "climax_ratio": 1.6,
-      "climax_ok": true,
-      "outs": 5,
-      "max_quiet_outs": 4.66,
-      "lead_changes": 10,
-      "late_lead_changes": 3,
-      "saves": 1,
-      "wasted_saves": 0,
-      "margin": 1.16
-    },
-    "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-10r.mp4.sheet.png",
-    "spec": {
-      "seed": 3943,
-      "twists": [
-        "bouncy",
-        "wind"
-      ],
-      "n": 7,
-      "participants": "countries",
-      "countries": [
-        "US",
-        "NL",
-        "SE",
-        "GB",
-        "IT",
-        "PL",
-        "DE"
-      ],
-      "target_seconds": 20,
-      "sections": 5,
-      "last_out_frac": 0.86,
-      "_tuned": {
-        "winner_t": 19.2194,
-        "max_quiet": 3.24,
-        "climax_ratio": 1.6,
-        "outs": 5,
-        "lead_changes": 10,
-        "late_lead_changes": 3,
-        "saves": 1,
-        "wasted_saves": 0,
-        "margin": 1.16
-      }
-    },
-    "sanity": {
-      "ok": true,
-      "problems": [],
-      "max_speed": 2106,
-      "winner_t": 19.21944444444475,
-      "max_quiet": 3.24,
-      "pacing_ok": true,
-      "climax_ratio": 1.6,
-      "climax_ok": true,
-      "outs": 5,
-      "max_quiet_outs": 4.66,
-      "lead_changes": 10,
-      "late_lead_changes": 3,
-      "saves": 1,
-      "wasted_saves": 0,
-      "margin": 1.16
-    }
-  },
-  "scheduled": true,
-  "youtube": {
-    "video_id": "Lk-lOxugLSE",
-    "status": {},
-    "title": "Lava race: BOUNCY MARBLES + WIND GUSTS",
-    "note": "already on channel; not uploaded again"
-  },
-  "pending": [
-    "first_comment"
+ "id": "2026-12-10r",
+ "posted_at": "2026-12-10T10:47:00+00:00",
+ "uploaded_at": "2026-12-09T19:56:02.159886+00:00",
+ "render": {
+  "duration": 22.92,
+  "winner": "UK",
+  "finish_order": [
+   "UK",
+   "POLAND"
   ],
-  "related_video": "gS1hKlRNzyo"
+  "out_order": [
+   "SWEDEN",
+   "GERMANY",
+   "NETHERLANDS",
+   "USA",
+   "ITALY"
+  ],
+  "saved": [
+   "UK"
+  ],
+  "participants": [
+   "USA",
+   "NETHERLANDS",
+   "SWEDEN",
+   "UK",
+   "ITALY",
+   "POLAND",
+   "GERMANY"
+  ],
+  "sections": [
+   "ramps",
+   "spinners",
+   "gate",
+   "pins",
+   "gate",
+   "final"
+  ],
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 2106
+  },
+  "pacing": {
+   "max_quiet": 3.24,
+   "pacing_ok": true,
+   "climax_ratio": 1.6,
+   "climax_ok": true,
+   "outs": 5,
+   "max_quiet_outs": 4.66,
+   "lead_changes": 10,
+   "late_lead_changes": 3,
+   "saves": 1,
+   "wasted_saves": 0,
+   "margin": 1.16
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-10r.mp4.sheet.png",
+  "spec": {
+   "seed": 3943,
+   "twists": [
+    "bouncy",
+    "wind"
+   ],
+   "n": 7,
+   "participants": "countries",
+   "countries": [
+    "US",
+    "NL",
+    "SE",
+    "GB",
+    "IT",
+    "PL",
+    "DE"
+   ],
+   "target_seconds": 20,
+   "sections": 5,
+   "last_out_frac": 0.86,
+   "_tuned": {
+    "winner_t": 19.2194,
+    "max_quiet": 3.24,
+    "climax_ratio": 1.6,
+    "outs": 5,
+    "lead_changes": 10,
+    "late_lead_changes": 3,
+    "saves": 1,
+    "wasted_saves": 0,
+    "margin": 1.16
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 2106,
+   "winner_t": 19.21944444444475,
+   "max_quiet": 3.24,
+   "pacing_ok": true,
+   "climax_ratio": 1.6,
+   "climax_ok": true,
+   "outs": 5,
+   "max_quiet_outs": 4.66,
+   "lead_changes": 10,
+   "late_lead_changes": 3,
+   "saves": 1,
+   "wasted_saves": 0,
+   "margin": 1.16
+  }
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "Lk-lOxugLSE",
+  "status": {},
+  "title": "Lava race: BOUNCY MARBLES + WIND GUSTS",
+  "note": "already on channel; not uploaded again"
+ },
+ "pending": [],
+ "related_video": "gS1hKlRNzyo",
+ "first_comment": "Ugx0Nk7kmMvo242EhoZ4AaABAg",
+ "chore_tries": 1
 }
