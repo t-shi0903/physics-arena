@@ -574,7 +574,10 @@ def post_one(item_id, publish_at=None):
     # Facebook Page + Instagram reels (owner 2026-12-09, pipeline/social.py). Kept in social/ (Actions cache) and
     # posted when the YouTube video goes public; a Short posted right now is cross-posted right away.
     social_pending = False
-    if "youtube" in result and "note" not in result["youtube"] and item.get("format") != "long":
+    # "note" = the video was already on the channel (an earlier run uploaded it and its commit was lost). If it is
+    # still scheduled, that run's pending chores were lost with it, so the cross-post must be queued again
+    # (2026-12-10r/11p were never cross-posted this way). An immediate post may already have been cross-posted.
+    if "youtube" in result and ("note" not in result["youtube"] or publish_at) and item.get("format") != "long":
         import social
         if social.enabled():
             social.stash(mp4, item_id)
