@@ -48,7 +48,8 @@
   "ending": "winner+question",
   "source": "variety.py",
   "novelty": "twist",
-  "role": "explore"
+  "role": "explore",
+  "cta": "daily"
  },
  "hypothesis": "ツイスト『CHAOS KICKS + GIANT MODE』（bomb_tag）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
 }

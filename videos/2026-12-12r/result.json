@@ -1,0 +1,103 @@
+{
+ "id": "2026-12-12r",
+ "posted_at": "2026-12-12T10:47:00+00:00",
+ "uploaded_at": "2026-12-10T01:43:29.243676+00:00",
+ "render": {
+  "duration": 22.93,
+  "winner": "IRELAND",
+  "participants": [
+   "IRELAND",
+   "AUSTRIA",
+   "NETHERLANDS",
+   "BELGIUM",
+   "GERMANY",
+   "UK",
+   "SWITZERLAND"
+  ],
+  "ranking": [
+   "IRELAND",
+   "UK",
+   "NETHERLANDS",
+   "BELGIUM",
+   "SWITZERLAND",
+   "GERMANY",
+   "AUSTRIA"
+  ],
+  "ko_order": [
+   "AUSTRIA",
+   "GERMANY",
+   "SWITZERLAND",
+   "BELGIUM",
+   "NETHERLANDS",
+   "UK"
+  ],
+  "passes": 28,
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 1553
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-12r.mp4.sheet.png",
+  "spec": {
+   "seed": 59988,
+   "twists": [
+    "chaos",
+    "giant"
+   ],
+   "n": 7,
+   "participants": "countries",
+   "countries": [
+    "IE",
+    "AT",
+    "NL",
+    "BE",
+    "DE",
+    "GB",
+    "CH"
+   ],
+   "hook_sub": "Touch to pass it | Twist: Chaos Kicks + Giant Mode",
+   "_tuned": {
+    "winner_t": 20.75,
+    "max_quiet": 4.0,
+    "pacing_ok": true,
+    "max_no_hit": 0.28,
+    "climax_ratio": 2.42,
+    "climax_ok": true,
+    "passes": 28,
+    "final_passes": 5
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 1553,
+   "winner_t": 20.749999999999567,
+   "max_quiet": 4.0,
+   "pacing_ok": true,
+   "max_no_hit": 0.28,
+   "climax_ratio": 2.42,
+   "climax_ok": true,
+   "passes": 28,
+   "final_passes": 5
+  }
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "0QkL0nQespM",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-12T10:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "Bomb tag: CHAOS KICKS + GIANT MODE"
+ },
+ "playlist": "UExkNDJpVzB1TlZvSS41NkI0NEY2RDEwNTU3Q0M2",
+ "pending": [
+  "first_comment",
+  "social"
+ ]
+}
