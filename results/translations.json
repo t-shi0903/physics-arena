@@ -1063,6 +1063,20 @@
 "tr": "Lav yarışı: RÜZGAR ESİNTİLERİ + SERT FİNAL · 5. Hafta",
 "vi": "Đua dung nham: GIÓ GIẬT + VỀ ĐÍCH KỊCH TÍNH · Vòng 5"
 },
+"Lava races and marble races: boost pads, gates and a chasing lava flow. Who reaches the finish? Newest first.": {
+"ar": "سباقات الحمم وسباقات الكرات الزجاجية: منصات دفع وبوابات وتدفق حمم يطارد المتسابقين. من سيصل إلى خط النهاية؟ الأحدث أولاً.",
+"de": "Lava-Rennen und Murmelrennen: Boost-Pads, Tore und ein Lavastrom, der hinterherjagt. Wer erreicht das Ziel? Neueste zuerst.",
+"es": "Carreras de lava y de canicas: plataformas de impulso, compuertas y un flujo de lava persiguiéndolas. ¿Quién llega a la meta? Lo más nuevo primero.",
+"fr": "Courses de lave et de billes : tremplins d'accélération, portes et une coulée de lave qui poursuit les concurrents. Qui atteindra l'arrivée ? Les plus récents en premier.",
+"hi": "लावा रेस और कंचे की दौड़: बूस्ट पैड, गेट और पीछा करता लावा प्रवाह। फिनिश लाइन कौन छुएगा? सबसे नए पहले।",
+"id": "Balap lava dan balap kelereng: bantalan pendorong, gerbang, dan aliran lava yang mengejar. Siapa yang sampai finis? Terbaru dulu.",
+"it": "Corse di lava e di biglie: piattaforme acceleratrici, cancelli e un flusso di lava che insegue tutto. Chi raggiunge il traguardo? I più recenti per primi.",
+"ja": "溶岩レースとビー玉レース：ブーストパッド、ゲート、そして追いかけてくる溶岩流。ゴールにたどり着くのは誰？新しい順。",
+"ko": "용암 레이스와 구슬 레이스: 부스트 패드, 관문, 그리고 뒤쫓아오는 용암 흐름. 누가 결승선에 도착할까? 최신순.",
+"pt": "Corridas de lava e de bolinhas de gude: plataformas de impulso, portões e um fluxo de lava perseguindo tudo. Quem chega à linha de chegada? Os mais recentes primeiro.",
+"tr": "Lav yarışları ve bilye yarışları: hız pedleri, kapılar ve peşinden gelen bir lav akışı. Bitiş çizgisine kim ulaşacak? En yeniler önce.",
+"vi": "Đua dung nham và đua bi ve: bệ tăng tốc, cổng chắn và dòng dung nham đuổi theo. Ai sẽ về đích? Mới nhất lên trước."
+},
 "Least land is OUT · Matchday 3": {
 "ar": "الفريق الأقل أرضًا يُقصى · الجولة 3",
 "de": "Wer am wenigsten Land hat, FLIEGT RAUS · Spieltag 3",
@@ -1090,6 +1104,20 @@
 "pt": "Baixa gravidade, três saídas. 8 cores lutam para continuar dentro",
 "tr": "Düşük yerçekimi, üç çıkış. 8 renk içeride kalmak için savaşıyor",
 "vi": "Trọng lực thấp, ba lối thoát. 8 màu tranh nhau để ở lại trong vòng"
+},
+"Marble Races": {
+"ar": "سباقات الكرات الزجاجية",
+"de": "Murmelrennen",
+"es": "Carreras de Canicas",
+"fr": "Courses de billes",
+"hi": "कंचे की दौड़",
+"id": "Balap Kelereng",
+"it": "Corse di biglie",
+"ja": "ビー玉レース",
+"ko": "구슬 레이스",
+"pt": "Corridas de Bolinhas de Gude",
+"tr": "Bilye Yarışları",
+"vi": "Đua Bi Ve"
 },
 "Marbles race down a neon course while the lava chases them. Touch the lava and you are OUT. Gates, boost pads and bumpers keep it close, and up to twice a race a lava blast gives last place one 2nd chance (same rule for everyone, once per marble). First across the line wins. Every frame is computed by real physics code. Nothing is scripted or edited.": {
 "ar": "تتسابق الكرات الزجاجية على مسار نيون بينما تطاردها الحمم. من يلمس الحمم يُقصى! البوابات ومنصات التسارع والصدامات تُبقي السباق متقاربًا، وحتى مرتين في كل سباق يمنح انفجار الحمم الأخير فرصة ثانية (القاعدة نفسها للجميع، مرة واحدة لكل كرة). الأولى التي تعبر خط النهاية تفوز. كل إطار محسوب بكود فيزيائي حقيقي. لا شيء مُعد مسبقًا أو مُعدّل.",
