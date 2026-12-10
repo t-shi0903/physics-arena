@@ -157,6 +157,19 @@ def place(name, playlist_id, order, video_id, items, budget):
     return iid
 
 
+def _items_of(pid):
+    """playlistItems of a playlist; a playlist created a moment ago answers 404 for a while (seen 2026-12-10)."""
+    import time
+    import youtube
+    for i in range(4):
+        try:
+            return youtube.playlist_items(pid)
+        except Exception as e:  # noqa: BLE001
+            if "playlistNotFound" not in str(e) or i == 3:
+                raise
+            time.sleep(10 * (i + 1))
+
+
 def sync(budget_units=800, now=None):
     import youtube
     budget = Budget(budget_units)
@@ -170,7 +183,7 @@ def sync(budget_units=800, now=None):
             if not pid:
                 break
             budget.take(1 + len(want[name]) // 50)
-            items = youtube.playlist_items(pid)
+            items = _items_of(pid)
             moved = 0
             for vid in want[name]:
                 before = [i["videoId"] for i in items]
@@ -202,7 +215,7 @@ def add_published(item, result):
     for name in targets(item):
         order = want.get(name) or [vid]
         pid = _playlist(name, existing, budget)
-        out[name] = place(name, pid, order, vid, youtube.playlist_items(pid), budget)
+        out[name] = place(name, pid, order, vid, _items_of(pid), budget)
     return out
 
 
