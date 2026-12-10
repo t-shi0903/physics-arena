@@ -186,6 +186,14 @@ def main():
     if not any(r["ret3s"] for r in rs):
         print("- 視聴維持の曲線がまだ無い（Analytics は1〜2日遅れ）。冒頭・離脱点の考察は sheet.jpg と体感で仮説に留める")
     longform()
+    try:   # thumbnail switchback tests (pipeline/thumbs.py): champion vs challenger, CTR from results/reach.json
+        import thumbs
+        print()
+        print(thumbs.report())
+        st = (json.load(open(thumbs.REACH)).get("status") if os.path.exists(thumbs.REACH) else "no results/reach.json yet")
+        print("- reach data:", st)
+    except Exception as e:  # noqa: BLE001
+        print("thumbnail report failed:", e)
 
 
 if __name__ == "__main__":

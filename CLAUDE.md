@@ -62,6 +62,20 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   using up the item's 3 tries.
 - **"Comment your country to enter" loop (2026-12-09, `pipeline/entries.py`)**: engage logs a comment naming a drawable country that was not in that video (`engage/entries.json`); produce puts up to 2 of them into the next stand-alone countries Short and, once it is public, replies to those commenters. Stand-alone countries Shorts alternate the end CTA (`labels.cta` daily/join) — compare subs_per_1k and comments_per_1k by `labels.cta`. Don't name a region or country in titles/hooks of items that should take entries.
 - **Cross-posting (owner 2026-12-09)**: every Short is also posted to the Facebook Page (reels, monetizable in Japan, invite-only) and Instagram @physicsarena.shorts via `pipeline/social.py` (Meta Graph API, secrets META_PAGE_ID/META_PAGE_TOKEN/META_IG_USER_ID). The mp4 waits in `social/` (Actions cache) and is posted by the first produce run after the YouTube publish time (`pending: social`); result in result.json `social`. Track FB/IG reach separately (their views do not count toward YPP). TikTok/X/Snapchat were rejected (paid or unreachable thresholds; MARKET_ANALYSIS 2026-12-09).
+- **Thumbnail experiments (owner 2026-12-10: "サムネも収益につながるように試行錯誤していこう", `pipeline/thumbs.py`)**:
+  Test & Compare is not in the API, so every video runs a **switchback test**: at upload produce renders every style
+  (`thumbs.STYLES`; long: question/versus/action/big_number, Shorts: hook/action) into `videos/<id>/thumbs/`, and for
+  the first 10 (Shorts 6) Pacific days the thumbnail alternates daily between the CHAMPION and one CHALLENGER
+  (`thumbs.rotate()` in every produce run; order alternates by video). `pipeline/reach.py` (collect.yml) pulls daily
+  per-video thumbnail impressions + CTR (Reporting API `channel_reach_basic_a1`) and daily avg view duration into
+  `results/reach.json`; `thumbs.evaluate()` pools the days per style and promotes the challenger when CTR is ≥10 %
+  higher, z ≥ 1.64, ≥2,000 impressions per arm and viewers still watch ≥90 % as long (no clickbait); after 4 videos
+  without a win the next challenger comes up. State/history: `thumbs/state.json`. Long-form first (revenue route);
+  Shorts tests pause for 7 days whenever YouTube refuses a Shorts thumbnail (pre-YPP). **Planner, every run**: read
+  the "Thumbnail tests" block of `review.py`, note it in ANALYSIS.md, and keep ≥2 untested challengers by adding a new
+  style (one factor at a time: layout, headline wording, colour, emotion/face-like emoji, number) to `STYLES` +
+  `make_all()`; render it with `python pipeline/thumbs.py demo` and look at it. Thumbnails must be honest (only
+  things that happen in the video, no winner spoiler) and flashy (owner taste: kids who want speed and thrills).
 - GitHub Actions `engage.yml` (every 2 h) replies to viewer comments rule-based (participant placement) and logs them to `results/comments/`. produce.py also posts a channel question comment and adds each video to a per-format playlist; descriptions/hashtags come from `pipeline/metadata.py` (see `ENGAGEMENT.md`).
 - GitHub Actions `health.yml` (daily, Claude-free, `pipeline/health.py`) opens one GitHub issue (emails the owner) when no post for 26 h, queue < 4, stats collection stalled (token?), repeated produce failures, or (only while the repo is private) Actions minutes projected over 75% of the 2,000-min free quota. It closes itself when OK.
 - GitHub Actions `collect.yml` writes `results/latest.json` and `results/daily/<date>.json` every day.

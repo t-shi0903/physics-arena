@@ -234,6 +234,12 @@ def should_post(now=None):
         return True, "manual trigger"
     if pending_chores(now):
         return True, "published videos waiting for first comment / funnel"
+    try:
+        import thumbs
+        if thumbs.due(now):
+            return True, "thumbnail test: today's style goes up"
+    except Exception as e:  # noqa: BLE001
+        print("thumbs.due failed:", e)
     blocked = upload_blocked(now)
     if blocked:
         return False, blocked
@@ -374,6 +380,11 @@ def main():
     if not ok:
         return
     finish_published(now)
+    try:   # thumbnail switchback tests: daily style change at the Pacific day boundary (pipeline/thumbs.py)
+        import thumbs
+        thumbs.rotate(now)
+    except Exception as e:  # noqa: BLE001
+        print("thumbnail rotation failed:", e)
     if MIN_GAP_HOURS == 0:
         jobs = [("short", None)]
     else:
@@ -561,7 +572,25 @@ def post_one(item_id, publish_at=None):
     if "youtube" in result and "note" not in result["youtube"]:
         vid = result["youtube"]["video_id"]
         extra = []
-        if info.get("thumbnail") and os.path.exists(info["thumbnail"]):  # long-form: custom thumbnail
+        # Thumbnail experiment (pipeline/thumbs.py): every style rendered into videos/<id>/thumbs/, the first arm
+        # of this video's switchback test goes up now, rotate() alternates it daily after publishing.
+        try:
+            import thumbs
+            test, first = thumbs.start_test(item, info, mp4, src)
+        except Exception as e:  # noqa: BLE001  (never block a post over a thumbnail)
+            print("thumbnail test skipped:", e)
+            test, first = None, None
+        if test:
+            def _thumb(test=test, first=first):
+                try:
+                    out = youtube.set_thumbnail(vid, first)
+                except Exception as e:
+                    thumbs.record_upload_error(test["kind"], e)
+                    raise
+                result["thumb_test"] = test
+                return out
+            extra.append(("thumbnail", _thumb))
+        elif info.get("thumbnail") and os.path.exists(info["thumbnail"]):  # long-form: custom thumbnail
             extra.append(("thumbnail", lambda: youtube.set_thumbnail(vid, info["thumbnail"])))
         elif item.get("format") != "long" and shorts_thumbnail(mp4):
             # Shorts: the hook frame (big question + every participant, no spoiler) instead of YouTube's random

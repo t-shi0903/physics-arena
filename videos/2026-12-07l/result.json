@@ -920,5 +920,21 @@
   "errors": []
  },
  "chore_tries": 2,
- "playlist": "UExFSWdYYTBnSlVMcy41NkI0NEY2RDEwNTU3Q0M2"
+ "playlist": "UExFSWdYYTBnSlVMcy41NkI0NEY2RDEwNTU3Q0M2",
+ "thumb_test": {
+  "kind": "long",
+  "arms": [
+   "question",
+   "versus"
+  ],
+  "current": "question",
+  "log": [],
+  "files": {
+   "question": "thumbs/question.jpg",
+   "versus": "thumbs/versus.jpg",
+   "big_number": "thumbs/big_number.jpg"
+  },
+  "since": "2026-12-10",
+  "note": "retrofitted 2026-12-10 (posted before thumbs.py); launch days excluded"
+ }
 }

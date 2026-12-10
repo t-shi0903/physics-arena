@@ -40,10 +40,16 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python pipeline/collect.py
+      - name: Thumbnail impressions/CTR + thumbnail test verdicts (pipeline/reach.py -> thumbs.py)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python pipeline/reach.py || echo "reach failed (stats above are still committed)"
       - name: Commit
         run: |
           git config user.name "physics-arena-bot"
           git config user.email "physics-arena-bot@users.noreply.github.com"
-          git add -A results
+          git add -A results thumbs
           git commit -m "collect: daily stats" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
