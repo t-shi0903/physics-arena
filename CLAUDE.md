@@ -45,7 +45,7 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
 - `queue/<id>/item.json` — videos waiting to be posted (sorted by id; oldest first). Optional `"format": "long"`
   for 16:9 long-form (8–20 min); default is a vertical Short (12–59 s).
 - GitHub Actions `produce.yml` fills two posting slots a day (a third, 10:47 UTC, from 2026-12-09: `EXTRA_SLOTS_UTC`) — 17:47 UTC (02:47 JST, Europe evening) and 00:47 UTC
-  (09:47 JST, US evening); `SLOTS_UTC` in produce.py — retrying every ~2 h, interleaved with engage (every 2 h) which also dispatches it when a slot is open, so ~hourly tries at 6 produce runs/day because GitHub cron is often late or dropped. It renders
+  (09:47 JST, US evening); `SLOTS_UTC` in produce.py — cron hourly (repo public since 2026-12-10, Actions minutes unlimited) plus engage dispatches, because GitHub cron is often late or dropped. It renders
   the next queued item, runs automatic gates (physics sanity, duration, look-alike flags, render crash) and posts it
   publicly. Upload failures keep the item queued (3 tries).
   **Render-ahead (owner 2026-12-08: "先に作って予定どおり公開")**: each produce run keeps Shorts uploaded 3 days ahead
@@ -56,8 +56,8 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   GitHub cron barely fires for this repo (2026-12-07/08), so a Claude scheduled task dispatches produce.yml at
   00:52, 02:52, 12:52, 14:52, 17:52, 19:52 UTC.
   ("作ったら出す": no per-video Claude review, to save the owner's Claude usage.)
-- Long-form items (`format: long`) post in their own extra slot (12:47 UTC, at most one per 3 days, not before the
-  id date; owner OK 2026-12-07 for all long videos); a render that failed to upload is kept by actions/cache and reused.
+- Long-form items (`format: long`) post in their own extra slot (12:47 UTC, at most one per 2 days since the repo went public, not before the
+  id date; long-form = the revenue route, so keep 2+ long items queued; owner OK 2026-12-07 for all long videos); a render that failed to upload is kept by actions/cache and reused.
   YouTube `uploadLimitExceeded` (channel daily cap) pauses all uploads for 6 h (`queue/upload_block.json`) without
   using up the item's 3 tries.
 - **"Comment your country to enter" loop (2026-12-09, `pipeline/entries.py`)**: engage logs a comment naming a drawable country that was not in that video (`engage/entries.json`); produce puts up to 2 of them into the next stand-alone countries Short and, once it is public, replies to those commenters. Stand-alone countries Shorts alternate the end CTA (`labels.cta` daily/join) — compare subs_per_1k and comments_per_1k by `labels.cta`. Don't name a region or country in titles/hooks of items that should take entries.

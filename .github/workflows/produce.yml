@@ -4,15 +4,13 @@ name: produce
 # US evening). GitHub cron is often late or dropped (2026-12-06/07: most scheduled runs never fired), so it runs
 # at each slot and then every ~2 h (odd UTC hours), interleaved with engage.yml (every 2 h at :15, even UTC hours),
 # which dispatches produce when a slot is open, so an open slot gets a try about every hour at 6 produce runs/day
-# instead of 14 (saves ~240 Actions min/month). collect.yml dispatches it too.
+# instead of 14 (saved Actions minutes while private; hourly again since the repo is public, 2026-12-10). collect.yml dispatches it too.
 # produce.py renders ahead: every slot in the next 3 days (long-form 7) gets its video uploaded as private with publishAt = slot,
 # so YouTube publishes it on time (owner 2026-12-08). A Claude scheduled task also dispatches this workflow 6x/day
 # because GitHub cron barely fires for this repo. The slot check costs ~10 s.
 on:
   schedule:
-    - cron: "47 17,19,21 * * *"   # slot 17:47 UTC; engage covers 18:15, 20:15, 22:15, 00:15
-    - cron: "47 0,3,5 * * *"      # slot 00:47 UTC; engage covers 02:15, 04:15, 06:15
-    - cron: "47 10,12 * * *"      # 3rd Shorts slot 10:47 UTC (from 2026-12-09, EXTRA_SLOTS_UTC) + long slot 12:47
+    - cron: "47 * * * *"   # hourly since the repo went public (2026-12-10: Actions minutes unlimited); slots 00/10/12/17:47
   workflow_dispatch:
   push:
     branches: [main]   # a push to a work branch must never post/delete/withdraw

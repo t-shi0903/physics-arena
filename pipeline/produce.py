@@ -116,7 +116,7 @@ def latest_slot(now):
 # 12:47 UTC = 07:47 ET / 13:47 CET (render ~1 h, so it is out well before the 17:47 Shorts slot). At most one long video per LONG_MIN_DAYS, and only
 # items whose id date has arrived.
 LONG_SLOT_UTC = (12, 47)
-LONG_MIN_DAYS = 3
+LONG_MIN_DAYS = 2   # was 3 while Actions minutes were capped (repo public since 2026-12-10)
 BLOCK_FILE = os.path.join(ROOT, "queue", "upload_block.json")   # set when YouTube says uploadLimitExceeded
 
 
