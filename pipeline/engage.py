@@ -370,6 +370,7 @@ def main():
                         name = "@" + name
                     try:
                         youtube.reply(th["id"], f"{name} {msg}".strip())
+                        v.setdefault("our_replies", []).append({"thread": th["id"], "text": msg[:200]})
                         convo.append({"by": "us", "text": msg})
                         answered.append(c["id"])
                         replied += 1
@@ -416,6 +417,7 @@ def main():
                     try:
                         USED.add(msg)
                         youtube.reply(th["id"], msg)
+                        v.setdefault("our_replies", []).append({"thread": th["id"], "text": msg[:200]})
                         replied += 1
                         v["replied"] += 1
                         pending.pop(th["id"], None)
@@ -449,6 +451,7 @@ def main():
                     continue
                 USED.add(msg)
                 youtube.reply(th["id"], msg)
+                v.setdefault("our_replies", []).append({"thread": th["id"], "text": msg[:200]})
                 replied += 1
                 v["replied"] += 1
             except Exception as e:
