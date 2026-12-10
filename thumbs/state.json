@@ -1,0 +1,21 @@
+{
+ "long": {
+  "champion": "question",
+  "challengers": [
+   "versus",
+   "action",
+   "big_number"
+  ],
+  "trial": "versus",
+  "history": []
+ },
+ "short": {
+  "champion": "hook",
+  "challengers": [
+   "action"
+  ],
+  "trial": "action",
+  "history": [],
+  "paused_until": null
+ }
+}
