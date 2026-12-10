@@ -201,8 +201,15 @@
   "title": "Least land is OUT · Matchday 3",
   "note": "already on channel; not uploaded again"
  },
- "pending": [
-  "first_comment",
-  "link_next"
- ]
+ "pending": [],
+ "first_comment": "UgxLtNCmkpKbEKFMdmF4AaABAg",
+ "link_next": {
+  "next_on_prev": {
+   "updated": true
+  },
+  "prev_on_this": {
+   "updated": true
+  }
+ },
+ "chore_tries": 1
 }
