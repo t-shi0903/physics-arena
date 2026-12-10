@@ -111,6 +111,9 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
    until the previous one is public; scheduled videos themselves can be edited. Fast path in Studio: on
    /video/<id>/edit run JS: click `#linked-video-editor-link ytcp-dropdown-trigger`, click the `ytcp-entity-card`
    whose text has the target title, click `ytcp-button#save`, done when it becomes disabled.
+   **Long-form end screen (owner 2026-12-10)**: every long-form gets the template "1 video + subscribe" (video =
+   "best for viewer", last 20 s): `#endscreen-editor-link ytcp-dropdown-trigger` → first template → `ytcp-button#save-button`;
+   record `"endscreen": true` in result.json. Shorts have no end screens.
    If the extension is not connected, say so in the final message (the description/first comment links still work).
 8. Usage budget: the owner also uses Claude for coursework, so be economical. Do the analysis and queue refill every
    run; do heavy work (web research, new sims) only when it is likely to pay off, and prefer improving existing sims.
