@@ -69,6 +69,7 @@ class World:
         self.kinematics = []  # (body, shape) moving obstacles
         self._last_sound = {}
         self.tw = None   # active twists (see apply_twists); processed in step()
+        self.unjam = None   # optional Unjam guard (anti-stall), ticked in step()
         if hasattr(self.space, "on_collision"):  # pymunk >= 7
             self.space.on_collision(1, None, post_solve=self._on_hit)
         else:  # pymunk 6
@@ -194,6 +195,8 @@ class World:
                 _twist_tick(self, h)
             self.space.step(h)
             self.t += h
+            if self.unjam:
+                self.unjam.tick(self)
 
 
 # ------------------------------------------------------------------ twists (rule / stage / gimmick variations)
@@ -237,6 +240,21 @@ TWISTS = {
     "tiny":      {"kinds": ("course",), "name": "TINY MARBLES", "title": "with tiny marbles",
                   "events": [(0.02, "announce", "TINY MODE!")], "radius_mul": 0.8},
 }
+
+
+# One plain-English line per twist, shown under its banner (owner 2026-12-10: "せっかくギミック追加したのに一回見ただけじゃ
+# わからん" -> every gimmick must be readable on first watch: banner + what it does + a visible effect while it acts).
+EXPLAIN = {
+    "bumpers": "hit a hexagon = BOUNCE!", "shockwave": "everyone gets blasted outward!",
+    "magnet": "the centre pulls everyone in!", "vortex": "the arena spins everyone around!",
+    "giant": "bigger balls = more crashes!", "items": "grab a ? box for a power!",
+    "chaos": "everyone gets kicked at random!", "laser": "touch the beam = ZAP!",
+    "bouncy": "marbles bounce like rubber!", "low_gravity": "everyone floats for a while!",
+    "heavy_end": "everything falls 70% faster!", "wind": "a gust shoves every marble!",
+    "tiny": "smaller marbles slip through gaps!",
+}
+LABEL_KEY = {ev[2]: k for k, v in TWISTS.items() for ev in v["events"]}   # banner label -> twist key
+WIND_S, WIND_A = 1.1, 430.0   # a gust blows for WIND_S seconds (a real force, so the push is visible as it happens)
 
 
 def twists_for(kind):
@@ -307,8 +325,12 @@ def _twist_tick(w, h):
             g0 = tw["g0"]
             w.space.gravity = (g0[0] * arg, g0[1] * arg)
         elif kind == "wind":
+            tw["wind"] = (t + WIND_S, arg)
             for b in live:
-                b["body"].velocity += (330 * arg, -60)
+                b["body"].velocity += (0, -60)
+    if tw.get("wind") and t < tw["wind"][0]:
+        for b in _live(w):
+            b["body"].velocity += (WIND_A * tw["wind"][1] * h, 0)
     if tw["item_sched"] or tw["items"]:
         _items_tick(w, tw, t)
     if tw.get("laser") and tw["arena"] and t >= tw["laser"]["t0"]:
@@ -427,9 +449,26 @@ def twist_fx(fx, label, y=H / 2, w=None, idx=-1):
         fx.ring(p.x, p.y, (1.0, 0.85, 0.2), r0=20, r1=160, life=0.4, width=8)
         fx.shake(6, 0.15)
         return
-    fx.popup(label, W / 2, y, (0.45, 1.0, 0.95), life=1.3, size=78)
+    fx.popup(label, W / 2, y, (0.45, 1.0, 0.95), life=1.6, size=78)
+    key = LABEL_KEY.get(label)
+    if key in EXPLAIN:
+        fx.popup(EXPLAIN[key], W / 2, y + 80, (1, 1, 1), life=1.6, size=40)
     fx.ring(W / 2, y + 10, (0.45, 1.0, 0.95), r0=40, r1=420, life=0.5, width=10)
     fx.shake(10, 0.25)
+    if tw and w is not None:   # show WHERE the twist acts, not only its name
+        if key == "shockwave" and tw["arena"]:
+            cx, cy, R = tw["arena"]
+            for k in range(3):
+                fx.ring(cx, cy, (0.45, 1.0, 0.95), r0=30 + 60 * k, r1=R + 60 * k, life=0.55 + 0.1 * k, width=14)
+        if key in ("shockwave", "chaos"):
+            for b in _live(w):
+                p = b["body"].position
+                v = b["body"].velocity
+                vl = max(v.length, 1.0)
+                fx.ring(p.x, p.y, (1.0, 0.85, 0.2), r0=b["r"], r1=b["r"] + 90, life=0.35, width=7)
+                fx.burst(p.x, p.y, [(1, 1, 1), (1.0, 0.85, 0.2)], n=8, speed=(200, 500), life=(0.2, 0.35),
+                         size=(3, 6), gravity=0)
+                fx.p.append([p.x, p.y, -v.x / vl * 300, -v.y / vl * 300, 0.0, 0.3, 9, (1, 1, 1), 0.0])
 
 
 def twist_sound(au, t):
@@ -446,6 +485,7 @@ def draw_twists(ctx, w, t=0.0):
         return
     _draw_items(ctx, tw, w.t)
     _draw_laser(ctx, w, tw, t)
+    _draw_fields(ctx, w, tw)
     for p in tw["pegs"]:
         if p["shape"] is None:
             continue
@@ -465,6 +505,34 @@ def draw_twists(ctx, w, t=0.0):
         ctx.set_source_rgba(0.45, 1.0, 0.95, 0.9)
         ctx.arc(x, y, 7, 0, 2 * math.pi)
         ctx.fill()
+
+
+def _draw_fields(ctx, w, tw):
+    """Magnet: rings flowing into the centre. Vortex: spinning arrows. Visible for as long as the force acts."""
+    if not tw["arena"] or len(_live(w)) <= 1:
+        return
+    cx, cy, R = tw["arena"]
+    R = getattr(w, "R", R)
+    t = w.t
+    if tw["pull"] and t >= tw["pull"][0]:
+        for k in range(4):
+            f = 1 - ((t * 0.9 + k / 4) % 1)
+            ctx.new_path(); ctx.set_source_rgba(1.0, 0.35, 0.9, 0.35 * (1 - f) + 0.1)
+            ctx.set_line_width(6); ctx.arc(cx, cy, 40 + f * (R - 40), 0, 2 * math.pi); ctx.stroke()
+        ctx.new_path(); ctx.set_source_rgba(1.0, 0.35, 0.9, 0.9); ctx.arc(cx, cy, 22 + 4 * math.sin(t * 14), 0, 2 * math.pi); ctx.fill()
+    if tw["swirl"] and t >= tw["swirl"][0]:
+        k2 = 2.0 if t >= tw["swirl"][2] else 1.0
+        for j in range(6):
+            a0 = t * 1.6 * k2 + j * math.pi / 3
+            rr = R * (0.45 + 0.25 * (j % 2))
+            ctx.new_path(); ctx.set_source_rgba(0.45, 1.0, 0.95, 0.35); ctx.set_line_width(7)
+            ctx.arc(cx, cy, rr, a0, a0 + 0.7); ctx.stroke()
+            hx, hy = cx + rr * math.cos(a0 + 0.7), cy + rr * math.sin(a0 + 0.7)
+            ux, uy = -math.sin(a0 + 0.7), math.cos(a0 + 0.7)
+            nx, ny = math.cos(a0 + 0.7), math.sin(a0 + 0.7)
+            ctx.new_path(); ctx.move_to(hx + ux * 22, hy + uy * 22)
+            ctx.line_to(hx + nx * 14, hy + ny * 14); ctx.line_to(hx - nx * 14, hy - ny * 14); ctx.close_path()
+            ctx.set_source_rgba(0.45, 1.0, 0.95, 0.55); ctx.fill()
 
 
 def _draw_items(ctx, tw, t):
@@ -494,6 +562,78 @@ def twist_badge(ctx, w, y=1800):
     tw = getattr(w, "tw", None)
     if tw:
         text(ctx, " + ".join(TWISTS[k]["name"] for k in tw["keys"]), W / 2, y, 34, (0.45, 1.0, 0.95))
+
+
+# ------------------------------------------------------------------ anti-stall (every format)
+UNJAM_LABEL = "AIR BLAST!"
+
+
+class Unjam:
+    """Owner 2026-12-10: "詰まって動きない時間が多い ... 詰まったら外力". No participant may sit still: a ball that has moved
+    less than `px` for `still_s` seconds gets a visible external push (an AIR BLAST from below), and every stuck ball
+    of the same jam is blasted at once so arches/wedges break. Deterministic (fixed rng), runs at the physics step,
+    so prepare()/sanity()/render see the same race. Emits (t, "unjam", idx, UNJAM_LABEL) events: show them with
+    unjam_fx() + unjam_sound(). mode "course" = gravity race (pop up + towards the middle, gravity does the rest);
+    "arena" = closed zero-g arena (push towards the centre, +/- 50 deg)."""
+
+    def __init__(self, mode="course", still_s=0.45, px=16.0, v=820.0, arena=None, seed=0, start=0.8):
+        self.mode, self.still_s, self.px, self.v, self.arena, self.start = mode, still_s, px, v, arena, start
+        self.rng = np.random.default_rng(seed + 4242)
+        self.anchor = {}
+        self.kicks = []          # (t, idx)
+        self._next = 0.0
+
+    def tick(self, w, balls=None, exempt=None):
+        t = w.t
+        if t < self._next:
+            return
+        self._next = t + 0.05
+        stuck = []
+        for b in (balls if balls is not None else _live(w)):
+            p = b["body"].position
+            a = self.anchor.get(b["idx"])
+            if a is None or math.hypot(p.x - a[0], p.y - a[1]) > self.px or (exempt and exempt(b)):
+                self.anchor[b["idx"]] = (p.x, p.y, t)
+                continue
+            if t - a[2] >= self.still_s and t >= self.start:
+                stuck.append(b)
+        for b in stuck:
+            body = b["body"]
+            p = body.position
+            if self.mode == "arena" and self.arena:
+                cx, cy = self.arena[0], self.arena[1]
+                base = math.atan2(cy - p.y, cx - p.x) + float(self.rng.uniform(-0.9, 0.9))
+                body.velocity = (self.v * math.cos(base), self.v * math.sin(base))
+            else:
+                mid = (w.bounds[0] + w.bounds[2]) / 2
+                side = 1.0 if p.x < mid else -1.0
+                body.velocity = (side * float(self.rng.uniform(180, 420)), -float(self.rng.uniform(0.55, 0.8)) * self.v)
+            body.angular_velocity = float(self.rng.uniform(-12, 12))
+            self.anchor[b["idx"]] = (p.x, p.y, t)
+            self.kicks.append((t, b["idx"]))
+            w.events.append((t, "unjam", b["idx"], UNJAM_LABEL))
+
+
+def unjam_fx(fx, x, y, r, show_text=True):
+    """Air jet from below: white/cyan streaks shooting up past the ball, a ring, a small shake."""
+    for _ in range(18):
+        a = -math.pi / 2 + float(fx.rng.uniform(-0.45, 0.45))
+        v = float(fx.rng.uniform(500, 1100))
+        fx.p.append([x + float(fx.rng.uniform(-r, r)), y + r + 30, v * math.cos(a), v * math.sin(a), 0.0,
+                     float(fx.rng.uniform(0.2, 0.4)), float(fx.rng.uniform(3, 7)),
+                     (0.75, 0.95, 1.0) if fx.rng.uniform() < 0.6 else (1, 1, 1), 0.0])
+    fx.ring(x, y, (0.6, 0.95, 1.0), r0=r, r1=r + 120, life=0.35, width=9)
+    fx.shake(6, 0.12)
+    if show_text:
+        fx.popup(UNJAM_LABEL, x, y - r - 60, (0.6, 0.95, 1.0), life=0.75, size=46)
+
+
+def unjam_sound(au, t):
+    n = int(SR * 0.28)
+    noise = np.random.default_rng(int(t * 1000)).uniform(-1, 1, n).astype(np.float32)
+    env = (np.linspace(0, 1, n) ** 0.3 * np.linspace(1, 0, n) ** 2).astype(np.float32)
+    sw = np.sin(2 * np.pi * np.cumsum(np.linspace(500, 1500, n)) / SR).astype(np.float32)
+    au.add(t, noise * env * 0.28 + sw * env * 0.12)
 
 
 # ------------------------------------------------------------------ quality checks

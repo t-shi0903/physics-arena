@@ -133,9 +133,9 @@ def build(spec):
             for j in range(3):
                 yy = y + 90 + j * 320
                 if j % 2 == 0:
-                    a, b = (LEFT, yy), (RIGHT - 240, yy + 270)
-                else:
-                    a, b = (RIGHT, yy), (LEFT + 240, yy + 270)
+                    a, b = (LEFT, yy), (RIGHT - 300, yy + 270)   # tip 300 from the wall: the gap under it is
+                else:                                                # 3 marbles wide, so no two-marble wedge (12-10)
+                    a, b = (RIGHT, yy), (LEFT + 300, yy + 270)
                 w.add_segment(a, b, 8)
                 f0 = float(rng.uniform(0.3, 0.5))
                 pa = (a[0] + (b[0] - a[0]) * f0, a[1] + (b[1] - a[1]) * f0)
@@ -212,6 +212,8 @@ class Race:
         n_start = len(self.w.balls)
         self.save_at = [k for k in (1, 3) if n_start - k >= 5][:spec.get("saves", SAVES_DEFAULT)]
         self.saves = []
+        # anti-stall (owner 2026-12-10): a marble that sits still for 0.45 s gets an AIR BLAST (not while a gate holds it)
+        self.unjam = E.Unjam("course", seed=spec["seed"])
         self.w.on_contact(5, 1, self._pad)
         self.w.on_contact(6, 1, self._bump)
 
@@ -228,6 +230,10 @@ class Race:
 
     def _bump(self, arb, w):
         self.pending.append(("bump", self._get(arb, "pa_idx"), self._get(arb, "pa_bumper")))
+
+    def _held(self, b):
+        y = b["body"].position.y
+        return any(g["open"] is None and g["top"] < y < g["y"] + 40 for g in self.c.gates)
 
     def alive(self):
         return [b for b in self.w.balls if not b["out"] and not b["done"]]
@@ -269,6 +275,7 @@ class Race:
                 self.kicks.append((t, i))
                 w.events.append((t, "bump", i, 1.0))
         self.pending.clear()
+        self.unjam.tick(w, self.alive(), exempt=self._held)
         for b in w.balls:   # LAVA BLAST rocket: holds full speed along wherever the course sends it
             if b.get("rocket_until", 0) > t and not b["done"]:
                 v = b["body"].velocity
@@ -380,12 +387,11 @@ class Cam:
         if sc >= MIN_SCALE:
             self.danger = False
             return lo, sc
-        # field too spread to show everything: show the elimination when one is about to happen, else the leader
-        k = len(race.outs)
-        self.danger = (k < len(race.sched) and race.sched[k] - race.w.t < 1.3) or \
-            (k > 0 and race.w.t - race.outs[-1][0] < 0.8)   # stay on the elimination for a moment
+        # field too spread to show everything: stay on the leader (owner 2026-12-10: "ずっと先頭でいい"); eliminations
+        # off-screen are still announced by the popup + the HUD roster
+        self.danger = False
         sc = FOCUS_SCALE
-        return (min(race.lava_y - 260, last - 300) if self.danger else hi - band / sc), sc
+        return hi - band / sc, sc
 
     def follow(self, race, dt, snap=False):
         top, sc = self.target(race)
@@ -421,6 +427,7 @@ def simulate(spec, frame_cb=None, max_t=60):
     win_guess = spec.get("_tuned", {}).get("winner_t")
     rank, leads = [], []
     end_after = None
+    slow_run = [0.0, 0.0]   # current / longest stretch where the whole field crawls (median speed < 200 px/s)
     tv = 0.0
     while True:
         slow = win_guess is not None and win_guess - SLOW_BEFORE <= w.t <= win_guess + SLOW_AFTER
@@ -428,6 +435,10 @@ def simulate(spec, frame_cb=None, max_t=60):
             race.substep()
         tv += 1 / E.FPS
         al = race.alive()
+        if al and not race.finishers and w.t > 1.0:
+            sp = sorted(b["body"].velocity.length for b in al)
+            slow_run[0] = slow_run[0] + 1 / E.FPS if sp[len(sp) // 2] < 200 else 0.0
+            slow_run[1] = max(slow_run[1], slow_run[0])
         if al and not race.finishers:  # leader with hysteresis (display/events only, never feeds physics)
             top = max(al, key=lambda b: b["body"].position.y)
             cur = rank[0] if rank else None
@@ -450,7 +461,7 @@ def simulate(spec, frame_cb=None, max_t=60):
             break
     rep = mon.report(finished=bool(race.finishers))
     winner_t = w.balls[race.finishers[0]]["finish_t"] if race.finishers else None
-    return {"race": race, "winner_t": winner_t, "report": rep, "leads": leads}
+    return {"race": race, "winner_t": winner_t, "report": rep, "leads": leads, "max_slow": round(slow_run[1], 2)}
 
 
 def evaluate(r):
@@ -461,7 +472,7 @@ def evaluate(r):
     ev += [(t, 1.5) for (t, _) in r["leads"]]
     ev += [(t, 1.0) for t in race.gate_events]
     ev += [(t, 2.0) for (t, _) in race.saves]
-    ev += [(t, 0.4) for (t, _) in race.boosts + race.kicks]
+    ev += [(t, 0.4) for (t, _) in race.boosts + race.kicks + race.unjam.kicks]
     ev = [(t, wt) for t, wt in ev if t <= end_t]
     rep = E.pacing([t for t, _ in ev], end_t, start=1.0)
     cl = E.climax([t for t, _ in ev], end_t, start=1.0, weights=[wt for _, wt in ev])
@@ -472,13 +483,16 @@ def evaluate(r):
     rep["lead_changes"] = len(r["leads"])
     rep["late_lead_changes"] = sum(1 for (t, _) in r["leads"] if t > 0.6 * end_t)
     rep["saves"] = len(race.saves)
+    rep["max_slow"] = r.get("max_slow", 0.0)
+    rep["unjams"] = len(race.unjam.kicks)
     out_t = {i: t for (t, i, _) in race.outs}
     # a rescue only pays off if the saved marble then lives on (not eaten again within 4 s)
     rep["wasted_saves"] = sum(1 for (t, i) in race.saves if out_t.get(i, 999) - t < 4.0)
     fin = race.finishers
     rep["margin"] = round(race.w.balls[fin[1]]["finish_t"] - race.w.balls[fin[0]]["finish_t"], 2) if len(fin) > 1 else 9.9
     rep["pacing_ok"] = bool(rep["pacing_ok"] and cl["climax_ok"] and rep["max_quiet"] <= 3.5
-                            and rep["outs"] >= n0 - 2 and rep["max_quiet_outs"] <= 6.5)
+                            and rep["outs"] >= n0 - 2 and rep["max_quiet_outs"] <= 6.5
+                            and rep["max_slow"] <= 1.2)   # no crawling field (owner 2026-12-10)
     return rep
 
 
@@ -506,7 +520,7 @@ def prepare(spec):
                     continue
                 # close finish, reversals late in the race and LAVA BLAST rescues that actually happened
                 score = abs(r["winner_t"] - target) + min(ev["margin"], 2.0) * 2 - min(ev["climax_ratio"], 3) * 0.4 \
-                    - min(ev["late_lead_changes"], 3) * 0.6
+                    - min(ev["late_lead_changes"], 3) * 0.6 + ev["unjams"] * 0.15
                 if best is None or score < best[0]:
                     best = (score, sp, r["winner_t"], ev)
             if too_long:
@@ -518,7 +532,8 @@ def prepare(spec):
     spec = best[1]
     spec["_tuned"] = {"winner_t": round(best[2], 4), **{k: best[3][k] for k in
                                                        ("max_quiet", "climax_ratio", "outs", "lead_changes",
-                                                        "late_lead_changes", "saves", "wasted_saves", "margin")}}
+                                                        "late_lead_changes", "saves", "wasted_saves", "margin", "unjams",
+                                                        "max_slow")}}
     return spec
 
 
@@ -548,6 +563,84 @@ def _noise(n, rng):
     return rng.uniform(-1, 1, n).astype(np.float32)
 
 
+def _twist_state(w):
+    """Which course twists are acting right now (for on-screen effects): wind dir, gravity factor."""
+    tw = w.tw
+    wind = tw["wind"][1] if tw.get("wind") and w.t < tw["wind"][0] else 0.0
+    g = w.space.gravity.y / tw["g0"][1] if tw["g0"][1] else 1.0
+    return wind, g
+
+
+def _twist_screen(ctx, w, tv):
+    """Owner 2026-12-10 "ギミックが一回見ただけじゃわからん": the force itself is drawn while it acts.
+    Wind = streaks blowing across the screen; low gravity = bubbles floating up; heavy gravity = streaks rushing down."""
+    if not w.tw:
+        return
+    wind, g = _twist_state(w)
+    if wind:
+        d = 1.0 if wind > 0 else -1.0
+        for k in range(22):
+            y = E.H * ((k * 0.137 + 0.05) % 1.0)
+            L = 140 + 90 * (k % 3)
+            x = ((k * 211 + tv * 1700 * abs(wind)) % (E.W + 2 * L)) - L
+            if d < 0:
+                x = E.W - x
+            ctx.set_source_rgba(0.85, 0.97, 1.0, 0.35 + 0.2 * (k % 2))
+            ctx.set_line_width(5 + 3 * (k % 2))
+            ctx.new_path(); ctx.move_to(x, y); ctx.line_to(x - d * L, y); ctx.stroke()
+    if g < 0.9:
+        for k in range(16):
+            x = (k * 173) % E.W + 20 * math.sin(tv * 2 + k)
+            y = E.H - ((k * 251 + tv * 160) % E.H)
+            ctx.new_path(); ctx.set_source_rgba(0.6, 0.8, 1.0, 0.25)
+            ctx.set_line_width(3); ctx.arc(x, y, 10 + (k % 4) * 5, 0, 2 * math.pi); ctx.stroke()
+    elif g > 1.2:
+        for k in range(18):
+            x = (k * 157 + 40) % E.W
+            y = ((k * 263 + tv * 2600) % (E.H + 300)) - 300
+            ctx.set_source_rgba(1.0, 0.5, 0.4, 0.22)
+            ctx.set_line_width(5)
+            ctx.new_path(); ctx.move_to(x, y); ctx.line_to(x, y + 160); ctx.stroke()
+
+
+def _twist_chip(ctx, w, tv):
+    """A pill under the race band naming every twist; the one acting right now pulses (WIND ->, LOW GRAVITY...)."""
+    wind, g = _twist_state(w)
+    parts = []
+    for k in w.tw["keys"]:
+        name = E.TWISTS[k]["name"]
+        on = False
+        if k == "wind" and wind:
+            name, on = ("WIND  >>>" if wind > 0 else "<<<  WIND"), True
+        elif k == "low_gravity":
+            on = g < 0.9
+            name = "LOW GRAVITY: ON" if on else name
+        elif k == "heavy_end":
+            on = g > 1.2
+            name = "HEAVY GRAVITY: ON" if on else name
+        elif k in ("bouncy", "tiny"):
+            on = True
+        parts.append((name, on))
+    y = 500   # just under the HUD band (the bottom is covered by the Shorts UI)
+    total = sum(len(n) * 19 + 60 for n, _ in parts)
+    x = E.W / 2 - total / 2
+    for name, on in parts:
+        wd = len(name) * 19 + 40
+        pulse = 0.5 + 0.5 * math.sin(tv * 10) if on else 0.0
+        ctx.new_path()
+        r = 26
+        ctx.arc(x + r, y, r, math.pi / 2, 3 * math.pi / 2); ctx.arc(x + wd - r, y, r, -math.pi / 2, math.pi / 2)
+        ctx.close_path()
+        if on:
+            ctx.set_source_rgba(0.45, 1.0, 0.95, 0.75 + 0.25 * pulse)
+        else:
+            ctx.set_source_rgba(0.02, 0.02, 0.06, 0.85)
+        ctx.fill_preserve()
+        ctx.set_source_rgba(0.45, 1.0, 0.95, 1.0); ctx.set_line_width(3); ctx.stroke()
+        E.text(ctx, name, x + wd / 2, y + 11, 32, (0.02, 0.05, 0.1) if on else (0.45, 1.0, 0.95))
+        x += wd + 20
+
+
 def render(spec, out_path):
     vw = E.VideoWriter(out_path)
     ctx = vw.ctx
@@ -558,6 +651,8 @@ def render(spec, out_path):
     end_text = spec.get("end_text", "Did your pick make it?")
     cta_text = spec.get("cta_text", "SUBSCRIBE for a new race every day")
     st = {"ev": 0, "trail": {}, "win_v": None, "final_v": None, "snapped": set(), "out_v": {}}
+    twk = list(spec.get("twists") or [])
+    bouncy = "bouncy" in twk
     vev = []
     pops = []
 
@@ -577,12 +672,24 @@ def render(spec, out_path):
         w = race.w
         for e in w.events[st["ev"]:]:
             et, kind, idx, s = e
-            b = w.balls[idx] if kind in ("boost", "bump", "out", "finish", "save", "lead") else None
+            b = w.balls[idx] if kind in ("boost", "bump", "out", "finish", "save", "lead", "unjam", "hit") else None
             if b is not None:
                 p = b["body"].position
                 x, y = cam.sx(p.x), cam.sy(p.y)
             if kind == "hit":
                 vev.append((tv, "hit", idx, s))
+                if bouncy and s > 0.45 and not b["out"] and not b["done"]:   # make the rubber visible on every big bounce
+                    fx.ring(x, y, (0.45, 1.0, 0.95), r0=b["r"] * cam.scale, r1=b["r"] * cam.scale + 70, life=0.3, width=7)
+                    if tv - st.get("boing", -9) > 1.6 and tv > 2.2:
+                        st["boing"] = tv
+                        popup("BOING!", min(max(x, 160), E.W - 160), y - 70, (0.45, 1.0, 0.95), 0.6, 44)
+                        vev.append((tv, "boing", idx, 1))
+            elif kind == "unjam":
+                show = tv - st.get("unjam_pop", -9) > 0.9
+                if show:
+                    st["unjam_pop"] = tv
+                E.unjam_fx(fx, x, y, b["r"] * cam.scale, show_text=show)
+                vev.append((tv, "unjam", idx, 1))
             elif kind == "boost":
                 fx.burst(x, y, [GOLD, (1, 1, 1)], n=10, speed=(200, 500), life=(0.2, 0.4), size=(3, 6), gravity=0)
                 if tv - st.get("boost_pop", -9) > 0.5 and tv > 1.3 and tv - max(st["out_v"].values(), default=-9) > 0.9:  # one popup at a time (no text pile-ups)
@@ -624,6 +731,7 @@ def render(spec, out_path):
                 vev.append((tv, "out", idx, s))
             elif kind == "twist":
                 E.twist_fx(fx, s)
+                st["twist_v"] = tv
                 vev.append((tv, "twist", 0, 1))
             elif kind == "final":
                 st["final_v"] = tv
@@ -637,7 +745,8 @@ def render(spec, out_path):
         st["ev"] = len(w.events)
         lp = st.get("lead_pending")
         if lp and not race.finishers:
-            busy = max(list(st["out_v"].values()) + [st.get("save_v", -9), st.get("gate_v", -9), st.get("lead_pop", -9)])
+            busy = max(list(st["out_v"].values()) + [st.get("save_v", -9), st.get("gate_v", -9), st.get("lead_pop", -9),
+                                                st.get("twist_v", -9) + 0.8])
             cur = rank[0] if rank else None
             if tv - lp[0] > 1.0 or cur != lp[1] or w.balls[lp[1]]["done"]:
                 st["lead_pending"] = None
@@ -661,6 +770,7 @@ def render(spec, out_path):
             yy = -off + k * 160
             ctx.set_source_rgba(0.5, 0.6, 1.0, 0.06)
             ctx.new_path(); ctx.move_to(0, yy); ctx.line_to(E.W, yy + 60); ctx.stroke()
+        _twist_screen(ctx, w, tv)
         ctx.save()
         ctx.translate(dx, dy)
         cam.apply(ctx)
@@ -748,6 +858,9 @@ def render(spec, out_path):
                 ctx.new_path(); ctx.set_source_rgba(1, 0.55, 0.1, a_); ctx.arc(p.x, p.y, b["r"] * 1.7, 0, 2 * math.pi); ctx.fill()
                 ctx.new_path(); ctx.set_source_rgba(1, 0.9, 0.4, 0.9); ctx.set_line_width(4)
                 ctx.arc(p.x, p.y, b["r"] * 1.7, 0, 2 * math.pi); ctx.stroke()
+            if bouncy:   # rubber marbles: a springy cyan rim that wobbles
+                ctx.new_path(); ctx.set_source_rgba(0.45, 1.0, 0.95, 0.7); ctx.set_line_width(5)
+                ctx.arc(p.x, p.y, b["r"] + 4 + 2 * math.sin(tv * 18 + b["idx"]), 0, 2 * math.pi); ctx.stroke()
             if b["idx"] == lead_idx and tv > 1.8:
                 ctx.new_path(); ctx.set_source_rgba(*GOLD, 0.95); ctx.set_line_width(7)
                 ctx.arc(p.x, p.y, b["r"] + 10, 0, 2 * math.pi); ctx.stroke()
@@ -827,6 +940,8 @@ def render(spec, out_path):
             for j, b in enumerate(xs):
                 p = b["body"].position
                 E.text(ctx, b["part"]["name"], cam.sx(p.x), cam.sy(p.y) + b["r"] * cam.scale + 30 + 30 * (j % 2), 26)
+        if w.tw and not race.finishers and tv >= 2.0:
+            _twist_chip(ctx, w, tv)
         if race.finishers and tv > st["win_v"] + 0.6:
             E.text(ctx, end_text, E.W / 2, 1300, 52, (0.9, 0.92, 1.0), bold=False)
         if race.finishers and tv > st["win_v"] + 0.9:
@@ -874,6 +989,13 @@ def render(spec, out_path):
             au.add(t, E.tone(E.midi(88), 0.12, 0.2, 25, True))
         elif kind == "twist":
             E.twist_sound(au, t)
+        elif kind == "unjam":
+            E.unjam_sound(au, t)
+        elif kind == "boing":
+            n_b = int(E.SR * 0.3)
+            f = 260 + 520 * np.abs(np.sin(np.linspace(0, 3 * np.pi, n_b))) * np.linspace(1, 0.3, n_b)
+            sw = np.sin(2 * np.pi * np.cumsum(f) / E.SR).astype(np.float32)
+            au.add(t, sw * np.linspace(0.28, 0, n_b).astype(np.float32))
         elif kind == "lead":
             au.add(t, E.tone(E.midi(84), 0.25, 0.2, 9))
             au.add(t + 0.06, E.tone(E.midi(91), 0.25, 0.18, 9))

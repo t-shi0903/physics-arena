@@ -56,6 +56,7 @@ def build(spec):
     n = len(parts)
     w = E.World(gravity=(0, 0), bounds=(CX - R0 - 40, CY - R0 - 40, CX + R0 + 40, CY + R0 + 40))
     w.R = R0
+    w.unjam = E.Unjam("arena", arena=(CX, CY, R0), seed=spec.get("seed", 0))   # anti-stall safety net (12-10)
     E.apply_twists(w, spec, arena=(CX, CY, R0), T=spec.get("target_seconds", 22))
     r = 48 if n <= 5 else 42
     speed = float(spec.get("speed", 580))
@@ -231,6 +232,10 @@ def render(spec, out_path):
             if kind == "twist":
                 E.twist_fx(fx, lab, w=w, idx=idx)
                 continue
+            if kind == "unjam":
+                p = w.balls[idx]["body"].position
+                E.unjam_fx(fx, p.x, p.y, w.balls[idx]["r"])
+                continue
             if kind == "close":
                 p = w.balls[idx]["body"].position
                 fx.popup("CLOSE CALL!", p.x, p.y - 90, (1, 0.5, 0.3), life=0.9, size=54)
@@ -364,6 +369,8 @@ def render(spec, out_path):
             au.add(t, E.tone(E.midi(62 + (idx * 7) % 12), 0.14, 0.08 + 0.08 * s, 22))
         elif kind == "twist":
             E.twist_sound(au, t)
+        elif kind == "unjam":
+            E.unjam_sound(au, t)
         elif kind == "pass":
             au.add(t, E.tone(E.midi(79), 0.1, 0.2, 25, True)); au.add(t + 0.07, E.tone(E.midi(84), 0.12, 0.18, 25, True))
         elif kind == "boom":

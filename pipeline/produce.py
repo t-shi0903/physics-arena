@@ -460,7 +460,7 @@ def apply_entries(item, spec):
 
 # Bump when on-screen rules change so renders kept in actions/cache are made again (flag respect rule 2026-12-10:
 # flags upright and whole, no flag-coloured debris, no X over a flag).
-RENDER_RULES = "flag-respect-2026-12-10"
+RENDER_RULES = "unjam-twist-fx-2026-12-10"
 
 
 def post_one(item_id, publish_at=None):

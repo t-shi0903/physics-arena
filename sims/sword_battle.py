@@ -40,6 +40,7 @@ def build(spec):
     E.apply_twists(w, spec, arena=(CX, CY, R_ARENA), T=spec.get("target_seconds") or target_len(n))
     seg_n = 72
     w.arena, w.R = [], R_ARENA
+    w.unjam = E.Unjam("arena", arena=(CX, CY, R_ARENA), seed=spec.get("seed", 0))   # anti-stall safety net (12-10)
     for k in range(seg_n):
         a0, a1 = 2 * math.pi * k / seg_n, 2 * math.pi * (k + 1) / seg_n
         w.arena.append(None)
@@ -260,6 +261,10 @@ def render(spec, out_path):
             if kind == "twist":
                 E.twist_fx(fx, _, w=w, idx=idx)
                 continue
+            if kind == "unjam":
+                p = w.balls[idx]["body"].position
+                E.unjam_fx(fx, p.x, p.y, w.balls[idx]["r"])
+                continue
             if kind not in ("hit", "ko"):
                 continue
             V = w.balls[idx]
@@ -388,6 +393,8 @@ def render(spec, out_path):
             au.add(t, E.tone(1800, 0.08, 0.12, 40))
         elif kind == "twist":
             E.twist_sound(au, t)
+        elif kind == "unjam":
+            E.unjam_sound(au, t)
         elif kind == "ko":
             au.add(t, E.tone(E.midi(52), 0.5, 0.3, 5, True))
         elif kind == "sd":  # heartbeat until the winner, getting faster
