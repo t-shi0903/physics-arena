@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-10T01:42:28.245222+00:00",
+ "collected_at": "2026-12-10T01:44:03.791595+00:00",
  "channel": [
   {
    "id": "UChE-TJVOCdX_7yWfbHtphPw",
@@ -180,11 +180,11 @@
     "likeCount": "8",
     "dislikeCount": "0",
     "favoriteCount": "0",
-    "commentCount": "7"
+    "commentCount": "8"
    },
    "rates": {
     "likes_per_1k": 6.54,
-    "comments_per_1k": 5.72,
+    "comments_per_1k": 6.54,
     "subs_per_1k": 1.63,
     "shares_per_1k": 0.0,
     "stayed_pct": 47.8,
@@ -322,7 +322,7 @@
    },
    "title": "16 Countries, 1 Crown: The Physics Tournament",
    "duration": 630.34,
-   "age_hours": 35.4,
+   "age_hours": 35.5,
    "stats": {
     "viewCount": "99",
     "likeCount": "0",
@@ -648,7 +648,7 @@
    },
    "title": "RED vs BLUE: getting hit makes your sword longer",
    "duration": 14.73,
-   "age_hours": 51.8,
+   "age_hours": 51.9,
    "stats": {
     "viewCount": "1253",
     "likeCount": "11",
@@ -799,9 +799,9 @@
    },
    "title": "3 exits and low gravity. Pick your color!",
    "duration": 16.63,
-   "age_hours": 45.9,
+   "age_hours": 46.0,
    "stats": {
-    "viewCount": "1314",
+    "viewCount": "1315",
     "likeCount": "12",
     "dislikeCount": "0",
     "favoriteCount": "0",
@@ -950,17 +950,17 @@
    },
    "title": "Northern Europe showdown. Which flag survives?",
    "duration": 16.15,
-   "age_hours": 31.9,
+   "age_hours": 32.0,
    "stats": {
-    "viewCount": "337",
-    "likeCount": "5",
+    "viewCount": "330",
+    "likeCount": "4",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 14.84,
-    "comments_per_1k": 2.97,
+    "likes_per_1k": 12.12,
+    "comments_per_1k": 3.03,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
@@ -992,7 +992,7 @@
    },
    "title": "Matchday 1: 8 flags vs the lava",
    "duration": 26.48,
-   "age_hours": 24.9,
+   "age_hours": 25.0,
    "stats": {
     "viewCount": "1004",
     "likeCount": "3",
@@ -1036,9 +1036,9 @@
    },
    "title": "Matchday 2: six flags, six growing swords",
    "duration": 16.5,
-   "age_hours": 14.9,
+   "age_hours": 15.0,
    "stats": {
-    "viewCount": "506",
+    "viewCount": "515",
     "likeCount": "0",
     "dislikeCount": "0",
     "favoriteCount": "0",
@@ -1046,7 +1046,7 @@
    },
    "rates": {
     "likes_per_1k": 0.0,
-    "comments_per_1k": 1.98,
+    "comments_per_1k": 1.94,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
@@ -1076,7 +1076,7 @@
    },
    "title": "20 countries battle royale. Where does yours finish?",
    "duration": 23.47,
-   "age_hours": 7.9,
+   "age_hours": 8.0,
    "stats": {
     "viewCount": "1139",
     "likeCount": "8",
@@ -1122,17 +1122,17 @@
    },
    "title": "Least land is OUT · Matchday 3",
    "duration": 24.72,
-   "age_hours": 0.9,
+   "age_hours": 1.0,
    "stats": {
-    "viewCount": "224",
+    "viewCount": "228",
     "likeCount": "1",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 4.46,
-    "comments_per_1k": 4.46,
+    "likes_per_1k": 4.39,
+    "comments_per_1k": 4.39,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
