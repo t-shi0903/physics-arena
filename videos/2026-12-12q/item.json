@@ -41,7 +41,8 @@
   "ending": "winner+question",
   "source": "variety.py",
   "novelty": "twist",
-  "role": "series"
+  "role": "series",
+  "redo_of": "yFPvltxy3lE"
  },
  "hypothesis": "ツイスト『WIND GUSTS + HEAVY FINISH』（marble_race）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
 }

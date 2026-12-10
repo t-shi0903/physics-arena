@@ -1,0 +1,266 @@
+{
+ "id": "2026-12-12q",
+ "posted_at": "2026-12-12T00:47:00+00:00",
+ "uploaded_at": "2026-12-09T23:37:40.627735+00:00",
+ "render": {
+  "duration": 25.55,
+  "winner": "BELGIUM",
+  "finish_order": [
+   "BELGIUM",
+   "DENMARK"
+  ],
+  "out_order": [
+   "POLAND",
+   "USA",
+   "FINLAND",
+   "AUSTRIA",
+   "FRANCE",
+   "GERMANY"
+  ],
+  "saved": [
+   "AUSTRIA"
+  ],
+  "participants": [
+   "AUSTRIA",
+   "FRANCE",
+   "DENMARK",
+   "FINLAND",
+   "POLAND",
+   "GERMANY",
+   "BELGIUM",
+   "USA"
+  ],
+  "sections": [
+   "ramps",
+   "spinners",
+   "pins",
+   "gate",
+   "spinners",
+   "ramps",
+   "pins",
+   "gate",
+   "final"
+  ],
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 2445
+  },
+  "pacing": {
+   "max_quiet": 1.65,
+   "pacing_ok": true,
+   "climax_ratio": 1.77,
+   "climax_ok": true,
+   "outs": 6,
+   "max_quiet_outs": 4.26,
+   "lead_changes": 14,
+   "late_lead_changes": 7,
+   "saves": 1,
+   "wasted_saves": 0,
+   "margin": 0.28
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-12q.mp4.sheet.png",
+  "spec": {
+   "seed": 73375,
+   "twists": [
+    "wind",
+    "heavy_end"
+   ],
+   "n": 8,
+   "participants": "countries",
+   "league": true,
+   "target_seconds": 20,
+   "matchday": 5,
+   "countries": [
+    "AT",
+    "FR",
+    "DK",
+    "FI",
+    "PL",
+    "DE",
+    "BE",
+    "US"
+   ],
+   "hook_text": "MATCHDAY 5",
+   "cta_text": "SUBSCRIBE to see who tops the table",
+   "sections": 8,
+   "last_out_frac": 0.8,
+   "_tuned": {
+    "winner_t": 19.6444,
+    "max_quiet": 1.65,
+    "climax_ratio": 1.77,
+    "outs": 6,
+    "lead_changes": 14,
+    "late_lead_changes": 7,
+    "saves": 1,
+    "wasted_saves": 0,
+    "margin": 0.28
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 2445,
+   "winner_t": 19.644444444444545,
+   "max_quiet": 1.65,
+   "pacing_ok": true,
+   "climax_ratio": 1.77,
+   "climax_ok": true,
+   "outs": 6,
+   "max_quiet_outs": 4.26,
+   "lead_changes": 14,
+   "late_lead_changes": 7,
+   "saves": 1,
+   "wasted_saves": 0,
+   "margin": 0.28
+  },
+  "league": {
+   "matchday": 5,
+   "gained": {
+    "BE": 10,
+    "DK": 6,
+    "DE": 4,
+    "FR": 2,
+    "AT": 1,
+    "FI": 0,
+    "US": 0,
+    "PL": 0
+   },
+   "card": "/home/runner/work/physics-arena/physics-arena/out/2026-12-12q.mp4.card.mp4.png",
+   "table": [
+    [
+     "IE",
+     22
+    ],
+    [
+     "NO",
+     14
+    ],
+    [
+     "AT",
+     13
+    ],
+    [
+     "BE",
+     13
+    ],
+    [
+     "DK",
+     12
+    ],
+    [
+     "GB",
+     10
+    ],
+    [
+     "FR",
+     8
+    ],
+    [
+     "FI",
+     7
+    ],
+    [
+     "DE",
+     5
+    ],
+    [
+     "PL",
+     5
+    ],
+    [
+     "SE",
+     4
+    ],
+    [
+     "US",
+     2
+    ]
+   ],
+   "table_before": [
+    [
+     "IE",
+     22
+    ],
+    [
+     "NO",
+     14
+    ],
+    [
+     "AT",
+     12
+    ],
+    [
+     "GB",
+     10
+    ],
+    [
+     "FI",
+     7
+    ],
+    [
+     "DK",
+     6
+    ],
+    [
+     "FR",
+     6
+    ],
+    [
+     "PL",
+     5
+    ],
+    [
+     "SE",
+     4
+    ],
+    [
+     "BE",
+     3
+    ],
+    [
+     "US",
+     2
+    ],
+    [
+     "DE",
+     1
+    ]
+   ],
+   "playlist": "PLcGx75vRp3-g"
+  }
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "yFPvltxy3lE",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-12T00:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "Lava race: WIND GUSTS + HEAVY FINISH · Matchday 5"
+ },
+ "playlist": "UExjR3g3NXZScDMtZy4xMkVGQjNCMUM1N0RFNEUx",
+ "pending": [
+  "first_comment",
+  "link_next",
+  "social"
+ ],
+ "withdrawn": {
+  "at": "2026-12-10T14:16:02.660275+00:00",
+  "status": {
+   "uploadStatus": "processed",
+   "privacyStatus": "private",
+   "license": "youtube",
+   "embeddable": false,
+   "publicStatsViewable": false,
+   "madeForKids": false,
+   "selfDeclaredMadeForKids": false
+  },
+  "playlist_removed": true
+ }
+}

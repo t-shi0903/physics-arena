@@ -1,24 +1,25 @@
 {
  "id": "2026-12-12q",
  "posted_at": "2026-12-12T00:47:00+00:00",
- "uploaded_at": "2026-12-09T23:37:40.627735+00:00",
+ "uploaded_at": "2026-12-10T14:16:44.634722+00:00",
  "render": {
-  "duration": 25.55,
-  "winner": "BELGIUM",
+  "duration": 24.15,
+  "winner": "POLAND",
   "finish_order": [
-   "BELGIUM",
-   "DENMARK"
+   "POLAND",
+   "FINLAND"
   ],
   "out_order": [
-   "POLAND",
-   "USA",
-   "FINLAND",
+   "BELGIUM",
+   "DENMARK",
    "AUSTRIA",
+   "GERMANY",
    "FRANCE",
-   "GERMANY"
+   "USA"
   ],
   "saved": [
-   "AUSTRIA"
+   "AUSTRIA",
+   "FRANCE"
   ],
   "participants": [
    "AUSTRIA",
@@ -31,33 +32,50 @@
    "USA"
   ],
   "sections": [
-   "ramps",
-   "spinners",
+   "belts",
+   "pins",
+   "portals",
    "pins",
    "gate",
    "spinners",
+   "springs",
    "ramps",
-   "pins",
    "gate",
    "final"
   ],
+  "theme": "toxic",
   "world_check": {
    "ok": true,
    "problems": [],
-   "max_speed": 2445
+   "max_speed": 4930
   },
   "pacing": {
-   "max_quiet": 1.65,
+   "max_quiet": 2.18,
    "pacing_ok": true,
-   "climax_ratio": 1.77,
+   "climax_ratio": 1.63,
    "climax_ok": true,
    "outs": 6,
-   "max_quiet_outs": 4.26,
-   "lead_changes": 14,
-   "late_lead_changes": 7,
-   "saves": 1,
-   "wasted_saves": 0,
-   "margin": 0.28
+   "max_quiet_outs": 4.52,
+   "lead_changes": 8,
+   "late_lead_changes": 5,
+   "saves": 2,
+   "max_slow": 0.25,
+   "unjams": 0,
+   "warps": 6,
+   "stages": [
+    "belts",
+    "pins",
+    "portals",
+    "pins",
+    "gate",
+    "spinners",
+    "springs",
+    "ramps",
+    "gate",
+    "final"
+   ],
+   "wasted_saves": 2,
+   "margin": 0.54
   },
   "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-12q.mp4.sheet.png",
   "spec": {
@@ -83,48 +101,65 @@
    ],
    "hook_text": "MATCHDAY 5",
    "cta_text": "SUBSCRIBE to see who tops the table",
-   "sections": 8,
-   "last_out_frac": 0.8,
+   "sections": 9,
+   "last_out_frac": 0.74,
    "_tuned": {
-    "winner_t": 19.6444,
-    "max_quiet": 1.65,
-    "climax_ratio": 1.77,
+    "winner_t": 18.2667,
+    "max_quiet": 2.18,
+    "climax_ratio": 1.63,
     "outs": 6,
-    "lead_changes": 14,
-    "late_lead_changes": 7,
-    "saves": 1,
-    "wasted_saves": 0,
-    "margin": 0.28
+    "lead_changes": 8,
+    "late_lead_changes": 5,
+    "saves": 2,
+    "wasted_saves": 2,
+    "margin": 0.54,
+    "unjams": 0,
+    "max_slow": 0.25
    }
   },
   "sanity": {
    "ok": true,
    "problems": [],
-   "max_speed": 2445,
-   "winner_t": 19.644444444444545,
-   "max_quiet": 1.65,
+   "max_speed": 4930,
+   "winner_t": 18.266666666667433,
+   "max_quiet": 2.18,
    "pacing_ok": true,
-   "climax_ratio": 1.77,
+   "climax_ratio": 1.63,
    "climax_ok": true,
    "outs": 6,
-   "max_quiet_outs": 4.26,
-   "lead_changes": 14,
-   "late_lead_changes": 7,
-   "saves": 1,
-   "wasted_saves": 0,
-   "margin": 0.28
+   "max_quiet_outs": 4.52,
+   "lead_changes": 8,
+   "late_lead_changes": 5,
+   "saves": 2,
+   "max_slow": 0.25,
+   "unjams": 0,
+   "warps": 6,
+   "stages": [
+    "belts",
+    "pins",
+    "portals",
+    "pins",
+    "gate",
+    "spinners",
+    "springs",
+    "ramps",
+    "gate",
+    "final"
+   ],
+   "wasted_saves": 2,
+   "margin": 0.54
   },
   "league": {
    "matchday": 5,
    "gained": {
-    "BE": 10,
-    "DK": 6,
-    "DE": 4,
+    "PL": 10,
+    "FI": 6,
+    "US": 4,
     "FR": 2,
-    "AT": 1,
-    "FI": 0,
-    "US": 0,
-    "PL": 0
+    "DE": 1,
+    "AT": 0,
+    "DK": 0,
+    "BE": 0
    },
    "card": "/home/runner/work/physics-arena/physics-arena/out/2026-12-12q.mp4.card.mp4.png",
    "table": [
@@ -133,19 +168,19 @@
      22
     ],
     [
+     "PL",
+     15
+    ],
+    [
      "NO",
      14
     ],
     [
+     "FI",
+     13
+    ],
+    [
      "AT",
-     13
-    ],
-    [
-     "BE",
-     13
-    ],
-    [
-     "DK",
      12
     ],
     [
@@ -157,23 +192,23 @@
      8
     ],
     [
-     "FI",
-     7
+     "DK",
+     6
     ],
     [
-     "DE",
-     5
-    ],
-    [
-     "PL",
-     5
+     "US",
+     6
     ],
     [
      "SE",
      4
     ],
     [
-     "US",
+     "BE",
+     3
+    ],
+    [
+     "DE",
      2
     ]
    ],
@@ -228,26 +263,19 @@
     ]
    ],
    "playlist": "PLcGx75vRp3-g"
-  }
+  },
+  "render_rules": "framing-stages-2026-12-10"
  },
  "scheduled": true,
  "youtube": {
   "video_id": "yFPvltxy3lE",
-  "status": {
-   "uploadStatus": "uploaded",
-   "privacyStatus": "private",
-   "publishAt": "2026-12-12T00:47:00Z",
-   "license": "youtube",
-   "embeddable": true,
-   "publicStatsViewable": true,
-   "selfDeclaredMadeForKids": false
-  },
-  "title": "Lava race: WIND GUSTS + HEAVY FINISH · Matchday 5"
+  "status": {},
+  "title": "Lava race: WIND GUSTS + HEAVY FINISH · Matchday 5",
+  "note": "already on channel; not uploaded again"
  },
- "playlist": "UExjR3g3NXZScDMtZy4xMkVGQjNCMUM1N0RFNEUx",
  "pending": [
   "first_comment",
-  "link_next",
-  "social"
+  "playlist",
+  "link_next"
  ]
 }
