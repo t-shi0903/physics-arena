@@ -46,7 +46,7 @@ def participants(spec, rng):
         if not keys:
             keys = pick_distinct(rng, spec.get("n", 8))
         if conflicts(keys):
-            raise ValueError(f"look-alike flags in one video: {conflicts(keys)}")
+            raise ValueError(f"look-alike or sensitive flag pair in one video: {conflicts(keys)}")
         return [{"name": FLAGS[k]["name"], "flag": k, "rgb": hex2rgb(FLAGS[k]["accent"])} for k in keys]
     if spec.get("colors"):  # explicit colour names, e.g. ["RED", "BLUE"] for a "RED vs BLUE" title
         lut = {c[0]: c for c in COLORS}
@@ -632,7 +632,8 @@ def disc(ctx, part, x, y, r, alpha=1.0, angle=0.0):
         ctx.arc(x, y, r, 0, 2 * math.pi)
         ctx.clip()
         ctx.translate(x, y)
-        ctx.rotate(angle)
+        # FLAG RESPECT RULE (owner 2026-12-10): a flag is always drawn upright and whole, never rotated,
+        # upside down, cut, stretched or burnt. The ball's spin is shown by a marker on the rim instead.
         draw_flag(ctx, part["flag"], -r, -r, 2 * r, 2 * r)
         if alpha < 1:
             ctx.set_source_rgba(*BG, 1 - alpha)
@@ -643,6 +644,12 @@ def disc(ctx, part, x, y, r, alpha=1.0, angle=0.0):
         ctx.set_line_width(max(2, r * 0.08))
         ctx.arc(x, y, r, 0, 2 * math.pi)
         ctx.stroke()
+        if angle and r >= 12:   # spin marker: a short bright arc on the rim that turns with the ball
+            ctx.new_path()
+            ctx.set_source_rgba(1, 0.84, 0.2, 0.95 * alpha)
+            ctx.set_line_width(max(3, r * 0.14))
+            ctx.arc(x, y, r, angle - 0.35, angle + 0.35)
+            ctx.stroke()
     else:
         ctx.set_source_rgba(*part["rgb"], alpha)
         ctx.arc(x, y, r, 0, 2 * math.pi)
@@ -744,6 +751,9 @@ class Audio:
 
 
 # ------------------------------------------------------------------ visual effects (shared by all sims)
+KO_SPARKS = [(1, 1, 1), (1, 0.85, 0.35), (1, 0.6, 0.15)]   # elimination sparks: never the flag's colours
+
+
 class FX:
     """Particles, shockwave rings, floating texts and screen shake, advanced in VIDEO time.
     Deterministic (seeded). Usage per frame: fx.update(1/FPS); dx, dy = fx.offset(); ...draw world...; fx.draw(ctx)."""
@@ -753,6 +763,7 @@ class FX:
         self.p = []      # [x, y, vx, vy, age, life, size, rgb, gravity]
         self.rings = []  # [x, y, age, life, r0, r1, width, rgb]
         self.texts = []  # [text, x, y, age, life, size, rgb]
+        self.ghosts = []  # [part, x, y, vx, vy, r, age, life]: knocked-out discs leaving the scene, flag intact
         self.shake_left = 0.0
         self.shake_amp = 0.0
 
@@ -763,6 +774,14 @@ class FX:
             rgb = colors[int(self.rng.integers(len(colors)))]
             self.p.append([x, y, v * math.cos(a), v * math.sin(a), 0.0, self.rng.uniform(*life),
                            self.rng.uniform(*size), rgb, gravity])
+
+    def knockout(self, part, x, y, r, vx=0.0, vy=-220.0, rgb=(1, 0.45, 0.2), ring=200, life=0.8):
+        """Elimination effect that respects the flag (owner 2026-12-10): neutral sparks + shockwave, and the
+        participant's disc leaves the scene WHOLE (drifts away and fades). Never burst a flag into flag-coloured
+        debris, never cross it out, burn, crack or squash it."""
+        self.burst(x, y, KO_SPARKS, n=34, speed=(300, 1000), life=(0.3, 0.7), size=(4, 10), gravity=0)
+        self.ring(x, y, rgb, r0=r, r1=r + ring, life=0.45, width=10)
+        self.ghosts.append([part, x, y, vx, vy, r, 0.0, life])
 
     def confetti(self, x, y, colors, n=70):
         for _ in range(n):
@@ -793,6 +812,9 @@ class FX:
         for t in self.texts:
             t[3] += dt
         self.texts = [t for t in self.texts if t[3] < t[4]]
+        for g in self.ghosts:
+            g[1] += g[3] * dt; g[2] += g[4] * dt; g[6] += dt
+        self.ghosts = [g for g in self.ghosts if g[6] < g[7]]
         self.shake_left = max(0.0, self.shake_left - dt)
 
     def offset(self):
@@ -802,6 +824,8 @@ class FX:
         return float(self.rng.uniform(-a, a)), float(self.rng.uniform(-a, a))
 
     def draw(self, ctx):
+        for (part, x, y, _, _, r, age, life) in self.ghosts:
+            disc(ctx, part, x, y, r, alpha=max(0.0, 0.85 * (1 - age / life)))
         for (x, y, _, _, age, life, size, rgb, _) in self.p:
             ctx.new_path()
             ctx.set_source_rgba(*rgb, max(0.0, 1 - age / life))

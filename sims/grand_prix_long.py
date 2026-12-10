@@ -38,10 +38,10 @@ NAME2KEY = T.NAME2KEY
 part = T.part
 CROP = (0, 220, 1080, 1420)       # vertical clip region: headline ("N LEFT" / "X WINS!") + arena
 PANEL_W = (LW - round(CROP[2] * LH / CROP[3] / 2) * 2) // 2
-GAME_NAME = {"shrinking_arena": "ESCAPE RING", "bomb_tag": "BOMB TAG", "territory_war": "TERRITORY WAR",
+GAME_NAME = {"shrinking_arena": "ESCAPE RING", "bomb_tag": "BOMB TAG", "territory_war": "PAINT THE MAP",
              "sword_battle": "SWORD ROYALE"}
 GAME_RULE = {"shrinking_arena": "Last one inside the ring wins", "bomb_tag": "Don't hold the bomb",
-             "territory_war": "Least land is out", "sword_battle": "Every hit grows your sword"}
+             "territory_war": "Least paint is out", "sword_battle": "Every hit grows your sword"}
 MULT_NAME = {2: "DOUBLE POINTS", 3: "TRIPLE POINTS"}
 
 # phases: 16 play 4 events -> top 12 (8+ min total: mid-roll ads need 8 min); x2 points -> top 8; x3 points -> top 4; final four reset to 0
@@ -57,13 +57,13 @@ DEFAULT_EVENTS = [
     {"game": "shrinking_arena", "stage": "SPEED RING", "opts": {"exits": 1, "speed_start": 1100.0, "speed_end": 1350.0,
                                                                "target_seconds": 28}, "mult": 2},
     {"game": "bomb_tag", "stage": "CHAOS KICKS", "twists": ["chaos"], "mult": 2, "cut_to": 8},
-    {"game": "territory_war", "stage": "LAND GRAB", "mult": 3},
+    {"game": "territory_war", "stage": "PAINT RUSH", "mult": 3},
     {"game": "shrinking_arena", "stage": "HEAVY RING", "opts": {"exits": 1, "gravity": 1000.0, "target_seconds": 26},
      "mult": 3},
-    {"game": "territory_war", "stage": "BLITZ CUTS", "opts": {"cut_every": 3.0}, "mult": 3},
+    {"game": "territory_war", "stage": "FAST CUTS", "opts": {"cut_every": 3.0}, "mult": 3},
     {"game": "bomb_tag", "stage": "MAGNET CORE", "twists": ["magnet"], "mult": 3, "cut_to": 4},
     {"game": "sword_battle", "stage": "GIANT SWORDS", "twists": ["giant"], "reset": True, "final": True},
-    {"game": "territory_war", "stage": "FINAL LAND GRAB", "final": True},
+    {"game": "territory_war", "stage": "FINAL PAINT RUSH", "final": True},
     {"game": "bomb_tag", "stage": "SHOCKWAVES", "twists": ["shockwave"], "final": True},
 ]
 
@@ -171,13 +171,13 @@ def cut_card(path, out_keys, left, seed):
             else:
                 a, y = max(0.25, 1 - tj * 1.5), LH / 2 + 40 * min(1, tj * 3)
                 if abs(tj) < 1 / FPS:
-                    fx.burst(x, LH / 2, [part(k)["rgb"], RED], 40)
+                    fx.burst(x, LH / 2, [(1, 1, 1), RED], 40)
             E.disc(ctx, part(k), x, y, 120, alpha=a)
             E.text(ctx, FLAGS[k]["name"], x, y + 190, 44, alpha=a)
-            if tj >= 0:
-                ctx.set_source_rgba(*RED, 0.9); ctx.set_line_width(14)
-                ctx.move_to(x - 85, y - 85); ctx.line_to(x + 85, y + 85)
-                ctx.move_to(x + 85, y - 85); ctx.line_to(x - 85, y + 85); ctx.stroke()
+            if tj >= 0:   # flag respect rule: never cross a flag out; a red ring around it + OUT label below
+                ctx.new_path(); ctx.set_source_rgba(*RED, 0.9); ctx.set_line_width(12)
+                ctx.arc(x, y, 138, 0, 2 * math.pi); ctx.stroke()
+                E.text(ctx, "OUT", x, y + 250, 48, RED, alpha=a)
         ctx.restore()
         if t > 1.6:
             E.text(ctx, f"{left} LEFT. THE POINTS GET BIGGER." if left > 4 else "FINAL 4!", LW / 2, LH - 80, 56,

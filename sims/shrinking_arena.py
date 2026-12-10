@@ -47,7 +47,7 @@ def build_participants(spec, rng):
             n = spec.get("n", 8)
             keys = pick_distinct(rng, n)
         if conflicts(keys):
-            raise ValueError(f"look-alike flags in one video: {conflicts(keys)}")
+            raise ValueError(f"look-alike or sensitive flag pair in one video: {conflicts(keys)}")
         return [{"name": FLAGS[k]["name"], "flag": k, "rgb": hex2rgb(FLAGS[k]["accent"])} for k in keys]
     n = min(spec.get("n", 8), len(COLORS))
     return [{"name": c[0], "flag": None, "rgb": hex2rgb(c[1])} for c in COLORS[:n]]
@@ -382,8 +382,7 @@ def render(spec, out_path):
             ev_k += 1
             x, y = float(s.p[i][0]), float(s.p[i][1])
             if kind == "out":
-                cols = E.flag_colors(s.parts[i])
-                fx.burst(x, y, cols, n=34)
+                fx.burst(x, y, E.KO_SPARKS, n=34)   # flag respect rule: neutral sparks, the disc falls out whole
                 fx.ring(x, y, s.parts[i]["rgb"], r1=190)
                 fx.shake(9 if s.alive.sum() > 1 else 16)
                 fx.popup(f"{s.parts[i]['name']} OUT", min(max(x, 200), W - 200), min(max(y - 40, 520), H - 300),
@@ -455,11 +454,9 @@ def render(spec, out_path):
             disc(ctx, s.parts[i], x, y, rr, 1.0 if alive else 0.22)
             if not alive:
                 ctx.new_path()
-                ctx.set_source_rgba(1, 1, 1, 0.9)
-                ctx.set_line_width(5)
-                q = rr * 0.66
-                ctx.move_to(x - q, y - q); ctx.line_to(x + q, y + q)
-                ctx.move_to(x + q, y - q); ctx.line_to(x - q, y + q)
+                ctx.set_source_rgba(1, 0.4, 0.3, 0.9)   # flag respect rule: ring outside the flag, never an X over it
+                ctx.set_line_width(4)
+                ctx.arc(x, y, rr + 5, 0, 2 * math.pi)
                 ctx.stroke()
                 age = tv - s.out_time[i]
                 if 0 <= age < 0.5:

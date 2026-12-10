@@ -83,11 +83,14 @@ def twist_names():
 
 
 def similar():
-    """Look-alike flag pairs from sims/flags.py SIMILAR (read as text: no cairo needed)."""
+    """Look-alike + sensitive flag pairs from sims/flags.py SIMILAR/SENSITIVE (read as text: no cairo needed)."""
     import ast
     import re
     src = open(os.path.join(ROOT, "sims", "flags.py"), encoding="utf-8").read()
-    return [set(g) for g in ast.literal_eval(re.search(r"^SIMILAR = (\[.*?\])\n\n", src, re.M | re.S).group(1))]
+    out = []
+    for name in ("SIMILAR", "SENSITIVE"):   # look-alike pairs + pairs that must never meet (flag respect rule)
+        out += [set(g) for g in ast.literal_eval(re.search(rf"^{name} = (\[.*?\])\n\n", src, re.M | re.S).group(1))]
+    return out
 
 
 def pick_flags(rng, pool, n):

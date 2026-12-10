@@ -24,10 +24,10 @@ FORMAT = {
         "series": "Marble Races",
     },
     "territory_war": {
-        "phrase": "territory war",
-        "rule": "Each ball paints the map: hitting another team's tile bounces it back and steals the tile. Every few seconds the team with the least land is out. Last two play a final; more land at the buzzer wins.",
-        "tags": ["#physics", "#simulation", "#territorywar", "#satisfying", "#shorts"],
-        "series": "Territory Wars",
+        "phrase": "paint-the-map battle",
+        "rule": "Each ball paints the map: hitting another team's tile bounces it back and steals the tile. Every few seconds the team with the least area is out. Last two play a final; more land at the buzzer wins.",
+        "tags": ["#physics", "#simulation", "#paintthemap", "#satisfying", "#shorts"],
+        "series": "Paint the Map",
     },
     "bomb_tag": {
         "phrase": "bomb tag battle",
@@ -44,7 +44,7 @@ FORMAT["tournament_long"] = {
 }
 FORMAT["grand_prix_long"] = {
     "phrase": "physics grand prix",
-    "rule": "All 16 countries play every event (escape ring, bomb tag, territory war, sword royale), each on a new stage. Points add up, the bottom of the table is cut after each phase, later events are worth double and triple, and the final four start again from zero.",
+    "rule": "All 16 countries play every event (escape ring, bomb tag, paint the map, sword royale), each on a new stage. Points add up, the bottom of the table is cut after each phase, later events are worth double and triple, and the final four start again from zero.",
     "tags": ["#physics", "#simulation", "#grandprix", "#satisfying", "#countries"],
     "series": "Physics Grand Prix",
 }

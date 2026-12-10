@@ -38,6 +38,8 @@ def main(item_id):
     json.dump(report, open(os.path.join(produce.ROOT, "results", "prerender", f"{item_id}.json"), "w"), indent=1)
     if problems:
         sys.exit("gates failed: " + "; ".join(problems))
+    from produce import RENDER_RULES
+    info["render_rules"] = RENDER_RULES
     json.dump(info, open(mp4 + ".info.json", "w"), ensure_ascii=False)   # produce.py reuses it ("cached render")
 
 

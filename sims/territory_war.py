@@ -294,7 +294,7 @@ def prepare(spec):
         if pc["pacing_ok"] and margin < 0.08 and pc["lead_changes"] >= 2:
             break
     if best is None:
-        raise RuntimeError("no valid territory war found")
+        raise RuntimeError("no valid paint-the-map game found")
     spec = best[1]
     spec["_tuned"] = {"end_t": round(best[4], 2), "final_margin": round(best[3], 3), **best[2]}
     return spec
@@ -319,8 +319,8 @@ def render(spec, out_path):
     ctx = vw.ctx
     fx = E.FX(spec.get("seed", 0))
     md = spec.get("matchday")
-    hook = spec.get("hook_text") or "WHO CONQUERS THE MAP?"   # the matchup first, the series second (2026-12-09)
-    sub = spec.get("hook_sub", "Least land is OUT every few seconds")
+    hook = spec.get("hook_text") or "WHO PAINTS THE MOST?"   # the matchup first, the series second (2026-12-09)
+    sub = spec.get("hook_sub", "Least area is OUT every few seconds")
     if md:
         sub = f"Matchday {md} · {sub}"
     hold = 2.2
@@ -344,8 +344,8 @@ def render(spec, out_path):
             ev_i += 1
             if kind == "cut":
                 x, y = s.pos[k]
-                fx.burst(x, y, E.flag_colors(s.parts[k]) + [s.cols[k]], n=60, speed=(300, 1100), life=(0.5, 1.1),
-                         size=(5, 12), gravity=300)
+                fx.burst(x, y, E.KO_SPARKS + [s.cols[k]], n=60, speed=(300, 1100), life=(0.5, 1.1),
+                         size=(5, 12), gravity=300)   # flag respect rule: no flag-coloured debris
                 fx.ring(x, y, s.cols[k], r1=300, life=0.5, width=12)
                 fx.shake(14, 0.3)
                 fx.popup(f"{s.parts[k]['name']} OUT!", E.W / 2, 940, (1, 0.4, 0.4), life=1.2, size=66)
@@ -454,7 +454,7 @@ def render(spec, out_path):
             E.text(ctx, f"{100 * ar[a] / total:.1f}%", x0 + 80, y0 + 44, 34, (1, 1, 1), anchor="l")
             tb = f"{100 * ar[b] / total:.1f}%"
             E.text(ctx, tb, x0 + wbar - 190, y0 + 44, 34, (1, 1, 1), anchor="l")
-            E.text(ctx, "MORE LAND AT THE BUZZER WINS", E.W / 2, y0 + hb + 50, 30, (0.85, 0.88, 1.0), bold=False)
+            E.text(ctx, "MORE AREA AT THE BUZZER WINS", E.W / 2, y0 + hb + 50, 30, (0.85, 0.88, 1.0), bold=False)
         # headline
         if s.winner is not None:
             nm = s.parts[s.winner]["name"]

@@ -90,3 +90,9 @@ uploads it with youtube.set_thumbnail). Render time ≈ 3× video length (~35–
 To add a game type: it must accept `countries:[a,b], n:2`, return `winner` (country name) and have `sanity()`;
 add it to `GAME_NAME` (and `CROP` if only part of the vertical frame matters). A crashing game is replayed as a sword duel.
 Next steps: more game types (tug of war, king of the hill), native 16:9 arenas, group stage, 32-country edition.
+
+## Flag respect rule (owner 2026-12-10, CLAUDE.md Hard rules)
+Draw participants with `engine.disc()` (flag always upright; spin shown by a rim marker). Eliminate with
+`fx.knockout(part, x, y, r, vx, vy)` (neutral sparks + the whole disc drifting away and fading), dim or ring an
+eliminated flag in rosters, never put an X, crack, burn or flag-coloured debris on it. Pick participants with
+`flags.pick_distinct` / check `flags.conflicts` (look-alike + sensitive pairs). `python tests/flag_respect.py`.

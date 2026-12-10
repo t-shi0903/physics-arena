@@ -172,9 +172,9 @@ HUES = [(1.0, 0.55, 0.1), (0.95, 0.15, 0.35), (0.1, 0.65, 1.0), (0.55, 0.2, 0.95
 # headline that does not get clicks is found and rewritten.
 SIM_HOOK = {
     "marble_race": ["OUTRUN THE LAVA!", "LAVA IS COMING!", "RACE THE LAVA!"],
-    "bomb_tag": ["DON'T HOLD THE BOMB!", "WHO GETS BLOWN UP?", "PASS IT OR POP!"],
+    "bomb_tag": ["DON'T HOLD THE BOMB!", "WHO GETS KNOCKED OUT?", "PASS IT OR POP!"],
     "sword_battle": ["EVERY HIT = BIGGER SWORD", "SWORDS GROW ON HIT!", "WHOSE SWORD WINS?"],
-    "territory_war": ["PAINT THE WHOLE MAP!", "WHO CONQUERS THE MAP?", "STEAL THEIR LAND!"],
+    "territory_war": ["PAINT THE WHOLE MAP!", "WHO PAINTS THE MOST?", "STEAL THEIR TILES!"],
     "shrinking_arena": ["THE ARENA SHRINKS!", "DON'T FALL OUT!", "LAST ONE INSIDE WINS"],
     "survival_ring": ["DON'T FALL OUT!", "LAST BALL INSIDE WINS", "THE GAP IS HUNGRY!"],
     "grand_prix_long": ["15 EVENTS. 1 CHAMPION", "EVERY COUNTRY. EVERY EVENT.", "WHO SURVIVES THE CUTS?"],
@@ -311,7 +311,7 @@ def _versus(path, keys, look, frame=None):
         E.disc(c, p, W / 2 + (i - 3.5) * 92, 70, 38)
     for p, x, ang in ((pair[0], 330, -0.18 + look.tilt), (pair[1], 950, 0.18 - look.tilt)):
         c.save(); c.set_source_rgba(0, 0, 0, 0.45); c.arc(x + 12, 382, 215, 0, 2 * math.pi); c.fill(); c.restore()
-        E.disc(c, p, x, 370, 215, angle=ang)
+        E.disc(c, p, x, 370, 215)   # flags stay upright (flag respect rule)
     pts = [(640, 210), (585, 380), (650, 360), (600, 540), (720, 330), (655, 350), (700, 210)]  # lightning bolt
     c.move_to(*pts[0])
     for q in pts[1:]:
@@ -334,7 +334,7 @@ def _big_number(path, keys, look, frame=None):
     nx, gx = (950, 0) if look.flip else (330, 640)   # number left or right, flag grid on the other side
     for i, p in enumerate(ps[:16]):
         col, row = i % 4, i // 4
-        E.disc(c, p, 125 + gx + col * 128, 85 + row * 128, 60, angle=0.15 * (col - 1.5) + look.tilt)
+        E.disc(c, p, 125 + gx + col * 128, 85 + row * 128, 60)
     _outlined(c, str(len(ps)), nx, 520, 470, fill=look.ink, width=30)
     _outlined(c, "COUNTRIES" if all(p["flag"] for p in ps) else "PLAYERS", nx, 640, 92, fill=(1, 1, 1), width=14)
     _outlined(c, look.headline if look.source != "generic" else look.sub, gx + 317, 680, 80,

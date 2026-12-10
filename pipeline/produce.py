@@ -50,7 +50,7 @@ def gate(mod, spec, info, fmt="short"):
         from flags import FLAGS, conflicts
         keys = [k for k, f in FLAGS.items() if f["name"] in set(info.get("participants", []))]
         if conflicts(keys):
-            problems.append(f"look-alike flags in one video: {conflicts(keys)}")
+            problems.append(f"look-alike or sensitive flag pair in one video: {conflicts(keys)}")
     except Exception as e:  # never let the check itself crash the run
         print("flag check skipped:", e)
     if hasattr(mod, "sanity"):
@@ -446,11 +446,16 @@ def apply_entries(item, spec):
         pool = [k for k in TARGET_FILL if k not in exclude and not flags.conflicts(list(exclude) + [k])]
         return flags.pick_distinct(rng, n, pool)
     try:
-        took = entries.apply(item, spec, flags.SIMILAR, fill)
+        took = entries.apply(item, spec, flags.AVOID, fill)
         if took:
             print("viewer entries in this video:", [e["code"] for e in took])
     except Exception as e:  # noqa: BLE001  (never block a post over this)
         print("entries skipped:", e)
+
+
+# Bump when on-screen rules change so renders kept in actions/cache are made again (flag respect rule 2026-12-10:
+# flags upright and whole, no flag-coloured debris, no X over a flag).
+RENDER_RULES = "flag-respect-2026-12-10"
 
 
 def post_one(item_id, publish_at=None):
@@ -462,6 +467,9 @@ def post_one(item_id, publish_at=None):
     mp4 = os.path.join(ROOT, "out", f"{item_id}.mp4")
     cached = mp4 + ".info.json"          # a render kept by actions/cache after a failed upload (long renders ~1 h)
     league_new, md = None, None
+    if os.path.exists(mp4) and os.path.exists(cached) and json.load(open(cached)).get("render_rules") != RENDER_RULES:
+        print(f"cached render predates render rules {RENDER_RULES}: re-rendering")
+        os.remove(cached)
     if os.path.exists(mp4) and os.path.exists(cached):
         md_c = (json.load(open(cached)).get("league") or {}).get("matchday")
         if md_c:
@@ -516,6 +524,7 @@ def post_one(item_id, publish_at=None):
             if not problems and md:
                 league_new = league.finish(item, info, mp4, md)
             if not problems:
+                info["render_rules"] = RENDER_RULES
                 json.dump(info, open(cached, "w"), ensure_ascii=False)
                 if os.path.exists(os.path.join(src, "render_attempts.json")):   # it finished: not a stuck render
                     os.remove(os.path.join(src, "render_attempts.json"))

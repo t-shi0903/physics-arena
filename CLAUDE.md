@@ -157,6 +157,21 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
 ## Hard rules
 - No copyrighted music, characters, logos or footage. Sounds are synthesized in code.
 - No real people, no political/war/disaster framing, no country-mocking. Flags must be drawn accurately (`sims/flags.py`).
+- **Flag respect rule (owner 2026-12-10: "国旗はどこの国やとしても侮辱にならないような演出に")** — applies to every
+  format, twist, thumbnail, long-form and text:
+  - A flag is always shown **upright and whole**: never rotated/upside down, cut, cracked, burnt, melted, squashed,
+    stretched, stomped, crossed out or shattered. `engine.disc()` keeps the flag upright (spin = a marker on the rim).
+  - Eliminations act on the **token, not the flag**: neutral sparks (`engine.KO_SPARKS`) and the whole disc drifting
+    away/fading (`FX.knockout`) or falling out; an eliminated flag is dimmed or ringed, never marked with an X. Flag
+    colours as particles only for the winner's confetti (celebration). Bombs/lasers/lava hit the ball, never "the country".
+  - **Sensitive pairs never meet in one video** (`flags.SENSITIVE`, e.g. RU/UA, IL/PS, IN/PK, CN/TW, KR/KP, AM/AZ,
+    GR/TR, AR/GB): `flags.conflicts()` / `variety.similar()` / the produce gate / the comment-entry loop / the league
+    roster all use `flags.AVOID`. Add a pair before adding a new flag that has one. No flags with religious script
+    (e.g. SA, AF, IR, IQ) and no disputed or partially recognised flags.
+  - Text: no war/conquest framing between countries ("territory war", "invade", "conquer", "blown up"), no mocking a
+    nationality in titles, hooks, first comments or replies; banter about a country's luck is fine, about its people
+    is not. engage.py skips political/war comments (no reply). `tests/flag_respect.py` checks the code rules.
+  - Changing on-screen rules: bump `produce.RENDER_RULES` so cached renders are made again.
 - Posting frequency: owner 2026-12-08 wants as many as is safe: 3 Shorts/day from 2026-12-09 + long weekly. Since the repo went public (2026-12-09) Actions minutes are no longer a limit. Going to 4+/day needs: no uploadLimitExceeded for a week and views per Short not falling (cannibalisation). YouTube publishes no new-channel frequency cap; the real limits are the channel's daily upload ceiling and the inauthentic/repetitive-content monetization policy (keep every video different).
 - Never commit secrets. Never change repository settings or secrets.
 - **The repo is public (owner 2026-12-09, for unlimited free Actions minutes)**: never commit the owner's name, personal

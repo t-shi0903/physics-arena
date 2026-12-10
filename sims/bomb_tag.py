@@ -245,8 +245,12 @@ def render(spec, out_path):
                 fx.popup("PASS!", p.x, p.y - V["r"] - 40, (1, 0.85, 0.4), life=0.5, size=40)
             elif kind == "boom":
                 p = V["body"].position
-                fx.burst(p.x, p.y, E.flag_colors(V["part"]) + [(1, 0.6, 0.1), (1, 0.9, 0.3)], n=80,
+                # the BOMB explodes; the ball is thrown out whole (flag respect rule, engine.FX.knockout)
+                fx.burst(p.x, p.y, [(1, 0.6, 0.1), (1, 0.9, 0.3), (0.25, 0.25, 0.28)], n=60,
                          speed=(300, 1300), life=(0.4, 1.0), size=(5, 14), gravity=0)
+                dv = p - (CX, CY)
+                dl = max(dv.length, 1.0)
+                fx.knockout(V["part"], p.x, p.y, V["r"], dv.x / dl * 700, dv.y / dl * 700, ring=160)
                 fx.ring(p.x, p.y, (1, 0.6, 0.15), r1=360, life=0.45, width=16)
                 fx.ring(p.x, p.y, (1, 1, 1), r1=200, life=0.25, width=8)
                 fx.shake(18, 0.35)
@@ -310,7 +314,7 @@ def render(spec, out_path):
             E.text(ctx, nm if len(nm) <= 8 else nm[:7] + ".", x - 46, y + 9, 24, (1, 1, 1), alpha=al, anchor="l")
             if b["done"]:
                 ctx.new_path(); ctx.set_source_rgba(1, 0.3, 0.3, 0.9); ctx.set_line_width(5)
-                ctx.move_to(x - 102, y - 22); ctx.line_to(x - 58, y + 22); ctx.stroke()
+                ctx.move_to(x - 46, y); ctx.line_to(x + 66, y); ctx.stroke()   # strike the name, never the flag
             elif b["idx"] == st["holder"] and st["winner"] is None:
                 draw_bomb(ctx, x - 60, y - 22, 12, frac, tv)
         if st["winner"] is not None:

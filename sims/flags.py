@@ -84,10 +84,28 @@ SIMILAR = [{"IT", "IE"}, {"ID", "PL"}, {"AT", "PE"}, {"FR", "NL"}, {"DK", "CH"},
            {"IN", "IE"}, {"HU", "IT"}, {"RO", "BE"}, {"CZ", "PH"}, {"AU", "GB"}, {"VN", "TR"}]
 
 
-def conflicts(keys):
-    """Return the look-alike pairs found in a participant list (empty list = OK)."""
+# Pairs that must never meet in one video (owner 2026-12-10: no country may feel insulted): current wars,
+# territorial/historical disputes and non-recognition. Not drawn by us yet = harmless, but listed so that a flag
+# added later is covered. Head-to-head pairs of these turn comment sections into fights and hurt ad suitability.
+SENSITIVE = [{"RU", "UA"}, {"IL", "PS"}, {"IL", "IR"}, {"IL", "LB"}, {"IL", "SY"}, {"IN", "PK"}, {"IN", "CN"},
+             {"AF", "PK"}, {"CN", "TW"}, {"CN", "HK"}, {"CN", "JP"}, {"JP", "KR"}, {"KR", "KP"}, {"US", "KP"},
+             {"US", "IR"}, {"SA", "IR"}, {"AM", "AZ"}, {"AM", "TR"}, {"GR", "TR"}, {"CY", "TR"}, {"RS", "XK"},
+             {"GE", "RU"}, {"AR", "GB"}, {"ET", "ER"}, {"SD", "SS"}, {"MA", "DZ"}, {"VE", "GY"}, {"KH", "TH"},
+             {"PE", "CL"}, {"BO", "CL"}]
+
+AVOID = SIMILAR + SENSITIVE   # every participant picker and gate uses this
+
+
+def sensitive(keys):
+    """Sensitive pairs found in a participant list (empty list = OK)."""
     ks = set(keys)
-    return [sorted(g & ks) for g in SIMILAR if len(g & ks) > 1]
+    return [sorted(g & ks) for g in SENSITIVE if len(g & ks) > 1]
+
+
+def conflicts(keys):
+    """Return the look-alike or sensitive pairs found in a participant list (empty list = OK)."""
+    ks = set(keys)
+    return [sorted(g & ks) for g in AVOID if len(g & ks) > 1]
 
 
 def pick_distinct(rng, n, pool=None):

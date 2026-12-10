@@ -615,9 +615,8 @@ def render(spec, out_path):
                 fx.shake(6, 0.15)
                 vev.append((tv, "gate_open", 0, 1))
             elif kind == "out":
-                cols = E.flag_colors(b["part"])
-                fx.burst(x, y, cols + [(1, 0.5, 0.1)], n=40, speed=(300, 900))
-                fx.ring(x, y, (1, 0.4, 0.1), r1=200, width=10)
+                # flag respect rule: the marble rises out of the lava whole and fades (no flag-coloured debris)
+                fx.knockout(b["part"], x, y, b["r"], 0.0, -260.0, rgb=(1, 0.4, 0.1), ring=200)
                 fx.shake(10 if s > 3 else 16, 0.25)
                 popup(f"{b['part']['name']} OUT!", min(max(x, 270), E.W - 270),
                       min(max(y + 100, VIEW_TOP + 90), 1400), (1, 0.45, 0.2), 0.9, 54)
@@ -820,11 +819,9 @@ def render(spec, out_path):
                 if b["idx"] == lead_idx:
                     ctx.new_path(); ctx.set_source_rgba(*GOLD, 1); ctx.set_line_width(5)
                     ctx.arc(x, y, rr + 6, 0, 2 * math.pi); ctx.stroke()
-                if b["out"]:
-                    ctx.new_path(); ctx.set_source_rgba(1, 0.4, 0.3, 0.95); ctx.set_line_width(5)
-                    q = rr * 0.7
-                    ctx.move_to(x - q, y - q); ctx.line_to(x + q, y + q); ctx.move_to(x + q, y - q); ctx.line_to(x - q, y + q)
-                    ctx.stroke()
+                if b["out"]:   # flag respect rule: dimmed + red ring outside the flag, never an X over it
+                    ctx.new_path(); ctx.set_source_rgba(1, 0.4, 0.3, 0.95); ctx.set_line_width(4)
+                    ctx.arc(x, y, rr + 5, 0, 2 * math.pi); ctx.stroke()
         elif tv < 1.3:  # hook: names under the marbles, staggered (only while they are still spread out)
             xs = sorted(w.balls, key=lambda q: q["body"].position.x)
             for j, b in enumerate(xs):

@@ -265,13 +265,14 @@ def render(spec, out_path):
             V = w.balls[idx]
             x, y = float(V["body"].position.x), float(V["body"].position.y)
             if kind == "hit":
-                fx.burst(x, y, [(1, 1, 1), (1, 0.85, 0.4)] + E.flag_colors(V["part"])[:2], n=14,
+                fx.burst(x, y, [(1, 1, 1), (1, 0.85, 0.4)], n=14,
                          speed=(220, 650), life=(0.18, 0.4), size=(3, 7), gravity=0)
                 fx.ring(x, y, (1, 1, 1), r0=V["r"], r1=V["r"] + 70, life=0.22, width=6)
                 fx.shake(5, 0.12)
             else:
-                fx.burst(x, y, E.flag_colors(V["part"]), n=46, speed=(300, 1000), life=(0.5, 1.0), size=(5, 12))
-                fx.ring(x, y, V["part"]["rgb"], r1=240, life=0.45, width=10)
+                vv = V["body"].velocity   # flag respect rule: the KO'd ball flies off whole and fades
+                fx.knockout(V["part"], x, y, V["r"], float(vv.x) * 0.5, float(vv.y) * 0.5 - 200,
+                            rgb=V["part"]["rgb"], ring=240)
                 fx.shake(13, 0.3)
                 fx.popup("KO!", x, max(y - 70, 560), (1, 0.35, 0.35), life=1.0, size=64)
         if winner is not None and not fxs["won"]:
