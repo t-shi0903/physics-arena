@@ -3,7 +3,7 @@
  "matchday": 5,
  "table": {
   "US": {
-   "pts": 2,
+   "pts": 6,
    "played": 3,
    "wins": 0
   },
@@ -13,7 +13,7 @@
    "wins": 1
   },
   "DE": {
-   "pts": 5,
+   "pts": 2,
    "played": 3,
    "wins": 0
   },
@@ -33,29 +33,29 @@
    "wins": 1
   },
   "FI": {
-   "pts": 7,
+   "pts": 13,
    "played": 3,
    "wins": 0
   },
   "DK": {
-   "pts": 12,
+   "pts": 6,
    "played": 3,
    "wins": 0
   },
   "AT": {
-   "pts": 13,
+   "pts": 12,
    "played": 3,
    "wins": 1
   },
   "BE": {
-   "pts": 13,
-   "played": 3,
-   "wins": 1
-  },
-  "PL": {
-   "pts": 5,
+   "pts": 3,
    "played": 3,
    "wins": 0
+  },
+  "PL": {
+   "pts": 15,
+   "played": 3,
+   "wins": 1
   },
   "IE": {
    "pts": 22,
@@ -155,24 +155,24 @@
   {
    "matchday": 5,
    "ranking": [
-    "BE",
-    "DK",
-    "DE",
-    "FR",
-    "AT",
+    "PL",
     "FI",
     "US",
-    "PL"
+    "FR",
+    "DE",
+    "AT",
+    "DK",
+    "BE"
    ],
    "points": {
-    "BE": 10,
-    "DK": 6,
-    "DE": 4,
+    "PL": 10,
+    "FI": 6,
+    "US": 4,
     "FR": 2,
-    "AT": 1,
-    "FI": 0,
-    "US": 0,
-    "PL": 0
+    "DE": 1,
+    "AT": 0,
+    "DK": 0,
+    "BE": 0
    }
   }
  ]
