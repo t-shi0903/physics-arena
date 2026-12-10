@@ -927,8 +927,13 @@
    "question",
    "versus"
   ],
-  "current": "question",
-  "log": [],
+  "current": "versus",
+  "log": [
+   [
+    "2026-12-10T02:30+00:00",
+    "versus"
+   ]
+  ],
   "files": {
    "question": "thumbs/question.jpg",
    "versus": "thumbs/versus.jpg",
