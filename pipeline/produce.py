@@ -563,6 +563,12 @@ def post_one(item_id, publish_at=None):
         extra = []
         if info.get("thumbnail") and os.path.exists(info["thumbnail"]):  # long-form: custom thumbnail
             extra.append(("thumbnail", lambda: youtube.set_thumbnail(vid, info["thumbnail"])))
+        elif item.get("format") != "long" and shorts_thumbnail(mp4):
+            # Shorts: the hook frame (big question + every participant, no spoiler) instead of YouTube's random
+            # mid-video frame. Shown on the channel's Shorts tab, home and search (not in the Shorts feed).
+            # Custom Shorts thumbnails rolled out to YPP channels first (2026-07): before that the API may
+            # refuse; the error is recorded as thumbnail_error and the post stands.
+            extra.append(("thumbnail", lambda: youtube.set_thumbnail(vid, mp4 + ".thumb.png")))
         later = () if publish_at else (("first_comment", lambda: youtube.post_comment_once(vid, first_comment_text(item, result))),)
         for name, fn in tuple(extra) + later + (("playlist", lambda: youtube.add_to_playlist(
                              youtube.ensure_playlist(metadata.series(item), "Physics Arena series"), vid)),):
@@ -615,7 +621,7 @@ def post_one(item_id, publish_at=None):
     if os.path.exists(BLOCK_FILE):
         os.remove(BLOCK_FILE)
     ensure_sheet(info, mp4)
-    for f in (mp4, cached):            # keep the Actions cache small
+    for f in (mp4, cached, mp4 + ".thumb.png"):   # keep the Actions cache small
         if os.path.exists(f):
             os.remove(f)
     dst = os.path.join(ROOT, "videos", item_id)
@@ -642,6 +648,18 @@ def post_one(item_id, publish_at=None):
     json.dump(result, open(os.path.join(dst, "result.json"), "w"), indent=1, ensure_ascii=False)
     print(json.dumps({k: v for k, v in result.items() if k != "render"}, indent=1, ensure_ascii=False))
     return "posted"
+
+
+def shorts_thumbnail(mp4, at=1.0):
+    """PNG of the hook frame (~1 s in) for a Short's thumbnail; False if it could not be made."""
+    try:
+        import subprocess
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(at), "-i", mp4, "-frames:v", "1",
+                        mp4 + ".thumb.png"], check=True, timeout=60)
+        return os.path.getsize(mp4 + ".thumb.png") < 2_000_000   # API limit 2 MB
+    except Exception as e:  # noqa: BLE001
+        print("no Shorts thumbnail:", e)
+        return False
 
 
 def ensure_sheet(info, mp4):
