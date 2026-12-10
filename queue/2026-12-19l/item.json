@@ -5,22 +5,22 @@
  "spec": {
   "seed": 10271,
   "countries": [
-   "GB",
-   "PL",
-   "DE",
-   "IE",
-   "BE",
-   "US",
-   "SE",
-   "AT",
-   "FR",
+   "CH",
    "FI",
+   "IE",
    "ES",
-   "HU",
-   "GR",
    "VN",
-   "AR",
-   "BR"
+   "SE",
+   "GB",
+   "NO",
+   "NL",
+   "PL",
+   "FR",
+   "PH",
+   "AU",
+   "DE",
+   "CA",
+   "US"
   ],
   "events": [
    {
@@ -97,7 +97,7 @@
    },
    {
     "game": "territory_war",
-    "stage": "LAND GRAB",
+    "stage": "PAINT RUSH",
     "mult": 3
    },
    {
@@ -111,7 +111,7 @@
    },
    {
     "game": "territory_war",
-    "stage": "BLITZ CUTS",
+    "stage": "FAST CUTS",
     "opts": {
      "cut_every": 3.0
     },
@@ -137,7 +137,7 @@
    },
    {
     "game": "territory_war",
-    "stage": "FINAL BLITZ CUTS",
+    "stage": "FINAL FAST CUTS",
     "opts": {
      "cut_every": 3.0
     },
@@ -164,7 +164,7 @@
    "countries",
    "bomb tag",
    "escape ring",
-   "territory war",
+   "paint the map",
    "sword battle",
    "satisfying"
   ],
@@ -177,7 +177,7 @@
   "participants": "countries",
   "n": 16,
   "auto_long": true,
-  "rule": "grand prix (all countries every event, cuts 16->12->8->4, x2/x3, final four reset); stages: SPINNING EXITS, SHOCKWAVES, FLOATY TRIPLE, GIANT CHAOS, TRIPLE EXIT SPIN, MYSTERY ITEMS, SPEED RING, MAGNET CORE, LAND GRAB, TWIN EXITS, BLITZ CUTS, LASER SWEEP, SWORDS + ITEMS, FINAL BLITZ CUTS, HEAVY RING",
+  "rule": "grand prix (all countries every event, cuts 16->12->8->4, x2/x3, final four reset); stages: SPINNING EXITS, SHOCKWAVES, FLOATY TRIPLE, GIANT CHAOS, TRIPLE EXIT SPIN, MYSTERY ITEMS, SPEED RING, MAGNET CORE, PAINT RUSH, TWIN EXITS, FAST CUTS, LASER SWEEP, SWORDS + ITEMS, FINAL FAST CUTS, HEAVY RING",
   "hook": "16 flags pop in + COUNTRIES. EVENTS. 1 CHAMPION",
   "ending": "grand final + champion card",
   "length_target_s": 480,

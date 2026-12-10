@@ -79,9 +79,10 @@ def _leaf_points():
 
 
 # Flags that look alike when drawn small inside a moving disc: never use two from one group in the same video.
-SIMILAR = [{"IT", "IE"}, {"ID", "PL"}, {"AT", "PE"}, {"FR", "NL"}, {"DK", "CH"},
-           # discs spin, so vertical and horizontal tricolours of the same colours look alike
-           {"IN", "IE"}, {"HU", "IT"}, {"RO", "BE"}, {"CZ", "PH"}, {"AU", "GB"}, {"VN", "TR"}]
+# Since 2026-12-10 flags are always drawn upright (flag respect rule), so the pairs that only looked alike while
+# the discs spun (vertical vs horizontal tricolours: AT/PE, FR/NL, IE/IN, HU/IT, CZ/PH, AU/GB, TR/VN) were dropped
+# after a side-by-side check at disc size; FR+NL and GB+AU (all high-RPM markets) can meet again.
+SIMILAR = [{"IT", "IE"}, {"ID", "PL"}, {"DK", "CH"}, {"RO", "BE"}]
 
 
 # Pairs that must never meet in one video (owner 2026-12-10: no country may feel insulted): current wars,

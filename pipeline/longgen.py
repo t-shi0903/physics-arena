@@ -39,12 +39,13 @@ BOMB = [   # engine.TWISTS of kind "arena"
     ("MAGNET CORE", ["magnet"]), ("SHOCKWAVES", ["shockwave"]), ("MYSTERY ITEMS", ["items"]),
     ("LASER SWEEP", ["laser"]), ("GIANT CHAOS", ["giant", "chaos"]), ("VORTEX BUMPERS", ["vortex", "bumpers"]),
 ]
-TERRITORY = [("LAND GRAB", {}), ("BLITZ CUTS", {"cut_every": 3.0})]
+TERRITORY = [("PAINT RUSH", {}), ("FAST CUTS", {"cut_every": 3.0})]   # no war/conquest wording (flag respect rule)
 SWORD = [("GIANT SWORDS", ["giant"]), ("SWORDS + SHOCKWAVES", ["shockwave"]), ("SWORDS + ITEMS", ["items"]),
          ("LASER SWORDS", ["laser"])]
 
 TARGET = ["US", "GB", "CA", "AU", "DE", "FR", "NL", "SE", "NO", "DK", "FI", "IE", "BE", "AT", "CH", "IS", "IT",
           "ES", "PL"]
+CORE = ["US", "GB", "CA", "AU"]   # highest-RPM English markets: in every long roster
 VARIETY = ["JP", "BR", "IN", "PH", "ID", "VN", "AR", "TR", "GR", "CZ", "EE", "LT", "HU", "RO"]
 
 TITLES = [
@@ -157,12 +158,12 @@ def roster(rng, prev):
         nv = int(rng.integers(2, 4))
         t = [TARGET[i] for i in rng.permutation(len(TARGET))]
         v = [VARIETY[i] for i in rng.permutation(len(VARIETY))]
-        keys = []
-        for k in t[:16 - nv] + v:
-            if k in FLAGS and len(keys) < 16 and not conflicts(keys + [k]):
+        keys = list(CORE)   # the biggest English-speaking markets are in every long video (2026-12-10)
+        for k in [x for x in t if x not in CORE][:16 - nv - len(CORE)] + v + t:
+            if k in FLAGS and k not in keys and len(keys) < 16 and not conflicts(keys + [k]):
                 keys.append(k)
         if len(keys) == 16 and all(len(set(keys) & set(p)) <= 13 for p in prev):
-            return keys
+            return [keys[i] for i in rng.permutation(16)]
     raise RuntimeError("no roster found")
 
 
@@ -188,7 +189,7 @@ def make(item_id, rng, existing):
         "meta": {
             "title": title,
             "tags": ["physics", "simulation", "grand prix", "countries", "bomb tag", "escape ring",
-                     "territory war", "sword battle", "satisfying"],
+                     "paint the map", "sword battle", "satisfying"],
             "hook_line": "Every country plays every event. Bottom 4 get cut after each phase. Pick yours and "
                          "watch it fight to the end!",
             "first_comment": comment,

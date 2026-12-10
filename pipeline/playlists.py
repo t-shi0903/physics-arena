@@ -38,7 +38,8 @@ DESCRIPTIONS = {
                      "left. Newest first.",
     "Marble Races": "Lava races and marble races: boost pads, gates and a chasing lava flow. Who reaches the finish? "
                     "Newest first.",
-    "Territory Wars": "Territory war: every ball paints the arena, the smallest land is out. Newest first.",
+    "Paint the Map": "Paint the map: every ball paints the arena in its own colours, the smallest area is out. "
+                     "Newest first.",
     "Bomb Tag": "Bomb tag in a physics arena: don't hold the bomb when it explodes. Newest first.",
     "Physics Tournaments": "Knockout tournaments between countries, every match freshly simulated. Newest first.",
     "Physics Grand Prix": "Grand prix: every country plays every event, points decide the champion. Newest first.",

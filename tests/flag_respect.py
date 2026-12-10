@@ -19,7 +19,7 @@ for f in glob.glob(os.path.join(ROOT, "sims", "*.py")) + glob.glob(os.path.join(
         bad.append(f"{name}: X drawn over a flag disc (use a ring outside it)")
     if re.search(r"rotate\([^)]*\)\s*\n\s*draw_flag", src):
         bad.append(f"{name}: flag drawn rotated")
-    for w in ("TERRITORY WAR", "CONQUER", "INVADE", "BLOWN UP", "LAND GRAB"):
+    for w in ("TERRITORY WAR", "CONQUER", "INVADE", "BLOWN UP", "LAND GRAB", "BLITZ"):
         for m in re.finditer(rf'"[^"\n]*{w}[^"\n]*"', src, re.I):
             bad.append(f"{name}: war/conquest wording on screen or in text: {m.group(0)}")
 

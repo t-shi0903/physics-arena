@@ -93,10 +93,16 @@ def similar():
     return out
 
 
+TOP_UP = ["US", "GB", "CA", "AU", "DE", "FR", "NL", "SE", "NO", "FI", "DK", "IE", "BE", "AT", "CH", "IS", "ES"]
+
+
 def pick_flags(rng, pool, n):
+    """n flags from pool without a look-alike/sensitive pair; tops up from other target markets when the pool's
+    own pairs leave it short (before 2026-12-10 an 8-flag item could silently become 7)."""
     out = []
-    for k in rng.sample(pool, len(pool)):
-        if len(out) < n and not any(len(g & set(out + [k])) > 1 for g in similar()):
+    groups = similar()
+    for k in rng.sample(pool, len(pool)) + rng.sample(TOP_UP, len(TOP_UP)):
+        if len(out) < n and k not in out and not any(len(g & set(out + [k])) > 1 for g in groups):
             out.append(k)
     return out
 
