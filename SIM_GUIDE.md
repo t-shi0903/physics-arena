@@ -65,13 +65,14 @@ domino chain reactions · tournaments (bracket of 1v1 duels, long-form) · plane
 ## No-stall rule (mandatory, 2026-12-10 owner: "詰まって動きない時間が多い")
 - No participant may sit still. World-based sims set `w.unjam = E.Unjam("arena", arena=(cx, cy, R))` (ticked in
   `World.step`); sims with their own substep call `unjam.tick(w, alive, exempt=...)` (see marble_race: exempt only
-  balls a gate is holding on purpose). Show `(t, "unjam", idx, label)` events with `E.unjam_fx` + `E.unjam_sound`.
+  balls a gate is holding on purpose). Show `(t, "unjam", idx, label)` events with `E.unjam_fx` + `E.unjam_sound` (deliberately low-key).
 - Gravity courses: measure `max_slow` (longest stretch with median speed < 200 px/s, must be ≤ 1.2 s) and penalise
   unjams in `prepare()` so the chosen course flows by itself; avoid wedge shapes (gaps < 3 ball diameters).
 
 ## Twist legibility rule (2026-12-10 owner: "ギミックが一回見ただけじゃわからん")
-- Every twist needs: a banner + one-line `E.EXPLAIN[key]`, a drawing of the force while it acts (field lines,
-  streaks, rings), an "active twist" chip on screen, and its own sound. Add all four when adding a twist.
+- Every twist needs, WITHOUT words (owner: global audience, "文字じゃなく視覚的に"): a pictogram in
+  `E.draw_icon` (shown big as the banner via `twist_fx`, and as the "active twist" badge), a drawing of the force
+  while it acts (field lines, streaks, rings), and its own sound. Add all of them when adding a twist.
 
 ## Climax rule — the ending must be the highlight (mandatory, 2026-12-07 owner)
 - The last 30% of every battle must be at least `E.CLIMAX_RATIO` (1.2x) as eventful as the rest, measured with

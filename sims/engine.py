@@ -242,17 +242,8 @@ TWISTS = {
 }
 
 
-# One plain-English line per twist, shown under its banner (owner 2026-12-10: "せっかくギミック追加したのに一回見ただけじゃ
-# わからん" -> every gimmick must be readable on first watch: banner + what it does + a visible effect while it acts).
-EXPLAIN = {
-    "bumpers": "hit a hexagon = BOUNCE!", "shockwave": "everyone gets blasted outward!",
-    "magnet": "the centre pulls everyone in!", "vortex": "the arena spins everyone around!",
-    "giant": "bigger balls = more crashes!", "items": "grab a ? box for a power!",
-    "chaos": "everyone gets kicked at random!", "laser": "touch the beam = ZAP!",
-    "bouncy": "marbles bounce like rubber!", "low_gravity": "everyone floats for a while!",
-    "heavy_end": "everything falls 70% faster!", "wind": "a gust shoves every marble!",
-    "tiny": "smaller marbles slip through gaps!",
-}
+# Owner 2026-12-10: gimmicks must read on first watch WITHOUT words: each twist has a pictogram (draw_icon) shown
+# as its banner and as a badge while active, plus the force drawn while it acts.
 LABEL_KEY = {ev[2]: k for k, v in TWISTS.items() for ev in v["events"]}   # banner label -> twist key
 WIND_S, WIND_A = 1.1, 430.0   # a gust blows for WIND_S seconds (a real force, so the push is visible as it happens)
 
@@ -433,6 +424,125 @@ def _items_tick(w, tw, t):
                 break
 
 
+def _arrow(ctx, x0, y0, x1, y1, lw, head):
+    ctx.new_path(); ctx.move_to(x0, y0); ctx.line_to(x1, y1); ctx.stroke()
+    a = math.atan2(y1 - y0, x1 - x0)
+    ctx.new_path(); ctx.move_to(x1 + math.cos(a) * head * 0.6, y1 + math.sin(a) * head * 0.6)
+    ctx.line_to(x1 + math.cos(a + 2.4) * head, y1 + math.sin(a + 2.4) * head)
+    ctx.line_to(x1 + math.cos(a - 2.4) * head, y1 + math.sin(a - 2.4) * head)
+    ctx.close_path(); ctx.fill()
+
+
+def draw_icon(ctx, key, x, y, size, t=0.0, rgb=(0.45, 1.0, 0.95), alpha=1.0, d=1.0, plate=True):
+    """Word-free pictograms for gimmicks (owner 2026-12-10: "文字じゃなくて世界中でわかる視覚的な表現"). size = width.
+    Drawn on a dark round plate so they read over any background. Keys: twist keys + TURBO/REPEL/HEAL/GROW/UNJAM."""
+    s = size / 2
+    ctx.save()
+    ctx.translate(x, y)
+    if plate:
+        ctx.new_path(); ctx.set_source_rgba(0.02, 0.03, 0.08, 0.78 * alpha); ctx.arc(0, 0, s * 1.05, 0, 2 * math.pi); ctx.fill()
+        ctx.new_path(); ctx.set_source_rgba(*rgb, alpha); ctx.set_line_width(max(3, s * 0.06))
+        ctx.arc(0, 0, s * 1.05, 0, 2 * math.pi); ctx.stroke()
+    ctx.set_source_rgba(*rgb, alpha)
+    lw = max(3.0, s * 0.11)
+    ctx.set_line_width(lw)
+    ctx.set_line_cap(1)
+    ctx.set_line_join(1)
+    w_ = 0.5 * math.sin(t * 10)
+    if key in ("wind",):            # three gust lines with curled tails + arrow
+        for j, yy in enumerate((-0.38, 0.0, 0.38)):
+            L = (0.75 if j != 1 else 0.95) * s
+            x0 = -L * d + w_ * 6 * d
+            ctx.new_path(); ctx.move_to(x0, yy * s); ctx.line_to(L * 0.55 * d, yy * s); ctx.stroke()
+            ctx.new_path(); ctx.arc(L * 0.55 * d, yy * s - 0.14 * s, 0.14 * s, math.pi / 2 if d > 0 else -math.pi / 2,
+                                    math.pi / 2 + math.pi * 1.4 if d > 0 else math.pi / 2 + 0.2); ctx.stroke()
+        _arrow(ctx, -0.2 * s * d, 0.7 * s, 0.6 * s * d, 0.7 * s, lw * 0.8, s * 0.2)
+    elif key == "bouncy":            # ball over a spring, bounce arcs
+        h = 0.15 * s * abs(math.sin(t * 8))
+        ctx.new_path(); ctx.arc(0, -0.38 * s - h, 0.26 * s, 0, 2 * math.pi); ctx.fill()
+        ctx.new_path(); ctx.move_to(-0.35 * s, 0.0)
+        for j in range(6):
+            ctx.line_to((0.35 if j % 2 == 0 else -0.35) * s, 0.1 * s + j * 0.1 * s)
+        ctx.stroke()
+        ctx.new_path(); ctx.move_to(-0.5 * s, 0.72 * s); ctx.line_to(0.5 * s, 0.72 * s); ctx.stroke()
+    elif key in ("low_gravity", "heavy_end"):   # ball with arrows up (floats) / down (falls hard)
+        up = key == "low_gravity"
+        ctx.new_path(); ctx.arc(0, (0.35 if up else -0.35) * s, 0.28 * s, 0, 2 * math.pi); ctx.fill()
+        for xx in (-0.5, 0.0, 0.5):
+            if up:
+                _arrow(ctx, xx * s, 0.05 * s - (0 if xx else 0.1 * s), xx * s, -0.55 * s, lw * 0.7, s * 0.18)
+            else:
+                _arrow(ctx, xx * s, -0.05 * s, xx * s, 0.62 * s, lw * 0.8, s * 0.2)
+    elif key in ("tiny", "giant", "GROW"):     # ball with arrows pointing in (shrink) / out (grow)
+        big = key != "tiny"
+        rr = (0.34 if big else 0.2) * s
+        ctx.new_path(); ctx.arc(0, 0, rr, 0, 2 * math.pi); ctx.fill()
+        for a in (0.785, 2.356, 3.927, 5.498):
+            c, n = math.cos(a), math.sin(a)
+            if big:
+                _arrow(ctx, c * (rr + 0.08 * s), n * (rr + 0.08 * s), c * 0.78 * s, n * 0.78 * s, lw * 0.7, s * 0.16)
+            else:
+                _arrow(ctx, c * 0.85 * s, n * 0.85 * s, c * (rr + 0.18 * s), n * (rr + 0.18 * s), lw * 0.7, s * 0.16)
+    elif key in ("shockwave", "REPEL"):         # centre dot + expanding rings + outward arrows
+        ctx.new_path(); ctx.arc(0, 0, 0.14 * s, 0, 2 * math.pi); ctx.fill()
+        for k in (0.38, 0.62):
+            ctx.new_path(); ctx.arc(0, 0, k * s * (1 + 0.08 * math.sin(t * 12)), 0, 2 * math.pi); ctx.stroke()
+        for a in (0.0, 1.571, 3.142, 4.712):
+            _arrow(ctx, math.cos(a) * 0.68 * s, math.sin(a) * 0.68 * s, math.cos(a) * 0.86 * s, math.sin(a) * 0.86 * s,
+                   lw * 0.6, s * 0.14)
+    elif key == "magnet":                       # U-magnet
+        ctx.set_line_width(lw * 2.0)
+        ctx.new_path(); ctx.arc(0, 0.0, 0.42 * s, 0, math.pi); ctx.stroke()
+        for xx in (-0.42, 0.42):
+            ctx.new_path(); ctx.move_to(xx * s, 0.0); ctx.line_to(xx * s, -0.55 * s); ctx.stroke()
+        ctx.set_source_rgba(1, 1, 1, alpha)
+        for xx in (-0.42, 0.42):
+            ctx.new_path(); ctx.move_to(xx * s, -0.42 * s); ctx.line_to(xx * s, -0.6 * s); ctx.stroke()
+    elif key == "vortex":                       # spiral
+        ctx.new_path()
+        for j in range(60):
+            a = j * 0.21 + t * 3
+            r_ = 0.05 * s + j * 0.012 * s
+            (ctx.move_to if j == 0 else ctx.line_to)(math.cos(a) * r_, math.sin(a) * r_)
+        ctx.stroke()
+    elif key == "items":                        # ? box
+        ctx.new_path(); ctx.rectangle(-0.5 * s, -0.5 * s, s, s); ctx.stroke()
+        ctx.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+        ctx.set_font_size(0.9 * s); e = ctx.text_extents("?")
+        ctx.move_to(-e.width / 2 - e.x_bearing, -e.height / 2 - e.y_bearing); ctx.show_text("?")
+    elif key == "chaos":                        # lightning bolt
+        pts = [(0.15, -0.8), (-0.35, 0.05), (0.0, 0.05), (-0.15, 0.8), (0.4, -0.12), (0.05, -0.12)]
+        ctx.new_path()
+        for j, (px, py) in enumerate(pts):
+            (ctx.move_to if j == 0 else ctx.line_to)(px * s, py * s)
+        ctx.close_path(); ctx.fill()
+    elif key == "laser":                        # emitter + beam
+        ctx.new_path(); ctx.arc(-0.55 * s, 0, 0.16 * s, 0, 2 * math.pi); ctx.fill()
+        ctx.set_source_rgba(1.0, 0.25, 0.3, alpha); ctx.set_line_width(lw * 1.2)
+        ctx.new_path(); ctx.move_to(-0.4 * s, 0); ctx.line_to(0.8 * s, 0); ctx.stroke()
+        for xx in (0.2, 0.5):
+            ctx.new_path(); ctx.move_to(xx * s, -0.25 * s); ctx.line_to(xx * s + 0.1 * s, 0); ctx.line_to(xx * s, 0.25 * s); ctx.stroke()
+    elif key == "bumpers":                      # hexagon with bounce-off arrow
+        ctx.new_path()
+        for k in range(6):
+            (ctx.move_to if k == 0 else ctx.line_to)(0.35 * s * math.cos(math.pi / 3 * k), 0.35 * s * math.sin(math.pi / 3 * k))
+        ctx.close_path(); ctx.stroke()
+        _arrow(ctx, 0.3 * s, -0.4 * s, 0.75 * s, -0.75 * s, lw * 0.7, s * 0.16)
+        _arrow(ctx, -0.75 * s, 0.45 * s, -0.42 * s, 0.25 * s, lw * 0.7, s * 0.16)
+    elif key == "TURBO":                        # double chevron
+        for xx in (-0.3, 0.15):
+            ctx.new_path(); ctx.move_to(xx * s, -0.45 * s); ctx.line_to((xx + 0.35) * s, 0); ctx.line_to(xx * s, 0.45 * s); ctx.stroke()
+    elif key == "HEAL":                         # plus
+        ctx.new_path(); ctx.rectangle(-0.16 * s, -0.55 * s, 0.32 * s, 1.1 * s); ctx.rectangle(-0.55 * s, -0.16 * s, 1.1 * s, 0.32 * s)
+        ctx.fill()
+    elif key == "UNJAM":                        # gust from below: up arrows with wavy tails
+        for xx in (-0.4, 0.0, 0.4):
+            _arrow(ctx, xx * s + w_ * 4, 0.7 * s, xx * s, -0.45 * s, lw * 0.8, s * 0.2)
+    else:
+        ctx.new_path(); ctx.arc(0, 0, 0.3 * s, 0, 2 * math.pi); ctx.fill()
+    ctx.restore()
+
+
 def twist_fx(fx, label, y=H / 2, w=None, idx=-1):
     """Announce a twist event. Rule changes (idx -1) get a big centre banner; an item drop (-2) a pop at the item;
     an item pickup (idx = ball) a small label on that ball, so the action in the middle is never covered."""
@@ -440,19 +550,21 @@ def twist_fx(fx, label, y=H / 2, w=None, idx=-1):
     if idx == -2 and tw and tw["items"]:
         x, iy = tw["items"][-1]["pos"]
         fx.ring(x, iy, (1.0, 0.82, 0.1), r0=10, r1=120, life=0.4, width=8)
-        fx.popup("ITEM!", x, iy - 60, (1.0, 0.85, 0.2), life=0.8, size=40)
         return
     if idx is not None and idx >= 0 and w is not None and idx < len(w.balls):
         p = w.balls[idx]["body"].position
-        power = label.split(":")[-1].strip()
-        fx.popup(power, p.x, p.y - w.balls[idx]["r"] - 50, (1.0, 0.85, 0.2), life=1.0, size=48)
+        power = label.split(":")[-1].strip().rstrip("!")
+        fx.icon(power, p.x, p.y - w.balls[idx]["r"] - 70, size=90, rgb=(1.0, 0.85, 0.2), life=1.0)
         fx.ring(p.x, p.y, (1.0, 0.85, 0.2), r0=20, r1=160, life=0.4, width=8)
         fx.shake(6, 0.15)
         return
-    fx.popup(label, W / 2, y, (0.45, 1.0, 0.95), life=1.6, size=78)
+    # owner 2026-12-10: no explaining words -- a pictogram anyone in the world reads (wind = gust + arrow, ...)
     key = LABEL_KEY.get(label)
-    if key in EXPLAIN:
-        fx.popup(EXPLAIN[key], W / 2, y + 80, (1, 1, 1), life=1.6, size=40)
+    d = -1.0 if label.startswith("<") else 1.0
+    if key:
+        fx.icon(key, W / 2, y, size=230, life=1.6, d=d)
+    else:
+        fx.popup(label, W / 2, y, (0.45, 1.0, 0.95), life=1.6, size=78)
     fx.ring(W / 2, y + 10, (0.45, 1.0, 0.95), r0=40, r1=420, life=0.5, width=10)
     fx.shake(10, 0.25)
     if tw and w is not None:   # show WHERE the twist acts, not only its name
@@ -615,17 +727,12 @@ class Unjam:
 
 
 def unjam_fx(fx, x, y, r, show_text=True):
-    """Air jet from below: white/cyan streaks shooting up past the ball, a ring, a small shake."""
-    for _ in range(18):
-        a = -math.pi / 2 + float(fx.rng.uniform(-0.45, 0.45))
-        v = float(fx.rng.uniform(500, 1100))
-        fx.p.append([x + float(fx.rng.uniform(-r, r)), y + r + 30, v * math.cos(a), v * math.sin(a), 0.0,
-                     float(fx.rng.uniform(0.2, 0.4)), float(fx.rng.uniform(3, 7)),
-                     (0.75, 0.95, 1.0) if fx.rng.uniform() < 0.6 else (1, 1, 1), 0.0])
-    fx.ring(x, y, (0.6, 0.95, 1.0), r0=r, r1=r + 120, life=0.35, width=9)
-    fx.shake(6, 0.12)
-    if show_text:
-        fx.popup(UNJAM_LABEL, x, y - r - 60, (0.6, 0.95, 1.0), life=0.75, size=46)
+    """Low-key air puff from below (owner 2026-12-10: the anti-stall push needs no big effect): a few streaks."""
+    for _ in range(8):
+        a = -math.pi / 2 + float(fx.rng.uniform(-0.35, 0.35))
+        v = float(fx.rng.uniform(400, 800))
+        fx.p.append([x + float(fx.rng.uniform(-r, r)), y + r + 20, v * math.cos(a), v * math.sin(a), 0.0,
+                     float(fx.rng.uniform(0.15, 0.3)), float(fx.rng.uniform(2, 4)), (0.85, 0.95, 1.0), 0.0])
 
 
 def unjam_sound(au, t):
@@ -633,7 +740,7 @@ def unjam_sound(au, t):
     noise = np.random.default_rng(int(t * 1000)).uniform(-1, 1, n).astype(np.float32)
     env = (np.linspace(0, 1, n) ** 0.3 * np.linspace(1, 0, n) ** 2).astype(np.float32)
     sw = np.sin(2 * np.pi * np.cumsum(np.linspace(500, 1500, n)) / SR).astype(np.float32)
-    au.add(t, noise * env * 0.28 + sw * env * 0.12)
+    au.add(t, noise * env * 0.12 + sw * env * 0.04)
 
 
 # ------------------------------------------------------------------ quality checks
@@ -904,6 +1011,7 @@ class FX:
         self.rings = []  # [x, y, age, life, r0, r1, width, rgb]
         self.texts = []  # [text, x, y, age, life, size, rgb]
         self.ghosts = []  # [part, x, y, vx, vy, r, age, life]: knocked-out discs leaving the scene, flag intact
+        self.icons = []  # [key, x, y, age, life, size, rgb, d]: word-free pictograms (twists, AIR BLAST, items)
         self.shake_left = 0.0
         self.shake_amp = 0.0
 
@@ -937,6 +1045,9 @@ class FX:
     def popup(self, s, x, y, rgb=(1, 1, 1), life=0.8, size=44):
         self.texts.append([s, x, y, 0.0, life, size, rgb])
 
+    def icon(self, key, x, y, size=120, rgb=(0.45, 1.0, 0.95), life=1.3, d=1.0):
+        self.icons.append([key, x, y, 0.0, life, size, rgb, d])
+
     def shake(self, amp, dur=0.25):
         self.shake_amp = max(self.shake_amp if self.shake_left > 0 else 0, amp)
         self.shake_left = max(self.shake_left, dur)
@@ -949,6 +1060,9 @@ class FX:
         for r in self.rings:
             r[2] += dt
         self.rings = [r for r in self.rings if r[2] < r[3]]
+        for ic in self.icons:
+            ic[3] += dt
+        self.icons = [ic for ic in self.icons if ic[3] < ic[4]]
         for t in self.texts:
             t[3] += dt
         self.texts = [t for t in self.texts if t[3] < t[4]]
@@ -978,6 +1092,11 @@ class FX:
             ctx.set_line_width(width * (1 - 0.6 * k))
             ctx.arc(x, y, r0 + (r1 - r0) * (1 - (1 - k) ** 2), 0, 2 * math.pi)
             ctx.stroke()
+        for (key, x, y, age, life, size, rgb, d) in self.icons:
+            k = age / life
+            pop = min(1.0, age / 0.12) * (1 + 0.25 * max(0.0, 1 - age / 0.25))
+            a = 1.0 if k < 0.65 else (1 - k) / 0.35
+            draw_icon(ctx, key, x, y, size * pop, age, rgb, alpha=a, d=d)
         for (s, x, y, age, life, size, rgb) in self.texts:
             k = age / life
             pop = 1 + 0.35 * max(0.0, 1 - age / 0.12)

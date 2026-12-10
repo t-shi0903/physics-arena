@@ -604,41 +604,18 @@ def _twist_screen(ctx, w, tv):
 
 
 def _twist_chip(ctx, w, tv):
-    """A pill under the race band naming every twist; the one acting right now pulses (WIND ->, LOW GRAVITY...)."""
+    """Word-free badges under the HUD band, one pictogram per twist; the one acting right now glows and pulses."""
     wind, g = _twist_state(w)
-    parts = []
-    for k in w.tw["keys"]:
-        name = E.TWISTS[k]["name"]
-        on = False
-        if k == "wind" and wind:
-            name, on = ("WIND  >>>" if wind > 0 else "<<<  WIND"), True
-        elif k == "low_gravity":
-            on = g < 0.9
-            name = "LOW GRAVITY: ON" if on else name
-        elif k == "heavy_end":
-            on = g > 1.2
-            name = "HEAVY GRAVITY: ON" if on else name
-        elif k in ("bouncy", "tiny"):
-            on = True
-        parts.append((name, on))
-    y = 500   # just under the HUD band (the bottom is covered by the Shorts UI)
-    total = sum(len(n) * 19 + 60 for n, _ in parts)
-    x = E.W / 2 - total / 2
-    for name, on in parts:
-        wd = len(name) * 19 + 40
-        pulse = 0.5 + 0.5 * math.sin(tv * 10) if on else 0.0
-        ctx.new_path()
-        r = 26
-        ctx.arc(x + r, y, r, math.pi / 2, 3 * math.pi / 2); ctx.arc(x + wd - r, y, r, -math.pi / 2, math.pi / 2)
-        ctx.close_path()
-        if on:
-            ctx.set_source_rgba(0.45, 1.0, 0.95, 0.75 + 0.25 * pulse)
-        else:
-            ctx.set_source_rgba(0.02, 0.02, 0.06, 0.85)
-        ctx.fill_preserve()
-        ctx.set_source_rgba(0.45, 1.0, 0.95, 1.0); ctx.set_line_width(3); ctx.stroke()
-        E.text(ctx, name, x + wd / 2, y + 11, 32, (0.02, 0.05, 0.1) if on else (0.45, 1.0, 0.95))
-        x += wd + 20
+    keys = w.tw["keys"]
+    sz, gap = 76, 96
+    x0 = E.W / 2 - gap * (len(keys) - 1) / 2
+    for j, k in enumerate(keys):
+        on = (k == "wind" and wind) or (k == "low_gravity" and g < 0.9) or (k == "heavy_end" and g > 1.2) or \
+            k in ("bouncy", "tiny")
+        pulse = 1 + 0.12 * math.sin(tv * 12) if on and k not in ("bouncy", "tiny") else 1.0
+        rgb = (0.45, 1.0, 0.95) if on else (0.45, 0.6, 0.65)
+        E.draw_icon(ctx, k, x0 + j * gap, 520, sz * pulse, tv, rgb, alpha=1.0 if on else 0.7,
+                    d=-1.0 if (k == "wind" and wind < 0) else 1.0)
 
 
 def render(spec, out_path):
@@ -682,7 +659,7 @@ def render(spec, out_path):
                     fx.ring(x, y, (0.45, 1.0, 0.95), r0=b["r"] * cam.scale, r1=b["r"] * cam.scale + 70, life=0.3, width=7)
                     if tv - st.get("boing", -9) > 1.6 and tv > 2.2:
                         st["boing"] = tv
-                        popup("BOING!", min(max(x, 160), E.W - 160), y - 70, (0.45, 1.0, 0.95), 0.6, 44)
+                        fx.icon("bouncy", min(max(x, 160), E.W - 160), y - 90, size=80, life=0.6)
                         vev.append((tv, "boing", idx, 1))
             elif kind == "unjam":
                 show = tv - st.get("unjam_pop", -9) > 0.9
