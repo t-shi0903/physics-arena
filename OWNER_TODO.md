@@ -3,6 +3,13 @@
 Claudeが代わりにできない作業だけを、ここに書きます。終わったらチャットで「できた」と伝えてください。
 
 ---
+## ⑥ サムネのクリック率を測るAPIを有効にする（2026-12-10、約1分）【未】
+サムネの自動実験（pipeline/thumbs.py）は動いています（12-07l の長尺でサムネが日替わりで切り替わり中）。勝ち負けを決めるクリック率を取るには、Google Cloud で「YouTube Reporting API」を1回オンにする必要があります。
+1. YouTube用のGoogleアカウントで https://console.developers.google.com/apis/api/youtubereporting.googleapis.com/overview?project=943017862032 を開く。
+2. 「有効にする」を押す。以上です（鍵や許可の作り直しは不要）。
+有効にすると、次の collect（1日2回）が自動でレポートを申し込み、約2日後から過去30日分を含めてデータが届きます。
+
+---
 ## ⑤ Facebook・Instagram にも自動投稿する準備（2026-12-09 オーナー了承「そっちで全部やって」）【✅ 2026-12-09 完了：試し投稿で両方に出ることを確認】
 - 作ったもの：Facebookページ facebook.com/PhysicsArenaShorts（ID 1554161387775140）、Instagram @physicsarena.shorts（ID 17841476306650278）とリンク済み、Meta開発者アプリ「Physics Arena Poster」（ID 1457108289932999、開発モードのままでOK）。ページ用の鍵は期限なし。
 - ⚠ Meta の「データアクセス期限」が約90日（2027-03-09ごろ）。投稿が失敗し始めたら、グラフAPIエクスプローラで鍵を作り直して `META_PAGE_TOKEN` を差し替える（Claudeが案内します）。
