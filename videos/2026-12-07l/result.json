@@ -1,946 +1,950 @@
 {
-  "id": "2026-12-07l",
-  "posted_at": "2026-12-08T14:16:28.320978+00:00",
-  "render": {
-    "duration": 630.34,
-    "winner": "LITHUANIA",
-    "participants": [
-      "SWEDEN",
-      "BELGIUM",
-      "FINLAND",
-      "HUNGARY",
-      "DENMARK",
-      "AUSTRIA",
-      "USA",
-      "NORWAY",
-      "UK",
-      "ICELAND",
-      "LITHUANIA",
-      "ESTONIA",
-      "IRELAND",
-      "FRANCE",
-      "JAPAN",
-      "GERMANY"
-    ],
-    "games": [
-      {
-        "game": "sword_battle",
-        "a": "SE",
-        "b": "BE",
-        "winner": "SE",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 17.87
-      },
-      {
-        "game": "marble_race",
-        "a": "SE",
-        "b": "BE",
-        "winner": "SE",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 29.3
-      },
-      {
-        "game": "sword_battle",
-        "a": "FI",
-        "b": "HU",
-        "winner": "FI",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 9.88
-      },
-      {
-        "game": "marble_race",
-        "a": "FI",
-        "b": "HU",
-        "winner": "FI",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 26.1
-      },
-      {
-        "game": "sword_battle",
-        "a": "DK",
-        "b": "AT",
-        "winner": "DK",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 18.75
-      },
-      {
-        "game": "marble_race",
-        "a": "DK",
-        "b": "AT",
-        "winner": "AT",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 25.95
-      },
-      {
-        "game": "sword_battle",
-        "a": "DK",
-        "b": "AT",
-        "winner": "DK",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 17.4
-      },
-      {
-        "game": "sword_battle",
-        "a": "US",
-        "b": "NO",
-        "winner": "NO",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 18.37
-      },
-      {
-        "game": "marble_race",
-        "a": "US",
-        "b": "NO",
-        "winner": "US",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 25.93
-      },
-      {
-        "game": "sword_battle",
-        "a": "US",
-        "b": "NO",
-        "winner": "NO",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 17.12
-      },
-      {
-        "game": "sword_battle",
-        "a": "GB",
-        "b": "IS",
-        "winner": "IS",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 18.58
-      },
-      {
-        "game": "marble_race",
-        "a": "GB",
-        "b": "IS",
-        "winner": "GB",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 23.22
-      },
-      {
-        "game": "sword_battle",
-        "a": "GB",
-        "b": "IS",
-        "winner": "GB",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 16.3
-      },
-      {
-        "game": "sword_battle",
-        "a": "LT",
-        "b": "EE",
-        "winner": "LT",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 16.93
-      },
-      {
-        "game": "marble_race",
-        "a": "LT",
-        "b": "EE",
-        "winner": "EE",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 25.55
-      },
-      {
-        "game": "sword_battle",
-        "a": "LT",
-        "b": "EE",
-        "winner": "LT",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 12.35
-      },
-      {
-        "game": "sword_battle",
-        "a": "IE",
-        "b": "FR",
-        "winner": "FR",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 16.17
-      },
-      {
-        "game": "marble_race",
-        "a": "IE",
-        "b": "FR",
-        "winner": "FR",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 26.35
-      },
-      {
-        "game": "sword_battle",
-        "a": "JP",
-        "b": "DE",
-        "winner": "JP",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 16.78
-      },
-      {
-        "game": "marble_race",
-        "a": "JP",
-        "b": "DE",
-        "winner": "DE",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 25.93
-      },
-      {
-        "game": "sword_battle",
-        "a": "JP",
-        "b": "DE",
-        "winner": "JP",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 13.97
-      },
-      {
-        "game": "sword_battle",
-        "a": "SE",
-        "b": "FI",
-        "winner": "FI",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 15.6
-      },
-      {
-        "game": "marble_race",
-        "a": "SE",
-        "b": "FI",
-        "winner": "FI",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 28.48
-      },
-      {
-        "game": "sword_battle",
-        "a": "DK",
-        "b": "NO",
-        "winner": "NO",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 16.3
-      },
-      {
-        "game": "marble_race",
-        "a": "DK",
-        "b": "NO",
-        "winner": "NO",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 27.1
-      },
-      {
-        "game": "sword_battle",
-        "a": "GB",
-        "b": "LT",
-        "winner": "LT",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 16.85
-      },
-      {
-        "game": "marble_race",
-        "a": "GB",
-        "b": "LT",
-        "winner": "GB",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 28.73
-      },
-      {
-        "game": "sword_battle",
-        "a": "GB",
-        "b": "LT",
-        "winner": "LT",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 17.8
-      },
-      {
-        "game": "sword_battle",
-        "a": "FR",
-        "b": "JP",
-        "winner": "JP",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 16.63
-      },
-      {
-        "game": "marble_race",
-        "a": "FR",
-        "b": "JP",
-        "winner": "JP",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 28.13
-      },
-      {
-        "game": "sword_battle",
-        "a": "FI",
-        "b": "NO",
-        "winner": "NO",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 17.25
-      },
-      {
-        "game": "marble_race",
-        "a": "FI",
-        "b": "NO",
-        "winner": "NO",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 27.9
-      },
-      {
-        "game": "sword_battle",
-        "a": "LT",
-        "b": "JP",
-        "winner": "JP",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 13.32
-      },
-      {
-        "game": "marble_race",
-        "a": "LT",
-        "b": "JP",
-        "winner": "LT",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 25.82
-      },
-      {
-        "game": "sword_battle",
-        "a": "LT",
-        "b": "JP",
-        "winner": "LT",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 17.73
-      },
-      {
-        "game": "sword_battle",
-        "a": "NO",
-        "b": "LT",
-        "winner": "NO",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 15.67
-      },
-      {
-        "game": "marble_race",
-        "a": "NO",
-        "b": "LT",
-        "winner": "LT",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 25.8
-      },
-      {
-        "game": "sword_battle",
-        "a": "NO",
-        "b": "LT",
-        "winner": "LT",
-        "ok": true,
-        "pacing_ok": true,
-        "duration": 17.83
-      }
-    ],
-    "comebacks": 8,
-    "chapters": [
-      [
-        0.0,
-        "Intro: meet the 16 countries"
-      ],
-      [
-        3.6,
-        "Round of 16: SWEDEN vs BELGIUM"
-      ],
-      [
-        39.8,
-        "Round of 16: FINLAND vs HUNGARY"
-      ],
-      [
-        67.3,
-        "Round of 16: DENMARK vs AUSTRIA"
-      ],
-      [
-        118.3,
-        "Round of 16: USA vs NORWAY"
-      ],
-      [
-        168.6,
-        "Round of 16: UK vs ICELAND"
-      ],
-      [
-        216.8,
-        "Round of 16: LITHUANIA vs ESTONIA"
-      ],
-      [
-        261.8,
-        "Round of 16: IRELAND vs FRANCE"
-      ],
-      [
-        294.7,
-        "Round of 16: JAPAN vs GERMANY"
-      ],
-      [
-        341.1,
-        "Quarter-Final: SWEDEN vs FINLAND"
-      ],
-      [
-        374.9,
-        "Quarter-Final: DENMARK vs NORWAY"
-      ],
-      [
-        408.4,
-        "Quarter-Final: UK vs LITHUANIA"
-      ],
-      [
-        459.9,
-        "Quarter-Final: FRANCE vs JAPAN"
-      ],
-      [
-        494.3,
-        "Semi-Final: FINLAND vs NORWAY"
-      ],
-      [
-        529.1,
-        "Semi-Final: LITHUANIA vs JAPAN"
-      ],
-      [
-        575.7,
-        "Final: NORWAY vs LITHUANIA"
-      ],
-      [
-        624.3,
-        "Champion"
-      ]
-    ],
-    "thumbnail": "/home/runner/work/physics-arena/physics-arena/out/2026-12-07l.mp4.thumb.png",
-    "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-07l.mp4.sheet.png",
-    "spec": {
-      "seed": 21,
-      "n": 16,
-      "best_of": {
-        "16": 3,
-        "8": 3,
-        "4": 3,
-        "2": 3
-      },
-      "games": [
-        "sword_battle",
-        "marble_race",
-        "sword_battle"
-      ],
-      "participants": "countries",
-      "countries": [
-        "SE",
-        "BE",
-        "FI",
-        "HU",
-        "DK",
-        "AT",
-        "US",
-        "NO",
-        "GB",
-        "IS",
-        "LT",
-        "EE",
-        "IE",
-        "FR",
-        "JP",
-        "DE"
-      ],
-      "_games": [
-        {
-          "game": "sword_battle",
-          "a": "SE",
-          "b": "BE",
-          "winner": "SE",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 17.87
-        },
-        {
-          "game": "marble_race",
-          "a": "SE",
-          "b": "BE",
-          "winner": "SE",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 29.3
-        },
-        {
-          "game": "sword_battle",
-          "a": "FI",
-          "b": "HU",
-          "winner": "FI",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 9.88
-        },
-        {
-          "game": "marble_race",
-          "a": "FI",
-          "b": "HU",
-          "winner": "FI",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 26.1
-        },
-        {
-          "game": "sword_battle",
-          "a": "DK",
-          "b": "AT",
-          "winner": "DK",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 18.75
-        },
-        {
-          "game": "marble_race",
-          "a": "DK",
-          "b": "AT",
-          "winner": "AT",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 25.95
-        },
-        {
-          "game": "sword_battle",
-          "a": "DK",
-          "b": "AT",
-          "winner": "DK",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 17.4
-        },
-        {
-          "game": "sword_battle",
-          "a": "US",
-          "b": "NO",
-          "winner": "NO",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 18.37
-        },
-        {
-          "game": "marble_race",
-          "a": "US",
-          "b": "NO",
-          "winner": "US",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 25.93
-        },
-        {
-          "game": "sword_battle",
-          "a": "US",
-          "b": "NO",
-          "winner": "NO",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 17.12
-        },
-        {
-          "game": "sword_battle",
-          "a": "GB",
-          "b": "IS",
-          "winner": "IS",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 18.58
-        },
-        {
-          "game": "marble_race",
-          "a": "GB",
-          "b": "IS",
-          "winner": "GB",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 23.22
-        },
-        {
-          "game": "sword_battle",
-          "a": "GB",
-          "b": "IS",
-          "winner": "GB",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 16.3
-        },
-        {
-          "game": "sword_battle",
-          "a": "LT",
-          "b": "EE",
-          "winner": "LT",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 16.93
-        },
-        {
-          "game": "marble_race",
-          "a": "LT",
-          "b": "EE",
-          "winner": "EE",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 25.55
-        },
-        {
-          "game": "sword_battle",
-          "a": "LT",
-          "b": "EE",
-          "winner": "LT",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 12.35
-        },
-        {
-          "game": "sword_battle",
-          "a": "IE",
-          "b": "FR",
-          "winner": "FR",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 16.17
-        },
-        {
-          "game": "marble_race",
-          "a": "IE",
-          "b": "FR",
-          "winner": "FR",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 26.35
-        },
-        {
-          "game": "sword_battle",
-          "a": "JP",
-          "b": "DE",
-          "winner": "JP",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 16.78
-        },
-        {
-          "game": "marble_race",
-          "a": "JP",
-          "b": "DE",
-          "winner": "DE",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 25.93
-        },
-        {
-          "game": "sword_battle",
-          "a": "JP",
-          "b": "DE",
-          "winner": "JP",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 13.97
-        },
-        {
-          "game": "sword_battle",
-          "a": "SE",
-          "b": "FI",
-          "winner": "FI",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 15.6
-        },
-        {
-          "game": "marble_race",
-          "a": "SE",
-          "b": "FI",
-          "winner": "FI",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 28.48
-        },
-        {
-          "game": "sword_battle",
-          "a": "DK",
-          "b": "NO",
-          "winner": "NO",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 16.3
-        },
-        {
-          "game": "marble_race",
-          "a": "DK",
-          "b": "NO",
-          "winner": "NO",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 27.1
-        },
-        {
-          "game": "sword_battle",
-          "a": "GB",
-          "b": "LT",
-          "winner": "LT",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 16.85
-        },
-        {
-          "game": "marble_race",
-          "a": "GB",
-          "b": "LT",
-          "winner": "GB",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 28.73
-        },
-        {
-          "game": "sword_battle",
-          "a": "GB",
-          "b": "LT",
-          "winner": "LT",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 17.8
-        },
-        {
-          "game": "sword_battle",
-          "a": "FR",
-          "b": "JP",
-          "winner": "JP",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 16.63
-        },
-        {
-          "game": "marble_race",
-          "a": "FR",
-          "b": "JP",
-          "winner": "JP",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 28.13
-        },
-        {
-          "game": "sword_battle",
-          "a": "FI",
-          "b": "NO",
-          "winner": "NO",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 17.25
-        },
-        {
-          "game": "marble_race",
-          "a": "FI",
-          "b": "NO",
-          "winner": "NO",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 27.9
-        },
-        {
-          "game": "sword_battle",
-          "a": "LT",
-          "b": "JP",
-          "winner": "JP",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 13.32
-        },
-        {
-          "game": "marble_race",
-          "a": "LT",
-          "b": "JP",
-          "winner": "LT",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 25.82
-        },
-        {
-          "game": "sword_battle",
-          "a": "LT",
-          "b": "JP",
-          "winner": "LT",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 17.73
-        },
-        {
-          "game": "sword_battle",
-          "a": "NO",
-          "b": "LT",
-          "winner": "NO",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 15.67
-        },
-        {
-          "game": "marble_race",
-          "a": "NO",
-          "b": "LT",
-          "winner": "LT",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 25.8
-        },
-        {
-          "game": "sword_battle",
-          "a": "NO",
-          "b": "LT",
-          "winner": "LT",
-          "ok": true,
-          "pacing_ok": true,
-          "duration": 17.83
-        }
-      ],
-      "_chapters": [
-        [
-          0.0,
-          "Intro: meet the 16 countries"
-        ],
-        [
-          3.6,
-          "Round of 16: SWEDEN vs BELGIUM"
-        ],
-        [
-          39.8,
-          "Round of 16: FINLAND vs HUNGARY"
-        ],
-        [
-          67.3,
-          "Round of 16: DENMARK vs AUSTRIA"
-        ],
-        [
-          118.3,
-          "Round of 16: USA vs NORWAY"
-        ],
-        [
-          168.6,
-          "Round of 16: UK vs ICELAND"
-        ],
-        [
-          216.8,
-          "Round of 16: LITHUANIA vs ESTONIA"
-        ],
-        [
-          261.8,
-          "Round of 16: IRELAND vs FRANCE"
-        ],
-        [
-          294.7,
-          "Round of 16: JAPAN vs GERMANY"
-        ],
-        [
-          341.1,
-          "Quarter-Final: SWEDEN vs FINLAND"
-        ],
-        [
-          374.9,
-          "Quarter-Final: DENMARK vs NORWAY"
-        ],
-        [
-          408.4,
-          "Quarter-Final: UK vs LITHUANIA"
-        ],
-        [
-          459.9,
-          "Quarter-Final: FRANCE vs JAPAN"
-        ],
-        [
-          494.3,
-          "Semi-Final: FINLAND vs NORWAY"
-        ],
-        [
-          529.1,
-          "Semi-Final: LITHUANIA vs JAPAN"
-        ],
-        [
-          575.7,
-          "Final: NORWAY vs LITHUANIA"
-        ],
-        [
-          624.3,
-          "Champion"
-        ]
-      ]
+ "id": "2026-12-07l",
+ "posted_at": "2026-12-08T14:16:28.320978+00:00",
+ "render": {
+  "duration": 630.34,
+  "winner": "LITHUANIA",
+  "participants": [
+   "SWEDEN",
+   "BELGIUM",
+   "FINLAND",
+   "HUNGARY",
+   "DENMARK",
+   "AUSTRIA",
+   "USA",
+   "NORWAY",
+   "UK",
+   "ICELAND",
+   "LITHUANIA",
+   "ESTONIA",
+   "IRELAND",
+   "FRANCE",
+   "JAPAN",
+   "GERMANY"
+  ],
+  "games": [
+   {
+    "game": "sword_battle",
+    "a": "SE",
+    "b": "BE",
+    "winner": "SE",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 17.87
+   },
+   {
+    "game": "marble_race",
+    "a": "SE",
+    "b": "BE",
+    "winner": "SE",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 29.3
+   },
+   {
+    "game": "sword_battle",
+    "a": "FI",
+    "b": "HU",
+    "winner": "FI",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 9.88
+   },
+   {
+    "game": "marble_race",
+    "a": "FI",
+    "b": "HU",
+    "winner": "FI",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 26.1
+   },
+   {
+    "game": "sword_battle",
+    "a": "DK",
+    "b": "AT",
+    "winner": "DK",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 18.75
+   },
+   {
+    "game": "marble_race",
+    "a": "DK",
+    "b": "AT",
+    "winner": "AT",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 25.95
+   },
+   {
+    "game": "sword_battle",
+    "a": "DK",
+    "b": "AT",
+    "winner": "DK",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 17.4
+   },
+   {
+    "game": "sword_battle",
+    "a": "US",
+    "b": "NO",
+    "winner": "NO",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 18.37
+   },
+   {
+    "game": "marble_race",
+    "a": "US",
+    "b": "NO",
+    "winner": "US",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 25.93
+   },
+   {
+    "game": "sword_battle",
+    "a": "US",
+    "b": "NO",
+    "winner": "NO",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 17.12
+   },
+   {
+    "game": "sword_battle",
+    "a": "GB",
+    "b": "IS",
+    "winner": "IS",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 18.58
+   },
+   {
+    "game": "marble_race",
+    "a": "GB",
+    "b": "IS",
+    "winner": "GB",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 23.22
+   },
+   {
+    "game": "sword_battle",
+    "a": "GB",
+    "b": "IS",
+    "winner": "GB",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 16.3
+   },
+   {
+    "game": "sword_battle",
+    "a": "LT",
+    "b": "EE",
+    "winner": "LT",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 16.93
+   },
+   {
+    "game": "marble_race",
+    "a": "LT",
+    "b": "EE",
+    "winner": "EE",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 25.55
+   },
+   {
+    "game": "sword_battle",
+    "a": "LT",
+    "b": "EE",
+    "winner": "LT",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 12.35
+   },
+   {
+    "game": "sword_battle",
+    "a": "IE",
+    "b": "FR",
+    "winner": "FR",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 16.17
+   },
+   {
+    "game": "marble_race",
+    "a": "IE",
+    "b": "FR",
+    "winner": "FR",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 26.35
+   },
+   {
+    "game": "sword_battle",
+    "a": "JP",
+    "b": "DE",
+    "winner": "JP",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 16.78
+   },
+   {
+    "game": "marble_race",
+    "a": "JP",
+    "b": "DE",
+    "winner": "DE",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 25.93
+   },
+   {
+    "game": "sword_battle",
+    "a": "JP",
+    "b": "DE",
+    "winner": "JP",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 13.97
+   },
+   {
+    "game": "sword_battle",
+    "a": "SE",
+    "b": "FI",
+    "winner": "FI",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 15.6
+   },
+   {
+    "game": "marble_race",
+    "a": "SE",
+    "b": "FI",
+    "winner": "FI",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 28.48
+   },
+   {
+    "game": "sword_battle",
+    "a": "DK",
+    "b": "NO",
+    "winner": "NO",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 16.3
+   },
+   {
+    "game": "marble_race",
+    "a": "DK",
+    "b": "NO",
+    "winner": "NO",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 27.1
+   },
+   {
+    "game": "sword_battle",
+    "a": "GB",
+    "b": "LT",
+    "winner": "LT",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 16.85
+   },
+   {
+    "game": "marble_race",
+    "a": "GB",
+    "b": "LT",
+    "winner": "GB",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 28.73
+   },
+   {
+    "game": "sword_battle",
+    "a": "GB",
+    "b": "LT",
+    "winner": "LT",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 17.8
+   },
+   {
+    "game": "sword_battle",
+    "a": "FR",
+    "b": "JP",
+    "winner": "JP",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 16.63
+   },
+   {
+    "game": "marble_race",
+    "a": "FR",
+    "b": "JP",
+    "winner": "JP",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 28.13
+   },
+   {
+    "game": "sword_battle",
+    "a": "FI",
+    "b": "NO",
+    "winner": "NO",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 17.25
+   },
+   {
+    "game": "marble_race",
+    "a": "FI",
+    "b": "NO",
+    "winner": "NO",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 27.9
+   },
+   {
+    "game": "sword_battle",
+    "a": "LT",
+    "b": "JP",
+    "winner": "JP",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 13.32
+   },
+   {
+    "game": "marble_race",
+    "a": "LT",
+    "b": "JP",
+    "winner": "LT",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 25.82
+   },
+   {
+    "game": "sword_battle",
+    "a": "LT",
+    "b": "JP",
+    "winner": "LT",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 17.73
+   },
+   {
+    "game": "sword_battle",
+    "a": "NO",
+    "b": "LT",
+    "winner": "NO",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 15.67
+   },
+   {
+    "game": "marble_race",
+    "a": "NO",
+    "b": "LT",
+    "winner": "LT",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 25.8
+   },
+   {
+    "game": "sword_battle",
+    "a": "NO",
+    "b": "LT",
+    "winner": "LT",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 17.83
+   }
+  ],
+  "comebacks": 8,
+  "chapters": [
+   [
+    0.0,
+    "Intro: meet the 16 countries"
+   ],
+   [
+    3.6,
+    "Round of 16: SWEDEN vs BELGIUM"
+   ],
+   [
+    39.8,
+    "Round of 16: FINLAND vs HUNGARY"
+   ],
+   [
+    67.3,
+    "Round of 16: DENMARK vs AUSTRIA"
+   ],
+   [
+    118.3,
+    "Round of 16: USA vs NORWAY"
+   ],
+   [
+    168.6,
+    "Round of 16: UK vs ICELAND"
+   ],
+   [
+    216.8,
+    "Round of 16: LITHUANIA vs ESTONIA"
+   ],
+   [
+    261.8,
+    "Round of 16: IRELAND vs FRANCE"
+   ],
+   [
+    294.7,
+    "Round of 16: JAPAN vs GERMANY"
+   ],
+   [
+    341.1,
+    "Quarter-Final: SWEDEN vs FINLAND"
+   ],
+   [
+    374.9,
+    "Quarter-Final: DENMARK vs NORWAY"
+   ],
+   [
+    408.4,
+    "Quarter-Final: UK vs LITHUANIA"
+   ],
+   [
+    459.9,
+    "Quarter-Final: FRANCE vs JAPAN"
+   ],
+   [
+    494.3,
+    "Semi-Final: FINLAND vs NORWAY"
+   ],
+   [
+    529.1,
+    "Semi-Final: LITHUANIA vs JAPAN"
+   ],
+   [
+    575.7,
+    "Final: NORWAY vs LITHUANIA"
+   ],
+   [
+    624.3,
+    "Champion"
+   ]
+  ],
+  "thumbnail": "/home/runner/work/physics-arena/physics-arena/out/2026-12-07l.mp4.thumb.png",
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-07l.mp4.sheet.png",
+  "spec": {
+   "seed": 21,
+   "n": 16,
+   "best_of": {
+    "16": 3,
+    "8": 3,
+    "4": 3,
+    "2": 3
+   },
+   "games": [
+    "sword_battle",
+    "marble_race",
+    "sword_battle"
+   ],
+   "participants": "countries",
+   "countries": [
+    "SE",
+    "BE",
+    "FI",
+    "HU",
+    "DK",
+    "AT",
+    "US",
+    "NO",
+    "GB",
+    "IS",
+    "LT",
+    "EE",
+    "IE",
+    "FR",
+    "JP",
+    "DE"
+   ],
+   "_games": [
+    {
+     "game": "sword_battle",
+     "a": "SE",
+     "b": "BE",
+     "winner": "SE",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 17.87
     },
-    "sanity": {
-      "ok": true,
-      "games": 38,
-      "bad_games": [],
-      "slow_games": 0,
-      "pacing_ok": true,
-      "climax_ok": true,
-      "climax_note": "final round is best-of-3 with a decider; champion card ends the video"
+    {
+     "game": "marble_race",
+     "a": "SE",
+     "b": "BE",
+     "winner": "SE",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 29.3
+    },
+    {
+     "game": "sword_battle",
+     "a": "FI",
+     "b": "HU",
+     "winner": "FI",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 9.88
+    },
+    {
+     "game": "marble_race",
+     "a": "FI",
+     "b": "HU",
+     "winner": "FI",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 26.1
+    },
+    {
+     "game": "sword_battle",
+     "a": "DK",
+     "b": "AT",
+     "winner": "DK",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 18.75
+    },
+    {
+     "game": "marble_race",
+     "a": "DK",
+     "b": "AT",
+     "winner": "AT",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 25.95
+    },
+    {
+     "game": "sword_battle",
+     "a": "DK",
+     "b": "AT",
+     "winner": "DK",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 17.4
+    },
+    {
+     "game": "sword_battle",
+     "a": "US",
+     "b": "NO",
+     "winner": "NO",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 18.37
+    },
+    {
+     "game": "marble_race",
+     "a": "US",
+     "b": "NO",
+     "winner": "US",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 25.93
+    },
+    {
+     "game": "sword_battle",
+     "a": "US",
+     "b": "NO",
+     "winner": "NO",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 17.12
+    },
+    {
+     "game": "sword_battle",
+     "a": "GB",
+     "b": "IS",
+     "winner": "IS",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 18.58
+    },
+    {
+     "game": "marble_race",
+     "a": "GB",
+     "b": "IS",
+     "winner": "GB",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 23.22
+    },
+    {
+     "game": "sword_battle",
+     "a": "GB",
+     "b": "IS",
+     "winner": "GB",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 16.3
+    },
+    {
+     "game": "sword_battle",
+     "a": "LT",
+     "b": "EE",
+     "winner": "LT",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 16.93
+    },
+    {
+     "game": "marble_race",
+     "a": "LT",
+     "b": "EE",
+     "winner": "EE",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 25.55
+    },
+    {
+     "game": "sword_battle",
+     "a": "LT",
+     "b": "EE",
+     "winner": "LT",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 12.35
+    },
+    {
+     "game": "sword_battle",
+     "a": "IE",
+     "b": "FR",
+     "winner": "FR",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 16.17
+    },
+    {
+     "game": "marble_race",
+     "a": "IE",
+     "b": "FR",
+     "winner": "FR",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 26.35
+    },
+    {
+     "game": "sword_battle",
+     "a": "JP",
+     "b": "DE",
+     "winner": "JP",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 16.78
+    },
+    {
+     "game": "marble_race",
+     "a": "JP",
+     "b": "DE",
+     "winner": "DE",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 25.93
+    },
+    {
+     "game": "sword_battle",
+     "a": "JP",
+     "b": "DE",
+     "winner": "JP",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 13.97
+    },
+    {
+     "game": "sword_battle",
+     "a": "SE",
+     "b": "FI",
+     "winner": "FI",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 15.6
+    },
+    {
+     "game": "marble_race",
+     "a": "SE",
+     "b": "FI",
+     "winner": "FI",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 28.48
+    },
+    {
+     "game": "sword_battle",
+     "a": "DK",
+     "b": "NO",
+     "winner": "NO",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 16.3
+    },
+    {
+     "game": "marble_race",
+     "a": "DK",
+     "b": "NO",
+     "winner": "NO",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 27.1
+    },
+    {
+     "game": "sword_battle",
+     "a": "GB",
+     "b": "LT",
+     "winner": "LT",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 16.85
+    },
+    {
+     "game": "marble_race",
+     "a": "GB",
+     "b": "LT",
+     "winner": "GB",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 28.73
+    },
+    {
+     "game": "sword_battle",
+     "a": "GB",
+     "b": "LT",
+     "winner": "LT",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 17.8
+    },
+    {
+     "game": "sword_battle",
+     "a": "FR",
+     "b": "JP",
+     "winner": "JP",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 16.63
+    },
+    {
+     "game": "marble_race",
+     "a": "FR",
+     "b": "JP",
+     "winner": "JP",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 28.13
+    },
+    {
+     "game": "sword_battle",
+     "a": "FI",
+     "b": "NO",
+     "winner": "NO",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 17.25
+    },
+    {
+     "game": "marble_race",
+     "a": "FI",
+     "b": "NO",
+     "winner": "NO",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 27.9
+    },
+    {
+     "game": "sword_battle",
+     "a": "LT",
+     "b": "JP",
+     "winner": "JP",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 13.32
+    },
+    {
+     "game": "marble_race",
+     "a": "LT",
+     "b": "JP",
+     "winner": "LT",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 25.82
+    },
+    {
+     "game": "sword_battle",
+     "a": "LT",
+     "b": "JP",
+     "winner": "LT",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 17.73
+    },
+    {
+     "game": "sword_battle",
+     "a": "NO",
+     "b": "LT",
+     "winner": "NO",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 15.67
+    },
+    {
+     "game": "marble_race",
+     "a": "NO",
+     "b": "LT",
+     "winner": "LT",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 25.8
+    },
+    {
+     "game": "sword_battle",
+     "a": "NO",
+     "b": "LT",
+     "winner": "LT",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 17.83
     }
-  },
-  "youtube": {
-    "video_id": "gS1hKlRNzyo",
-    "status": {
-      "uploadStatus": "uploaded",
-      "privacyStatus": "public",
-      "license": "youtube",
-      "embeddable": true,
-      "publicStatsViewable": true,
-      "selfDeclaredMadeForKids": false
-    },
-    "title": "16 Countries, 1 Crown: The Physics Tournament"
-  },
-  "thumbnail": {
-    "ok": true
-  },
-  "first_comment": "UgzbUEQ_yfyJSrbyjIR4AaABAg",
-  "pending": [],
-  "funnel": {
-    "long": "gS1hKlRNzyo",
-    "updated": 6,
-    "errors": []
-  },
-  "chore_tries": 2,
-  "playlist": "UExFSWdYYTBnSlVMcy41NkI0NEY2RDEwNTU3Q0M2",
-  "thumb_test": {
-    "kind": "long",
-    "arms": [
-      "question",
-      "versus"
+   ],
+   "_chapters": [
+    [
+     0.0,
+     "Intro: meet the 16 countries"
     ],
-    "current": "versus",
-    "log": [
-      [
-        "2026-12-10T02:30+00:00",
-        "versus"
-      ]
+    [
+     3.6,
+     "Round of 16: SWEDEN vs BELGIUM"
     ],
-    "files": {
-      "question": "thumbs/question.jpg",
-      "versus": "thumbs/versus.jpg",
-      "big_number": "thumbs/big_number.jpg"
-    },
-    "since": "2026-12-10",
-    "note": "retrofitted 2026-12-10 (posted before thumbs.py); launch days excluded"
+    [
+     39.8,
+     "Round of 16: FINLAND vs HUNGARY"
+    ],
+    [
+     67.3,
+     "Round of 16: DENMARK vs AUSTRIA"
+    ],
+    [
+     118.3,
+     "Round of 16: USA vs NORWAY"
+    ],
+    [
+     168.6,
+     "Round of 16: UK vs ICELAND"
+    ],
+    [
+     216.8,
+     "Round of 16: LITHUANIA vs ESTONIA"
+    ],
+    [
+     261.8,
+     "Round of 16: IRELAND vs FRANCE"
+    ],
+    [
+     294.7,
+     "Round of 16: JAPAN vs GERMANY"
+    ],
+    [
+     341.1,
+     "Quarter-Final: SWEDEN vs FINLAND"
+    ],
+    [
+     374.9,
+     "Quarter-Final: DENMARK vs NORWAY"
+    ],
+    [
+     408.4,
+     "Quarter-Final: UK vs LITHUANIA"
+    ],
+    [
+     459.9,
+     "Quarter-Final: FRANCE vs JAPAN"
+    ],
+    [
+     494.3,
+     "Semi-Final: FINLAND vs NORWAY"
+    ],
+    [
+     529.1,
+     "Semi-Final: LITHUANIA vs JAPAN"
+    ],
+    [
+     575.7,
+     "Final: NORWAY vs LITHUANIA"
+    ],
+    [
+     624.3,
+     "Champion"
+    ]
+   ]
   },
-  "endscreen": true
+  "sanity": {
+   "ok": true,
+   "games": 38,
+   "bad_games": [],
+   "slow_games": 0,
+   "pacing_ok": true,
+   "climax_ok": true,
+   "climax_note": "final round is best-of-3 with a decider; champion card ends the video"
+  }
+ },
+ "youtube": {
+  "video_id": "gS1hKlRNzyo",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "public",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "16 Countries, 1 Crown: The Physics Tournament"
+ },
+ "thumbnail": {
+  "ok": true
+ },
+ "first_comment": "UgzbUEQ_yfyJSrbyjIR4AaABAg",
+ "pending": [],
+ "funnel": {
+  "long": "gS1hKlRNzyo",
+  "updated": 6,
+  "errors": []
+ },
+ "chore_tries": 2,
+ "playlist": "UExFSWdYYTBnSlVMcy41NkI0NEY2RDEwNTU3Q0M2",
+ "thumb_test": {
+  "kind": "long",
+  "arms": [
+   "question",
+   "versus"
+  ],
+  "current": "question",
+  "log": [
+   [
+    "2026-12-10T02:30+00:00",
+    "versus"
+   ],
+   [
+    "2026-12-10T10:38+00:00",
+    "question"
+   ]
+  ],
+  "files": {
+   "question": "thumbs/question.jpg",
+   "versus": "thumbs/versus.jpg",
+   "big_number": "thumbs/big_number.jpg"
+  },
+  "since": "2026-12-10",
+  "note": "retrofitted 2026-12-10 (posted before thumbs.py); launch days excluded"
+ },
+ "endscreen": true
 }
