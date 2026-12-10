@@ -584,6 +584,16 @@ def post_one(item_id, publish_at=None):
     except Exception as e:
         existing = {}
         print("could not list recent uploads:", e)
+    # a withdrawn upload (pipeline/withdraw.py, kept private) keeps its title on the channel: it must not count as
+    # "already uploaded", or the re-render is never posted (12-10: MD5 re-render was recorded as the old private video)
+    import glob as _glob
+    gone = {item.get("labels", {}).get("redo_of")}
+    for f in _glob.glob(os.path.join(ROOT, "withdrawn", "*", "result.json")):
+        try:
+            gone.add(json.load(open(f)).get("youtube", {}).get("video_id"))
+        except Exception:
+            pass
+    existing = {k: v for k, v in existing.items() if v not in gone}
     if meta["title"] in existing:
         # already uploaded (e.g. a previous run posted but failed to record): record it, don't post twice
         result["youtube"] = {"video_id": existing[meta["title"]], "status": {}, "title": meta["title"],
