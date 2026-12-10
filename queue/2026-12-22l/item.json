@@ -1,0 +1,188 @@
+{
+ "id": "2026-12-22l",
+ "format": "long",
+ "sim": "grand_prix_long",
+ "spec": {
+  "seed": 20719,
+  "countries": [
+   "CA",
+   "IT",
+   "US",
+   "NL",
+   "GB",
+   "ES",
+   "BE",
+   "CH",
+   "FI",
+   "NO",
+   "SE",
+   "JP",
+   "EE",
+   "BR",
+   "LT",
+   "CZ"
+  ],
+  "events": [
+   {
+    "game": "shrinking_arena",
+    "stage": "FLOATY TRIPLE",
+    "opts": {
+     "exits": 3,
+     "gravity": 300.0,
+     "target_seconds": 28
+    }
+   },
+   {
+    "game": "bomb_tag",
+    "stage": "CHAOS KICKS",
+    "twists": [
+     "chaos"
+    ]
+   },
+   {
+    "game": "shrinking_arena",
+    "stage": "SPINNING EXITS",
+    "opts": {
+     "exits": 2,
+     "spin_deg_per_s": 90.0,
+     "target_seconds": 28
+    }
+   },
+   {
+    "game": "bomb_tag",
+    "stage": "GIANT CHAOS",
+    "twists": [
+     "giant",
+     "chaos"
+    ],
+    "cut_to": 12
+   },
+   {
+    "game": "shrinking_arena",
+    "stage": "TWIN EXITS",
+    "opts": {
+     "exits": 2,
+     "target_seconds": 30
+    },
+    "mult": 2
+   },
+   {
+    "game": "bomb_tag",
+    "stage": "MAGNET CORE",
+    "twists": [
+     "magnet"
+    ],
+    "mult": 2
+   },
+   {
+    "game": "shrinking_arena",
+    "stage": "SPEED RING",
+    "opts": {
+     "exits": 1,
+     "speed_start": 1100.0,
+     "speed_end": 1350.0,
+     "target_seconds": 28
+    },
+    "mult": 2
+   },
+   {
+    "game": "bomb_tag",
+    "stage": "SHOCKWAVES",
+    "twists": [
+     "shockwave"
+    ],
+    "mult": 2,
+    "cut_to": 8
+   },
+   {
+    "game": "territory_war",
+    "stage": "BLITZ CUTS",
+    "opts": {
+     "cut_every": 3.0
+    },
+    "mult": 3
+   },
+   {
+    "game": "shrinking_arena",
+    "stage": "HEAVY RING",
+    "opts": {
+     "exits": 1,
+     "gravity": 1000.0,
+     "target_seconds": 26
+    },
+    "mult": 3
+   },
+   {
+    "game": "territory_war",
+    "stage": "LAND GRAB",
+    "mult": 3
+   },
+   {
+    "game": "bomb_tag",
+    "stage": "LASER SWEEP",
+    "twists": [
+     "laser"
+    ],
+    "mult": 3,
+    "cut_to": 4
+   },
+   {
+    "game": "sword_battle",
+    "stage": "SWORDS + SHOCKWAVES",
+    "twists": [
+     "shockwave"
+    ],
+    "final": true,
+    "reset": true
+   },
+   {
+    "game": "territory_war",
+    "stage": "FINAL BLITZ CUTS",
+    "opts": {
+     "cut_every": 3.0
+    },
+    "final": true
+   },
+   {
+    "game": "shrinking_arena",
+    "stage": "LOW GRAVITY",
+    "opts": {
+     "exits": 2,
+     "gravity": 300.0,
+     "target_seconds": 30
+    },
+    "final": true
+   }
+  ]
+ },
+ "meta": {
+  "title": "The Physics Grand Prix: 16 Countries, 15 Events, 1 Winner",
+  "tags": [
+   "physics",
+   "simulation",
+   "grand prix",
+   "countries",
+   "bomb tag",
+   "escape ring",
+   "territory war",
+   "sword battle",
+   "satisfying"
+  ],
+  "hook_line": "Every country plays every event. Bottom 4 get cut after each phase. Pick yours and watch it fight to the end!",
+  "first_comment": "Bottom four get cut three times. Brave of your country to show up 😅"
+ },
+ "labels": {
+  "format": "long",
+  "role": "long",
+  "participants": "countries",
+  "n": 16,
+  "auto_long": true,
+  "rule": "grand prix (all countries every event, cuts 16->12->8->4, x2/x3, final four reset); stages: FLOATY TRIPLE, CHAOS KICKS, SPINNING EXITS, GIANT CHAOS, TWIN EXITS, MAGNET CORE, SPEED RING, SHOCKWAVES, BLITZ CUTS, HEAVY RING, LAND GRAB, LASER SWEEP, SWORDS + SHOCKWAVES, FINAL BLITZ CUTS, LOW GRAVITY",
+  "hook": "16 flags pop in + COUNTRIES. EVENTS. 1 CHAMPION",
+  "ending": "grand final + champion card",
+  "length_target_s": 480,
+  "chapters": true,
+  "vs_previous": "new event mix + roster (pipeline/longgen.py)"
+ },
+ "hypothesis": "長尺を週2本（火・土）に増やす（2026-12-10、リポジトリ公開で無料枠の制限なし）。同じグランプリ形式でも種目・ステージ・出場国を毎回変える。本数を増やして総再生時間（YPP 4,000時間）が本数に比例して伸びるか、1本あたりの再生が落ちないかを見る。"
+}

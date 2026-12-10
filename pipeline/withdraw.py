@@ -36,8 +36,11 @@ def withdraw(item_id):
         raise SystemExit(f"{item_id}: unschedule did not stick: {status}")
     r["withdrawn"] = {"at": dt.datetime.now(dt.timezone.utc).isoformat(), "status": status}
     if r.get("playlist"):
-        try:
-            youtube.remove_playlist_item(r["playlist"])
+        try:   # one playlist item id (before 2026-12-10) or {playlist name: item id} (pipeline/playlists.py)
+            pl = r["playlist"]
+            for iid in (pl.values() if isinstance(pl, dict) else [pl]):
+                if iid:
+                    youtube.remove_playlist_item(iid)
             r["withdrawn"]["playlist_removed"] = True
         except Exception as e:  # noqa: BLE001
             r["withdrawn"]["playlist_error"] = str(e)[:300]

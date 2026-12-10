@@ -56,8 +56,13 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   GitHub cron barely fires for this repo (2026-12-07/08), so a Claude scheduled task dispatches produce.yml at
   00:52, 02:52, 12:52, 14:52, 17:52, 19:52 UTC.
   ("作ったら出す": no per-video Claude review, to save the owner's Claude usage.)
+- **Long-form = 2 per week, Tuesday + Saturday (2026-12-10)**: `pipeline/longgen.py top_up()` runs in every produce
+  run and keeps Tue/Sat long items queued 14 days ahead (grand prix with its own event mix, roster and title;
+  `labels.auto_long`). Planner: replace auto items with better/new long formats when you can (keep the Tue/Sat ids),
+  and judge 2/week by views per long video and total watch hours.
 - Long-form items (`format: long`) post in their own extra slot (12:47 UTC, at most one per 2 days since the repo went public, not before the
   id date; long-form = the revenue route, so keep 2+ long items queued; owner OK 2026-12-07 for all long videos); a render that failed to upload is kept by actions/cache and reused.
+  YouTube `quotaExceeded` (API units, resets ~08:00 UTC) pauses uploads until the reset without using a try.
   YouTube `uploadLimitExceeded` (channel daily cap) pauses all uploads for 6 h (`queue/upload_block.json`) without
   using up the item's 3 tries.
 - **"Comment your country to enter" loop (2026-12-09, `pipeline/entries.py`)**: engage logs a comment naming a drawable country that was not in that video (`engage/entries.json`); produce puts up to 2 of them into the next stand-alone countries Short and, once it is public, replies to those commenters. Stand-alone countries Shorts alternate the end CTA (`labels.cta` daily/join) — compare subs_per_1k and comments_per_1k by `labels.cta`. Don't name a region or country in titles/hooks of items that should take entries.
@@ -76,7 +81,18 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   style (one factor at a time: layout, headline wording, colour, emotion/face-like emoji, number) to `STYLES` +
   `make_all()`; render it with `python pipeline/thumbs.py demo` and look at it. Thumbnails must be honest (only
   things that happen in the video, no winner spoiler) and flashy (owner taste: kids who want speed and thrills).
-- GitHub Actions `engage.yml` (every 2 h) replies to viewer comments rule-based (participant placement) and logs them to `results/comments/`. produce.py also posts a channel question comment and adds each video to a per-format playlist; descriptions/hashtags come from `pipeline/metadata.py` (see `ENGAGEMENT.md`).
+- GitHub Actions `engage.yml` (every 2 h) replies to viewer comments rule-based (participant placement) and logs them to `results/comments/`. produce.py also posts a channel question comment; descriptions/hashtags come from `pipeline/metadata.py` (see `ENGAGEMENT.md`).
+- **Playlists (2026-12-10, `pipeline/playlists.py`)**: one per format (newest first), "World League" (matchday order)
+  and "Full-Length Physics Battles" (every long video, newest first). A video goes in when it is public (produce
+  pending chore `playlist`); collect.yml runs `playlists.py sync` (adds missing, fixes order, translated playlist
+  titles) within a quota budget. New series name in `metadata.series()` = new playlist automatically; add its
+  description to `playlists.DESCRIPTIONS`. Report: `results/playlists.json`.
+- **Translated titles/descriptions (2026-12-10, `pipeline/localize.py`)**: every video gets YouTube localizations in
+  12 languages (`localize.LANGS`, chosen from by_country_28d + high-RPM EU; revisit from the data every ~10 runs).
+  Line-by-line translation with the cheapest Claude model (ANTHROPIC_API_KEY, ~0.1 cent/video, cached in
+  `results/translations.json`), sent inside the upload request (no extra quota); collect.yml `localize.py sync`
+  re-applies after description edits and backfills. URLs/hashtags/flag lines are never translated. Planner: when
+  the data shows views from a new big language, add it to LANGS.
 - GitHub Actions `health.yml` (daily, Claude-free, `pipeline/health.py`) opens one GitHub issue (emails the owner) when no post for 26 h, queue < 4, stats collection stalled (token?), repeated produce failures, or (only while the repo is private) Actions minutes projected over 75% of the 2,000-min free quota. It closes itself when OK.
 - GitHub Actions `collect.yml` writes `results/latest.json` and `results/daily/<date>.json` every day.
 - A scheduled Claude session (the planner, you) runs every 2 days (analysis every run). Keep it efficient: the owner also uses Claude daily.

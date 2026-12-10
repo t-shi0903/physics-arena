@@ -314,9 +314,8 @@ def finish_published(now):
                     r["first_comment"] = youtube.post_comment_once(vid, first_comment_text(item, r))
                     r.pop("first_comment_error", None)
                 elif chore == "playlist":
-                    import metadata as md_
-                    r["playlist"] = youtube.add_to_playlist(
-                        youtube.ensure_playlist(md_.series(item), "Physics Arena series"), vid)
+                    import playlists
+                    r["playlist"] = playlists.add_published(item, r)
                     r.pop("playlist_error", None)
                 elif chore == "funnel":
                     r["funnel"] = promote_long()
@@ -380,6 +379,12 @@ def main():
     if not ok:
         return
     finish_published(now)
+    try:   # long-form supply: Tue + Sat items queued 14 days ahead, each one different (pipeline/longgen.py)
+        import longgen
+        for it in longgen.top_up(now.date()):
+            print("queued long item", it["id"], it["meta"]["title"])
+    except Exception as e:  # noqa: BLE001
+        print("long top-up failed:", e)
     try:   # thumbnail switchback tests: daily style change at the Pacific day boundary (pipeline/thumbs.py)
         import thumbs
         thumbs.rotate(now)
@@ -551,6 +556,11 @@ def post_one(item_id, publish_at=None):
         except Exception as e:  # noqa: BLE001
             print("league playlist lookup failed:", e)
     meta["description"] = metadata.description(item, info)
+    try:   # translated title/description (pipeline/localize.py); no extra quota inside the upload request
+        import localize
+        meta["localizations"] = localize.for_upload(meta["title"], meta["description"])
+    except Exception as e:  # noqa: BLE001  (never block a post over translations)
+        print("localizations skipped:", e)
     meta.setdefault("privacy", os.environ.get("PA_PRIVACY", "public"))
     now = dt.datetime.now(dt.timezone.utc)
     if publish_at and publish_at > now + dt.timedelta(minutes=10):
@@ -608,8 +618,10 @@ def post_one(item_id, publish_at=None):
             # refuse; the error is recorded as thumbnail_error and the post stands.
             extra.append(("thumbnail", lambda: youtube.set_thumbnail(vid, mp4 + ".thumb.png")))
         later = () if publish_at else (("first_comment", lambda: youtube.post_comment_once(vid, first_comment_text(item, result))),)
-        for name, fn in tuple(extra) + later + (("playlist", lambda: youtube.add_to_playlist(
-                             youtube.ensure_playlist(metadata.series(item), "Physics Arena series"), vid)),):
+        # playlists (pipeline/playlists.py): only public videos go in (a scheduled one would show as "private
+        # video" at the top), at their place in the playlist's order; scheduled ones get it as a pending chore
+        now_pl = () if publish_at else (("playlist", lambda: __import__("playlists").add_published(item, result)),)
+        for name, fn in tuple(extra) + later + now_pl:
             try:
                 result[name] = fn()
             except Exception as e:  # e.g. missing youtube.force-ssl scope: posting still succeeded
@@ -645,6 +657,15 @@ def post_one(item_id, publish_at=None):
             json.dump({"until": until.isoformat(), "error": err[:300]}, open(BLOCK_FILE, "w"), indent=1)
             print("UPLOAD LIMIT: paused until", until)
             return "upload_failed"
+        if "quotaExceeded" in err:
+            # API quota for the day is used up (resets at midnight Pacific, ~08:00 UTC): not this item's fault
+            now_ = dt.datetime.now(dt.timezone.utc)
+            until = now_.replace(hour=8, minute=5, second=0, microsecond=0)
+            if until <= now_:
+                until += dt.timedelta(days=1)
+            json.dump({"until": until.isoformat(), "error": err[:300]}, open(BLOCK_FILE, "w"), indent=1)
+            print("API QUOTA: paused until", until)
+            return "upload_failed"
         errs.append({"at": result["posted_at"], "error": err[:500]})
         json.dump(errs, open(ef, "w"), indent=1)
         print("UPLOAD FAILED", errs[-1])
@@ -667,7 +688,7 @@ def post_one(item_id, publish_at=None):
     keep_sheet(info, dst)
     if publish_at:   # comments and links need a public video: finish_published() does these after publishAt
         result["pending"] = (["first_comment"] + (["funnel"] if item.get("format") == "long" else []) +
-                             (["playlist"] if "playlist_error" in result else []) +
+                             ["playlist"] +
                              (["link_next"] if md else []) + (["social"] if social_pending else []) +
                              (["notify_entries"] if item["spec"].get("entries") else []))
     else:

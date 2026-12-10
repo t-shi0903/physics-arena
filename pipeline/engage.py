@@ -294,20 +294,16 @@ def main():
         if posted > now or (now - posted).days > DAYS:   # scheduled (still private) or old
             continue
         vid = res["youtube"]["video_id"]
-        # backfill: channel question comment + playlist for videos posted before the scope existed
+        # backfill: channel question comment for videos posted before the scope existed
         # (not while produce still owns it as a pending chore: both posting it gave 2026-12-09r/10p several copies)
-        if (not res.get("first_comment") or not res.get("playlist")) and not res.get("pending"):
-            import metadata
+        # Playlists are not backfilled here: pipeline/playlists.py sync (collect.yml) owns membership + order.
+        if not res.get("first_comment") and not res.get("pending"):
             item = json.load(open(os.path.join(os.path.dirname(f), "item.json")))
             try:
                 if not res.get("first_comment"):
                     import produce
                     res["first_comment"] = youtube.post_comment_once(vid, produce.first_comment_text(item, res))
                     res.pop("first_comment_error", None)
-                if not res.get("playlist"):
-                    res["playlist"] = youtube.add_to_playlist(
-                        youtube.ensure_playlist(metadata.series(item), "Physics Arena series"), vid)
-                    res.pop("playlist_error", None)
                 json.dump(res, open(f, "w"), indent=1, ensure_ascii=False)
             except Exception as e:
                 summary["errors"].append(f"backfill {vid}: {str(e)[:200]}")

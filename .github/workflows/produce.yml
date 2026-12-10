@@ -67,7 +67,7 @@ jobs:
         if: steps.slot.outputs.post == 'true'
         with:
           python-version: "3.12"
-      - run: pip install numpy pycairo requests pymunk
+      - run: pip install numpy pycairo requests pymunk anthropic
         if: steps.slot.outputs.post == 'true'
       - name: Restore a render kept from a failed upload (long renders take ~1 h; don't redo them)
         if: steps.slot.outputs.post == 'true'
@@ -89,6 +89,7 @@ jobs:
           META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # translated titles at upload (pipeline/localize.py)
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
@@ -114,7 +115,7 @@ jobs:
         run: |
           git config user.name "physics-arena-bot"
           git config user.email "physics-arena-bot@users.noreply.github.com"
-          for d in queue videos queue_rejected league withdrawn thumbs; do if [ -e "$d" ]; then git add -A "$d"; fi; done
+          for d in queue videos queue_rejected league withdrawn thumbs results/translations.json results/localized.json; do if [ -e "$d" ]; then git add -A "$d"; fi; done
           git add -u
           git commit -m "produce: post next video" || exit 0
           # on a conflict with engage (both touch videos/*/result.json) keep this run's version instead of losing

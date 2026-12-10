@@ -23,7 +23,8 @@ def check(r):
     if r.status_code >= 400:
         # Google error bodies contain no secrets; print them to make failures debuggable
         print(f"HTTP {r.status_code}: {r.text[:2000]}", file=sys.stderr)
-    r.raise_for_status()
+        # the reason (uploadLimitExceeded, quotaExceeded...) must be in str(e): callers decide by it
+        raise requests.HTTPError(f"{r.status_code} {r.reason}: {r.text[:600]}", response=r)
 
 
 def access_token():
@@ -55,8 +56,12 @@ def upload(path, meta):
     if meta.get("publish_at"):
         body["status"]["privacyStatus"] = "private"
         body["status"]["publishAt"] = meta["publish_at"]
+    part = "snippet,status"
+    if meta.get("localizations"):   # translated titles/descriptions (pipeline/localize.py); free at upload time
+        body["localizations"] = meta["localizations"]
+        part += ",localizations"
     init = requests.post(
-        UPLOAD, params={"uploadType": "resumable", "part": "snippet,status"},
+        UPLOAD, params={"uploadType": "resumable", "part": part},
         headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
                  "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(os.path.getsize(path))},
         data=json.dumps(body), timeout=60)
@@ -295,6 +300,109 @@ def add_to_playlist(playlist_id, video_id):
         time.sleep(5 * (i + 1))
     check(r)
     return r.json()["id"]
+
+
+def videos_meta(ids):
+    """snippet + localizations + status for up to 50 videos per call (1 quota unit per call)."""
+    out = {}
+    for i in range(0, len(ids), 50):
+        r = requests.get(f"{API}/videos", params={"part": "snippet,localizations,status", "id": ",".join(ids[i:i + 50]),
+                         "maxResults": 50}, headers=_h(), timeout=30)
+        check(r)
+        for v in r.json().get("items", []):
+            out[v["id"]] = v
+    return out
+
+
+def set_localizations(video_id, snippet, localizations):
+    """Replace a video's localizations (50 units). snippet = the video's current snippet (sent back unchanged,
+    because part=snippet replaces every snippet field; defaultLanguage is required for localizations)."""
+    sn = {k: snippet[k] for k in ("title", "description", "tags", "categoryId", "defaultLanguage") if k in snippet}
+    sn.setdefault("defaultLanguage", "en")
+    body = {"id": video_id, "snippet": sn, "localizations": localizations}
+    r = requests.put(f"{API}/videos", params={"part": "snippet,localizations"}, headers=_h(), data=json.dumps(body),
+                     timeout=30)
+    check(r)
+    return {"langs": sorted(localizations)}
+
+
+def my_playlists():
+    out, tok = [], None
+    while True:
+        p = {"part": "snippet,localizations,status,contentDetails", "mine": "true", "maxResults": 50}
+        if tok:
+            p["pageToken"] = tok
+        r = requests.get(f"{API}/playlists", params=p, headers=_h(), timeout=30)
+        check(r)
+        j = r.json()
+        out += j.get("items", [])
+        tok = j.get("nextPageToken")
+        if not tok:
+            return out
+
+
+def playlist_items(playlist_id):
+    """[{id, videoId, position}] in playlist order (1 unit per 50)."""
+    out, tok = [], None
+    while True:
+        p = {"part": "snippet", "playlistId": playlist_id, "maxResults": 50}
+        if tok:
+            p["pageToken"] = tok
+        r = requests.get(f"{API}/playlistItems", params=p, headers=_h(), timeout=30)
+        check(r)
+        j = r.json()
+        out += [{"id": i["id"], "videoId": i["snippet"]["resourceId"]["videoId"], "position": i["snippet"]["position"]}
+                for i in j.get("items", [])]
+        tok = j.get("nextPageToken")
+        if not tok:
+            return out
+
+
+def create_playlist(title, description, localizations=None):
+    body = {"snippet": {"title": title, "description": description, "defaultLanguage": "en"},
+            "status": {"privacyStatus": "public"}}
+    part = "snippet,status"
+    if localizations:
+        body["localizations"] = localizations
+        part += ",localizations"
+    r = requests.post(f"{API}/playlists", params={"part": part}, headers=_h(), data=json.dumps(body), timeout=30)
+    check(r)
+    return r.json()["id"]
+
+
+def update_playlist(playlist_id, title, description, localizations=None):
+    body = {"id": playlist_id, "snippet": {"title": title, "description": description, "defaultLanguage": "en"}}
+    part = "snippet"
+    if localizations:
+        body["localizations"] = localizations
+        part += ",localizations"
+    r = requests.put(f"{API}/playlists", params={"part": part}, headers=_h(), data=json.dumps(body), timeout=30)
+    check(r)
+    return {"updated": True}
+
+
+def _playlist_item_write(method, body):
+    import time
+    for i in range(4):   # playlistItems writes often answer 409 Conflict right after another write; retry
+        r = requests.request(method, f"{API}/playlistItems", params={"part": "snippet"}, headers=_h(),
+                             data=json.dumps(body), timeout=30)
+        if r.status_code not in (409, 500, 503) or i == 3:
+            break
+        time.sleep(5 * (i + 1))
+    check(r)
+    return r.json()["id"]
+
+
+def insert_playlist_item(playlist_id, video_id, position=None):
+    sn = {"playlistId": playlist_id, "resourceId": {"kind": "youtube#video", "videoId": video_id}}
+    if position is not None:
+        sn["position"] = position
+    return _playlist_item_write("POST", {"snippet": sn})
+
+
+def move_playlist_item(item_id, playlist_id, video_id, position):
+    return _playlist_item_write("PUT", {"id": item_id, "snippet": {
+        "playlistId": playlist_id, "resourceId": {"kind": "youtube#video", "videoId": video_id}, "position": position}})
 
 
 def channel():
