@@ -1707,6 +1707,34 @@
 "tr": "⏭ Sonraki: 3. Maç Günü →",
 "vi": "⏭ Tiếp theo: Vòng 3 →"
 },
+"⏭ Next: Matchday 4 →": {
+"ar": "⏭ التالي: الجولة 4 ←",
+"de": "⏭ Als Nächstes: Spieltag 4 →",
+"es": "⏭ Siguiente: Jornada 4 →",
+"fr": "⏭ Suivant : Journée 4 →",
+"hi": "⏭ अगला: मैच डे 4 →",
+"id": "⏭ Berikutnya: Pekan 4 →",
+"it": "⏭ Prossimo: Giornata 4 →",
+"ja": "⏭ 次へ：第4節 →",
+"ko": "⏭ 다음: 4라운드 →",
+"pt": "⏭ Próximo: Rodada 4 →",
+"tr": "⏭ Sıradaki: 4. Hafta →",
+"vi": "⏭ Tiếp theo: Vòng 4 →"
+},
+"⏭ Next: Matchday 5 →": {
+"ar": "⏭ التالي: الجولة 5 ←",
+"de": "⏭ Als Nächstes: Spieltag 5 →",
+"es": "⏭ Siguiente: Jornada 5 →",
+"fr": "⏭ Suivant : Journée 5 →",
+"hi": "⏭ अगला: मैच डे 5 →",
+"id": "⏭ Berikutnya: Pekan 5 →",
+"it": "⏭ Prossimo: Giornata 5 →",
+"ja": "⏭ 次へ：第5節 →",
+"ko": "⏭ 다음: 5라운드 →",
+"pt": "⏭ Próximo: Rodada 5 →",
+"tr": "⏭ Sıradaki: 5. Hafta →",
+"vi": "⏭ Tiếp theo: Vòng 5 →"
+},
 "⏮ Previous: Matchday 1 →": {
 "ar": "⏮ السابق: الجولة 1 ←",
 "de": "⏮ Zurück: Spieltag 1 →",
