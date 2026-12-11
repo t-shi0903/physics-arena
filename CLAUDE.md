@@ -85,7 +85,12 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   video's own busiest mid-video moment (never the winner/ending) punching in with the hook headline and a boom on
   frame 1, then a fast rewind into the normal start — because only 42–49 % of viewers chose to keep watching.
   `labels.cold_open` on/off; `info.cold_open.seconds` shifts every in-video time (review.py drop points, thumbnails).
-  The end subscribe CTA (`engine.cta`) is an animated button (pop, pulse, shine, ringing bell; no platform logos).
+  The end CTA (`engine.cta`) is two animated buttons, LIKE + SUBSCRIBE only (owner 2026-12-12; a tap ripple presses
+  each; no caption, no bell, no platform logos).
+- **Openings rotate + no quiet stretch (owner 2026-12-12, PLAYBOOK 27)**: arena formats start in one of
+  `engine.START_STYLES` (burst/crash/pinwheel/charge/fountain; `produce.pick_start` = least used in the last 16, never
+  the previous; `labels.start`). Something visible every ~2 s: sword lunge after 1.3 s without a hit, ring gap pulse
+  after 1.8 s without an escape, shorter bomb fuses / territory cuts, TARGET_QUIET 3.0 s.
   Planner: compare stayed / 3-s retention / subs_per_1k for cold_open on vs the Shorts before 2026-12-12.
 - **Clock (2026-12-10, `ticker.yml`)**: cron is unreliable, so a Claude-free ticker run dispatches produce.yml every ~30 min for ~5.7 h and then dispatches the next ticker; produce.yml restarts it when none is active and kicks engage when its last run is 55+ min old (comments answered within ~1 h; health alarms after 4 h without engage). Restart by hand: push `triggers/ticker-now.txt`.
 - **Comment watch (owner 2026-12-11: "なんか来たらすぐ返す")**: `comment-watch.yml` (Claude-free, ~5.5 h loop, restarted by produce) checks the channel's newest comments every 2 min while the newest viewer comment is < 3 h old, else every 5 min (`pipeline/comment_watch.py`, 1 quota unit) and dispatches engage only when a thread is new or got a reply. A thread we answered is not answered again unless the viewer writes again (engage: `already`/follow-up). `pipeline/comment_audit.py` = one-off counts incl. held-for-review and FB/IG.

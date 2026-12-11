@@ -27,6 +27,7 @@ import engine as E  # noqa: E402  (shared visual effects)
 W, H, FPS = 1080, 1920, 60
 SR = 44100
 SUB = 8
+PULSE_QUIET, PULSE_S, PULSE_W = 1.8, 0.9, 0.9   # gap pulse: after 1.8 s without an escape, +90% gap for 0.9 s
 
 COLORS = [
     ("RED", "#ff3b3b"), ("ORANGE", "#ff9417"), ("YELLOW", "#ffe11a"), ("GREEN", "#2fd85a"),
@@ -74,15 +75,14 @@ class Sim:
         self.v0 = spec.get("speed_start", 920.0)  # 2026-12-07 owner: faster pace (was 780)
         self.v1 = spec.get("speed_end", 1120.0)  # was 900
         # burst start: packed near the center, flying outward from frame 1
+        # opening style rotates (owner 2026-12-12: the same centre burst every time gets stale)
         order = rng.permutation(self.n0)
-        off = rng.uniform(0, 2 * math.pi)
+        lay = E.start_layout(E.start_style(spec), self.n0, self.cx, self.cy, self.r, rng, self.R0)
         self.p = np.zeros((self.n0, 2))
         ang = np.zeros(self.n0)
-        ring_r = max(2.5 * self.r, self.n0 * 2.3 * self.r / (2 * math.pi))
         for k, i in enumerate(order):
-            a = off + 2 * math.pi * k / self.n0
-            ang[i] = a + rng.uniform(-0.25, 0.25)
-            self.p[i] = (self.cx + ring_r * math.cos(a), self.cy + ring_r * math.sin(a))
+            self.p[i] = lay[k][:2]
+            ang[i] = lay[k][2]
         self.v = np.stack([np.cos(ang), np.sin(ang)], 1) * self.v0
         self.alive = np.ones(self.n0, bool)
         self.escaping = np.zeros(self.n0, bool)
@@ -91,6 +91,8 @@ class Sim:
         self.gap_angle = rng.uniform(0, 2 * math.pi)
         self.events = []
         self.order = []
+        self.last_out = 0.0
+        self.pulse_t = -9.0
 
     @property
     def R(self):
@@ -105,7 +107,12 @@ class Sim:
         return v
 
     def gap_width(self):
-        return self.gap0 * (1 + 1.2 * (self.R0 - self.R) / (self.R0 - self.Rmin))
+        g = self.gap0 * (1 + 1.2 * (self.R0 - self.R) / (self.R0 - self.Rmin))
+        # GAP PULSE (owner 2026-12-12: 4 s of nothing is too long): after PULSE_QUIET s without an escape the exit
+        # flashes open wider for PULSE_S s -- same rule for everyone, shown by the gold rim + whoosh
+        if self.t - self.pulse_t < PULSE_S:
+            g *= 1 + PULSE_W * math.sin(math.pi * (self.t - self.pulse_t) / PULSE_S)
+        return min(g, math.pi * 0.9 / max(self.exits, 1))
 
     def gap_centers(self):
         return [self.gap_angle + 2 * math.pi * k / self.exits for k in range(self.exits)]
@@ -133,6 +140,10 @@ class Sim:
 
     def step(self, dt):
         self.t += dt
+        if (self.alive.sum() > 1 and self.t > 1.5
+                and self.t - max(self.last_out, self.pulse_t + PULSE_S) >= PULSE_QUIET):
+            self.pulse_t = self.t
+            self.events.append((self.t, "pulse", int(np.where(self.alive)[0][0])))
         self.gap_angle = (self.gap_angle + self.spin * dt) % (2 * math.pi)
         self.v[:, 1] += self.g * dt
         self.p += self.v * dt
@@ -155,6 +166,7 @@ class Sim:
                     self.alive[i] = False
                     self.out_time[i] = self.t
                     self.order.append(i)
+                    self.last_out = self.t
                     self.events.append((self.t, "out", i))
                 self._hit_ends(i, ends, cap, vt)
                 continue
@@ -376,6 +388,13 @@ def render(spec, out_path):
                 fx.shake(9 if s.alive.sum() > 1 else 16)
                 fx.popup(f"{s.parts[i]['name']} OUT", min(max(x, 200), W - 200), min(max(y - 40, 520), H - 300),
                          (1, 1, 1) if s.parts[i]["flag"] else s.parts[i]["rgb"], life=0.9, size=40)
+            elif kind == "pulse":
+                for c in s.gap_centers():
+                    gx, gy = s.cx + s.R * math.cos(c), s.cy + s.R * math.sin(c)
+                    fx.ring(gx, gy, (1.0, 0.82, 0.2), r0=20, r1=220, life=0.45, width=12)
+                    fx.burst(gx, gy, [(1.0, 0.82, 0.2), (1, 1, 1)], n=16, speed=(250, 650), life=(0.2, 0.4),
+                             size=(3, 7), gravity=0)
+                fx.shake(6, 0.15)
             elif kind == "hit" and tv - last_spark > 0.05:
                 last_spark = tv
                 fx.burst(x, y, [(1, 1, 1), (1, 0.9, 0.5)], n=5, speed=(150, 420), life=(0.12, 0.25), size=(2, 4),
@@ -406,6 +425,15 @@ def render(spec, out_path):
             ctx.new_path()
             ctx.arc(s.cx, s.cy, s.R + 6, c + gw / 2, nxt - gw / 2)
             ctx.stroke()
+        if s.t - s.pulse_t < PULSE_S:   # gap pulse: gold, glowing exit edges
+            ctx.set_source_rgba(1.0, 0.82, 0.2, 0.95)
+            ctx.set_line_width(20)
+            for c in cs:
+                for sgn in (1, -1):
+                    a0 = c + sgn * gw / 2
+                    ctx.new_path()
+                    ctx.arc(s.cx, s.cy, s.R + 6, min(a0, a0 + sgn * 0.25), max(a0, a0 + sgn * 0.25))
+                    ctx.stroke()
         # trails
         hist.append(s.p.copy())
         if len(hist) > 6:
@@ -520,6 +548,10 @@ def make_audio(s, dur, winner_t, final2_t, path, to_video=lambda t: t):
             add(buf, k, tone(440 * 2 ** ((60 + scale[i % 8] - 69) / 12), 0.3, 0.12, 14))
         elif kind == "hit":
             add(buf, k, tone(1200, 0.05, 0.05, 60))
+        elif kind == "pulse":   # rising whoosh as the exit opens
+            m = int(SR * 0.3)
+            sw = np.sin(2 * np.pi * np.cumsum(np.linspace(260, 900, m)) / SR).astype(np.float32)
+            add(buf, k, sw * np.linspace(0.16, 0, m).astype(np.float32))
         elif kind == "out":
             add(buf, k, tone(784, 0.09, 0.28, 22, True))
             add(buf, k + int(0.09 * SR), tone(523, 0.3, 0.26, 10, True))

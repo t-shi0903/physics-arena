@@ -12,6 +12,10 @@ import wave
 import cairo
 import numpy as np
 
+import os  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import engine as E  # noqa: E402
+
 W, H, FPS = 1080, 1920, 60
 SR = 44100
 
@@ -47,11 +51,10 @@ class Sim:
         self.names = [p[0] for p in names]
         self.cols = [hex2rgb(p[1]) for p in names]
         # centre burst (owner 2026-12-11): packed on a small ring in the middle, all flying outward at once
-        ring_r = max(2.5 * self.r, self.n0 * 2.3 * self.r / (2 * math.pi))
-        off = rng.uniform(0, 2 * math.pi)
-        a = off + 2 * math.pi * np.arange(self.n0) / self.n0
-        self.p = np.stack([self.cx + ring_r * np.cos(a), self.cy + ring_r * np.sin(a)], 1)
-        ang = a + rng.uniform(-0.25, 0.25, self.n0)
+        # opening style rotates (owner 2026-12-12)
+        lay = E.start_layout(E.start_style(spec), self.n0, self.cx, self.cy, self.r, rng, self.R)
+        self.p = np.array([l[:2] for l in lay], float)
+        ang = np.array([l[2] for l in lay], float)
         self.v = np.stack([np.cos(ang), np.sin(ang)], 1) * self.speed
         self.alive = np.ones(self.n0, bool)   # inside arena
         self.out_t = np.full(self.n0, -1.0)    # elimination time

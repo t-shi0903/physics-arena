@@ -48,7 +48,8 @@ def build(spec):
                       (CX + R_ARENA * math.cos(a1), CY + R_ARENA * math.sin(a1)), 10, elasticity=1.0, friction=0.0)
     r = 42 if n <= 4 else 34
     speed = spec.get("speed", 650)  # 2026-12-07 owner: faster pace (was 520)
-    starts = E.burst_start(n, CX, CY, r * 1.7, rng)   # centre burst (owner 2026-12-11); swords need the extra room
+    # rotating opening (owner 12-11/12-12); swords need the extra room
+    starts = E.start_layout(E.start_style(spec), n, CX, CY, r * 1.7, rng, R_ARENA)
     for i, p in enumerate(parts):
         x0, y0, d = starts[i]
         pos = (x0, y0)
@@ -84,9 +85,13 @@ def simulate(spec, render_cb=None, max_t=70, slow_window=None):
         cool[key] = world.t
         pending.append((att, vic, tuple(arb.contact_point_set.points[0].point_a) if arb.contact_point_set.points else None))
 
+    lh = {"t": 0.0}   # last hit/clash (for the anti-quiet lunge, owner 2026-12-12)
+    lrng = np.random.default_rng(int(spec.get("seed", 0)) + 77)
+
     def on_clash(arb, world):
         if world.t - cool.get("clash", -9) > 0.12:
             cool["clash"] = world.t
+            lh["t"] = world.t
             world.events.append((world.t, "clash", 0, 1.0))
 
     w.on_contact(2, 1, on_blade_ball)
@@ -109,6 +114,7 @@ def simulate(spec, render_cb=None, max_t=70, slow_window=None):
             V["sword_len"] = min(V["sword_len"] * growth, w.R * 0.8 - V["r"])
             V["sword"].unsafe_set_endpoints((V["r"] * 0.6, 0), (V["r"] + V["sword_len"], 0))
             w.events.append((w.t, "hit", vic, 1.0))
+            lh["t"] = w.t
             if pt:
                 sparks.append((w.t, pt, A["part"]["rgb"]))
             if V["hp"] <= 0:
@@ -143,6 +149,8 @@ def simulate(spec, render_cb=None, max_t=70, slow_window=None):
                 if b["sword_len"] > cap or f > 1.0001:
                     b["sword_len"] = min(b["sword_len"], cap)
                     b["sword"].unsafe_set_endpoints((b["r"] * 0.6, 0), (b["r"] + b["sword_len"], 0))
+        if winner is None and len(alive) >= 2:
+            E.lunge_tick(w, lh["t"], lh, lrng)
         for b in alive:  # constant speed and spin (arcade-style but continuous, no teleports)
             v = b["body"].velocity
             if v.length > 1e-3:
@@ -264,6 +272,9 @@ def render(spec, out_path):
             if kind == "unjam":
                 p = w.balls[idx]["body"].position
                 E.unjam_fx(fx, p.x, p.y, w.balls[idx]["r"])
+                continue
+            if kind == "lunge":
+                E.lunge_fx(fx, w)
                 continue
             if kind not in ("hit", "ko"):
                 continue
@@ -395,6 +406,8 @@ def render(spec, out_path):
             E.twist_sound(au, t)
         elif kind == "unjam":
             E.unjam_sound(au, t)
+        elif kind == "lunge":
+            E.lunge_sound(au, t)
         elif kind == "ko":
             au.add(t, E.tone(E.midi(52), 0.5, 0.3, 5, True))
         elif kind == "sd":  # heartbeat until the winner, getting faster

@@ -78,6 +78,7 @@ def rows():
             "twist": lab.get("twist") or "-", "parts": f"{lab.get('participants', '?')}{lab.get('n', '')}",
             "league": bool(lab.get("league")), "cta": lab.get("cta") or "-",
             "cold_open": lab.get("cold_open") or "off",   # 2026-12-11: teaser + rewind before the start (coldopen.py)
+            "start": lab.get("start") or "-",   # 2026-12-12: opening style (engine.START_STYLES, produce.pick_start)
             "comments_1k": (v.get("rates") or {}).get("comments_per_1k"),
             "hour_jst": dt.datetime.fromisoformat(v["posted_at"]).astimezone(JST).hour,
             "age_h": v.get("age_hours"), "views": views, "v24h": views_at(v["id"]),
@@ -182,6 +183,8 @@ def main():
         print(compare(rs, key, metric))
     for m in ("stayed", "rel3s", "subs_1k"):   # what the cold open (and the button CTA that came with it) should move
         print(compare(rs, "cold_open", m))
+    for m in ("stayed", "rel3s"):   # opening styles (owner 12-12): which one keeps viewers past the first seconds
+        print(compare([r for r in rs if r["start"] != "-"], "start", m))
     # end-CTA A/B (pipeline/entries.py): the metrics it is meant to move
     sub = [r for r in rs if r["cta"] != "-" and r["subs_1k"] is not None]
     for m in ("subs_1k", "comments_1k"):

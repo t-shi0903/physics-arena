@@ -27,7 +27,7 @@ X1, Y1 = X0 + COLS * CELL, Y0 + ROWS * CELL     # bottom edge 1520 (< Shorts UI 
 NEUTRAL = -1
 SUB = 8                                         # physics substeps per video frame
 DT = 1 / E.FPS / SUB
-FIRST_CUT = 4.5
+FIRST_CUT = 3.0   # owner 2026-12-12: 4 s of nothing is too long (was 4.5)
 GREY = (0.32, 0.34, 0.4)
 
 
@@ -56,7 +56,7 @@ class Sim:
         self.cols = team_colours(self.parts)
         self.r = 28.0
         self.base_speed = float(spec.get("speed", 780))
-        self.cut_every = float(spec.get("cut_every", 3.6))
+        self.cut_every = float(spec.get("cut_every", 2.7))   # was 3.6 (owner 2026-12-12)
         self.final_s = float(spec.get("final_seconds", 5.0))
         # wedge-shaped home regions around the centre
         off = float(rng.uniform(0, 2 * math.pi))
@@ -69,12 +69,11 @@ class Sim:
         self.grid = g
         self.flip_t = np.full((ROWS, COLS), -9.0)
         self.pos, self.vel = [], []
-        for k in range(self.n):
-            a = off + (k + 0.5) * 2 * math.pi / self.n
-            # centre burst (owner 2026-12-11): start together in the middle, fly out into the own wedge
-            d = max(2.5 * self.r, self.n * 2.3 * self.r / (2 * math.pi))
-            self.pos.append([X0 + cx * CELL + d * math.cos(a), Y0 + cy * CELL + d * math.sin(a)])
-            h = a + float(rng.uniform(-0.2, 0.2))
+        # opening rotates among the radial styles (owner 12-11/12-12): token k starts on its own wedge's ray
+        lay = E.start_layout(E.start_style(spec, E.RADIAL_STARTS), self.n, X0 + cx * CELL, Y0 + cy * CELL, self.r,
+                             rng, COLS * CELL / 2, jitter=0.2, off=off + math.pi / self.n)
+        for x, y, h in lay:
+            self.pos.append([x, y])
             self.vel.append([math.cos(h), math.sin(h)])
         self.pos, self.vel = np.array(self.pos), np.array(self.vel)
         self.alive = [True] * self.n

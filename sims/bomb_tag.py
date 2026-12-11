@@ -23,7 +23,8 @@ PASS_COOLDOWN = 0.45
 
 
 def fuse_for(alive, first):
-    return 3.2 if first else min(4.2, 2.5 + 0.25 * alive)
+    # owner 2026-12-12: even 4 s without a blast felt long -> shorter fuses (was 3.2 / min(4.2, 2.5+0.25n))
+    return 2.8 if first else min(3.3, 2.1 + 0.2 * alive)
 
 
 def wall(w, outside_problems):
@@ -60,7 +61,7 @@ def build(spec):
     E.apply_twists(w, spec, arena=(CX, CY, R0), T=spec.get("target_seconds", 22))
     r = 48 if n <= 5 else 42
     speed = float(spec.get("speed", 580))
-    starts = E.burst_start(n, CX, CY, r, rng)   # centre burst (owner 2026-12-11)
+    starts = E.start_layout(E.start_style(spec), n, CX, CY, r, rng, R0)   # rotating opening (owner 12-11/12-12)
     for i, p in enumerate(parts):
         x0, y0, d = starts[i]
         pos = (x0, y0)

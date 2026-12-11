@@ -15,6 +15,8 @@ The loop is fully automatic (no Claude needed):
 CTA A/B (labels.cta): stand-alone countries Shorts alternate between the usual end pill ("daily") and
 "join" = "SUBSCRIBE + COMMENT YOUR COUNTRY TO ENTER" with a matching description line. Compare subs_per_1k and
 comments_per_1k by labels.cta (review.py), n >= 6 per arm before concluding.
+Since 2026-12-12 (owner: the on-screen button should only ask for LIKE + SUBSCRIBE) engine.cta draws the same two
+buttons for both arms, so the A/B only differs in the description line now.
 """
 import datetime as dt
 import glob

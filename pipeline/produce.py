@@ -483,7 +483,35 @@ def apply_entries(item, spec):
 
 # Bump when on-screen rules change so renders kept in actions/cache are made again (flag respect rule 2026-12-10:
 # flags upright and whole, no flag-coloured debris, no X over a flag).
-RENDER_RULES = "coldopen-cta-2026-12-11"
+RENDER_RULES = "starts-pace-likesub-2026-12-12"
+
+
+START_SIMS = {"bomb_tag", "sword_battle", "shrinking_arena", "survival_ring", "territory_war"}
+
+
+def pick_start(item, spec):
+    """Owner 2026-12-12: the centre burst grabs the eye, but the same opening every time gets stale. Pick the
+    opening style (engine.START_STYLES) used least among the last 8 videos, never the previous video's;
+    labels.start lets review.py compare them (stayed / 3-s retention)."""
+    if item.get("sim") not in START_SIMS or item.get("format") == "long":
+        return
+    import engine as E
+    allowed = E.RADIAL_STARTS if item.get("sim") == "territory_war" else E.START_STYLES
+    if spec.get("start") not in allowed:
+        recent = []
+        vdir = os.path.join(ROOT, "videos")
+        for vid in sorted(os.listdir(vdir))[-16:] if os.path.isdir(vdir) else []:
+            try:
+                it = json.load(open(os.path.join(vdir, vid, "item.json")))
+            except (OSError, ValueError):
+                continue
+            if it.get("sim") in START_SIMS and it.get("format") != "long":
+                recent.append(it.get("labels", {}).get("start") or "burst")
+        last = recent[-1] if recent else None
+        cand = [a for a in allowed if a != last] or list(allowed)
+        last_i = {a: max([i for i, r in enumerate(recent) if r == a] or [-1]) for a in cand}
+        spec["start"] = min(cand, key=lambda a: (recent.count(a), last_i[a], allowed.index(a)))
+    item.setdefault("labels", {})["start"] = spec["start"]
 
 
 def not_before_matchday(md):
@@ -559,6 +587,7 @@ def post_one(item_id, publish_at=None):
             if spec.get("league"):
                 import league
                 spec, md = league.prepare_spec(item, spec)
+            pick_start(item, spec)   # rotating opening style (owner 2026-12-12)
             if hasattr(mod, "prepare"):
                 spec = mod.prepare(spec)
             info = mod.render(spec, mp4)

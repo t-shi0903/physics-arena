@@ -265,6 +265,71 @@ def burst_start(n, cx, cy, r, rng, jitter=0.25):
     return out
 
 
+
+# Owner 2026-12-12: the centre burst grabs the eye, but the same opening every time gets stale. What makes it work is
+# (1) everyone starts moving at the same instant, (2) a clean, symmetric picture that (3) breaks into chaos you
+# can't predict. Every style below keeps those three and changes the picture. produce picks the style least used
+# recently (spec["start"], labels.start); sims fall back to one derived from the seed.
+START_STYLES = ("burst", "crash", "pinwheel", "charge", "fountain")
+RADIAL_STARTS = ("burst", "crash", "pinwheel")   # styles where token k starts in direction off + k*2pi/n
+
+
+def start_style(spec, allowed=START_STYLES):
+    st = spec.get("start")
+    if st in allowed:
+        return st
+    return allowed[int(spec.get("seed", 0)) % len(allowed)]
+
+
+def start_layout(style, n, cx, cy, r, rng, R, jitter=0.25, off=None):
+    """Start positions + launch directions [(x, y, angle)] inside a circular arena (centre cx, cy, radius R).
+    burst    = packed ring at the centre, everyone flies outward.
+    crash    = wide ring, everyone aims at the centre: one big pile-up after ~0.4 s.
+    pinwheel = mid ring, everyone moves the same way round, tilted outward: a spinning star that flies apart.
+    charge   = two lines facing each other charge across the arena.
+    fountain = packed fan low in the arena, everyone sprays upward like fireworks.
+    Falls back to burst when the tokens would not fit."""
+    off = float(rng.uniform(0, 2 * math.pi)) if off is None else off
+    ring_r = max(2.5 * r, n * 2.3 * r / (2 * math.pi))
+    out = []
+    if style == "crash":
+        rr = max(0.6 * R, ring_r)
+        for k in range(n):
+            a = off + 2 * math.pi * k / n
+            out.append((cx + rr * math.cos(a), cy + rr * math.sin(a), a + math.pi + float(rng.uniform(-0.1, 0.1))))
+    elif style == "pinwheel":
+        rr = max(0.4 * R, ring_r)
+        sense = 1 if rng.uniform() < 0.5 else -1
+        for k in range(n):
+            a = off + 2 * math.pi * k / n
+            out.append((cx + rr * math.cos(a), cy + rr * math.sin(a),
+                        a + sense * (math.pi / 2 - 0.45) + float(rng.uniform(-0.08, 0.08))))
+    elif style == "charge":
+        left = (n + 1) // 2
+        for side, cnt in ((-1, left), (1, n - left)):
+            span = min(0.9 * R, cnt * 2.6 * r)
+            for k in range(cnt):
+                y = cy + (k - (cnt - 1) / 2) * (span / max(cnt - 1, 1) if cnt > 1 else 0)
+                x = cx + side * 0.55 * R
+                ang = (0.0 if side < 0 else math.pi) + float(rng.uniform(-0.12, 0.12))
+                out.append((x, y, ang))
+        order = rng.permutation(n)
+        out = [out[i] for i in order]
+    elif style == "fountain":
+        fr = max(2.5 * r, n * 2.4 * r / math.pi)
+        fy = cy + 0.5 * R
+        for k in range(n):
+            a = math.pi + math.pi * (k + 0.5) / n          # upper half circle, left -> right
+            out.append((cx + fr * math.cos(a), fy + fr * math.sin(a), a + float(rng.uniform(-0.1, 0.1))))
+        order = rng.permutation(n)
+        out = [out[i] for i in order]
+    else:
+        return burst_start(n, cx, cy, r, rng, jitter)
+    ok = all(math.hypot(x - cx, y - cy) <= R - 1.4 * r for x, y, _ in out)
+    ok = ok and all(math.hypot(a[0] - b[0], a[1] - b[1]) >= 2.1 * r for i, a in enumerate(out) for b in out[i + 1:])
+    return out if ok else burst_start(n, cx, cy, r, rng, jitter)
+
+
 def twists_for(kind):
     return [k for k, v in TWISTS.items() if kind in v["kinds"]]
 
@@ -792,6 +857,53 @@ def unjam_sound(au, t):
 
 
 # ------------------------------------------------------------------ quality checks
+# Owner 2026-12-12: "何も起きない時間4秒も長い". Battle formats: after QUIET_LUNGE seconds without a hit, every token
+# lunges at its nearest rival (same speed, new direction): a real, visible rule (dash streaks + whoosh), the same for
+# everyone, so hits come back within ~1 s and no stretch is just spinning in place.
+QUIET_LUNGE = 1.3
+
+
+def lunge_tick(w, last_hit, st, rng=None):
+    """Call once per physics tick. st = dict kept by the sim ({"lunge": t of the last lunge}). Returns True when fired."""
+    alive = _live(w)
+    t = w.t
+    if len(alive) < 2 or t < 1.0 or t - max(last_hit, st.get("lunge", -9.0)) < QUIET_LUNGE:
+        return False
+    st["lunge"] = t
+    for b in alive:
+        p = b["body"].position
+        o = min((c for c in alive if c is not b), key=lambda c: (c["body"].position - p).length)
+        d = o["body"].position - p
+        a = math.atan2(d.y, d.x) + (float(rng.uniform(-0.15, 0.15)) if rng is not None else 0.0)
+        sp = max(b["body"].velocity.length, 300.0)
+        b["body"].velocity = (sp * math.cos(a), sp * math.sin(a))
+    w.events.append((t, "lunge", -1, 1.0))
+    return True
+
+
+def lunge_fx(fx, w):
+    """Dash streaks behind every token + a quick white ring: you see everyone turn and charge."""
+    for b in _live(w):
+        p, v = b["body"].position, b["body"].velocity
+        vl = max(v.length, 1.0)
+        ux, uy = v.x / vl, v.y / vl
+        fx.ring(p.x, p.y, (1.0, 1.0, 1.0), r0=b["r"], r1=b["r"] + 60, life=0.25, width=6)
+        for k in range(6):
+            off = float(fx.rng.uniform(-0.6, 0.6)) * b["r"]
+            fx.p.append([p.x - ux * b["r"] * 1.2 - uy * off, p.y - uy * b["r"] * 1.2 + ux * off,
+                         -ux * float(fx.rng.uniform(500, 900)), -uy * float(fx.rng.uniform(500, 900)), 0.0,
+                         float(fx.rng.uniform(0.15, 0.28)), float(fx.rng.uniform(3, 6)), (1.0, 0.9, 0.5), 0.0])
+    fx.shake(5, 0.12)
+
+
+def lunge_sound(au, t):
+    n = int(SR * 0.22)
+    sw = np.sin(2 * np.pi * np.cumsum(np.linspace(300, 1100, n)) / SR).astype(np.float32)
+    noise = np.random.default_rng(int(t * 997)).uniform(-1, 1, n).astype(np.float32)
+    env = (np.linspace(0, 1, n) ** 0.4 * np.linspace(1, 0, n) ** 1.5).astype(np.float32)
+    au.add(t, (sw * 0.10 + noise * 0.08) * env)
+
+
 def _seg_cross(p0, p1, a, b):
     """Does the move p0->p1 cross segment a-b (2D proper intersection)?"""
     def orient(p, q, r):
@@ -905,12 +1017,48 @@ FRAME = 0          # index of the frame being drawn (VideoWriter.write advances 
 _CTA = {"s": None, "f0": 0, "last": -9}
 
 
+def _pill(ctx, x, yc, w, h, grow=0.0):
+    r = h / 2
+    ctx.new_path()
+    ctx.arc(x + r, yc, r + grow, math.pi / 2, 3 * math.pi / 2)
+    ctx.arc(x + w - r, yc, r + grow, -math.pi / 2, math.pi / 2)
+    ctx.close_path()
+
+
+def thumbs_up(ctx, x, y, s, rgb=(1, 1, 1)):
+    """Generic thumbs-up pictogram (no platform logo) centred at x, y, about s px tall."""
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.set_source_rgb(*rgb)
+    u = s / 10.0
+    ctx.new_path()
+    ctx.rectangle(-5 * u, -0.5 * u, 2.4 * u, 5.5 * u)               # cuff
+    ctx.fill()
+    ctx.new_path()                                                  # hand: palm + thumb in one outline
+    ctx.move_to(-2 * u, -0.5 * u)
+    ctx.line_to(0.2 * u, -2.8 * u)
+    ctx.curve_to(0.6 * u, -4.6 * u, 0.9 * u, -5.4 * u, 1.8 * u, -5.0 * u)
+    ctx.curve_to(2.8 * u, -4.6 * u, 2.4 * u, -2.6 * u, 1.9 * u, -1.2 * u)
+    ctx.line_to(4.3 * u, -1.2 * u)
+    ctx.curve_to(5.4 * u, -1.2 * u, 5.4 * u, 0.4 * u, 4.6 * u, 0.6 * u)
+    ctx.curve_to(5.3 * u, 1.0 * u, 5.1 * u, 2.2 * u, 4.3 * u, 2.4 * u)
+    ctx.curve_to(4.8 * u, 2.9 * u, 4.5 * u, 4.0 * u, 3.6 * u, 4.1 * u)
+    ctx.curve_to(3.9 * u, 4.6 * u, 3.5 * u, 5.0 * u, 2.8 * u, 5.0 * u)
+    ctx.line_to(-2 * u, 5.0 * u)
+    ctx.close_path()
+    ctx.fill()
+    ctx.restore()
+    ctx.new_path()
+
+
 def cta(ctx, s, y=130, size=48):
-    """Subscribe call-to-action in the Shorts-safe top area (not bottom 20% / right 15%).
-    2026-12-11 (subs ~0.8 per 1k views): it pops in with an overshoot, then pulses, with a white ring, a play-button
-    mark and a shine sweep, so it reads as a button to press instead of a caption. Animation is driven by FRAME, so
-    every sim gets it without passing a time."""
-    if not s:   # long-form reuses the Shorts sims without their CTA (cta_text="")
+    """End call-to-action in the Shorts-safe top area (not bottom 20% / right 15%).
+    Owner 2026-12-12: the moving button works; aim it ONLY at the two actions that count: LIKE and SUBSCRIBE.
+    So it is two buttons, no caption, no bell: they pop in, a tap ripple presses LIKE (it lights up blue with a
+    thumb pop), then SUBSCRIBE (flash + ring), then both keep pulsing, with a shine sweep on SUBSCRIBE.
+    `s` only switches it on ("" = off, e.g. long-form); the text itself is no longer drawn.
+    Animation is driven by FRAME, so every sim gets it without passing a time."""
+    if not s:
         return
     if _CTA["s"] != s or FRAME - _CTA["last"] > 2:
         _CTA.update(s=s, f0=FRAME)
@@ -920,66 +1068,92 @@ def cta(ctx, s, y=130, size=48):
         k = age / 0.3
         sc = 1.15 * math.sin(k * math.pi / 2) if k < 0.7 else 1.15 - 0.15 * (k - 0.7) / 0.3
     else:
-        sc = 1.0 + 0.05 * math.sin(2 * math.pi * 1.6 * (age - 0.3))
+        sc = 1.0 + 0.04 * math.sin(2 * math.pi * 1.6 * (age - 0.3))
     sc = max(sc, 0.05)
+    T_LIKE, T_SUB = 0.55, 1.15
+    h = size * 1.9
+    wl, ws, gap = size * 5.2, size * 9.0, size * 0.5
+    total = wl + gap + ws
     ctx.save()
     ctx.translate(W / 2, y)
     ctx.scale(sc, sc)
+    xl, xs = -total / 2, -total / 2 + wl + gap
     ctx.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
-    ctx.set_font_size(size)
-    e = ctx.text_extents(s)
-    icon = size * 1.5
-    w, h = min(e.width + 56 + icon, W * 0.94 / sc), size * 1.9
-    x, r = -w / 2, h / 2
-
-    def pill(grow):
-        ctx.new_path()
-        ctx.arc(x + r, 0, r + grow, math.pi / 2, 3 * math.pi / 2)
-        ctx.arc(x + w - r, 0, r + grow, -math.pi / 2, math.pi / 2)
-        ctx.close_path()
-
-    pill(6)
+    # LIKE
+    liked = age >= T_LIKE
+    lp = 1.0 + (0.12 * math.sin(min(1, (age - T_LIKE) / 0.25) * math.pi) if liked and age < T_LIKE + 0.25 else 0)
+    ctx.save()
+    ctx.translate(xl + wl / 2, 0)
+    ctx.scale(lp, lp)
+    _pill(ctx, -wl / 2, 0, wl, h, 6)
     ctx.set_source_rgb(1, 1, 1)
     ctx.fill()
-    pill(0)
+    _pill(ctx, -wl / 2, 0, wl, h)
+    ctx.set_source_rgb(*((0.16, 0.45, 1.0) if liked else (0.13, 0.13, 0.16)))
+    ctx.fill()
+    tp = 1.0 + (0.45 * math.sin(min(1, (age - T_LIKE) / 0.3) * math.pi) if liked and age < T_LIKE + 0.3 else 0)
+    thumbs_up(ctx, -wl / 2 + h * 0.62, -size * 0.05, size * 1.0 * tp)
+    ctx.set_font_size(size)
+    e = ctx.text_extents("LIKE")
+    ctx.move_to(-wl / 2 + h * 1.12 + (wl - h * 1.12 - h * 0.35 - e.width) / 2 - e.x_bearing, size * 0.36)
+    ctx.set_source_rgb(1, 1, 1)
+    ctx.show_text("LIKE")
+    ctx.new_path()
+    ctx.restore()
+    # SUBSCRIBE
+    subbed = age >= T_SUB
+    sp = 1.0 + (0.12 * math.sin(min(1, (age - T_SUB) / 0.25) * math.pi) if subbed and age < T_SUB + 0.25 else 0)
+    ctx.save()
+    ctx.translate(xs + ws / 2, 0)
+    ctx.scale(sp, sp)
+    _pill(ctx, -ws / 2, 0, ws, h, 6)
+    ctx.set_source_rgb(1, 1, 1)
+    ctx.fill()
+    _pill(ctx, -ws / 2, 0, ws, h)
     ctx.set_source_rgb(0.9, 0.1, 0.12)
     ctx.fill_preserve()
     ctx.save()
     ctx.clip()
-    sx = x - 120 + ((age * 1.4) % 1.6) / 1.2 * (w + 240)   # shine sweep
+    sx = -ws / 2 - 120 + ((age * 1.4) % 1.6) / 1.2 * (ws + 240)   # shine sweep
     ctx.new_path()
     ctx.move_to(sx, -h); ctx.line_to(sx + 60, -h); ctx.line_to(sx + 20, h); ctx.line_to(sx - 40, h)
     ctx.close_path()
     ctx.set_source_rgba(1, 1, 1, 0.28)
     ctx.fill()
+    if subbed and age < T_SUB + 0.2:   # press flash
+        ctx.set_source_rgba(1, 1, 1, 0.6 * (1 - (age - T_SUB) / 0.2))
+        ctx.paint()
     ctx.restore()
-    # bell (generic, no platform logo), ringing: swings for the first second, then every ~2 s
-    bx, bw = x + 22, icon
-    sw = math.sin(age * 18) * 0.35 * (1 if age < 1.0 or (age % 2.0) < 0.4 else 0)
-    ctx.save()
-    ctx.translate(bx + bw / 2, -h * 0.08)
-    ctx.rotate(sw)
-    bs = bw * 0.36
-    ctx.new_path()
-    ctx.move_to(-bs * 0.95, bs * 1.05)
-    ctx.curve_to(-bs * 0.6, bs * 0.7, -bs * 0.75, 0.1 * bs, -bs * 0.6, -0.25 * bs)
-    ctx.arc(0, -0.25 * bs, bs * 0.6, math.pi, 2 * math.pi)
-    ctx.curve_to(bs * 0.75, 0.1 * bs, bs * 0.6, bs * 0.7, bs * 0.95, bs * 1.05)
-    ctx.close_path()
-    ctx.set_source_rgb(1, 1, 1)
-    ctx.fill()
-    ctx.arc(0, bs * 1.22, bs * 0.2, 0, 2 * math.pi)
-    ctx.fill()
-    ctx.arc(0, -0.9 * bs, bs * 0.13, 0, 2 * math.pi)
-    ctx.fill()
-    ctx.restore()
-    ctx.new_path()
-    fs = size if e.width <= w - 56 - icon else size * (w - 56 - icon) / e.width
+    ctx.set_font_size(size)
+    e = ctx.text_extents("SUBSCRIBE")
+    fs = size * min(1.0, (ws - h * 0.7) / e.width)
     ctx.set_font_size(fs)
-    e2 = ctx.text_extents(s)
-    ctx.move_to(bx + bw + 14 + (w - 56 - icon - e2.width) / 2 - e2.x_bearing, fs * 0.36)
+    e = ctx.text_extents("SUBSCRIBE")
+    ctx.move_to(-e.width / 2 - e.x_bearing, fs * 0.36)
     ctx.set_source_rgb(1, 1, 1)
-    ctx.show_text(s)
+    ctx.show_text("SUBSCRIBE")
+    ctx.new_path()
+    ctx.restore()
+    # tap ripple: a finger-dot travels to LIKE, taps, moves to SUBSCRIBE, taps
+    for tt, cx_ in ((T_LIKE, xl + wl * 0.35), (T_SUB, xs + ws * 0.6)):
+        dtp = age - tt
+        if -0.25 <= dtp < 0.45:
+            if dtp < 0:
+                al = 1 + dtp / 0.25
+                ctx.new_path()
+                ctx.arc(cx_ + 30, h * 0.55 - dtp * 160, 16, 0, 2 * math.pi)
+                ctx.set_source_rgba(1, 1, 1, 0.9 * al)
+                ctx.fill()
+            else:
+                k = dtp / 0.45
+                ctx.new_path()
+                ctx.arc(cx_ + 30, h * 0.55, 16 + 70 * k, 0, 2 * math.pi)
+                ctx.set_source_rgba(1, 1, 1, 0.8 * (1 - k))
+                ctx.set_line_width(8 * (1 - k) + 2)
+                ctx.stroke()
+                ctx.arc(cx_ + 30, h * 0.55, 16, 0, 2 * math.pi)
+                ctx.set_source_rgba(1, 1, 1, 0.9 * (1 - k))
+                ctx.fill()
     ctx.new_path()
     ctx.restore()
 
@@ -1262,7 +1436,7 @@ def flag_colors(part):
 MAX_QUIET = 6.0     # max seconds between eliminations (also start -> first, last -> winner)
 # prepare() aims lower (owner 2026-12-11: still videos with stretches where nothing happens): variants whose longest
 # gap between eliminations is <= TARGET_QUIET win the seed search; MAX_QUIET stays the hard gate.
-TARGET_QUIET = 4.0
+TARGET_QUIET = 3.0   # owner 2026-12-12: even 4 s felt long (was 4.0)
 MAX_NO_HIT = 2.5    # max seconds without any visible contact/hit in battle formats
 
 
