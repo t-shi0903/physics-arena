@@ -43,6 +43,16 @@ jobs:
         run: |
           git pull -q --ff-only || true   # a run queued behind another must see its state (else double replies)
           python pipeline/engage.py
+      - name: Comment audit (counts only, temporary 2026-12-11)
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+        run: python pipeline/comment_audit.py
       - name: Commit
         run: |
           git config user.name "physics-arena-bot"
