@@ -1,0 +1,45 @@
+{
+ "id": "2026-12-15s",
+ "sim": "shrinking_arena",
+ "spec": {
+  "seed": 90664,
+  "participants": "countries",
+  "exits": 2,
+  "gravity": 650,
+  "spin_deg_per_s": 55,
+  "target_seconds": 26,
+  "n": 16
+ },
+ "variant_key": "random16:two_exits",
+ "meta": {
+  "title": "16 countries, two exits. Who stays inside the longest?",
+  "description": "Pick your country before it starts! A real physics simulation: the ring shrinks, the exits spin, the last one inside wins.\nComment your pick and who you want to see next.\n#physics #simulation #satisfying #shorts",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "battle royale",
+   "bouncing balls",
+   "countries",
+   "flags",
+   "country battle"
+  ],
+  "first_comment": "The exit spins. Your pick panics."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "random16",
+  "n": 16,
+  "rule": "survival_ring",
+  "rule_detail": "2 exits",
+  "hook": "burst_start+pick_text",
+  "ending": "winner+question",
+  "length_target_s": 26,
+  "source": "variety.py",
+  "role": "exploit",
+  "format": "shrinking_arena",
+  "novelty": "exploit",
+  "trial": "4_per_day"
+ },
+ "hypothesis": "実績枠：これまで再生が良かった shrinking_arena の作り直し（参加者・問いを変える）。冒険枠との差を labels.role で比較／4本/日の試行枠（2026-12-11〜17）：1本あたり再生が3本/日の時期と変わらないか"
+}

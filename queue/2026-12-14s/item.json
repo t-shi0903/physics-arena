@@ -1,0 +1,41 @@
+{
+ "id": "2026-12-14s",
+ "sim": "bomb_tag",
+ "spec": {
+  "seed": 23871,
+  "n": 6,
+  "participants": "countries",
+  "countries": [
+   "US",
+   "PL",
+   "DE",
+   "GB",
+   "SE",
+   "NL"
+  ]
+ },
+ "variant_key": "exploit:bomb_tag:Don't hold the bomb: 6 flags, 1 survivor",
+ "meta": {
+  "title": "Don't hold the bomb: 6 flags, 1 survivor",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "hot potato",
+   "bomb"
+  ],
+  "first_comment": "Never hold it longer than a second. Life advice."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "big5",
+  "n": 6,
+  "rule": "bomb_tag",
+  "role": "exploit",
+  "format": "bomb_tag",
+  "source": "variety.py",
+  "novelty": "exploit",
+  "trial": "4_per_day"
+ },
+ "hypothesis": "実績枠：これまで再生が良かった bomb_tag の作り直し（参加者・問いを変える）。冒険枠との差を labels.role で比較／4本/日の試行枠（2026-12-11〜17）：1本あたり再生が3本/日の時期と変わらないか"
+}

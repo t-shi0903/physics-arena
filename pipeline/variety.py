@@ -364,7 +364,8 @@ def make_series(iid, rng, last_sim, state, recent):
 
 
 def plan_days(ids, seed=None, last_sim=None):
-    """ids lettered by slot: p = exploit (best proven format), q = series (league matchday), r = explore."""
+    """ids lettered by slot: p = exploit (best proven format), q = series (league matchday), r = explore,
+    s = exploit (4/day trial, pipeline/slot_trial.py)."""
     rng = random.Random(seed if seed is not None else dt.date.today().toordinal())
     keys, titles, comments = used()
     out = []
@@ -441,7 +442,8 @@ def fill(ids, seed=None, write=True):
 if __name__ == "__main__":
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     k = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 6
-    per_day = int(os.environ.get("PA_SHORTS_PER_DAY", "3"))
+    import slot_trial
+    per_day = int(os.environ.get("PA_SHORTS_PER_DAY", str(slot_trial.per_day())))
     last_id, last_sim = last_queued()
     ids = next_ids(k, per_day, last_id)
     if "--dry" in sys.argv:

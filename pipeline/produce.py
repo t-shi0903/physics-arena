@@ -83,7 +83,8 @@ EXTRA_SLOTS_UTC = [((10, 47), "2026-12-09")]
 
 
 def slots_on(d):
-    return SLOTS_UTC + [hm for hm, since in EXTRA_SLOTS_UTC if d.isoformat() >= since]
+    import slot_trial   # 4/day trial slot (owner 2026-12-11, pipeline/slot_trial.py: auto-stops on upload cap / low views)
+    return sorted(SLOTS_UTC + [hm for hm, since in EXTRA_SLOTS_UTC if d.isoformat() >= since] + slot_trial.extra_slots(d))
 SLOT_VALID_HOURS = 8      # give up on a slot this long after it started
 MIN_GAP_HOURS = float(os.environ.get("PA_MIN_GAP_HOURS", "3"))
 
@@ -156,7 +157,7 @@ SHORT_AHEAD_DAYS = float(os.environ.get("PA_SHORT_AHEAD_DAYS", "3"))   # keep Sh
 LONG_AHEAD_DAYS = float(os.environ.get("PA_LONG_AHEAD_DAYS", "7"))     # long-form: a week ahead (weekly, ~1 h render)
 LOOKAHEAD_HOURS = SHORT_AHEAD_DAYS * 24
 LONG_RENDER_TRIES = 2   # runs in which a long render may start without finishing (see post_one)
-MAX_UPLOADS_24H = int(os.environ.get("PA_MAX_UPLOADS_24H", "5"))      # YouTube daily upload cap (hit once 12-07):
+MAX_UPLOADS_24H = int(os.environ.get("PA_MAX_UPLOADS_24H", "6"))   # 6 since the 4/day trial (2026-12-11)      # YouTube daily upload cap (hit once 12-07):
 # build the stock up gradually (2 extra a day on top of the 3 that publish) instead of uploading a week at once
 # Owner 2026-12-08: videos must go public exactly on time, not when a (late/dropped) GitHub cron starts the render.
 # So every produce run renders ahead: each slot that starts within LOOKAHEAD_HOURS gets its video uploaded now as
@@ -166,8 +167,19 @@ MAX_UPLOADS_24H = int(os.environ.get("PA_MAX_UPLOADS_24H", "5"))      # YouTube 
 # finish_published() on the first produce run after the publish time.
 
 
+def _nearest_slot(p):
+    cands = []
+    for days in (-1, 0, 1):
+        d = (p + dt.timedelta(days=days)).date()
+        cands += [dt.datetime(d.year, d.month, d.day, h, m, tzinfo=dt.timezone.utc) for h, m in slots_on(d)]
+    return min(cands, key=lambda t: abs((p - t).total_seconds()))
+
+
 def _filled(slot, posts):
-    return any(slot - dt.timedelta(hours=2) <= p <= slot + dt.timedelta(hours=SLOT_VALID_HOURS) for p in posts)
+    # a post fills only the slot nearest to it: since the 4/day trial, slots are 5 h apart, so the old
+    # "any post within -2 h..+8 h" window counted the 10:47 post for the 05:47 slot too
+    return any(slot - dt.timedelta(hours=2) <= p <= slot + dt.timedelta(hours=SLOT_VALID_HOURS)
+               and _nearest_slot(p) == slot for p in posts)
 
 
 def short_targets(now, posts):
@@ -380,6 +392,11 @@ def prune_social():
 
 def main():
     now = dt.datetime.now(dt.timezone.utc)
+    try:   # 4/day trial stop rules (pipeline/slot_trial.py)
+        import slot_trial
+        slot_trial.check(now)
+    except Exception as e:  # noqa: BLE001
+        print("trial check failed:", e)
     ok, why = should_post(now)
     print(why)
     if not ok:
@@ -691,6 +708,11 @@ def post_one(item_id, publish_at=None):
             until = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=6)
             json.dump({"until": until.isoformat(), "error": err[:300]}, open(BLOCK_FILE, "w"), indent=1)
             print("UPLOAD LIMIT: paused until", until)
+            try:
+                import slot_trial
+                slot_trial.end("YouTube uploadLimitExceeded: " + err[:120])
+            except Exception as e:  # noqa: BLE001
+                print("trial stop failed:", e)
             return "upload_failed"
         if "quotaExceeded" in err:
             # API quota for the day is used up (resets at midnight Pacific, ~08:00 UTC): not this item's fault

@@ -1,0 +1,45 @@
+{
+ "id": "2026-12-12s",
+ "sim": "marble_race",
+ "spec": {
+  "seed": 72453,
+  "n": 8,
+  "participants": "countries",
+  "countries": [
+   "IT",
+   "GB",
+   "NL",
+   "SE",
+   "US",
+   "PL",
+   "FR",
+   "DE"
+  ],
+  "target_seconds": 20
+ },
+ "variant_key": "exploit:marble_race:Outrun the lava: 8 flags, 1 survivor",
+ "meta": {
+  "title": "Outrun the lava: 8 flags, 1 survivor",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "marble race",
+   "lava",
+   "race"
+  ],
+  "first_comment": "Run, marble, run."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "big5",
+  "n": 8,
+  "rule": "marble_race",
+  "role": "exploit",
+  "format": "marble_race",
+  "source": "variety.py",
+  "novelty": "exploit",
+  "trial": "4_per_day"
+ },
+ "hypothesis": "実績枠：これまで再生が良かった marble_race の作り直し（参加者・問いを変える）。冒険枠との差を labels.role で比較／4本/日の試行枠（2026-12-11〜17）：1本あたり再生が3本/日の時期と変わらないか"
+}

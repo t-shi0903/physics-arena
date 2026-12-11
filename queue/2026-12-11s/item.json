@@ -1,5 +1,5 @@
 {
- "id": "2026-12-16-spare-shrinking_arena-2",
+ "id": "2026-12-11s",
  "sim": "shrinking_arena",
  "spec": {
   "seed": 4242,
@@ -37,7 +37,8 @@
   "source": "variety.py",
   "role": "exploit",
   "format": "shrinking_arena",
-  "novelty": "exploit"
+  "novelty": "exploit",
+  "trial": "4_per_day"
  },
- "hypothesis": "実績枠：これまで再生が良かった shrinking_arena の作り直し（参加者・問いを変える）。冒険枠との差を labels.role で比較"
+ "hypothesis": "実績枠：これまで再生が良かった shrinking_arena の作り直し（参加者・問いを変える）。冒険枠との差を labels.role で比較／4本/日の試行枠（2026-12-11〜17）：1本あたり再生が3本/日の時期と変わらないか"
 }
