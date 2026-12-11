@@ -91,14 +91,12 @@
  "thumbnail": {
   "ok": true
  },
- "pending": [
-  "social"
- ],
+ "pending": [],
  "first_comment": "Ugzr7n16qUPSe5A8jdx4AaABAg",
  "playlist": {
   "Ring Survival": "UExOblAzMEMtLUw2WS45NDk1REZENzhEMzU5MDQz"
  },
  "social": {},
- "social_error": "facebook: POST https://graph.facebook.com/v25.0/1554161387775140/video_reels -> 400 {'error': {'message': 'Cannot call API for app 1457108289932999 on behalf of user 122109144135566459', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'Ag7Rkolky1WnA-nNDGnmmdU'}}; instagram: POST https://graph.f",
- "chore_tries": 3
+ "social_error": "facebook: POST https://graph.facebook.com/v25.0/1554161387775140/video_reels -> 400 {'error': {'message': 'Cannot call API for app 1457108289932999 on behalf of user 122109144135566459', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'ARAZGuzKRBSC98lDSy8IR3v'}}; instagram: POST https://graph.f",
+ "chore_tries": 4
 }
