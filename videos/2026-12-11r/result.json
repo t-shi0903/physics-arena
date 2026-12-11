@@ -72,12 +72,10 @@
   "title": "Sword battle but shockwaves keep hitting"
  },
  "playlist": "UExIZFMweTJoQm43RS41MjE1MkI0OTQ2QzJGNzNG",
- "pending": [
-  "social"
- ],
+ "pending": [],
  "related_video": "gS1hKlRNzyo",
  "first_comment": "Ugz5UpHWPloSUBAhe4F4AaABAg",
  "social": {},
- "social_error": "facebook: POST https://graph.facebook.com/v25.0/1554161387775140/video_reels -> 400 {'error': {'message': 'Cannot call API for app 1457108289932999 on behalf of user 122109144135566459', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'AhrUlR-rIR73oiqIDV0jmDB'}}; instagram: POST https://graph.f",
- "chore_tries": 3
+ "social_error": "facebook: POST https://graph.facebook.com/v25.0/1554161387775140/video_reels -> 400 {'error': {'message': 'Cannot call API for app 1457108289932999 on behalf of user 122109144135566459', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'Ae04XJyxfY-Qp-zhJ1jzr3J'}}; instagram: POST https://graph.f",
+ "chore_tries": 4
 }
