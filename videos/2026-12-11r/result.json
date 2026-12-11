@@ -78,6 +78,6 @@
  "related_video": "gS1hKlRNzyo",
  "first_comment": "Ugz5UpHWPloSUBAhe4F4AaABAg",
  "social": {},
- "social_error": "facebook: POST https://graph.facebook.com/v25.0/1554161387775140/video_reels -> 400 {'error': {'message': 'Cannot call API for app 1457108289932999 on behalf of user 122109144135566459', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'A577ilKWkraC8CftNICRd1l'}}; instagram: POST https://graph.f",
- "chore_tries": 1
+ "social_error": "facebook: POST https://graph.facebook.com/v25.0/1554161387775140/video_reels -> 400 {'error': {'message': 'Cannot call API for app 1457108289932999 on behalf of user 122109144135566459', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'AgGXJLCw_WQVW6dw_ynUhyH'}}; instagram: POST https://graph.f",
+ "chore_tries": 2
 }
