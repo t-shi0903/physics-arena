@@ -1,0 +1,54 @@
+{
+ "id": "2026-12-17p",
+ "sim": "shrinking_arena",
+ "spec": {
+  "seed": 4242,
+  "participants": "countries",
+  "exits": 2,
+  "gravity": 650,
+  "spin_deg_per_s": 55,
+  "target_seconds": 22,
+  "countries": [
+   "SE",
+   "FI",
+   "DK",
+   "NO",
+   "IS",
+   "EE",
+   "LT",
+   "DE"
+  ]
+ },
+ "variant_key": "nordic_plus:two_exits",
+ "meta": {
+  "title": "8 flags, two spinning exits. Who stays inside the longest?",
+  "description": "Pick your country before it starts! A real physics simulation: the ring shrinks, the exits spin, the last one inside wins.\nComment your pick and who you want to see next.\n#physics #simulation #satisfying #shorts",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "battle royale",
+   "bouncing balls",
+   "countries",
+   "flags",
+   "country battle"
+  ],
+  "first_comment": "Two exits, eight flags, and nobody wants to leave first."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "nordic_plus",
+  "n": 8,
+  "rule": "survival_ring",
+  "rule_detail": "2 exits",
+  "hook": "burst_start+pick_text",
+  "ending": "winner+question",
+  "length_target_s": 22,
+  "source": "variety.py",
+  "role": "exploit",
+  "format": "shrinking_arena",
+  "novelty": "exploit",
+  "title_style": "count_first"
+ },
+ "hypothesis": "実績枠（リング2出口の作り直し）。地域名をタイトルから外した（12/9p『Northern Europe』は207回で最低）＝タイトルに地域名なしの同形式と比べて v24h が下がらないかも確認。seed 4242（97280 は climax 不合格だったので変更、sanity 合格）"
+}

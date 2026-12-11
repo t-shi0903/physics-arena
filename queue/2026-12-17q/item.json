@@ -1,0 +1,41 @@
+{
+ "id": "2026-12-17q",
+ "sim": "territory_war",
+ "spec": {
+  "seed": 717,
+  "n": 8,
+  "league": true,
+  "participants": "countries"
+ },
+ "meta": {
+  "title": "8 flags, one map, nobody shares · Matchday {md}",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "paint the map",
+   "colors",
+   "map"
+  ],
+  "first_comment": "Grey land is free land. Everyone heard that at once."
+ },
+ "labels": {
+  "hook": "burst_start+question",
+  "ending": "winner+question",
+  "source": "planner-2026-12-11",
+  "league": true,
+  "participants": "countries",
+  "group": "league_roster",
+  "n": 8,
+  "rule": "territory_war",
+  "rule_detail": "same rule as MD6, new seed",
+  "length_target_s": 36,
+  "format_family": "territory",
+  "format": "territory_war",
+  "novelty": "exploit",
+  "title_style": "matchup_first",
+  "cta": "league_table",
+  "role": "series"
+ },
+ "hypothesis": "シリーズ枠。陣取りは v24h 1,212（n=1）で全形式トップ＝リーグでもう一度（MD6 と同条件、seed のみ変更）。n=2 で陣取りが他形式より上かを見る"
+}

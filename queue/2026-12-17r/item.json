@@ -1,0 +1,53 @@
+{
+ "id": "2026-12-17r",
+ "sim": "bomb_tag",
+ "spec": {
+  "seed": 202,
+  "twists": [
+   "swap"
+  ],
+  "n": 7,
+  "participants": "countries",
+  "countries": [
+   "US",
+   "GB",
+   "DE",
+   "FR",
+   "SE",
+   "CA",
+   "NL"
+  ],
+  "hook_sub": "Touch to pass it | Twist: Edge Swap"
+ },
+ "variant_key": "variety:bomb_tag:swap:anglo:7",
+ "meta": {
+  "title": "Bomb tag but the edge swaps with the center",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "hot potato",
+   "bomb",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "Hugging the wall is a strategy now. Apparently."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "anglo",
+  "n": 7,
+  "rule": "bomb_tag",
+  "format": "bomb_tag",
+  "twist": "swap",
+  "rule_detail": "EDGE SWAP",
+  "league": false,
+  "title_style": "twist_suffix",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "planner-2026-12-11",
+  "novelty": "new_twist",
+  "role": "explore"
+ },
+ "hypothesis": "新ツイスト EDGE SWAP（壁際の玉と中心の玉が入れ替わる公平な救済ルール、終盤は2組）。初出ツイストが同形式のツイストなし回より v24h／stayed が高いか。seed 202 は試し描画済み（20.8秒、pacing/climax 合格、入れ替えの紫の線とアイコンを確認）"
+}

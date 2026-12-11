@@ -42,6 +42,8 @@ TWIST_TEXT = {
     "chaos": ("with random chaos kicks", ["The kicks are random. Your excuses aren't.", "Chaos picks no sides. Mostly."]),
     "laser": ("but a laser sweeps the arena", ["The laser has no favorites. It just has a schedule.",
                                                "Duck. Dodge. Get zapped anyway."]),
+    "swap": ("but the edge swaps with the center", ["Hugging the wall is a strategy now. Apparently.",
+                                                     "The safest spot lasts exactly until the next swap."]),
     "bouncy": ("but the marbles are super bouncy", ["We removed the brakes and added springs.", "Every bounce is a chance to blow the lead."]),
     "low_gravity": ("but gravity switches off", ["Gravity took a lunch break mid-race.", "Floating is not a strategy. Or is it?"]),
     "heavy_end": ("and gravity doubles at the end", ["Last stretch weighs double. Like Mondays.", "The final drop hits different."]),
@@ -51,7 +53,7 @@ TWIST_TEXT = {
 
 FORMATS = {
     # sim: (twists allowed, n choices, base title for stand-alone, base title for league, tags)
-    "bomb_tag": (["bumpers", "shockwave", "magnet", "vortex", "giant", "chaos", "items", "laser"], [6, 7, 8],
+    "bomb_tag": (["bumpers", "shockwave", "magnet", "vortex", "giant", "chaos", "items", "laser", "swap"], [6, 7, 8],
                  "Bomb tag", "Bomb tag · Matchday {md}", ["hot potato", "bomb"]),
     "sword_battle": (["shockwave", "vortex", "chaos", "bumpers", "items", "laser"], [2, 4, 6],
                      "Sword battle", "Sword battle · Matchday {md}", ["sword battle", "battle"]),

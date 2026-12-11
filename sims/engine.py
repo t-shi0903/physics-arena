@@ -228,6 +228,10 @@ TWISTS = {
     # hits leaders and trailers alike); spins faster for the final stretch (climax).
     "laser":     {"kinds": ("arena",), "name": "LASER SWEEP", "title": "but a laser sweeps the arena",
                   "events": [(0.20, "announce", "LASER ON!"), (0.70, "announce", "LASER x2!")], "laser": (0.20, 1.3, 0.70)},
+    # fair comeback rule (same for everyone, shown with a swap pictogram + a glowing link): the ball nearest the
+    # wall trades places with the ball nearest the centre; the final MEGA SWAP does it for two pairs.
+    "swap":      {"kinds": ("arena",), "name": "EDGE SWAP", "title": "but the edge swaps with the center",
+                  "events": [(0.30, "swap", "SWAP!", 1), (0.52, "swap", "SWAP!!", 1), (0.76, "swap", "MEGA SWAP!", 2)]},
     # --- course (gravity race) ---
     "bouncy":    {"kinds": ("course",), "name": "BOUNCY MARBLES", "title": "but the marbles are super bouncy",
                   "events": [(0.03, "announce", "SUPER BOUNCY!")], "elasticity": 0.86},
@@ -312,6 +316,15 @@ def _twist_tick(w, h):
             for b in live:
                 a = rng.uniform(0, 2 * math.pi)
                 b["body"].velocity += (520 * math.cos(a), 520 * math.sin(a))
+        elif kind == "swap" and tw["arena"] and len(live) >= 2:
+            cx, cy, _ = tw["arena"]
+            order = sorted(live, key=lambda b: (b["body"].position - (cx, cy)).length)
+            for k in range(min(int(arg or 1), len(order) // 2)):
+                a, b = order[-1 - k], order[k]          # nearest the wall <-> nearest the centre
+                pa, pb = a["body"].position, b["body"].position
+                a["body"].position, b["body"].position = pb, pa
+                tw.setdefault("swaps", []).append((t, (pa.x, pa.y), (pb.x, pb.y)))
+                w.events.append((t, "twist", a["idx"], f"{a['part']['name']}: SWAP!"))
         elif kind == "grav":
             g0 = tw["g0"]
             w.space.gravity = (g0[0] * arg, g0[1] * arg)
@@ -522,6 +535,9 @@ def draw_icon(ctx, key, x, y, size, t=0.0, rgb=(0.45, 1.0, 0.95), alpha=1.0, d=1
         ctx.new_path(); ctx.move_to(-0.4 * s, 0); ctx.line_to(0.8 * s, 0); ctx.stroke()
         for xx in (0.2, 0.5):
             ctx.new_path(); ctx.move_to(xx * s, -0.25 * s); ctx.line_to(xx * s + 0.1 * s, 0); ctx.line_to(xx * s, 0.25 * s); ctx.stroke()
+    elif key in ("swap", "SWAP"):               # two opposite arrows (trade places)
+        _arrow(ctx, -0.7 * s, -0.25 * s, 0.7 * s, -0.25 * s, lw * 0.8, s * 0.22)
+        _arrow(ctx, 0.7 * s, 0.25 * s, -0.7 * s, 0.25 * s, lw * 0.8, s * 0.22)
     elif key == "bumpers":                      # hexagon with bounce-off arrow
         ctx.new_path()
         for k in range(6):
@@ -597,6 +613,7 @@ def draw_twists(ctx, w, t=0.0):
         return
     _draw_items(ctx, tw, w.t)
     _draw_laser(ctx, w, tw, t)
+    _draw_swaps(ctx, tw, w.t)
     _draw_fields(ctx, w, tw)
     for p in tw["pegs"]:
         if p["shape"] is None:
@@ -617,6 +634,24 @@ def draw_twists(ctx, w, t=0.0):
         ctx.set_source_rgba(0.45, 1.0, 0.95, 0.9)
         ctx.arc(x, y, 7, 0, 2 * math.pi)
         ctx.fill()
+
+
+def _draw_swaps(ctx, tw, t):
+    """EDGE SWAP: a glowing arc between the two traded spots, fading over 0.7 s (shows WHO moved WHERE)."""
+    for (t0, a, b) in tw.get("swaps", ()):
+        age = t - t0
+        if age < 0 or age > 0.7:
+            continue
+        al = 1.0 - age / 0.7
+        mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        qx, qy = mx - dy * 0.25, my + dx * 0.25      # bend the link so it reads as a jump, not a wall
+        for width, aa in ((22, 0.2), (9, 0.55), (3, 1.0)):
+            ctx.new_path(); ctx.set_source_rgba(0.75, 0.45, 1.0, aa * al); ctx.set_line_width(width)
+            ctx.move_to(*a); ctx.curve_to(qx, qy, qx, qy, *b); ctx.stroke()
+        for x, y in (a, b):
+            ctx.new_path(); ctx.set_source_rgba(0.75, 0.45, 1.0, 0.8 * al)
+            ctx.set_line_width(6); ctx.arc(x, y, 40 + 60 * age, 0, 2 * math.pi); ctx.stroke()
 
 
 def _draw_fields(ctx, w, tw):

@@ -58,12 +58,13 @@ STYLES = {
     "short": {
         "hook": "the ~1 s hook frame (question + every participant)",
         "action": "the Short's busiest mid-video moment + big outlined headline",
+        "closeup": "same as action but zoomed 1.4x (arena still whole, no flag cut at the edge) (one factor: closeness; planner 2026-12-11)",
     },
 }
 DEFAULT_STATE = {
     "long": {"champion": "question", "challengers": ["versus", "action", "big_number"], "trial": None,
              "history": []},
-    "short": {"champion": "hook", "challengers": ["action"], "trial": None, "history": [], "paused_until": None},
+    "short": {"champion": "hook", "challengers": ["action", "closeup"], "trial": None, "history": [], "paused_until": None},
 }
 
 
@@ -492,7 +493,9 @@ def make_all(item, info, mp4, outdir):
                        ("question", lambda p, lk, fr, t: _question(p, keys, lk, fr))]
     else:
         styles = [("hook", lambda p, lk, fr, t: _frame(mp4, 1.0, p)),
-                  ("action", lambda p, lk, fr, t: _action(p, mp4, t, lk.headline, (1080, 1920), kicker=lk.kicker))]
+                  ("action", lambda p, lk, fr, t: _action(p, mp4, t, lk.headline, (1080, 1920), kicker=lk.kicker)),
+                  ("closeup", lambda p, lk, fr, t: _action(p, mp4, t, lk.headline, (1080, 1920), zoom=1.4,
+                                                          focus=(0.5, 0.52), kicker=lk.kicker))]
     out = {}
     for si, (name, fn) in enumerate(styles):
         for salt in range(3):
