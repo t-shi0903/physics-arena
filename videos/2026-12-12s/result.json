@@ -1,0 +1,189 @@
+{
+ "id": "2026-12-12s",
+ "posted_at": "2026-12-12T05:47:00+00:00",
+ "uploaded_at": "2026-12-11T14:37:43.113796+00:00",
+ "render": {
+  "duration": 23.92,
+  "winner": "NETHERLANDS",
+  "finish_order": [
+   "NETHERLANDS",
+   "FRANCE"
+  ],
+  "out_order": [
+   "USA",
+   "UK",
+   "ITALY",
+   "SWEDEN",
+   "JAPAN",
+   "POLAND"
+  ],
+  "saved": [
+   "POLAND",
+   "JAPAN"
+  ],
+  "participants": [
+   "ITALY",
+   "UK",
+   "NETHERLANDS",
+   "SWEDEN",
+   "USA",
+   "POLAND",
+   "FRANCE",
+   "JAPAN"
+  ],
+  "sections": [
+   "belts",
+   "ramps",
+   "belts",
+   "gate",
+   "spinners",
+   "pins",
+   "gate",
+   "final"
+  ],
+  "theme": "neon",
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 2351
+  },
+  "pacing": {
+   "max_quiet": 2.34,
+   "pacing_ok": true,
+   "climax_ratio": 2.53,
+   "climax_ok": true,
+   "outs": 6,
+   "max_quiet_outs": 5.05,
+   "lead_changes": 11,
+   "late_lead_changes": 4,
+   "saves": 2,
+   "max_slow": 0.05,
+   "unjams": 0,
+   "warps": 0,
+   "stages": [
+    "belts",
+    "ramps",
+    "belts",
+    "gate",
+    "spinners",
+    "pins",
+    "gate",
+    "final"
+   ],
+   "wasted_saves": 1,
+   "margin": 1.18
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-12s.mp4.sheet.png",
+  "spec": {
+   "seed": 72456,
+   "n": 8,
+   "participants": "countries",
+   "countries": [
+    "IT",
+    "GB",
+    "NL",
+    "SE",
+    "US",
+    "PL",
+    "FR",
+    "JP"
+   ],
+   "target_seconds": 20,
+   "cta_text": "SUBSCRIBE + COMMENT YOUR COUNTRY TO ENTER",
+   "entries": [
+    {
+     "code": "JP",
+     "thread": "UgzTPftlxfuJPpuazwJ4AaABAg"
+    }
+   ],
+   "sections": 7,
+   "last_out_frac": 0.86,
+   "_tuned": {
+    "winner_t": 20.2083,
+    "max_quiet": 2.34,
+    "climax_ratio": 2.53,
+    "outs": 6,
+    "lead_changes": 11,
+    "late_lead_changes": 4,
+    "saves": 2,
+    "wasted_saves": 1,
+    "margin": 1.18,
+    "unjams": 0,
+    "max_slow": 0.05
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 2351,
+   "winner_t": 20.20833333333316,
+   "max_quiet": 2.34,
+   "pacing_ok": true,
+   "climax_ratio": 2.53,
+   "climax_ok": true,
+   "outs": 6,
+   "max_quiet_outs": 5.05,
+   "lead_changes": 11,
+   "late_lead_changes": 4,
+   "saves": 2,
+   "max_slow": 0.05,
+   "unjams": 0,
+   "warps": 0,
+   "stages": [
+    "belts",
+    "ramps",
+    "belts",
+    "gate",
+    "spinners",
+    "pins",
+    "gate",
+    "final"
+   ],
+   "wasted_saves": 1,
+   "margin": 1.18
+  },
+  "render_rules": "framing-stages-2026-12-10"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "1rrKMQCcL_c",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-12T05:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "Outrun the lava: 8 flags, 1 survivor"
+ },
+ "thumb_test": {
+  "kind": "short",
+  "arms": [
+   "action",
+   "hook"
+  ],
+  "current": "action",
+  "log": [],
+  "hook": {
+   "headline": "LAVA IS COMING!",
+   "kicker": null,
+   "source": "format"
+  },
+  "files": {
+   "hook": "thumbs/hook.jpg",
+   "action": "thumbs/action.jpg",
+   "closeup": "thumbs/closeup.jpg"
+  }
+ },
+ "thumbnail": {
+  "ok": true
+ },
+ "pending": [
+  "first_comment",
+  "playlist",
+  "social",
+  "notify_entries"
+ ]
+}

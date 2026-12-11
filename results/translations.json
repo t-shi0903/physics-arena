@@ -1819,6 +1819,20 @@
 "tr": "Bir top yanan bombayı taşır ve birine dokunarak bombayı devreder. Fitil bitince bombayı taşıyan elenir ve halka küçülür. Son ayakta kalan kazanır. Her kare gerçek fizik koduyla hesaplanır. Hiçbir şey senaryo ya da kurgu değildir.",
 "vi": "Một quả bóng mang quả bom đang cháy và chuyền đi khi chạm vào ai đó. Khi ngòi nổ cháy hết, người đang mang bom bị loại và vòng tròn thu nhỏ lại. Người cuối cùng còn trụ vững sẽ thắng. Mỗi khung hình đều được tính bằng mã vật lý thực. Không có kịch bản hay chỉnh sửa."
 },
+"Outrun the lava: 8 flags, 1 survivor": {
+"ar": "اهرب من الحمم: 8 أعلام، ناجٍ واحد!",
+"de": "Entkomm der Lava: 8 Flaggen, 1 Überlebender!",
+"es": "¡Escapa de la lava: 8 banderas, 1 sobreviviente!",
+"fr": "Échappe à la lave : 8 drapeaux, 1 survivant !",
+"hi": "लावा से भागो: 8 झंडे, 1 विजेता!",
+"id": "Lari dari lava: 8 bendera, 1 yang selamat!",
+"it": "Scappa dalla lava: 8 bandiere, 1 sopravvissuto!",
+"ja": "溶岩から逃げ切れ！8つの国旗、生き残るのは1人！",
+"ko": "용암에서 탈출하라! 국기 8개, 생존자는 1명!",
+"pt": "Fuja da lava: 8 bandeiras, 1 sobrevivente!",
+"tr": "Lavlerden kaç: 8 bayrak, 1 hayatta kalan!",
+"vi": "Thoát khỏi dung nham: 8 lá cờ, 1 người sống sót!"
+},
 "Physics Tournaments": {
 "ar": "بطولات الفيزياء",
 "de": "Physik-Turniere",
@@ -2714,6 +2728,20 @@
 "pt": "🌍 Neste: 🇮🇪 Irlanda, 🇦🇹 Áustria, 🇳🇱 Países Baixos, 🇧🇪 Bélgica, 🇩🇪 Alemanha, 🇬🇧 Reino Unido, 🇨🇭 Suíça",
 "tr": "🌍 Bu videoda: 🇮🇪 İrlanda, 🇦🇹 Avusturya, 🇳🇱 Hollanda, 🇧🇪 Belçika, 🇩🇪 Almanya, 🇬🇧 Birleşik Krallık, 🇨🇭 İsviçre",
 "vi": "🌍 Trong video này: 🇮🇪 Ireland, 🇦🇹 Áo, 🇳🇱 Hà Lan, 🇧🇪 Bỉ, 🇩🇪 Đức, 🇬🇧 Anh, 🇨🇭 Thụy Sĩ"
+},
+"🌍 In this one: 🇮🇹 Italy, 🇬🇧 UK, 🇳🇱 Netherlands, 🇸🇪 Sweden, 🇺🇸 USA, 🇵🇱 Poland, 🇫🇷 France, 🇯🇵 Japan": {
+"ar": "🌍 في هذا: 🇮🇹 إيطاليا، 🇬🇧 المملكة المتحدة، 🇳🇱 هولندا، 🇸🇪 السويد، 🇺🇸 الولايات المتحدة، 🇵🇱 بولندا، 🇫🇷 فرنسا، 🇯🇵 اليابان",
+"de": "🌍 Dabei: 🇮🇹 Italien, 🇬🇧 Vereinigtes Königreich, 🇳🇱 Niederlande, 🇸🇪 Schweden, 🇺🇸 USA, 🇵🇱 Polen, 🇫🇷 Frankreich, 🇯🇵 Japan",
+"es": "🌍 En este: 🇮🇹 Italia, 🇬🇧 Reino Unido, 🇳🇱 Países Bajos, 🇸🇪 Suecia, 🇺🇸 EE. UU., 🇵🇱 Polonia, 🇫🇷 Francia, 🇯🇵 Japón",
+"fr": "🌍 Dans celui-ci : 🇮🇹 Italie, 🇬🇧 Royaume-Uni, 🇳🇱 Pays-Bas, 🇸🇪 Suède, 🇺🇸 États-Unis, 🇵🇱 Pologne, 🇫🇷 France, 🇯🇵 Japon",
+"hi": "🌍 इसमें: 🇮🇹 इटली, 🇬🇧 यूके, 🇳🇱 नीदरलैंड, 🇸🇪 स्वीडन, 🇺🇸 अमेरिका, 🇵🇱 पोलैंड, 🇫🇷 फ्रांस, 🇯🇵 जापान",
+"id": "🌍 Di video ini: 🇮🇹 Italia, 🇬🇧 Inggris, 🇳🇱 Belanda, 🇸🇪 Swedia, 🇺🇸 AS, 🇵🇱 Polandia, 🇫🇷 Prancis, 🇯🇵 Jepang",
+"it": "🌍 In questo: 🇮🇹 Italia, 🇬🇧 Regno Unito, 🇳🇱 Paesi Bassi, 🇸🇪 Svezia, 🇺🇸 USA, 🇵🇱 Polonia, 🇫🇷 Francia, 🇯🇵 Giappone",
+"ja": "🌍 今回の参加国：🇮🇹 イタリア、🇬🇧 イギリス、🇳🇱 オランダ、🇸🇪 スウェーデン、🇺🇸 アメリカ、🇵🇱 ポーランド、🇫🇷 フランス、🇯🇵 日本",
+"ko": "🌍 이번 참가국: 🇮🇹 이탈리아, 🇬🇧 영국, 🇳🇱 네덜란드, 🇸🇪 스웨덴, 🇺🇸 미국, 🇵🇱 폴란드, 🇫🇷 프랑스, 🇯🇵 일본",
+"pt": "🌍 Neste: 🇮🇹 Itália, 🇬🇧 Reino Unido, 🇳🇱 Países Baixos, 🇸🇪 Suécia, 🇺🇸 EUA, 🇵🇱 Polônia, 🇫🇷 França, 🇯🇵 Japão",
+"tr": "🌍 Bu videoda: 🇮🇹 İtalya, 🇬🇧 İngiltere, 🇳🇱 Hollanda, 🇸🇪 İsveç, 🇺🇸 ABD, 🇵🇱 Polonya, 🇫🇷 Fransa, 🇯🇵 Japonya",
+"vi": "🌍 Trong video này: 🇮🇹 Ý, 🇬🇧 Anh, 🇳🇱 Hà Lan, 🇸🇪 Thụy Điển, 🇺🇸 Mỹ, 🇵🇱 Ba Lan, 🇫🇷 Pháp, 🇯🇵 Nhật Bản"
 },
 "🌍 In this one: 🇳🇴 Norway, 🇩🇰 Denmark, 🇧🇪 Belgium, 🇮🇪 Ireland, 🇫🇷 France, 🇺🇸 USA, 🇸🇪 Sweden, 🇫🇮 Finland": {
 "ar": "🌍 في هذا الفيديو: 🇳🇴 النرويج، 🇩🇰 الدنمارك، 🇧🇪 بلجيكا، 🇮🇪 أيرلندا، 🇫🇷 فرنسا، 🇺🇸 الولايات المتحدة، 🇸🇪 السويد، 🇫🇮 فنلندا",
