@@ -1,0 +1,56 @@
+name: comment-watch
+# Answer comments within minutes (owner 2026-12-11: "なんか来たらすぐ返してあげるように"). Every 2 min while the newest
+# viewer comment is < 3 h old ("hot": a video is getting comments), else every 5 min, pipeline/comment_watch.py makes
+# ONE cheap channel-wide comment list call (1 quota unit) and dispatches engage.yml only when a thread is new or got a
+# reply. Read-only (no repo writes, so it does not share engage/produce's concurrency group). Re-dispatches itself
+# after ~5.5 h; produce.yml restarts it when none is active.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["triggers/watch-now.txt"]
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: physics-arena-comment-watch
+  cancel-in-progress: true   # exactly one watcher
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Watch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          export YT_CHANNEL_ID=$(python3 -c "import sys; sys.path.insert(0, 'scripts'); import youtube; print(youtube.my_channel_id())")
+          end=$(( $(date +%s) + 330*60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            git pull -q --ff-only || true          # engage/state.json watch_sig = what engage last answered
+            out=$(python pipeline/comment_watch.py) && rc=0 || rc=$?
+            echo "$(date -u +%H:%M) $(echo $out | tr '\n' ' ')"
+            if [ "$rc" = "0" ]; then
+              busy=$(gh api "repos/$REPO/actions/workflows/engage.yml/runs?per_page=5" \
+                     --jq '[.workflow_runs[] | select(.status != "completed")] | length' || echo 1)
+              if [ "${busy:-1}" = "0" ]; then
+                gh workflow run engage.yml --ref main -R "$REPO" && echo "  engage dispatched" || echo "  dispatch failed"
+              else
+                echo "  engage already running"
+              fi
+            fi
+            case "$out" in *hot*) sleep 120 ;; *) sleep 300 ;; esac
+          done
+          gh workflow run comment-watch.yml --ref main -R "$REPO" || echo "::error::could not dispatch the next watcher"

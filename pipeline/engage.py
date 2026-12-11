@@ -492,6 +492,11 @@ def main():
     summary["videos"] = [v for v in summary["videos"] if v["viewer_comments"] or v["replied"]]
     json.dump(sorted(pending.values(), key=lambda m: m["thread"]), open(pending_path, "w"), indent=1,
               ensure_ascii=False)
+    try:   # baseline for comment_watch.py (taken after our own replies, so they don't look like news)
+        import comment_watch
+        state["watch_sig"] = comment_watch.snapshot()[0]
+    except Exception as e:  # noqa: BLE001
+        summary["errors"].append(f"watch_sig: {str(e)[:200]}")
     json.dump(state, open(st_path, "w"), indent=1)
     if convos:
         json.dump(convos, open(os.path.join(ROOT, "engage", "threads.json"), "w"), indent=1, ensure_ascii=False)
