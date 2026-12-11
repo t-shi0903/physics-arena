@@ -60,11 +60,10 @@ def build(spec):
     E.apply_twists(w, spec, arena=(CX, CY, R0), T=spec.get("target_seconds", 22))
     r = 48 if n <= 5 else 42
     speed = float(spec.get("speed", 580))
-    off = rng.uniform(0, 2 * math.pi)
+    starts = E.burst_start(n, CX, CY, r, rng)   # centre burst (owner 2026-12-11)
     for i, p in enumerate(parts):
-        a = off + 2 * math.pi * i / n
-        pos = (CX + 0.58 * R0 * math.cos(a), CY + 0.58 * R0 * math.sin(a))
-        d = rng.uniform(0, 2 * math.pi)
+        x0, y0, d = starts[i]
+        pos = (x0, y0)
         w.add_ball(p, i, pos, r, mass=1.0, elasticity=1.0, friction=0.0, vel=(speed * math.cos(d), speed * math.sin(d)))
     return w, parts, speed, rng
 

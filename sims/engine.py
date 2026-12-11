@@ -252,6 +252,19 @@ LABEL_KEY = {ev[2]: k for k, v in TWISTS.items() for ev in v["events"]}   # bann
 WIND_S, WIND_A = 1.1, 430.0   # a gust blows for WIND_S seconds (a real force, so the push is visible as it happens)
 
 
+def burst_start(n, cx, cy, r, rng, jitter=0.25):
+    """Owner 2026-12-11: the colour ring that starts with every ball bursting cleanly out of the centre at once felt
+    great; random starts don't ("おー" ってならへん). Every arena format starts this way: tokens packed on a small
+    ring at the centre, evenly spaced, each flying straight outward (+/- jitter rad). Returns [(x, y, angle)]."""
+    ring_r = max(2.5 * r, n * 2.3 * r / (2 * math.pi))
+    off = float(rng.uniform(0, 2 * math.pi))
+    out = []
+    for k in range(n):
+        a = off + 2 * math.pi * k / n
+        out.append((cx + ring_r * math.cos(a), cy + ring_r * math.sin(a), a + float(rng.uniform(-jitter, jitter))))
+    return out
+
+
 def twists_for(kind):
     return [k for k, v in TWISTS.items() if kind in v["kinds"]]
 
@@ -888,23 +901,87 @@ def text(ctx, s, x, y, size, rgb=(1, 1, 1), bold=True, alpha=1.0, anchor="c"):
     ctx.new_path()
 
 
-def cta(ctx, s, y=130):
-    """Subscribe call-to-action pill in the Shorts-safe top area (not bottom 20% / right 15%)."""
+FRAME = 0          # index of the frame being drawn (VideoWriter.write advances it); lets overlays animate
+_CTA = {"s": None, "f0": 0, "last": -9}
+
+
+def cta(ctx, s, y=130, size=48):
+    """Subscribe call-to-action in the Shorts-safe top area (not bottom 20% / right 15%).
+    2026-12-11 (subs ~0.8 per 1k views): it pops in with an overshoot, then pulses, with a white ring, a play-button
+    mark and a shine sweep, so it reads as a button to press instead of a caption. Animation is driven by FRAME, so
+    every sim gets it without passing a time."""
     if not s:   # long-form reuses the Shorts sims without their CTA (cta_text="")
         return
+    if _CTA["s"] != s or FRAME - _CTA["last"] > 2:
+        _CTA.update(s=s, f0=FRAME)
+    _CTA["last"] = FRAME
+    age = (FRAME - _CTA["f0"]) / FPS
+    if age < 0.3:   # pop: 0 -> 1.15 -> 1
+        k = age / 0.3
+        sc = 1.15 * math.sin(k * math.pi / 2) if k < 0.7 else 1.15 - 0.15 * (k - 0.7) / 0.3
+    else:
+        sc = 1.0 + 0.05 * math.sin(2 * math.pi * 1.6 * (age - 0.3))
+    sc = max(sc, 0.05)
+    ctx.save()
+    ctx.translate(W / 2, y)
+    ctx.scale(sc, sc)
     ctx.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
-    ctx.set_font_size(36)
+    ctx.set_font_size(size)
     e = ctx.text_extents(s)
-    w, h = e.width + 56, 68
-    x = W / 2 - w / 2
-    r = h / 2
-    ctx.new_path()
-    ctx.set_source_rgb(0.86, 0.13, 0.15)
-    ctx.arc(x + r, y, r, math.pi / 2, 3 * math.pi / 2)
-    ctx.arc(x + w - r, y, r, -math.pi / 2, math.pi / 2)
-    ctx.close_path()
+    icon = size * 1.5
+    w, h = min(e.width + 56 + icon, W * 0.94 / sc), size * 1.9
+    x, r = -w / 2, h / 2
+
+    def pill(grow):
+        ctx.new_path()
+        ctx.arc(x + r, 0, r + grow, math.pi / 2, 3 * math.pi / 2)
+        ctx.arc(x + w - r, 0, r + grow, -math.pi / 2, math.pi / 2)
+        ctx.close_path()
+
+    pill(6)
+    ctx.set_source_rgb(1, 1, 1)
     ctx.fill()
-    text(ctx, s, W / 2, y + 13, 36)
+    pill(0)
+    ctx.set_source_rgb(0.9, 0.1, 0.12)
+    ctx.fill_preserve()
+    ctx.save()
+    ctx.clip()
+    sx = x - 120 + ((age * 1.4) % 1.6) / 1.2 * (w + 240)   # shine sweep
+    ctx.new_path()
+    ctx.move_to(sx, -h); ctx.line_to(sx + 60, -h); ctx.line_to(sx + 20, h); ctx.line_to(sx - 40, h)
+    ctx.close_path()
+    ctx.set_source_rgba(1, 1, 1, 0.28)
+    ctx.fill()
+    ctx.restore()
+    # bell (generic, no platform logo), ringing: swings for the first second, then every ~2 s
+    bx, bw = x + 22, icon
+    sw = math.sin(age * 18) * 0.35 * (1 if age < 1.0 or (age % 2.0) < 0.4 else 0)
+    ctx.save()
+    ctx.translate(bx + bw / 2, -h * 0.08)
+    ctx.rotate(sw)
+    bs = bw * 0.36
+    ctx.new_path()
+    ctx.move_to(-bs * 0.95, bs * 1.05)
+    ctx.curve_to(-bs * 0.6, bs * 0.7, -bs * 0.75, 0.1 * bs, -bs * 0.6, -0.25 * bs)
+    ctx.arc(0, -0.25 * bs, bs * 0.6, math.pi, 2 * math.pi)
+    ctx.curve_to(bs * 0.75, 0.1 * bs, bs * 0.6, bs * 0.7, bs * 0.95, bs * 1.05)
+    ctx.close_path()
+    ctx.set_source_rgb(1, 1, 1)
+    ctx.fill()
+    ctx.arc(0, bs * 1.22, bs * 0.2, 0, 2 * math.pi)
+    ctx.fill()
+    ctx.arc(0, -0.9 * bs, bs * 0.13, 0, 2 * math.pi)
+    ctx.fill()
+    ctx.restore()
+    ctx.new_path()
+    fs = size if e.width <= w - 56 - icon else size * (w - 56 - icon) / e.width
+    ctx.set_font_size(fs)
+    e2 = ctx.text_extents(s)
+    ctx.move_to(bx + bw + 14 + (w - 56 - icon - e2.width) / 2 - e2.x_bearing, fs * 0.36)
+    ctx.set_source_rgb(1, 1, 1)
+    ctx.show_text(s)
+    ctx.new_path()
+    ctx.restore()
 
 
 def disc(ctx, part, x, y, r, alpha=1.0, angle=0.0):
@@ -970,8 +1047,10 @@ class VideoWriter:
             if self.framing_errors == 1:
                 print(f"FRAMING: frame {self.frames} ends with transform {m} (unbalanced save/restore)", file=sys.stderr)
             self.ctx.identity_matrix()
+        global FRAME
         self.surf.flush()
         self.ff.stdin.write(bytes(self.surf.get_data()))
+        FRAME = self.frames + 1
         if snapshot_key is not None:
             self.snapshots[snapshot_key] = self.surf.create_similar_image(cairo.FORMAT_RGB24, self.surf.get_width(), self.surf.get_height())
             c = cairo.Context(self.snapshots[snapshot_key])
@@ -1181,6 +1260,9 @@ def flag_colors(part):
 
 # ------------------------------------------------------------------ pacing (no boring stretches)
 MAX_QUIET = 6.0     # max seconds between eliminations (also start -> first, last -> winner)
+# prepare() aims lower (owner 2026-12-11: still videos with stretches where nothing happens): variants whose longest
+# gap between eliminations is <= TARGET_QUIET win the seed search; MAX_QUIET stays the hard gate.
+TARGET_QUIET = 4.0
 MAX_NO_HIT = 2.5    # max seconds without any visible contact/hit in battle formats
 
 

@@ -81,6 +81,12 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   style (one factor at a time: layout, headline wording, colour, emotion/face-like emoji, number) to `STYLES` +
   `make_all()`; render it with `python pipeline/thumbs.py demo` and look at it. Thumbnails must be honest (only
   things that happen in the video, no winner spoiler) and flashy (owner taste: kids who want speed and thrills).
+- **Cold open (2026-12-11, `pipeline/coldopen.py`)**: produce prepends ~1.2 s to every Short (all formats): the
+  video's own busiest mid-video moment (never the winner/ending) punching in with the hook headline and a boom on
+  frame 1, then a fast rewind into the normal start — because only 42–49 % of viewers chose to keep watching.
+  `labels.cold_open` on/off; `info.cold_open.seconds` shifts every in-video time (review.py drop points, thumbnails).
+  The end subscribe CTA (`engine.cta`) is an animated button (pop, pulse, shine, ringing bell; no platform logos).
+  Planner: compare stayed / 3-s retention / subs_per_1k for cold_open on vs the Shorts before 2026-12-12.
 - **Clock (2026-12-10, `ticker.yml`)**: cron is unreliable, so a Claude-free ticker run dispatches produce.yml every ~30 min for ~5.7 h and then dispatches the next ticker; produce.yml restarts it when none is active and kicks engage when its last run is 55+ min old (comments answered within ~1 h; health alarms after 4 h without engage). Restart by hand: push `triggers/ticker-now.txt`.
 - **Comment watch (owner 2026-12-11: "なんか来たらすぐ返す")**: `comment-watch.yml` (Claude-free, ~5.5 h loop, restarted by produce) checks the channel's newest comments every 2 min while the newest viewer comment is < 3 h old, else every 5 min (`pipeline/comment_watch.py`, 1 quota unit) and dispatches engage only when a thread is new or got a reply. A thread we answered is not answered again unless the viewer writes again (engage: `already`/follow-up). `pipeline/comment_audit.py` = one-off counts incl. held-for-review and FB/IG.
 - GitHub Actions `engage.yml` (about hourly via produce) replies to viewer comments rule-based (participant placement) and logs them to `results/comments/`. produce.py also posts a channel question comment; descriptions/hashtags come from `pipeline/metadata.py` (see `ENGAGEMENT.md`).

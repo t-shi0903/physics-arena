@@ -71,9 +71,10 @@ class Sim:
         self.pos, self.vel = [], []
         for k in range(self.n):
             a = off + (k + 0.5) * 2 * math.pi / self.n
-            d = 0.62 * (COLS / 2) * CELL
+            # centre burst (owner 2026-12-11): start together in the middle, fly out into the own wedge
+            d = max(2.5 * self.r, self.n * 2.3 * self.r / (2 * math.pi))
             self.pos.append([X0 + cx * CELL + d * math.cos(a), Y0 + cy * CELL + d * math.sin(a)])
-            h = float(rng.uniform(0, 2 * math.pi))
+            h = a + float(rng.uniform(-0.2, 0.2))
             self.vel.append([math.cos(h), math.sin(h)])
         self.pos, self.vel = np.array(self.pos), np.array(self.vel)
         self.alive = [True] * self.n

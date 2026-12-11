@@ -77,6 +77,7 @@ def rows():
             "id": v["id"], "sim": it.get("sim", lab.get("rule")), "role": lab.get("role", "-"),
             "twist": lab.get("twist") or "-", "parts": f"{lab.get('participants', '?')}{lab.get('n', '')}",
             "league": bool(lab.get("league")), "cta": lab.get("cta") or "-",
+            "cold_open": lab.get("cold_open") or "off",   # 2026-12-11: teaser + rewind before the start (coldopen.py)
             "comments_1k": (v.get("rates") or {}).get("comments_per_1k"),
             "hour_jst": dt.datetime.fromisoformat(v["posted_at"]).astimezone(JST).hour,
             "age_h": v.get("age_hours"), "views": views, "v24h": views_at(v["id"]),
@@ -177,8 +178,10 @@ def main():
         print("\t".join(str(r[c]) for c in cols))
     print()
     metric = "v24h" if sum(r["v24h"] is not None for r in rs) >= 4 else "views"   # same-age comparison when possible
-    for key in ("sim", "role", "twist", "parts", "league", "hour_jst"):
+    for key in ("sim", "role", "twist", "parts", "league", "hour_jst", "cold_open"):
         print(compare(rs, key, metric))
+    for m in ("stayed", "rel3s", "subs_1k"):   # what the cold open (and the button CTA that came with it) should move
+        print(compare(rs, "cold_open", m))
     # end-CTA A/B (pipeline/entries.py): the metrics it is meant to move
     sub = [r for r in rs if r["cta"] != "-" and r["subs_1k"] is not None]
     for m in ("subs_1k", "comments_1k"):

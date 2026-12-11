@@ -483,7 +483,7 @@ def apply_entries(item, spec):
 
 # Bump when on-screen rules change so renders kept in actions/cache are made again (flag respect rule 2026-12-10:
 # flags upright and whole, no flag-coloured debris, no X over a flag).
-RENDER_RULES = "framing-stages-2026-12-10"
+RENDER_RULES = "coldopen-cta-2026-12-11"
 
 
 def not_before_matchday(md):
@@ -533,6 +533,8 @@ def post_one(item_id, publish_at=None):
             item.setdefault("labels", {})["cta"] = entries.cta_variant(item)
         if item["spec"].get("entries"):
             item["labels"]["requested"] = [e["code"] for e in item["spec"]["entries"]]
+        if item.get("format", "short") != "long":
+            item.setdefault("labels", {})["cold_open"] = "on" if info.get("cold_open") else "off"
         print("reusing cached render", mp4)
     else:
         if item.get("format") == "long":
@@ -564,6 +566,17 @@ def post_one(item_id, publish_at=None):
             problems = gate(mod, spec, info, item.get("format", "short"))
             if not problems and md:
                 league_new = league.finish(item, info, mp4, md)
+            if not problems and item.get("format", "short") != "long":
+                # cold open (pipeline/coldopen.py, 2026-12-11): ~1.2 s teaser of this video's own busiest moment
+                # + rewind, so the swipe decision is made on action instead of a calm layout
+                try:
+                    import coldopen
+                    co = coldopen.apply(mp4, info, dict(item, spec=spec), max_seconds=LIMITS["short"][1])
+                    if co:
+                        info["cold_open"] = co
+                except Exception as e:  # noqa: BLE001  (never block a post over the teaser)
+                    print("cold open skipped:", e)
+                item.setdefault("labels", {})["cold_open"] = "on" if info.get("cold_open") else "off"
             if not problems:
                 info["render_rules"] = RENDER_RULES
                 json.dump(info, open(cached, "w"), ensure_ascii=False)
@@ -663,7 +676,7 @@ def post_one(item_id, publish_at=None):
             extra.append(("thumbnail", _thumb))
         elif info.get("thumbnail") and os.path.exists(info["thumbnail"]):  # long-form: custom thumbnail
             extra.append(("thumbnail", lambda: youtube.set_thumbnail(vid, info["thumbnail"])))
-        elif item.get("format") != "long" and shorts_thumbnail(mp4):
+        elif item.get("format") != "long" and shorts_thumbnail(mp4, at=1.0 + float((info.get("cold_open") or {}).get("seconds") or 0)):
             # Shorts: the hook frame (big question + every participant, no spoiler) instead of YouTube's random
             # mid-video frame. Shown on the channel's Shorts tab, home and search (not in the Shorts feed).
             # Custom Shorts thumbnails rolled out to YPP channels first (2026-07): before that the API may

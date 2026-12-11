@@ -48,11 +48,10 @@ def build(spec):
                       (CX + R_ARENA * math.cos(a1), CY + R_ARENA * math.sin(a1)), 10, elasticity=1.0, friction=0.0)
     r = 42 if n <= 4 else 34
     speed = spec.get("speed", 650)  # 2026-12-07 owner: faster pace (was 520)
-    off = rng.uniform(0, 2 * math.pi)
+    starts = E.burst_start(n, CX, CY, r * 1.7, rng)   # centre burst (owner 2026-12-11); swords need the extra room
     for i, p in enumerate(parts):
-        a = off + 2 * math.pi * i / n
-        pos = (CX + 0.55 * R_ARENA * math.cos(a), CY + 0.55 * R_ARENA * math.sin(a))
-        d = rng.uniform(0, 2 * math.pi)
+        x0, y0, d = starts[i]
+        pos = (x0, y0)
         b = w.add_ball(p, i, pos, r, mass=1.0, elasticity=1.0, friction=0.0,
                        vel=(speed * math.cos(d), speed * math.sin(d)))
         b["hp"] = float(spec.get("hp", 100))
@@ -211,10 +210,11 @@ def prepare(spec):
                         continue
                     pc = pace(r, sp)
                     err = abs(r["winner_t"] - target) + (0 if pc["pacing_ok"] else 5) \
-                        + (3 * max(0.0, pc["max_quiet"] - E.MAX_QUIET) if n > 2 else 0)
+                        + (3 * max(0.0, pc["max_quiet"] - E.TARGET_QUIET) if n > 2 else 0)
                     if best is None or err < best[0]:
                         best = (err, sp, r["winner_t"], pc)
-                    if pc["pacing_ok"] and abs(r["winner_t"] - target) < 3.5:
+                    if pc["pacing_ok"] and abs(r["winner_t"] - target) < 3.5 \
+                            and (n <= 2 or pc["max_quiet"] <= E.TARGET_QUIET):
                         done = True   # good enough: stop searching (saves CI minutes)
                         break
                 if done:

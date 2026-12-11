@@ -229,10 +229,10 @@ def pick_seed(spec, target, min_first=2.0, max_first=3.5, tries=20):
         fo = first_out(sp)
         quiet = ring_pace(sp)["max_quiet"]
         score = abs(t - target) + 4 * max(0, fo - max_first) + 4 * max(0, min_first - fo) \
-            + 4 * max(0.0, quiet - E.MAX_QUIET)
+            + 4 * max(0.0, quiet - E.TARGET_QUIET)
         if best is None or score < best[0]:
             best = (score, sp, t, fo)
-        if min_first <= fo <= max_first and abs(t - target) < 2.5 and quiet <= E.MAX_QUIET:
+        if min_first <= fo <= max_first and abs(t - target) < 2.5 and quiet <= E.TARGET_QUIET:
             break
     return best
 
@@ -291,20 +291,9 @@ def text(ctx, s, x, y, size, rgb=(1, 1, 1), bold=True, alpha=1.0):
 
 
 def cta(ctx, s, y=190):
-    """Subscribe call-to-action pill in the Shorts-safe top area."""
-    ctx.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
-    ctx.set_font_size(40)
-    e = ctx.text_extents(s)
-    w, h = e.width + 60, 74
-    x = W / 2 - w / 2
-    ctx.new_path()
-    ctx.set_source_rgb(0.86, 0.13, 0.15)
-    r = h / 2
-    ctx.arc(x + r, y, r, math.pi / 2, 3 * math.pi / 2)
-    ctx.arc(x + w - r, y, r, -math.pi / 2, math.pi / 2)
-    ctx.close_path()
-    ctx.fill()
-    text(ctx, s, W / 2, y + 14, 40)
+    """Subscribe call-to-action: the shared animated button (engine.cta)."""
+    import engine
+    engine.cta(ctx, s, y=y, size=50)
 
 
 def disc(ctx, part, x, y, r, alpha=1.0):
@@ -483,6 +472,7 @@ def render(spec, out_path):
             text(ctx, f"{left} LEFT", W / 2, 330, 96)
         surf.flush()
         ff.stdin.write(bytes(surf.get_data()))
+        E.FRAME += 1   # drives engine overlay animations (CTA pop/pulse)
         frame += 1
     ff.stdin.close()
     ff.wait()

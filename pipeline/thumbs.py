@@ -492,7 +492,8 @@ def make_all(item, info, mp4, outdir):
                        ("big_number", lambda p, lk, fr, t: _big_number(p, keys, lk, fr)),
                        ("question", lambda p, lk, fr, t: _question(p, keys, lk, fr))]
     else:
-        styles = [("hook", lambda p, lk, fr, t: _frame(mp4, 1.0, p)),
+        co = float((info.get("cold_open") or {}).get("seconds") or 0)   # skip the teaser: the real start
+        styles = [("hook", lambda p, lk, fr, t: _frame(mp4, co + 1.0, p)),
                   ("action", lambda p, lk, fr, t: _action(p, mp4, t, lk.headline, (1080, 1920), kicker=lk.kicker)),
                   ("closeup", lambda p, lk, fr, t: _action(p, mp4, t, lk.headline, (1080, 1920), zoom=1.4,
                                                           focus=(0.5, 0.52), kicker=lk.kicker))]

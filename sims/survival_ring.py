@@ -46,16 +46,12 @@ class Sim:
         names = PALETTE[: self.n0]
         self.names = [p[0] for p in names]
         self.cols = [hex2rgb(p[1]) for p in names]
-        # initial positions: grid-ish jitter near center, no overlap
-        pos = []
-        while len(pos) < self.n0:
-            a = rng.uniform(0, 2 * math.pi)
-            d = math.sqrt(rng.uniform(0, 1)) * (self.R * 0.6)
-            p = np.array([self.cx + d * math.cos(a), self.cy + d * math.sin(a)])
-            if all(np.linalg.norm(p - q) > 2.3 * self.r for q in pos):
-                pos.append(p)
-        self.p = np.array(pos)
-        ang = rng.uniform(0, 2 * math.pi, self.n0)
+        # centre burst (owner 2026-12-11): packed on a small ring in the middle, all flying outward at once
+        ring_r = max(2.5 * self.r, self.n0 * 2.3 * self.r / (2 * math.pi))
+        off = rng.uniform(0, 2 * math.pi)
+        a = off + 2 * math.pi * np.arange(self.n0) / self.n0
+        self.p = np.stack([self.cx + ring_r * np.cos(a), self.cy + ring_r * np.sin(a)], 1)
+        ang = a + rng.uniform(-0.25, 0.25, self.n0)
         self.v = np.stack([np.cos(ang), np.sin(ang)], 1) * self.speed
         self.alive = np.ones(self.n0, bool)   # inside arena
         self.out_t = np.full(self.n0, -1.0)    # elimination time
