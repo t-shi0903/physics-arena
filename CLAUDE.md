@@ -152,7 +152,7 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   uploaded league video's `result.json` render.league, `league.replay()` + `league.check()`); `league/standings.json`
   is only a copy (produce.yml commits it). One matchday per day in the `q` slot → 20-matchday season ≈ 20 days, then
   the long-form season finale. A wrong scheduled (not yet public) upload is fixed with `triggers/withdraw.txt`
-  (ops-withdraw.yml → `pipeline/withdraw.py`: keeps the old upload private, re-renders into the same slot).
+  (ops-withdraw.yml → `pipeline/withdraw.py`: keeps the old upload private, re-renders into the same slot). Never push `triggers/produce-now.txt` to redo it (a manual trigger posts at once; MD5 went out before MD4 on 2026-12-10); produce also holds any matchday until 30 min after the previous one is public (`produce.not_before_matchday`).
   Navigation: each matchday's description links the previous one + the league playlist; when it goes public,
   `link_next` adds "⏭ Next" to the previous one. **Season decision (owner 2026-12-09: run it at least to a
   compilation, then cut what doesn't work)**: at Matchday 8, compare series (`labels.role=series`) with the other

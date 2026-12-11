@@ -469,6 +469,19 @@ def apply_entries(item, spec):
 RENDER_RULES = "framing-stages-2026-12-10"
 
 
+def not_before_matchday(md):
+    """Earliest publish time for league Matchday md: 30 min after the latest earlier matchday goes public."""
+    import glob
+    latest = None
+    for f in glob.glob(os.path.join(ROOT, "videos", "*", "result.json")):
+        r = json.load(open(f))
+        m = (r.get("render") or {}).get("league", {}).get("matchday")
+        if m and m < md and "youtube" in r:
+            t = dt.datetime.fromisoformat(r["posted_at"])
+            latest = t if latest is None or t > latest else latest
+    return latest + dt.timedelta(minutes=30) if latest else None
+
+
 def post_one(item_id, publish_at=None):
     src = os.path.join(ROOT, "queue", item_id)
     item = json.load(open(os.path.join(src, "item.json")))
@@ -569,6 +582,12 @@ def post_one(item_id, publish_at=None):
         print("localizations skipped:", e)
     meta.setdefault("privacy", os.environ.get("PA_PRIVACY", "public"))
     now = dt.datetime.now(dt.timezone.utc)
+    md = (info.get("league") or {}).get("matchday")
+    if md:   # owner 2026-12-10: matchdays never go public out of order (MD5 once went out before MD4)
+        after = not_before_matchday(md)
+        if after and (publish_at or now) < after:
+            print(f"Matchday {md}: held until Matchday {md - 1} is public ({after.isoformat()})")
+            publish_at = after
     if publish_at and publish_at > now + dt.timedelta(minutes=10):
         meta["publish_at"] = publish_at.strftime("%Y-%m-%dT%H:%M:%SZ")   # YouTube publishes it on the minute
     else:
