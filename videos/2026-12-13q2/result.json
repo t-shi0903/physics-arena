@@ -1,0 +1,226 @@
+{
+ "id": "2026-12-13q2",
+ "posted_at": "2026-12-13T00:47:00+00:00",
+ "uploaded_at": "2026-12-11T02:00:51.005464+00:00",
+ "render": {
+  "duration": 17.98,
+  "winner": "DENMARK",
+  "participants": [
+   "FINLAND",
+   "DENMARK",
+   "USA",
+   "UK",
+   "AUSTRIA",
+   "FRANCE"
+  ],
+  "ko_order": [
+   "UK",
+   "USA",
+   "FINLAND",
+   "AUSTRIA",
+   "FRANCE"
+  ],
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 713
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-13q2.mp4.sheet.png",
+  "spec": {
+   "seed": 76469,
+   "twists": [
+    "shockwave"
+   ],
+   "n": 6,
+   "participants": "countries",
+   "league": true,
+   "hook_sub": "Matchday 7 · Hits grow your sword | Twist: Shockwaves",
+   "matchday": 7,
+   "countries": [
+    "FI",
+    "DK",
+    "US",
+    "GB",
+    "AT",
+    "FR"
+   ],
+   "cta_text": "SUBSCRIBE to see who tops the table",
+   "damage": 18,
+   "damage_ramp": 0.06,
+   "_tuned": {
+    "winner_t": 13.02,
+    "max_quiet": 5.58,
+    "pacing_ok": true,
+    "max_no_hit": 0.5,
+    "climax_ratio": 1.33,
+    "climax_ok": true
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 713,
+   "winner_t": 13.016666666668062,
+   "max_quiet": 5.58,
+   "pacing_ok": true,
+   "max_no_hit": 0.5,
+   "climax_ratio": 1.33,
+   "climax_ok": true
+  },
+  "league": {
+   "matchday": 7,
+   "gained": {
+    "DK": 10,
+    "FR": 6,
+    "AT": 4,
+    "FI": 2,
+    "US": 1,
+    "GB": 0
+   },
+   "card": "/home/runner/work/physics-arena/physics-arena/out/2026-12-13q2.mp4.card.mp4.png",
+   "table": [
+    [
+     "IE",
+     28
+    ],
+    [
+     "FR",
+     18
+    ],
+    [
+     "DK",
+     16
+    ],
+    [
+     "PL",
+     16
+    ],
+    [
+     "AT",
+     16
+    ],
+    [
+     "FI",
+     15
+    ],
+    [
+     "NO",
+     14
+    ],
+    [
+     "SE",
+     14
+    ],
+    [
+     "GB",
+     10
+    ],
+    [
+     "US",
+     7
+    ],
+    [
+     "BE",
+     5
+    ],
+    [
+     "DE",
+     2
+    ]
+   ],
+   "table_before": [
+    [
+     "IE",
+     28
+    ],
+    [
+     "PL",
+     16
+    ],
+    [
+     "NO",
+     14
+    ],
+    [
+     "SE",
+     14
+    ],
+    [
+     "FI",
+     13
+    ],
+    [
+     "AT",
+     12
+    ],
+    [
+     "FR",
+     12
+    ],
+    [
+     "GB",
+     10
+    ],
+    [
+     "DK",
+     6
+    ],
+    [
+     "US",
+     6
+    ],
+    [
+     "BE",
+     5
+    ],
+    [
+     "DE",
+     2
+    ]
+   ],
+   "playlist": "PLcGx75vRp3-g"
+  },
+  "render_rules": "framing-stages-2026-12-10"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "T-Bhzac2m2k",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-13T00:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "Sword battle but shockwaves keep hitting · Matchday 7"
+ },
+ "thumb_test": {
+  "kind": "short",
+  "arms": [
+   "action",
+   "hook"
+  ],
+  "current": "action",
+  "log": [],
+  "hook": {
+   "headline": "SHOCKWAVES!",
+   "kicker": "MATCHDAY 7",
+   "source": "twist"
+  },
+  "files": {
+   "hook": "thumbs/hook.jpg",
+   "action": "thumbs/action.jpg"
+  }
+ },
+ "thumbnail": {
+  "ok": true
+ },
+ "pending": [
+  "first_comment",
+  "playlist",
+  "link_next",
+  "social"
+ ]
+}

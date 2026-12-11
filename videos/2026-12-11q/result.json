@@ -227,6 +227,6 @@
   }
  },
  "social": {},
- "social_error": "facebook: POST https://graph.facebook.com/v25.0/1554161387775140/video_reels -> 400 {'error': {'message': 'Cannot call API for app 1457108289932999 on behalf of user 122109144135566459', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'AyexjgZhwNg9NctE7-2mTRx'}}; instagram: POST https://graph.f",
- "chore_tries": 2
+ "social_error": "facebook: POST https://graph.facebook.com/v25.0/1554161387775140/video_reels -> 400 {'error': {'message': 'Cannot call API for app 1457108289932999 on behalf of user 122109144135566459', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'AwuRCrn-JnLq0GqUtC6bC7u'}}; instagram: POST https://graph.f",
+ "chore_tries": 3
 }
