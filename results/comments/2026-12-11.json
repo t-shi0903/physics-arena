@@ -45,6 +45,32 @@
    ],
    "replied": 0,
    "errors": []
+  },
+  {
+   "run_at": "2026-12-11T06:31:44.092166+00:00",
+   "videos": [
+    {
+     "video_id": "Oxba27xv4Ug",
+     "id": "2026-12-11s",
+     "comments": 2,
+     "replied": 1,
+     "viewer_comments": [
+      {
+       "thread": "UgzjySFbKrVzqTuOgwB4AaABAg",
+       "text": "I’ve subscribed to the channel!!!\nWhy did my blue get...",
+       "replies": 0
+      }
+     ],
+     "our_replies": [
+      {
+       "thread": "UgzjySFbKrVzqTuOgwB4AaABAg",
+       "text": "Blue took silver, so your subscription just earned a podium finish! 🥈"
+      }
+     ]
+    }
+   ],
+   "replied": 1,
+   "errors": []
   }
  ]
 }
