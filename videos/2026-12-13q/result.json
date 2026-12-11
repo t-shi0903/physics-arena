@@ -1,0 +1,251 @@
+{
+ "id": "2026-12-13q",
+ "posted_at": "2026-12-12T17:47:00+00:00",
+ "uploaded_at": "2026-12-11T01:27:23.109944+00:00",
+ "render": {
+  "duration": 31.9,
+  "winner": "SWEDEN",
+  "participants": [
+   "BELGIUM",
+   "NORWAY",
+   "SWEDEN",
+   "POLAND",
+   "FRANCE",
+   "GERMANY",
+   "IRELAND",
+   "AUSTRIA"
+  ],
+  "ranking": [
+   "SWEDEN",
+   "IRELAND",
+   "FRANCE",
+   "BELGIUM",
+   "POLAND",
+   "AUSTRIA",
+   "GERMANY",
+   "NORWAY"
+  ],
+  "land_share": {
+   "BELGIUM": 0.0,
+   "NORWAY": 0.0,
+   "SWEDEN": 0.502,
+   "POLAND": 0.0,
+   "FRANCE": 0.0,
+   "GERMANY": 0.0,
+   "IRELAND": 0.488,
+   "AUSTRIA": 0.0
+  },
+  "cut_order": [
+   "NORWAY",
+   "GERMANY",
+   "AUSTRIA",
+   "POLAND",
+   "BELGIUM",
+   "FRANCE"
+  ],
+  "world_check": {
+   "ok": true,
+   "problems": []
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-13q.mp4.sheet.png",
+  "spec": {
+   "seed": 5,
+   "n": 8,
+   "league": true,
+   "participants": "countries",
+   "matchday": 6,
+   "countries": [
+    "BE",
+    "NO",
+    "SE",
+    "PL",
+    "FR",
+    "DE",
+    "IE",
+    "AT"
+   ],
+   "cta_text": "SUBSCRIBE to see who tops the table",
+   "_tuned": {
+    "end_t": 27.5,
+    "final_margin": 0.014,
+    "max_quiet": 3.24,
+    "pacing_ok": true,
+    "max_no_hit": 0.52,
+    "climax_ratio": 2.61,
+    "climax_ok": true,
+    "lead_changes": 14,
+    "escapes": 0
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "end_t": 27.500000000008402,
+   "max_step_px": 4.81,
+   "max_quiet": 3.24,
+   "pacing_ok": true,
+   "max_no_hit": 0.52,
+   "climax_ratio": 2.61,
+   "climax_ok": true,
+   "lead_changes": 14,
+   "escapes": 0
+  },
+  "league": {
+   "matchday": 6,
+   "gained": {
+    "SE": 10,
+    "IE": 6,
+    "FR": 4,
+    "BE": 2,
+    "PL": 1,
+    "AT": 0,
+    "DE": 0,
+    "NO": 0
+   },
+   "card": "/home/runner/work/physics-arena/physics-arena/out/2026-12-13q.mp4.card.mp4.png",
+   "table": [
+    [
+     "IE",
+     28
+    ],
+    [
+     "PL",
+     16
+    ],
+    [
+     "NO",
+     14
+    ],
+    [
+     "SE",
+     14
+    ],
+    [
+     "FI",
+     13
+    ],
+    [
+     "AT",
+     12
+    ],
+    [
+     "FR",
+     12
+    ],
+    [
+     "GB",
+     10
+    ],
+    [
+     "DK",
+     6
+    ],
+    [
+     "US",
+     6
+    ],
+    [
+     "BE",
+     5
+    ],
+    [
+     "DE",
+     2
+    ]
+   ],
+   "table_before": [
+    [
+     "IE",
+     22
+    ],
+    [
+     "PL",
+     15
+    ],
+    [
+     "NO",
+     14
+    ],
+    [
+     "FI",
+     13
+    ],
+    [
+     "AT",
+     12
+    ],
+    [
+     "GB",
+     10
+    ],
+    [
+     "FR",
+     8
+    ],
+    [
+     "DK",
+     6
+    ],
+    [
+     "US",
+     6
+    ],
+    [
+     "SE",
+     4
+    ],
+    [
+     "BE",
+     3
+    ],
+    [
+     "DE",
+     2
+    ]
+   ],
+   "playlist": "PLcGx75vRp3-g"
+  },
+  "render_rules": "framing-stages-2026-12-10"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "3HXuPhwP1lU",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-12T17:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "8 countries paint the map · Matchday 6"
+ },
+ "thumb_test": {
+  "kind": "short",
+  "arms": [
+   "hook",
+   "action"
+  ],
+  "current": "hook",
+  "log": [],
+  "hook": {
+   "headline": "CAN ANYONE STOP IRELAND?",
+   "kicker": "MATCHDAY 6",
+   "source": "league"
+  },
+  "files": {
+   "hook": "thumbs/hook.jpg",
+   "action": "thumbs/action.jpg"
+  }
+ },
+ "thumbnail": {
+  "ok": true
+ },
+ "pending": [
+  "first_comment",
+  "playlist",
+  "link_next",
+  "social"
+ ]
+}

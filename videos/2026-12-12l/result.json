@@ -1,0 +1,687 @@
+{
+ "id": "2026-12-12l",
+ "posted_at": "2026-12-12T12:47:00+00:00",
+ "uploaded_at": "2026-12-11T01:25:47.444905+00:00",
+ "render": {
+  "duration": 525.86,
+  "winner": "ICELAND",
+  "participants": [
+   "DENMARK",
+   "SWEDEN",
+   "IRELAND",
+   "GERMANY",
+   "USA",
+   "AUSTRIA",
+   "UK",
+   "FINLAND",
+   "HUNGARY",
+   "BELGIUM",
+   "NORWAY",
+   "ESTONIA",
+   "FRANCE",
+   "ICELAND",
+   "LITHUANIA",
+   "JAPAN"
+  ],
+  "ranking": [
+   "ICELAND",
+   "USA",
+   "AUSTRIA",
+   "HUNGARY",
+   "ESTONIA",
+   "BELGIUM",
+   "SWEDEN",
+   "DENMARK",
+   "FINLAND",
+   "JAPAN",
+   "UK",
+   "NORWAY",
+   "FRANCE",
+   "GERMANY",
+   "LITHUANIA",
+   "IRELAND"
+  ],
+  "games": [
+   {
+    "game": "shrinking_arena",
+    "stage": "TWIN EXITS",
+    "n": 16,
+    "winner": "HU",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 21.5
+   },
+   {
+    "game": "bomb_tag",
+    "stage": "BUMPER ARENA",
+    "n": 16,
+    "winner": "FI",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 60.77
+   },
+   {
+    "game": "shrinking_arena",
+    "stage": "LOW GRAVITY",
+    "n": 16,
+    "winner": "DK",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 22.3
+   },
+   {
+    "game": "bomb_tag",
+    "stage": "GIANT MODE",
+    "n": 16,
+    "winner": "US",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 60.77
+   },
+   {
+    "game": "shrinking_arena",
+    "stage": "TRIPLE EXIT SPIN",
+    "n": 12,
+    "winner": "AT",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 30.13
+   },
+   {
+    "game": "bomb_tag",
+    "stage": "VORTEX",
+    "n": 12,
+    "winner": "US",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 43.97
+   },
+   {
+    "game": "shrinking_arena",
+    "stage": "SPEED RING",
+    "n": 12,
+    "winner": "EE",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 27.08
+   },
+   {
+    "game": "bomb_tag",
+    "stage": "CHAOS KICKS",
+    "n": 12,
+    "winner": "BE",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 43.97
+   },
+   {
+    "game": "territory_war",
+    "stage": "PAINT RUSH",
+    "n": 8,
+    "winner": "BE",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 29.7
+   },
+   {
+    "game": "shrinking_arena",
+    "stage": "HEAVY RING",
+    "n": 8,
+    "winner": "US",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 19.05
+   },
+   {
+    "game": "territory_war",
+    "stage": "FAST CUTS",
+    "n": 8,
+    "winner": "US",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 26.7
+   },
+   {
+    "game": "bomb_tag",
+    "stage": "MAGNET CORE",
+    "n": 8,
+    "winner": "HU",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 27.15
+   },
+   {
+    "game": "sword_battle",
+    "stage": "GIANT SWORDS",
+    "n": 4,
+    "winner": "IS",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 13.58
+   },
+   {
+    "game": "territory_war",
+    "stage": "FINAL PAINT RUSH",
+    "n": 4,
+    "winner": "US",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 15.32
+   },
+   {
+    "game": "bomb_tag",
+    "stage": "SHOCKWAVES",
+    "n": 4,
+    "winner": "IS",
+    "ok": true,
+    "pacing_ok": true,
+    "duration": 11.65
+   }
+  ],
+  "chapters": [
+   [
+    0.0,
+    "Intro: meet the 16 countries"
+   ],
+   [
+    3.8,
+    "Event 1: ESCAPE RING – Twin Exits (16 countries)"
+   ],
+   [
+    28.7,
+    "Event 2: BOMB TAG – Bumper Arena (16 countries)"
+   ],
+   [
+    92.9,
+    "Event 3: ESCAPE RING – Low Gravity (16 countries)"
+   ],
+   [
+    118.6,
+    "Event 4: BOMB TAG – Giant Mode (16 countries)"
+   ],
+   [
+    185.5,
+    "Event 5: ESCAPE RING – Triple Exit Spin (12 countries)"
+   ],
+   [
+    219.1,
+    "Event 6: BOMB TAG – Vortex (12 countries)"
+   ],
+   [
+    266.4,
+    "Event 7: ESCAPE RING – Speed Ring (12 countries)"
+   ],
+   [
+    296.9,
+    "Event 8: BOMB TAG – Chaos Kicks (12 countries)"
+   ],
+   [
+    347.1,
+    "Event 9: PAINT THE MAP – Paint Rush (8 countries)"
+   ],
+   [
+    380.2,
+    "Event 10: ESCAPE RING – Heavy Ring (8 countries)"
+   ],
+   [
+    402.6,
+    "Event 11: PAINT THE MAP – Fast Cuts (8 countries)"
+   ],
+   [
+    432.7,
+    "Event 12: BOMB TAG – Magnet Core (8 countries)"
+   ],
+   [
+    466.1,
+    "Grand final"
+   ],
+   [
+    469.1,
+    "Final: SWORD ROYALE – Giant Swords (4 countries)"
+   ],
+   [
+    486.1,
+    "Final: PAINT THE MAP – Final Paint Rush (4 countries)"
+   ],
+   [
+    504.8,
+    "Final: BOMB TAG – Shockwaves (4 countries)"
+   ],
+   [
+    519.8,
+    "Champion"
+   ]
+  ],
+  "thumbnail": "/home/runner/work/physics-arena/physics-arena/out/2026-12-12l.mp4.thumb.png",
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-12l.mp4.sheet.png",
+  "screen_share": {
+   "DENMARK": 0.876,
+   "SWEDEN": 0.876,
+   "IRELAND": 0.353,
+   "GERMANY": 0.353,
+   "USA": 0.973,
+   "AUSTRIA": 0.973,
+   "UK": 0.655,
+   "FINLAND": 0.655,
+   "HUNGARY": 0.973,
+   "BELGIUM": 0.876,
+   "NORWAY": 0.655,
+   "ESTONIA": 0.876,
+   "FRANCE": 0.353,
+   "ICELAND": 0.984,
+   "LITHUANIA": 0.353,
+   "JAPAN": 0.655
+  },
+  "screen_share_median": 0.876,
+  "spec": {
+   "seed": 31,
+   "countries": [
+    "DK",
+    "SE",
+    "IE",
+    "DE",
+    "US",
+    "AT",
+    "GB",
+    "FI",
+    "HU",
+    "BE",
+    "NO",
+    "EE",
+    "FR",
+    "IS",
+    "LT",
+    "JP"
+   ],
+   "events": [
+    {
+     "game": "shrinking_arena",
+     "stage": "TWIN EXITS",
+     "opts": {
+      "exits": 2,
+      "target_seconds": 30
+     }
+    },
+    {
+     "game": "bomb_tag",
+     "stage": "BUMPER ARENA",
+     "twists": [
+      "bumpers"
+     ]
+    },
+    {
+     "game": "shrinking_arena",
+     "stage": "LOW GRAVITY",
+     "opts": {
+      "exits": 2,
+      "gravity": 300.0,
+      "target_seconds": 30
+     }
+    },
+    {
+     "game": "bomb_tag",
+     "stage": "GIANT MODE",
+     "twists": [
+      "giant"
+     ],
+     "cut_to": 12
+    },
+    {
+     "game": "shrinking_arena",
+     "stage": "TRIPLE EXIT SPIN",
+     "opts": {
+      "exits": 3,
+      "spin_deg_per_s": 90.0,
+      "target_seconds": 28
+     },
+     "mult": 2
+    },
+    {
+     "game": "bomb_tag",
+     "stage": "VORTEX",
+     "twists": [
+      "vortex"
+     ],
+     "mult": 2
+    },
+    {
+     "game": "shrinking_arena",
+     "stage": "SPEED RING",
+     "opts": {
+      "exits": 1,
+      "speed_start": 1100.0,
+      "speed_end": 1350.0,
+      "target_seconds": 28
+     },
+     "mult": 2
+    },
+    {
+     "game": "bomb_tag",
+     "stage": "CHAOS KICKS",
+     "twists": [
+      "chaos"
+     ],
+     "mult": 2,
+     "cut_to": 8
+    },
+    {
+     "game": "territory_war",
+     "stage": "PAINT RUSH",
+     "mult": 3
+    },
+    {
+     "game": "shrinking_arena",
+     "stage": "HEAVY RING",
+     "opts": {
+      "exits": 1,
+      "gravity": 1000.0,
+      "target_seconds": 26
+     },
+     "mult": 3
+    },
+    {
+     "game": "territory_war",
+     "stage": "FAST CUTS",
+     "opts": {
+      "cut_every": 3.0
+     },
+     "mult": 3
+    },
+    {
+     "game": "bomb_tag",
+     "stage": "MAGNET CORE",
+     "twists": [
+      "magnet"
+     ],
+     "mult": 3,
+     "cut_to": 4
+    },
+    {
+     "game": "sword_battle",
+     "stage": "GIANT SWORDS",
+     "twists": [
+      "giant"
+     ],
+     "reset": true,
+     "final": true
+    },
+    {
+     "game": "territory_war",
+     "stage": "FINAL PAINT RUSH",
+     "final": true
+    },
+    {
+     "game": "bomb_tag",
+     "stage": "SHOCKWAVES",
+     "twists": [
+      "shockwave"
+     ],
+     "final": true
+    }
+   ],
+   "_games": [
+    {
+     "game": "shrinking_arena",
+     "stage": "TWIN EXITS",
+     "n": 16,
+     "winner": "HU",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 21.5
+    },
+    {
+     "game": "bomb_tag",
+     "stage": "BUMPER ARENA",
+     "n": 16,
+     "winner": "FI",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 60.77
+    },
+    {
+     "game": "shrinking_arena",
+     "stage": "LOW GRAVITY",
+     "n": 16,
+     "winner": "DK",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 22.3
+    },
+    {
+     "game": "bomb_tag",
+     "stage": "GIANT MODE",
+     "n": 16,
+     "winner": "US",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 60.77
+    },
+    {
+     "game": "shrinking_arena",
+     "stage": "TRIPLE EXIT SPIN",
+     "n": 12,
+     "winner": "AT",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 30.13
+    },
+    {
+     "game": "bomb_tag",
+     "stage": "VORTEX",
+     "n": 12,
+     "winner": "US",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 43.97
+    },
+    {
+     "game": "shrinking_arena",
+     "stage": "SPEED RING",
+     "n": 12,
+     "winner": "EE",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 27.08
+    },
+    {
+     "game": "bomb_tag",
+     "stage": "CHAOS KICKS",
+     "n": 12,
+     "winner": "BE",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 43.97
+    },
+    {
+     "game": "territory_war",
+     "stage": "PAINT RUSH",
+     "n": 8,
+     "winner": "BE",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 29.7
+    },
+    {
+     "game": "shrinking_arena",
+     "stage": "HEAVY RING",
+     "n": 8,
+     "winner": "US",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 19.05
+    },
+    {
+     "game": "territory_war",
+     "stage": "FAST CUTS",
+     "n": 8,
+     "winner": "US",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 26.7
+    },
+    {
+     "game": "bomb_tag",
+     "stage": "MAGNET CORE",
+     "n": 8,
+     "winner": "HU",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 27.15
+    },
+    {
+     "game": "sword_battle",
+     "stage": "GIANT SWORDS",
+     "n": 4,
+     "winner": "IS",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 13.58
+    },
+    {
+     "game": "territory_war",
+     "stage": "FINAL PAINT RUSH",
+     "n": 4,
+     "winner": "US",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 15.32
+    },
+    {
+     "game": "bomb_tag",
+     "stage": "SHOCKWAVES",
+     "n": 4,
+     "winner": "IS",
+     "ok": true,
+     "pacing_ok": true,
+     "duration": 11.65
+    }
+   ],
+   "_chapters": [
+    [
+     0.0,
+     "Intro: meet the 16 countries"
+    ],
+    [
+     3.8,
+     "Event 1: ESCAPE RING – Twin Exits (16 countries)"
+    ],
+    [
+     28.7,
+     "Event 2: BOMB TAG – Bumper Arena (16 countries)"
+    ],
+    [
+     92.9,
+     "Event 3: ESCAPE RING – Low Gravity (16 countries)"
+    ],
+    [
+     118.6,
+     "Event 4: BOMB TAG – Giant Mode (16 countries)"
+    ],
+    [
+     185.5,
+     "Event 5: ESCAPE RING – Triple Exit Spin (12 countries)"
+    ],
+    [
+     219.1,
+     "Event 6: BOMB TAG – Vortex (12 countries)"
+    ],
+    [
+     266.4,
+     "Event 7: ESCAPE RING – Speed Ring (12 countries)"
+    ],
+    [
+     296.9,
+     "Event 8: BOMB TAG – Chaos Kicks (12 countries)"
+    ],
+    [
+     347.1,
+     "Event 9: PAINT THE MAP – Paint Rush (8 countries)"
+    ],
+    [
+     380.2,
+     "Event 10: ESCAPE RING – Heavy Ring (8 countries)"
+    ],
+    [
+     402.6,
+     "Event 11: PAINT THE MAP – Fast Cuts (8 countries)"
+    ],
+    [
+     432.7,
+     "Event 12: BOMB TAG – Magnet Core (8 countries)"
+    ],
+    [
+     466.1,
+     "Grand final"
+    ],
+    [
+     469.1,
+     "Final: SWORD ROYALE – Giant Swords (4 countries)"
+    ],
+    [
+     486.1,
+     "Final: PAINT THE MAP – Final Paint Rush (4 countries)"
+    ],
+    [
+     504.8,
+     "Final: BOMB TAG – Shockwaves (4 countries)"
+    ],
+    [
+     519.8,
+     "Champion"
+    ]
+   ]
+  },
+  "sanity": {
+   "ok": true,
+   "games": 15,
+   "bad_games": [],
+   "slow_games": 0,
+   "pacing_ok": true,
+   "climax_ok": true,
+   "climax_note": "points rise x2/x3 per phase, cuts after each phase, final four reset to 0"
+  },
+  "render_rules": "framing-stages-2026-12-10"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "7Lp7DhtCKNg",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-12T12:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "16 Countries, 15 Physics Events. Only One Wins."
+ },
+ "thumb_test": {
+  "kind": "long",
+  "arms": [
+   "versus",
+   "question"
+  ],
+  "current": "versus",
+  "log": [],
+  "hook": {
+   "headline": "WHO SURVIVES THE CUTS?",
+   "kicker": "16 COUNTRIES",
+   "source": "format"
+  },
+  "files": {
+   "action": "thumbs/action.jpg",
+   "versus": "thumbs/versus.jpg",
+   "big_number": "thumbs/big_number.jpg",
+   "question": "thumbs/question.jpg"
+  }
+ },
+ "thumbnail": {
+  "ok": true
+ },
+ "pending": [
+  "first_comment",
+  "funnel",
+  "playlist"
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "id": "2026-12-13p",
+ "posted_at": "2026-12-12T00:47:00+00:00",
+ "uploaded_at": "2026-12-11T00:56:27.714320+00:00",
+ "render": {
+  "duration": 14.52,
+  "winner": "RED",
+  "participants": [
+   "RED",
+   "ORANGE",
+   "YELLOW",
+   "GREEN"
+  ],
+  "ko_order": [
+   "YELLOW",
+   "GREEN",
+   "ORANGE"
+  ],
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 783
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-13p.mp4.sheet.png",
+  "spec": {
+   "seed": 7796,
+   "participants": "colors",
+   "damage": 33,
+   "growth": 1.18,
+   "target_seconds": 22,
+   "n": 4,
+   "damage_ramp": 0.06,
+   "_tuned": {
+    "winner_t": 11.75,
+    "max_quiet": 5.64,
+    "pacing_ok": true,
+    "max_no_hit": 0.97,
+    "climax_ratio": 2.17,
+    "climax_ok": true
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 783,
+   "winner_t": 11.750000000001197,
+   "max_quiet": 5.64,
+   "pacing_ok": true,
+   "max_no_hit": 0.97,
+   "climax_ratio": 2.17,
+   "climax_ok": true
+  },
+  "render_rules": "framing-stages-2026-12-10"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "uewFDLoWNUQ",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-12T00:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "The losing ball gets the longest sword"
+ },
+ "thumb_test": {
+  "kind": "short",
+  "arms": [
+   "action",
+   "hook"
+  ],
+  "current": "action",
+  "log": [],
+  "hook": {
+   "headline": "LOSING = STRONGER!",
+   "kicker": null,
+   "source": "rule"
+  },
+  "files": {
+   "hook": "thumbs/hook.jpg",
+   "action": "thumbs/action.jpg"
+  }
+ },
+ "thumbnail": {
+  "ok": true
+ },
+ "pending": [
+  "first_comment",
+  "playlist",
+  "social"
+ ]
+}

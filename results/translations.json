@@ -97,6 +97,34 @@
 "tr": "10. 🇬🇧 İngiltere 0 puan",
 "vi": "10. 🇬🇧 Anh 0 điểm"
 },
+"10. 🇸🇪 Sweden 4 pts": {
+"ar": "10. 🇸🇪 السويد 4 نقاط",
+"de": "10. 🇸🇪 Schweden 4 Pkt.",
+"es": "10. 🇸🇪 Suecia 4 pts",
+"fr": "10. 🇸🇪 Suède 4 pts",
+"hi": "10. 🇸🇪 स्वीडन 4 अंक",
+"id": "10. 🇸🇪 Swedia 4 poin",
+"it": "10. 🇸🇪 Svezia 4 pt",
+"ja": "10. 🇸🇪 スウェーデン 4点",
+"ko": "10. 🇸🇪 스웨덴 4점",
+"pt": "10. 🇸🇪 Suécia 4 pts",
+"tr": "10. 🇸🇪 İsveç 4 puan",
+"vi": "10. 🇸🇪 Thụy Điển 4 điểm"
+},
+"11. 🇧🇪 Belgium 3 pts": {
+"ar": "11. 🇧🇪 بلجيكا 3 نقاط",
+"de": "11. 🇧🇪 Belgien 3 Pkt.",
+"es": "11. 🇧🇪 Bélgica 3 pts",
+"fr": "11. 🇧🇪 Belgique 3 pts",
+"hi": "11. 🇧🇪 बेल्जियम 3 अंक",
+"id": "11. 🇧🇪 Belgia 3 poin",
+"it": "11. 🇧🇪 Belgio 3 pt",
+"ja": "11. 🇧🇪 ベルギー 3点",
+"ko": "11. 🇧🇪 벨기에 3점",
+"pt": "11. 🇧🇪 Bélgica 3 pts",
+"tr": "11. 🇧🇪 Belçika 3 puan",
+"vi": "11. 🇧🇪 Bỉ 3 điểm"
+},
 "11. 🇸🇪 Sweden 0 pts": {
 "ar": "11. 🇸🇪 السويد 0 نقاط",
 "de": "11. 🇸🇪 Schweden 0 Pkt",
@@ -153,6 +181,20 @@
 "tr": "12. 🇩🇪 Almanya 1 puan",
 "vi": "12. 🇩🇪 Đức 1 điểm"
 },
+"12. 🇩🇪 Germany 2 pts": {
+"ar": "12. 🇩🇪 ألمانيا نقطتان",
+"de": "12. 🇩🇪 Deutschland 2 Pkt.",
+"es": "12. 🇩🇪 Alemania 2 pts",
+"fr": "12. 🇩🇪 Allemagne 2 pts",
+"hi": "12. 🇩🇪 जर्मनी 2 अंक",
+"id": "12. 🇩🇪 Jerman 2 poin",
+"it": "12. 🇩🇪 Germania 2 pt",
+"ja": "12. 🇩🇪 ドイツ 2点",
+"ko": "12. 🇩🇪 독일 2점",
+"pt": "12. 🇩🇪 Alemanha 2 pts",
+"tr": "12. 🇩🇪 Almanya 2 puan",
+"vi": "12. 🇩🇪 Đức 2 điểm"
+},
 "12. 🇬🇧 UK 0 pts": {
 "ar": "12. 🇬🇧 المملكة المتحدة 0 نقطة",
 "de": "12. 🇬🇧 Großbritannien 0 Pkt",
@@ -194,6 +236,34 @@
 "pt": "16 Países, 1 Coroa: O Torneio de Física",
 "tr": "16 Ülke, 1 Taç: Fizik Turnuvası",
 "vi": "16 Quốc Gia, 1 Vương Miện: Giải Đấu Vật Lý"
+},
+"16 Countries, 15 Physics Events. Only One Wins.": {
+"ar": "16 دولة، 15 حدثًا فيزيائيًا. الفائز واحد فقط.",
+"de": "16 Länder, 15 Physik-Events. Nur einer gewinnt.",
+"es": "16 países, 15 eventos de física. Solo uno gana.",
+"fr": "16 pays, 15 épreuves de physique. Un seul gagne.",
+"hi": "16 देश, 15 भौतिकी इवेंट। जीतेगा सिर्फ़ एक।",
+"id": "16 Negara, 15 Event Fisika. Hanya Satu yang Menang.",
+"it": "16 paesi, 15 eventi di fisica. Ne vince solo uno.",
+"ja": "16か国、物理イベント15種目。勝つのは一つだけ。",
+"ko": "16개국, 물리 이벤트 15개. 우승은 단 한 명!",
+"pt": "16 países, 15 eventos de física. Só um vence.",
+"tr": "16 ülke, 15 fizik etkinliği. Kazanan yalnızca bir.",
+"vi": "16 quốc gia, 15 nội dung vật lý. Chỉ một đội chiến thắng."
+},
+"16 colors in a physics grand prix. Which color wins? Pick yours before the start!": {
+"ar": "16 لونًا في سباق فيزيائي كبير. أي لون سيفوز؟ اختر لونك قبل الانطلاق!",
+"de": "16 Farben bei einem Physik-Grand-Prix. Welche Farbe gewinnt? Wähle deine vor dem Start!",
+"es": "16 colores en un gran premio de física. ¿Qué color gana? ¡Elige el tuyo antes de la salida!",
+"fr": "16 couleurs dans un grand prix de physique. Quelle couleur va gagner ? Choisis la tienne avant le départ !",
+"hi": "भौतिकी ग्रैंड प्रिक्स में 16 रंग। कौन सा रंग जीतेगा? शुरू होने से पहले अपना रंग चुनो!",
+"id": "16 warna dalam grand prix fisika. Warna mana yang menang? Pilih warnamu sebelum mulai!",
+"it": "16 colori in un gran premio di fisica. Quale colore vincerà? Scegli il tuo prima della partenza!",
+"ja": "物理グランプリに16色が登場。どの色が勝つ？スタート前に自分の色を選ぼう！",
+"ko": "물리 그랑프리에 16가지 색이 나선다. 어떤 색이 이길까? 출발 전에 너의 색을 골라!",
+"pt": "16 cores em um grande prêmio de física. Qual cor vence? Escolha a sua antes da largada!",
+"tr": "Bir fizik grand prix'inde 16 renk. Hangi renk kazanacak? Başlamadan önce kendi rengini seç!",
+"vi": "16 màu trong giải đua vật lý. Màu nào sẽ thắng? Chọn màu của bạn trước khi xuất phát!"
 },
 "16 countries in a knockout physics tournament. Which country wins? Pick yours before the start!": {
 "ar": "16 دولة في بطولة فيزياء بنظام الإقصاء المباشر. أي دولة ستفوز؟ اختر دولتك قبل البداية!",
@@ -250,6 +320,20 @@
 "pt": "2. 🇳🇴 Noruega 14 pts",
 "tr": "2. 🇳🇴 Norveç 14 puan",
 "vi": "2. 🇳🇴 Na Uy 14 điểm"
+},
+"2. 🇵🇱 Poland 15 pts": {
+"ar": "2. 🇵🇱 بولندا 15 نقطة",
+"de": "2. 🇵🇱 Polen 15 Pkt.",
+"es": "2. 🇵🇱 Polonia 15 pts",
+"fr": "2. 🇵🇱 Pologne 15 pts",
+"hi": "2. 🇵🇱 पोलैंड 15 अंक",
+"id": "2. 🇵🇱 Polandia 15 poin",
+"it": "2. 🇵🇱 Polonia 15 pt",
+"ja": "2. 🇵🇱 ポーランド 15点",
+"ko": "2. 🇵🇱 폴란드 15점",
+"pt": "2. 🇵🇱 Polônia 15 pts",
+"tr": "2. 🇵🇱 Polonya 15 puan",
+"vi": "2. 🇵🇱 Ba Lan 15 điểm"
 },
 "20 countries battle royale. Where does yours finish?": {
 "ar": "معركة البقاء الملكية لـ 20 دولة! إلى أين ستصل دولتك؟",
@@ -321,6 +405,20 @@
 "tr": "3. 🇫🇮 Finlandiya 6 puan",
 "vi": "3. 🇫🇮 Phần Lan 6 điểm"
 },
+"3. 🇳🇴 Norway 14 pts": {
+"ar": "3. 🇳🇴 النرويج 14 نقطة",
+"de": "3. 🇳🇴 Norwegen 14 Pkt.",
+"es": "3. 🇳🇴 Noruega 14 pts",
+"fr": "3. 🇳🇴 Norvège 14 pts",
+"hi": "3. 🇳🇴 नॉर्वे 14 अंक",
+"id": "3. 🇳🇴 Norwegia 14 poin",
+"it": "3. 🇳🇴 Norvegia 14 pt",
+"ja": "3. 🇳🇴 ノルウェー 14点",
+"ko": "3. 🇳🇴 노르웨이 14점",
+"pt": "3. 🇳🇴 Noruega 14 pts",
+"tr": "3. 🇳🇴 Norveç 14 puan",
+"vi": "3. 🇳🇴 Na Uy 14 điểm"
+},
 "3. 🇳🇴 Norway 4 pts": {
 "ar": "3. 🇳🇴 النرويج 4 نقاط",
 "de": "3. 🇳🇴 Norwegen 4 Pkt",
@@ -363,6 +461,20 @@
 "tr": "4. 🇩🇰 Danimarka 2 puan",
 "vi": "4. 🇩🇰 Đan Mạch 2 điểm"
 },
+"4. 🇫🇮 Finland 13 pts": {
+"ar": "4. 🇫🇮 فنلندا 13 نقطة",
+"de": "4. 🇫🇮 Finnland 13 Pkt.",
+"es": "4. 🇫🇮 Finlandia 13 pts",
+"fr": "4. 🇫🇮 Finlande 13 pts",
+"hi": "4. 🇫🇮 फ़िनलैंड 13 अंक",
+"id": "4. 🇫🇮 Finlandia 13 poin",
+"it": "4. 🇫🇮 Finlandia 13 pt",
+"ja": "4. 🇫🇮 フィンランド 13点",
+"ko": "4. 🇫🇮 핀란드 13점",
+"pt": "4. 🇫🇮 Finlândia 13 pts",
+"tr": "4. 🇫🇮 Finlandiya 13 puan",
+"vi": "4. 🇫🇮 Phần Lan 13 điểm"
+},
 "4. 🇫🇮 Finland 7 pts": {
 "ar": "4. 🇫🇮 فنلندا 7 نقاط",
 "de": "4. 🇫🇮 Finnland 7 Pkt",
@@ -404,6 +516,20 @@
 "pt": "4. 🇵🇱 Polônia 4 pts",
 "tr": "4. 🇵🇱 Polonya 4 puan",
 "vi": "4. 🇵🇱 Ba Lan 4 điểm"
+},
+"5. 🇦🇹 Austria 12 pts": {
+"ar": "5. 🇦🇹 النمسا 12 نقطة",
+"de": "5. 🇦🇹 Österreich 12 Pkt.",
+"es": "5. 🇦🇹 Austria 12 pts",
+"fr": "5. 🇦🇹 Autriche 12 pts",
+"hi": "5. 🇦🇹 ऑस्ट्रिया 12 अंक",
+"id": "5. 🇦🇹 Austria 12 poin",
+"it": "5. 🇦🇹 Austria 12 pt",
+"ja": "5. 🇦🇹 オーストリア 12点",
+"ko": "5. 🇦🇹 오스트리아 12점",
+"pt": "5. 🇦🇹 Áustria 12 pts",
+"tr": "5. 🇦🇹 Avusturya 12 puan",
+"vi": "5. 🇦🇹 Áo 12 điểm"
 },
 "5. 🇦🇹 Austria 2 pts": {
 "ar": "5. 🇦🇹 النمسا نقطتان",
@@ -545,6 +671,20 @@
 "tr": "6. 🇩🇰 Danimarka 6 puan",
 "vi": "6. 🇩🇰 Đan Mạch 6 điểm"
 },
+"6. 🇬🇧 UK 10 pts": {
+"ar": "6. 🇬🇧 المملكة المتحدة 10 نقاط",
+"de": "6. 🇬🇧 Großbritannien 10 Pkt.",
+"es": "6. 🇬🇧 Reino Unido 10 pts",
+"fr": "6. 🇬🇧 Royaume-Uni 10 pts",
+"hi": "6. 🇬🇧 यूके 10 अंक",
+"id": "6. 🇬🇧 Inggris 10 poin",
+"it": "6. 🇬🇧 Regno Unito 10 pt",
+"ja": "6. 🇬🇧 イギリス 10点",
+"ko": "6. 🇬🇧 영국 10점",
+"pt": "6. 🇬🇧 Reino Unido 10 pts",
+"tr": "6. 🇬🇧 İngiltere 10 puan",
+"vi": "6. 🇬🇧 Anh 10 điểm"
+},
 "6. 🇵🇱 Poland 4 pts": {
 "ar": "6. 🇵🇱 بولندا 4 نقاط",
 "de": "6. 🇵🇱 Polen 4 Pkt",
@@ -629,6 +769,20 @@
 "tr": "7. 🇫🇷 Fransa 6 puan",
 "vi": "7. 🇫🇷 Pháp 6 điểm"
 },
+"7. 🇫🇷 France 8 pts": {
+"ar": "7. 🇫🇷 فرنسا 8 نقاط",
+"de": "7. 🇫🇷 Frankreich 8 Pkt.",
+"es": "7. 🇫🇷 Francia 8 pts",
+"fr": "7. 🇫🇷 France 8 pts",
+"hi": "7. 🇫🇷 फ्रांस 8 अंक",
+"id": "7. 🇫🇷 Prancis 8 poin",
+"it": "7. 🇫🇷 Francia 8 pt",
+"ja": "7. 🇫🇷 フランス 8点",
+"ko": "7. 🇫🇷 프랑스 8점",
+"pt": "7. 🇫🇷 França 8 pts",
+"tr": "7. 🇫🇷 Fransa 8 puan",
+"vi": "7. 🇫🇷 Pháp 8 điểm"
+},
 "7. 🇸🇪 Sweden 4 pts": {
 "ar": "7. 🇸🇪 السويد 4 نقاط",
 "de": "7. 🇸🇪 Schweden 4 Pkt",
@@ -699,6 +853,20 @@
 "tr": "Bilye yarışında 8 ülke! Hangi ülke kazanacak? Başlamadan önce ülkeni seç!",
 "vi": "8 quốc gia trong cuộc đua bi. Quốc gia nào thắng? Chọn nước của bạn trước khi bắt đầu!"
 },
+"8 countries in a paint-the-map battle. Which country wins? Pick yours before the start!": {
+"ar": "8 دول في معركة تلوين الخريطة! أي دولة ستفوز؟ اختر دولتك قبل البداية!",
+"de": "8 Länder im Kampf um die Karte. Welches Land gewinnt? Wähle deins vor dem Start!",
+"es": "¡8 países en una batalla por pintar el mapa! ¿Qué país gana? ¡Elige el tuyo antes del inicio!",
+"fr": "8 pays dans une bataille pour peindre la carte. Quel pays va gagner ? Choisis le tien avant le départ !",
+"hi": "नक्शा रंगने की लड़ाई में 8 देश! कौन सा देश जीतेगा? शुरू होने से पहले अपना देश चुनो!",
+"id": "8 negara dalam pertempuran mewarnai peta. Negara mana yang menang? Pilih negaramu sebelum mulai!",
+"it": "8 paesi in una battaglia per colorare la mappa. Quale paese vince? Scegli il tuo prima dell'inizio!",
+"ja": "地図塗りバトルに8か国が参戦！どの国が勝つ？スタート前に応援する国を選ぼう！",
+"ko": "지도 칠하기 전쟁에 8개 나라가 출전! 어느 나라가 이길까? 시작 전에 응원할 나라를 고르세요!",
+"pt": "8 países numa batalha para pintar o mapa. Qual país vence? Escolha o seu antes do início!",
+"tr": "Harita boyama savaşında 8 ülke! Hangi ülke kazanacak? Başlamadan önce ülkeni seç!",
+"vi": "8 quốc gia trong trận chiến tô màu bản đồ. Quốc gia nào sẽ thắng? Chọn đội của bạn trước khi bắt đầu!"
+},
 "8 countries in a shrinking-ring battle royale. Which country wins? Pick yours before the start!": {
 "ar": "8 دول في معركة البقاء على حلقة تتقلص. أي دولة ستفوز؟ اختر دولتك قبل البداية!",
 "de": "8 Länder in einer schrumpfenden Ring-Schlacht. Welches Land gewinnt? Wähle deins, bevor es losgeht!",
@@ -712,6 +880,20 @@
 "pt": "8 países numa batalha real em um anel que encolhe. Qual país vence? Escolha o seu antes do início!",
 "tr": "Küçülen bir halkada 8 ülkenin battle royale savaşı. Hangi ülke kazanacak? Başlamadan önce seç!",
 "vi": "8 quốc gia trong trận sinh tồn trên vòng tròn ngày càng thu hẹp. Quốc gia nào thắng? Chọn đội của bạn trước khi bắt đầu!"
+},
+"8 countries paint the map · Matchday 6": {
+"ar": "8 دول تلوّن الخريطة · الجولة 6",
+"de": "8 Länder bemalen die Karte · Spieltag 6",
+"es": "8 países pintan el mapa · Jornada 6",
+"fr": "8 pays peignent la carte · Journée 6",
+"hi": "8 देश नक्शा रंगते हैं · मैचडे 6",
+"id": "8 negara mewarnai peta · Pekan 6",
+"it": "8 paesi colorano la mappa · Giornata 6",
+"ja": "8つの国が地図を塗る · 第6節",
+"ko": "8개 나라가 지도를 칠한다 · 6라운드",
+"pt": "8 países pintam o mapa · Rodada 6",
+"tr": "8 ülke haritayı boyuyor · 6. Hafta",
+"vi": "8 quốc gia tô màu bản đồ · Vòng 6"
 },
 "8. 🇧🇪 Belgium 3 pts": {
 "ar": "8. 🇧🇪 بلجيكا 3 نقاط",
@@ -740,6 +922,20 @@
 "pt": "8. 🇩🇪 Alemanha 1 pt",
 "tr": "8. 🇩🇪 Almanya 1 puan",
 "vi": "8. 🇩🇪 Đức 1 điểm"
+},
+"8. 🇩🇰 Denmark 6 pts": {
+"ar": "8. 🇩🇰 الدنمارك 6 نقاط",
+"de": "8. 🇩🇰 Dänemark 6 Pkt.",
+"es": "8. 🇩🇰 Dinamarca 6 pts",
+"fr": "8. 🇩🇰 Danemark 6 pts",
+"hi": "8. 🇩🇰 डेनमार्क 6 अंक",
+"id": "8. 🇩🇰 Denmark 6 poin",
+"it": "8. 🇩🇰 Danimarca 6 pt",
+"ja": "8. 🇩🇰 デンマーク 6点",
+"ko": "8. 🇩🇰 덴마크 6점",
+"pt": "8. 🇩🇰 Dinamarca 6 pts",
+"tr": "8. 🇩🇰 Danimarka 6 puan",
+"vi": "8. 🇩🇰 Đan Mạch 6 điểm"
 },
 "8. 🇬🇧 UK 0 pts": {
 "ar": "8. 🇬🇧 المملكة المتحدة 0 نقطة",
@@ -825,6 +1021,34 @@
 "tr": "9. 🇸🇪 İsveç 4 puan",
 "vi": "9. 🇸🇪 Thụy Điển 4 điểm"
 },
+"9. 🇺🇸 USA 6 pts": {
+"ar": "9. 🇺🇸 الولايات المتحدة 6 نقاط",
+"de": "9. 🇺🇸 USA 6 Pkt.",
+"es": "9. 🇺🇸 EE. UU. 6 pts",
+"fr": "9. 🇺🇸 États-Unis 6 pts",
+"hi": "9. 🇺🇸 अमेरिका 6 अंक",
+"id": "9. 🇺🇸 AS 6 poin",
+"it": "9. 🇺🇸 USA 6 pt",
+"ja": "9. 🇺🇸 アメリカ 6点",
+"ko": "9. 🇺🇸 미국 6점",
+"pt": "9. 🇺🇸 EUA 6 pts",
+"tr": "9. 🇺🇸 ABD 6 puan",
+"vi": "9. 🇺🇸 Mỹ 6 điểm"
+},
+"All 16 countries play every event (escape ring, bomb tag, paint the map, sword royale), each on a new stage. Points add up, the bottom of the table is cut after each phase, later events are worth double and triple, and the final four start again from zero. Every frame is computed by real physics code. Nothing is scripted or edited.": {
+"ar": "تشارك الدول الـ16 في كل حدث (حلقة الهروب، لعبة القنبلة، رسم الخريطة، سيف الملوك)، كل حدث على ساحة جديدة. تتراكم النقاط، ويُستبعد الأدنى في الترتيب بعد كل مرحلة، وتكون الأحداث اللاحقة مضاعفة بمرتين وثلاث مرات، وتبدأ الأربعة الأخيرة من الصفر. يُحسب كل إطار بواسطة كود فيزيائي حقيقي. لا شيء مُعدّ مسبقًا أو معدّل.",
+"de": "Alle 16 Länder spielen jedes Event (Fluchtring, Bomben-Fangen, Bemal die Karte, Sword Royale), jeweils auf einer neuen Arena. Punkte werden addiert, nach jeder Phase fliegt das Tabellenende raus, spätere Events zählen doppelt und dreifach, und die letzten vier fangen wieder bei null an. Jedes Bild wird von echtem Physikcode berechnet. Nichts ist geskriptet oder bearbeitet.",
+"es": "Los 16 países juegan cada evento (anillo de escape, bomba ¡tú la pasas!, pinta el mapa, sword royale), cada uno en una arena nueva. Los puntos se suman, el último de la tabla es eliminado tras cada fase, los eventos posteriores valen el doble y el triple, y los cuatro finalistas empiezan de cero. Cada fotograma es calculado por código de física real. Nada está guionado ni editado.",
+"fr": "Les 16 pays participent à chaque épreuve (anneau de sortie, bombe tag, peins la carte, sword royale), chacune sur une nouvelle arène. Les points s'additionnent, le dernier du classement est éliminé après chaque phase, les épreuves suivantes valent le double puis le triple, et les quatre finalistes repartent de zéro. Chaque image est calculée par du vrai code de physique. Rien n'est scripté ni retouché.",
+"hi": "सभी 16 देश हर इवेंट (एस्केप रिंग, बम टैग, मैप पेंट, स्वोर्ड रॉयल) में खेलते हैं, हर बार एक नए स्टेज पर। अंक जुड़ते जाते हैं, हर चरण के बाद तालिका में सबसे नीचे वाला बाहर हो जाता है, बाद के इवेंट दोगुने और तिगुने अंक के होते हैं, और अंतिम चार फिर से शून्य से शुरू करते हैं। हर फ़्रेम असली भौतिकी कोड से गणना किया जाता है। कुछ भी स्क्रिप्ट या एडिट नहीं किया गया है।",
+"id": "Semua 16 negara ikut setiap event (cincin kabur, tag bom, cat peta, sword royale), masing-masing di arena baru. Poin dijumlahkan, peringkat terbawah tersingkir setelah tiap fase, event berikutnya bernilai dua kali dan tiga kali lipat, dan empat finalis mulai lagi dari nol. Setiap frame dihitung oleh kode fisika sungguhan. Tidak ada skrip atau editan.",
+"it": "Tutti i 16 paesi partecipano a ogni evento (anello di fuga, bomba a staffetta, colora la mappa, sword royale), ognuno su un'arena nuova. I punti si sommano, dopo ogni fase viene eliminato chi è in fondo alla classifica, gli eventi successivi valgono il doppio e il triplo, e i quattro finalisti ripartono da zero. Ogni fotogramma è calcolato da codice di fisica reale. Niente è scritto in anticipo o modificato.",
+"ja": "全16か国がすべての種目（脱出リング、ボンバータグ、マップ塗り、ソードロイヤル）に挑戦し、毎回新しいステージで戦う。ポイントは積み上がり、各フェーズ後に最下位は脱落。後半の種目は2倍、3倍の得点。最後の4か国はゼロからリスタート。すべてのフレームは本物の物理コードで計算。台本も編集もなし。",
+"ko": "16개국 모두가 모든 이벤트(탈출 링, 폭탄 태그, 맵 칠하기, 소드 로얄)에 참가하며, 매번 새로운 경기장에서 싸운다. 점수는 누적되고, 각 단계가 끝나면 최하위가 탈락하며, 후반 이벤트는 2배, 3배 점수다. 최종 4개국은 점수를 0부터 다시 시작한다. 모든 프레임은 실제 물리 코드로 계산된다. 대본도 편집도 없다.",
+"pt": "Todos os 16 países jogam cada evento (anel de fuga, bomba-pega, pinte o mapa, sword royale), cada um em uma arena nova. Os pontos se somam, o último da tabela é eliminado após cada fase, os eventos posteriores valem o dobro e o triplo, e os quatro finalistas recomeçam do zero. Cada quadro é calculado por código de física real. Nada é roteirizado ou editado.",
+"tr": "16 ülkenin tamamı her etkinliğe katılır (kaçış halkası, bomba topacı, haritayı boya, sword royale), her biri yeni bir arenada. Puanlar birikir, her aşamanın sonunda tablonun en altı elenir, sonraki etkinlikler iki ve üç kat değerinde olur, son dört ise sıfırdan başlar. Her kare gerçek fizik koduyla hesaplanır. Hiçbir şey senaryolu ya da düzenlenmiş değildir.",
+"vi": "Cả 16 quốc gia tham gia mọi nội dung (vòng thoát hiểm, đánh bom đuổi bắt, tô màu bản đồ, sword royale), mỗi nội dung trên một đấu trường mới. Điểm được cộng dồn, đội đứng cuối bảng bị loại sau mỗi vòng, các nội dung về sau được tính gấp đôi và gấp ba, và bốn đội vào chung kết bắt đầu lại từ số 0. Mọi khung hình đều được tính bằng mã vật lý thật. Không có kịch bản hay chỉnh sửa."
+},
 "Balls with country flags and colors fight to stay inside a shrinking, spinning ring. Last one inside wins. Newest first.": {
 "ar": "كرات تحمل أعلام الدول وألوانها تتقاتل للبقاء داخل حلقة تتقلص وتدور! آخر كرة متبقية في الداخل تفوز. الأحدث أولاً.",
 "de": "Kugeln mit Länderflaggen und -farben kämpfen darum, im schrumpfenden, sich drehenden Ring zu bleiben! Wer als Letzter drinnen ist, gewinnt. Neueste zuerst.",
@@ -895,6 +1119,20 @@
 "tr": "Bombayı tutma · 4. Maç Günü",
 "vi": "Đừng giữ quả bom · Vòng 4"
 },
+"Each ball paints the map: hitting another team's tile bounces it back and steals the tile. Every few seconds the team with the least area is out. Last two play a final; more land at the buzzer wins. Every frame is computed by real physics code. Nothing is scripted or edited.": {
+"ar": "كل كرة تلوّن الخريطة: إذا اصطدمت بمربع فريق آخر ارتدّت واستولت عليه. كل بضع ثوانٍ يُقصى الفريق ذو المساحة الأصغر. يلعب آخر فريقين النهائي؛ ومن يملك أرضًا أكثر عند صافرة النهاية يفوز. كل إطار محسوب بكود فيزياء حقيقي. لا شيء مُعدّ مسبقًا أو مُعدّل.",
+"de": "Jeder Ball bemalt die Karte: Trifft er das Feld eines anderen Teams, prallt er ab und klaut es. Alle paar Sekunden scheidet das Team mit der kleinsten Fläche aus. Die letzten zwei spielen das Finale; wer beim Abpfiff mehr Fläche hat, gewinnt. Jedes Bild wird von echtem Physikcode berechnet. Nichts ist gescriptet oder bearbeitet.",
+"es": "Cada pelota pinta el mapa: si golpea la casilla de otro equipo, rebota y se la roba. Cada pocos segundos, el equipo con menos área queda eliminado. Los dos últimos juegan la final; gana quien tenga más terreno cuando suene la bocina. Cada fotograma lo calcula código de física real. Nada está guionizado ni editado.",
+"fr": "Chaque balle peint la carte : si elle touche la case d'une autre équipe, elle rebondit et la vole. Toutes les quelques secondes, l'équipe qui a la plus petite surface est éliminée. Les deux dernières disputent la finale ; celle qui a le plus de terrain au coup de sifflet gagne. Chaque image est calculée par un vrai code de physique. Rien n'est scénarisé ni monté.",
+"hi": "हर गेंद नक्शे को रंगती है: दूसरी टीम की टाइल से टकराने पर वह वापस उछलती है और वह टाइल छीन लेती है। हर कुछ सेकंड में सबसे कम क्षेत्र वाली टीम बाहर हो जाती है। आखिरी दो टीमें फाइनल खेलती हैं; बज़र बजने तक जिसके पास ज़्यादा ज़मीन होगी, वह जीतेगा। हर फ्रेम असली फिज़िक्स कोड से गणना किया जाता है। कुछ भी स्क्रिप्टेड या एडिट नहीं है।",
+"id": "Setiap bola mewarnai peta: jika mengenai ubin tim lain, bola memantul dan merebut ubin itu. Setiap beberapa detik, tim dengan area terkecil tersingkir. Dua tim terakhir bertanding di final; yang menguasai lebih banyak wilayah saat bel berbunyi menang. Setiap frame dihitung oleh kode fisika sungguhan. Tidak ada skrip atau editan.",
+"it": "Ogni palla colora la mappa: se colpisce la casella di un'altra squadra, rimbalza e gliela ruba. Ogni pochi secondi la squadra con l'area più piccola viene eliminata. Le ultime due giocano la finale; vince chi ha più terreno allo scadere. Ogni fotogramma è calcolato da vero codice fisico. Niente è scritto in anticipo o montato.",
+"ja": "ボールが地図を塗っていく。他チームのタイルに当たると跳ね返って、そのタイルを奪う。数秒ごとに、面積が最も小さいチームが脱落。最後の2チームで決勝戦を行い、ブザーの時点で多く陣地を取ったチームが勝ち。すべてのフレームは本物の物理計算コードで計算。台本も編集もなし。",
+"ko": "공이 지도를 칠합니다. 다른 팀의 타일에 부딪히면 튕겨 나와 그 타일을 빼앗아요. 몇 초마다 면적이 가장 작은 팀이 탈락합니다. 마지막 두 팀이 결승을 치르고, 종료 버저가 울릴 때 더 넓은 땅을 차지한 팀이 우승해요. 모든 프레임은 실제 물리 코드로 계산됩니다. 대본도 편집도 없어요.",
+"pt": "Cada bola pinta o mapa: ao bater no quadrado de outro time, ela volta e rouba o quadrado. A cada poucos segundos, o time com a menor área é eliminado. Os dois últimos disputam a final; quem tiver mais território quando soar o apito vence. Cada quadro é calculado por código de física real. Nada é roteirizado ou editado.",
+"tr": "Her top haritayı boyar: başka bir takımın karesine çarparsa geri sekip o kareyi çalar. Her birkaç saniyede en az alana sahip takım elenir. Son iki takım finalde oynar; düdükte daha çok toprağa sahip olan kazanır. Her kare gerçek fizik koduyla hesaplanır. Hiçbir şey senaryolu ya da düzenlenmiş değildir.",
+"vi": "Mỗi quả bóng tô màu bản đồ: chạm vào ô của đội khác sẽ bật ngược lại và cướp ô đó. Cứ vài giây, đội có diện tích nhỏ nhất sẽ bị loại. Hai đội cuối cùng đấu trận chung kết; ai chiếm nhiều đất hơn khi hết giờ sẽ thắng. Mỗi khung hình đều được tính bằng mã vật lý thật. Không có kịch bản hay chỉnh sửa."
+},
 "Each ball paints the map: hitting another team's tile bounces it back and steals the tile. Every few seconds the team with the least land is out. Last two play a final; more land at the buzzer wins. Every frame is computed by real physics code. Nothing is scripted or edited.": {
 "ar": "كل كرة تلوّن الخريطة: إذا اصطدمت بمربع فريق آخر ارتدّت وسرقته. كل بضع ثوانٍ يُقصى الفريق الأقل أرضًا. يلعب آخر فريقين نهائيًا؛ ويفوز من يملك أرضًا أكثر عند صافرة النهاية. كل إطار يُحسب بكود فيزيائي حقيقي. لا شيء مُعدّ مسبقًا أو مُونتَج.",
 "de": "Jede Kugel malt die Karte: Trifft sie auf ein Feld eines anderen Teams, prallt sie ab und klaut das Feld. Alle paar Sekunden fliegt das Team mit dem wenigsten Land raus. Die letzten zwei spielen ein Finale; wer bei Schlusspfiff mehr Land hat, gewinnt. Jedes Bild wird von echtem Physik-Code berechnet. Nichts ist gescriptet oder geschnitten.",
@@ -908,6 +1146,174 @@
 "pt": "Cada bola pinta o mapa: ao bater na casa de outro time, ela volta e rouba a casa. A cada poucos segundos, o time com menos território é eliminado. Os dois últimos disputam a final; quem tiver mais território quando soar o alarme vence. Cada quadro é calculado por código de física real. Nada é roteirizado ou editado.",
 "tr": "Her top haritayı boyar: başka bir takımın karesine çarparsa geri sekip o kareyi çalar. Her birkaç saniyede en az toprağı olan takım elenir. Son iki takım finalde karşılaşır; düdükte daha çok toprağı olan kazanır. Her kare gerçek fizik koduyla hesaplanır. Hiçbir şey senaryolu ya da kurgulu değil.",
 "vi": "Mỗi quả bi tô màu lên bản đồ: chạm vào ô của đội khác thì bật lại và cướp ô đó. Cứ vài giây, đội có ít đất nhất sẽ bị loại. Hai đội cuối cùng đấu trận chung kết; khi còi kết thúc, đội nhiều đất hơn sẽ thắng. Mọi khung hình đều được tính bằng mã vật lý thực. Không có kịch bản hay chỉnh sửa."
+},
+"Event 10: ESCAPE RING – Heavy Ring (8 countries)": {
+"ar": "الحدث 10: حلقة الهروب – الحلقة الثقيلة (8 دول)",
+"de": "Event 10: FLUCHTRING – Schwerer Ring (8 Länder)",
+"es": "Evento 10: ANILLO DE ESCAPE – Anillo pesado (8 países)",
+"fr": "Épreuve 10 : ANNEAU DE SORTIE – Anneau lourd (8 pays)",
+"hi": "इवेंट 10: एस्केप रिंग – हेवी रिंग (8 देश)",
+"id": "Event 10: CINCIN KABUR – Cincin Berat (8 negara)",
+"it": "Evento 10: ANELLO DI FUGA – Anello pesante (8 paesi)",
+"ja": "イベント10：脱出リング – ヘビーリング（8か国）",
+"ko": "이벤트 10: 탈출 링 – 헤비 링 (8개국)",
+"pt": "Evento 10: ANEL DE FUGA – Anel pesado (8 países)",
+"tr": "Etkinlik 10: KAÇIŞ HALKASI – Ağır Halka (8 ülke)",
+"vi": "Nội dung 10: VÒNG THOÁT HIỂM – Vòng nặng (8 quốc gia)"
+},
+"Event 11: PAINT THE MAP – Fast Cuts (8 countries)": {
+"ar": "الحدث 11: رسم الخريطة – قطع سريعة (8 دول)",
+"de": "Event 11: BEMAL DIE KARTE – Schnelle Schnitte (8 Länder)",
+"es": "Evento 11: PINTA EL MAPA – Cortes rápidos (8 países)",
+"fr": "Épreuve 11 : PEINS LA CARTE – Coupes rapides (8 pays)",
+"hi": "इवेंट 11: मैप पेंट – फ़ास्ट कट्स (8 देश)",
+"id": "Event 11: CAT PETA – Potongan Cepat (8 negara)",
+"it": "Evento 11: COLORA LA MAPPA – Tagli rapidi (8 paesi)",
+"ja": "イベント11：マップ塗り – ファストカット（8か国）",
+"ko": "이벤트 11: 맵 칠하기 – 패스트 컷 (8개국)",
+"pt": "Evento 11: PINTE O MAPA – Cortes rápidos (8 países)",
+"tr": "Etkinlik 11: HARİTAYI BOYA – Hızlı Kesimler (8 ülke)",
+"vi": "Nội dung 11: TÔ MÀU BẢN ĐỒ – Cắt nhanh (8 quốc gia)"
+},
+"Event 12: BOMB TAG – Magnet Core (8 countries)": {
+"ar": "الحدث 12: لعبة القنبلة – النواة المغناطيسية (8 دول)",
+"de": "Event 12: BOMBEN-FANGEN – Magnetkern (8 Länder)",
+"es": "Evento 12: BOMBA TAG – Núcleo magnético (8 países)",
+"fr": "Épreuve 12 : BOMBE TAG – Noyau magnétique (8 pays)",
+"hi": "इवेंट 12: बम टैग – मैग्नेट कोर (8 देश)",
+"id": "Event 12: TAG BOM – Inti Magnet (8 negara)",
+"it": "Evento 12: BOMBA A STAFFETTA – Nucleo magnetico (8 paesi)",
+"ja": "イベント12：ボンバータグ – マグネットコア（8か国）",
+"ko": "이벤트 12: 폭탄 태그 – 자석 코어 (8개국)",
+"pt": "Evento 12: BOMBA-PEGA – Núcleo magnético (8 países)",
+"tr": "Etkinlik 12: BOMBA TOPACI – Mıknatıs Çekirdeği (8 ülke)",
+"vi": "Nội dung 12: ĐÁNH BOM ĐUỔI BẮT – Lõi nam châm (8 quốc gia)"
+},
+"Event 1: ESCAPE RING – Twin Exits (16 countries)": {
+"ar": "الحدث 1: حلقة الهروب – مخرجان متوازيان (16 دولة)",
+"de": "Event 1: FLUCHTRING – Doppelter Ausgang (16 Länder)",
+"es": "Evento 1: ANILLO DE ESCAPE – Doble salida (16 países)",
+"fr": "Épreuve 1 : ANNEAU DE SORTIE – Double issue (16 pays)",
+"hi": "इवेंट 1: एस्केप रिंग – ट्विन एग्ज़िट (16 देश)",
+"id": "Event 1: CINCIN KABUR – Dua Pintu Keluar (16 negara)",
+"it": "Evento 1: ANELLO DI FUGA – Doppia uscita (16 paesi)",
+"ja": "イベント1：脱出リング – ツインエグジット（16か国）",
+"ko": "이벤트 1: 탈출 링 – 쌍둥이 출구 (16개국)",
+"pt": "Evento 1: ANEL DE FUGA – Saídas gêmeas (16 países)",
+"tr": "Etkinlik 1: KAÇIŞ HALKASI – Çift Çıkış (16 ülke)",
+"vi": "Nội dung 1: VÒNG THOÁT HIỂM – Hai lối ra (16 quốc gia)"
+},
+"Event 2: BOMB TAG – Bumper Arena (16 countries)": {
+"ar": "الحدث 2: لعبة القنبلة – ساحة الصدامات (16 دولة)",
+"de": "Event 2: BOMBEN-FANGEN – Stoßstangen-Arena (16 Länder)",
+"es": "Evento 2: BOMBA TAG – Arena de rebotadores (16 países)",
+"fr": "Épreuve 2 : BOMBE TAG – Arène à rebonds (16 pays)",
+"hi": "इवेंट 2: बम टैग – बंपर एरीना (16 देश)",
+"id": "Event 2: TAG BOM – Arena Bumper (16 negara)",
+"it": "Evento 2: BOMBA A STAFFETTA – Arena dei paraurti (16 paesi)",
+"ja": "イベント2：ボンバータグ – バンパーアリーナ（16か国）",
+"ko": "이벤트 2: 폭탄 태그 – 범퍼 아레나 (16개국)",
+"pt": "Evento 2: BOMBA-PEGA – Arena de para-choques (16 países)",
+"tr": "Etkinlik 2: BOMBA TOPACI – Tampon Arenası (16 ülke)",
+"vi": "Nội dung 2: ĐÁNH BOM ĐUỔI BẮT – Đấu trường va đập (16 quốc gia)"
+},
+"Event 3: ESCAPE RING – Low Gravity (16 countries)": {
+"ar": "الحدث 3: حلقة الهروب – جاذبية منخفضة (16 دولة)",
+"de": "Event 3: FLUCHTRING – Niedrige Schwerkraft (16 Länder)",
+"es": "Evento 3: ANILLO DE ESCAPE – Baja gravedad (16 países)",
+"fr": "Épreuve 3 : ANNEAU DE SORTIE – Faible gravité (16 pays)",
+"hi": "इवेंट 3: एस्केप रिंग – कम गुरुत्वाकर्षण (16 देश)",
+"id": "Event 3: CINCIN KABUR – Gravitasi Rendah (16 negara)",
+"it": "Evento 3: ANELLO DI FUGA – Bassa gravità (16 paesi)",
+"ja": "イベント3：脱出リング – 低重力（16か国）",
+"ko": "이벤트 3: 탈출 링 – 저중력 (16개국)",
+"pt": "Evento 3: ANEL DE FUGA – Baixa gravidade (16 países)",
+"tr": "Etkinlik 3: KAÇIŞ HALKASI – Düşük Yerçekimi (16 ülke)",
+"vi": "Nội dung 3: VÒNG THOÁT HIỂM – Trọng lực thấp (16 quốc gia)"
+},
+"Event 4: BOMB TAG – Giant Mode (16 countries)": {
+"ar": "الحدث 4: لعبة القنبلة – الوضع العملاق (16 دولة)",
+"de": "Event 4: BOMBEN-FANGEN – Riesenmodus (16 Länder)",
+"es": "Evento 4: BOMBA TAG – Modo gigante (16 países)",
+"fr": "Épreuve 4 : BOMBE TAG – Mode géant (16 pays)",
+"hi": "इवेंट 4: बम टैग – जायंट मोड (16 देश)",
+"id": "Event 4: TAG BOM – Mode Raksasa (16 negara)",
+"it": "Evento 4: BOMBA A STAFFETTA – Modalità gigante (16 paesi)",
+"ja": "イベント4：ボンバータグ – ジャイアントモード（16か国）",
+"ko": "이벤트 4: 폭탄 태그 – 자이언트 모드 (16개국)",
+"pt": "Evento 4: BOMBA-PEGA – Modo gigante (16 países)",
+"tr": "Etkinlik 4: BOMBA TOPACI – Dev Mod (16 ülke)",
+"vi": "Nội dung 4: ĐÁNH BOM ĐUỔI BẮT – Chế độ khổng lồ (16 quốc gia)"
+},
+"Event 5: ESCAPE RING – Triple Exit Spin (12 countries)": {
+"ar": "الحدث 5: حلقة الهروب – دوران ثلاثي المخارج (12 دولة)",
+"de": "Event 5: FLUCHTRING – Dreifacher Ausgangswirbel (12 Länder)",
+"es": "Evento 5: ANILLO DE ESCAPE – Giro de triple salida (12 países)",
+"fr": "Épreuve 5 : ANNEAU DE SORTIE – Rotation triple issue (12 pays)",
+"hi": "इवेंट 5: एस्केप रिंग – ट्रिपल एग्ज़िट स्पिन (12 देश)",
+"id": "Event 5: CINCIN KABUR – Putaran Tiga Pintu Keluar (12 negara)",
+"it": "Evento 5: ANELLO DI FUGA – Rotazione a tripla uscita (12 paesi)",
+"ja": "イベント5：脱出リング – トリプルエグジットスピン（12か国）",
+"ko": "이벤트 5: 탈출 링 – 트리플 출구 회전 (12개국)",
+"pt": "Evento 5: ANEL DE FUGA – Giro de tripla saída (12 países)",
+"tr": "Etkinlik 5: KAÇIŞ HALKASI – Üçlü Çıkış Dönüşü (12 ülke)",
+"vi": "Nội dung 5: VÒNG THOÁT HIỂM – Xoay ba lối ra (12 quốc gia)"
+},
+"Event 6: BOMB TAG – Vortex (12 countries)": {
+"ar": "الحدث 6: لعبة القنبلة – الدوامة (12 دولة)",
+"de": "Event 6: BOMBEN-FANGEN – Strudel (12 Länder)",
+"es": "Evento 6: BOMBA TAG – Vórtice (12 países)",
+"fr": "Épreuve 6 : BOMBE TAG – Tourbillon (12 pays)",
+"hi": "इवेंट 6: बम टैग – वोर्टेक्स (12 देश)",
+"id": "Event 6: TAG BOM – Pusaran (12 negara)",
+"it": "Evento 6: BOMBA A STAFFETTA – Vortice (12 paesi)",
+"ja": "イベント6：ボンバータグ – ボルテックス（12か国）",
+"ko": "이벤트 6: 폭탄 태그 – 소용돌이 (12개국)",
+"pt": "Evento 6: BOMBA-PEGA – Vórtice (12 países)",
+"tr": "Etkinlik 6: BOMBA TOPACI – Girdap (12 ülke)",
+"vi": "Nội dung 6: ĐÁNH BOM ĐUỔI BẮT – Xoáy nước (12 quốc gia)"
+},
+"Event 7: ESCAPE RING – Speed Ring (12 countries)": {
+"ar": "الحدث 7: حلقة الهروب – الحلقة السريعة (12 دولة)",
+"de": "Event 7: FLUCHTRING – Schnellring (12 Länder)",
+"es": "Evento 7: ANILLO DE ESCAPE – Anillo veloz (12 países)",
+"fr": "Épreuve 7 : ANNEAU DE SORTIE – Anneau rapide (12 pays)",
+"hi": "इवेंट 7: एस्केप रिंग – स्पीड रिंग (12 देश)",
+"id": "Event 7: CINCIN KABUR – Cincin Kencang (12 negara)",
+"it": "Evento 7: ANELLO DI FUGA – Anello veloce (12 paesi)",
+"ja": "イベント7：脱出リング – スピードリング（12か国）",
+"ko": "이벤트 7: 탈출 링 – 스피드 링 (12개국)",
+"pt": "Evento 7: ANEL DE FUGA – Anel veloz (12 países)",
+"tr": "Etkinlik 7: KAÇIŞ HALKASI – Hız Halkası (12 ülke)",
+"vi": "Nội dung 7: VÒNG THOÁT HIỂM – Vòng tốc độ (12 quốc gia)"
+},
+"Event 8: BOMB TAG – Chaos Kicks (12 countries)": {
+"ar": "الحدث 8: لعبة القنبلة – ركلات الفوضى (12 دولة)",
+"de": "Event 8: BOMBEN-FANGEN – Chaos-Tritte (12 Länder)",
+"es": "Evento 8: BOMBA TAG – Patadas del caos (12 países)",
+"fr": "Épreuve 8 : BOMBE TAG – Coups du chaos (12 pays)",
+"hi": "इवेंट 8: बम टैग – कैओस किक्स (12 देश)",
+"id": "Event 8: TAG BOM – Tendangan Kacau (12 negara)",
+"it": "Evento 8: BOMBA A STAFFETTA – Calci del caos (12 paesi)",
+"ja": "イベント8：ボンバータグ – カオスキック（12か国）",
+"ko": "이벤트 8: 폭탄 태그 – 카오스 킥 (12개국)",
+"pt": "Evento 8: BOMBA-PEGA – Chutes do caos (12 países)",
+"tr": "Etkinlik 8: BOMBA TOPACI – Kaos Tekmeleri (12 ülke)",
+"vi": "Nội dung 8: ĐÁNH BOM ĐUỔI BẮT – Cú đá hỗn loạn (12 quốc gia)"
+},
+"Event 9: PAINT THE MAP – Paint Rush (8 countries)": {
+"ar": "الحدث 9: رسم الخريطة – اندفاع الطلاء (8 دول)",
+"de": "Event 9: BEMAL DIE KARTE – Farbrausch (8 Länder)",
+"es": "Evento 9: PINTA EL MAPA – Carrera de pintura (8 países)",
+"fr": "Épreuve 9 : PEINS LA CARTE – Ruée de peinture (8 pays)",
+"hi": "इवेंट 9: मैप पेंट – पेंट रश (8 देश)",
+"id": "Event 9: CAT PETA – Lomba Cat (8 negara)",
+"it": "Evento 9: COLORA LA MAPPA – Corsa di vernice (8 paesi)",
+"ja": "イベント9：マップ塗り – ペイントラッシュ（8か国）",
+"ko": "이벤트 9: 맵 칠하기 – 페인트 러시 (8개국)",
+"pt": "Evento 9: PINTE O MAPA – Corrida de tinta (8 países)",
+"tr": "Etkinlik 9: HARİTAYI BOYA – Boya Koşusu (8 ülke)",
+"vi": "Nội dung 9: TÔ MÀU BẢN ĐỒ – Cuộc đua sơn (8 quốc gia)"
 },
 "Every ball carries a spinning sword and every hit makes the sword longer. Last one standing wins. Every frame is computed by real physics code.": {
 "ar": "كل كرة تحمل سيفًا دوارًا، وكل ضربة تُطيل السيف. آخر من يبقى واقفًا يفوز. كل إطار يُحسب بواسطة شيفرة فيزياء حقيقية.",
@@ -951,6 +1357,20 @@
 "tr": "Her maç tamamen yeni bir fizik simülasyonu (kılıç düellosu ve misket yarışları), en iyi 3, yani her maç tersine dönebilir. Her kare gerçek fizik koduyla hesaplanıyor. Hiçbir şey senaryolu ya da kurgulu değil.",
 "vi": "Mỗi trận đấu là một mô phỏng vật lý hoàn toàn mới (đấu kiếm và đua bi), thắng 2 trong 3 ván, nên trận nào cũng có thể lật ngược thế cờ. Mỗi khung hình được tính toán bằng mã vật lý thực sự. Không có kịch bản hay chỉnh sửa."
 },
+"Final: BOMB TAG – Shockwaves (4 countries)": {
+"ar": "النهائي: لعبة القنبلة – الموجات الصادمة (4 دول)",
+"de": "Finale: BOMBEN-FANGEN – Schockwellen (4 Länder)",
+"es": "Final: BOMBA TAG – Ondas de choque (4 países)",
+"fr": "Finale : BOMBE TAG – Ondes de choc (4 pays)",
+"hi": "फ़ाइनल: बम टैग – शॉकवेव्स (4 देश)",
+"id": "Final: TAG BOM – Gelombang Kejut (4 negara)",
+"it": "Finale: BOMBA A STAFFETTA – Onde d'urto (4 paesi)",
+"ja": "ファイナル：ボンバータグ – 衝撃波（4か国）",
+"ko": "파이널: 폭탄 태그 – 충격파 (4개국)",
+"pt": "Final: BOMBA-PEGA – Ondas de choque (4 países)",
+"tr": "Final: BOMBA TOPACI – Şok Dalgaları (4 ülke)",
+"vi": "Chung kết: ĐÁNH BOM ĐUỔI BẮT – Sóng xung kích (4 quốc gia)"
+},
 "Final: NORWAY vs LITHUANIA": {
 "ar": "النهائي: النرويج ضد ليتوانيا",
 "de": "Finale: NORWEGEN vs LITAUEN",
@@ -964,6 +1384,34 @@
 "pt": "Final: NORUEGA vs LITUÂNIA",
 "tr": "Final: NORVEÇ - LİTVANYA",
 "vi": "Chung kết: NA UY vs LITUANIA"
+},
+"Final: PAINT THE MAP – Final Paint Rush (4 countries)": {
+"ar": "النهائي: رسم الخريطة – اندفاع الطلاء النهائي (4 دول)",
+"de": "Finale: BEMAL DIE KARTE – Finaler Farbrausch (4 Länder)",
+"es": "Final: PINTA EL MAPA – Carrera de pintura final (4 países)",
+"fr": "Finale : PEINS LA CARTE – Ruée de peinture finale (4 pays)",
+"hi": "फ़ाइनल: मैप पेंट – फ़ाइनल पेंट रश (4 देश)",
+"id": "Final: CAT PETA – Lomba Cat Final (4 negara)",
+"it": "Finale: COLORA LA MAPPA – Corsa di vernice finale (4 paesi)",
+"ja": "ファイナル：マップ塗り – ファイナルペイントラッシュ（4か国）",
+"ko": "파이널: 맵 칠하기 – 파이널 페인트 러시 (4개국)",
+"pt": "Final: PINTE O MAPA – Corrida de tinta final (4 países)",
+"tr": "Final: HARİTAYI BOYA – Final Boya Koşusu (4 ülke)",
+"vi": "Chung kết: TÔ MÀU BẢN ĐỒ – Cuộc đua sơn chung kết (4 quốc gia)"
+},
+"Final: SWORD ROYALE – Giant Swords (4 countries)": {
+"ar": "النهائي: سيف الملوك – سيوف عملاقة (4 دول)",
+"de": "Finale: SWORD ROYALE – Riesenschwerter (4 Länder)",
+"es": "Final: SWORD ROYALE – Espadas gigantes (4 países)",
+"fr": "Finale : SWORD ROYALE – Épées géantes (4 pays)",
+"hi": "फ़ाइनल: स्वोर्ड रॉयल – जायंट स्वोर्ड्स (4 देश)",
+"id": "Final: SWORD ROYALE – Pedang Raksasa (4 negara)",
+"it": "Finale: SWORD ROYALE – Spade giganti (4 paesi)",
+"ja": "ファイナル：ソードロイヤル – ジャイアントソード（4か国）",
+"ko": "파이널: 소드 로얄 – 자이언트 검 (4개국)",
+"pt": "Final: SWORD ROYALE – Espadas gigantes (4 países)",
+"tr": "Final: SWORD ROYALE – Dev Kılıçlar (4 ülke)",
+"vi": "Chung kết: SWORD ROYALE – Kiếm khổng lồ (4 quốc gia)"
 },
 "Full-Length Physics Battles": {
 "ar": "معارك الفيزياء كاملة الطول",
@@ -1006,6 +1454,20 @@
 "pt": "Leva porrada, cresce RÁPIDO. Quem sobrevive?",
 "tr": "Vur, HIZLI büyü. Kim hayatta kalacak?",
 "vi": "Bị đánh là lớn NHANH. Ai sống sót?"
+},
+"Grand final": {
+"ar": "النهائي الكبير",
+"de": "Großes Finale",
+"es": "Gran final",
+"fr": "Grande finale",
+"hi": "ग्रैंड फ़ाइनल",
+"id": "Final Besar",
+"it": "Gran finale",
+"ja": "グランドファイナル",
+"ko": "그랜드 파이널",
+"pt": "Grande final",
+"tr": "Büyük final",
+"vi": "Chung kết lớn"
 },
 "Intro: meet the 16 countries": {
 "ar": "المقدمة: تعرّف على الدول الـ16",
@@ -1357,6 +1819,20 @@
 "tr": "Kırmızı ile mavinin kılıç savaşı. Hangi renk kazanacak? Başlamadan önce rengini seç!",
 "vi": "Đỏ đấu Xanh trong trận kiếm. Màu nào thắng? Chọn màu của bạn trước khi bắt đầu!"
 },
+"Red, Orange, Yellow and Green in a sword battle. Which color wins? Pick yours before the start!": {
+"ar": "الأحمر والبرتقالي والأصفر والأخضر في معركة السيوف! أي لون سيفوز؟ اختر لونك قبل البداية!",
+"de": "Rot, Orange, Gelb und Grün im Schwertkampf! Welche Farbe gewinnt? Wähle deine, bevor es losgeht!",
+"es": "¡Rojo, naranja, amarillo y verde en una batalla de espadas! ¿Qué color gana? ¡Elige el tuyo antes de que empiece!",
+"fr": "Rouge, orange, jaune et vert dans une bataille d'épées ! Quelle couleur va gagner ? Choisis la tienne avant le départ !",
+"hi": "तलवार की लड़ाई में लाल, नारंगी, पीला और हरा! कौन सा रंग जीतेगा? शुरू होने से पहले अपना रंग चुनो!",
+"id": "Merah, Oranye, Kuning, dan Hijau dalam pertarungan pedang! Warna mana yang menang? Pilih warnamu sebelum mulai!",
+"it": "Rosso, arancione, giallo e verde in una battaglia di spade! Quale colore vincerà? Scegli il tuo prima dell'inizio!",
+"ja": "赤、オレンジ、黄色、緑が剣で大バトル！どの色が勝つ？スタート前に選ぼう！",
+"ko": "빨강, 주황, 노랑, 초록이 검 대결을 펼쳐요! 어떤 색이 이길까? 시작 전에 골라보세요!",
+"pt": "Vermelho, laranja, amarelo e verde numa batalha de espadas! Qual cor vai vencer? Escolha a sua antes de começar!",
+"tr": "Kılıç savaşında Kırmızı, Turuncu, Sarı ve Yeşil! Hangi renk kazanacak? Başlamadan önce rengini seç!",
+"vi": "Đỏ, Cam, Vàng và Xanh lá trong trận đấu kiếm! Màu nào sẽ thắng? Chọn màu của bạn trước khi bắt đầu!"
+},
 "Ring Survival": {
 "ar": "البقاء في الحلقة",
 "de": "Ringüberleben",
@@ -1595,6 +2071,20 @@
 "tr": "5. Haftadan önce puan durumu:",
 "vi": "Bảng xếp hạng trước Vòng 5:"
 },
+"Table before Matchday 6:": {
+"ar": "الترتيب قبل الجولة 6:",
+"de": "Tabelle vor Spieltag 6:",
+"es": "Tabla antes de la Jornada 6:",
+"fr": "Classement avant la Journée 6 :",
+"hi": "मैचडे 6 से पहले की तालिका:",
+"id": "Klasemen sebelum Pekan 6:",
+"it": "Classifica prima della Giornata 6:",
+"ja": "第6節前の順位表：",
+"ko": "6라운드 전 순위표:",
+"pt": "Tabela antes da Rodada 6:",
+"tr": "6. Haftadan önceki puan durumu:",
+"vi": "Bảng xếp hạng trước Vòng 6:"
+},
 "The Physics Arena World League in order, Matchday 1 first. 12 countries, one table, a new matchday every day. Every frame is real physics: nothing is scripted. Pick your country and follow it to the top.": {
 "ar": "دوري العالم في Physics Arena بالترتيب، ابتداءً من الجولة 1. 12 دولة، جدول واحد، وجولة جديدة كل يوم. كل إطار فيزياء حقيقية: لا شيء مُعدّ مسبقًا. اختر بلدك وتابعه حتى القمة!",
 "de": "Die World League von Physics Arena in der Reihenfolge, beginnend mit Spieltag 1. 12 Länder, eine Tabelle, jeden Tag ein neuer Spieltag. Jedes Bild ist echte Physik: Nichts ist vorgeskriptet. Wähl dein Land und folge ihm bis ganz nach oben.",
@@ -1608,6 +2098,20 @@
 "pt": "A World League do Physics Arena em ordem, começando pela Rodada 1. 12 países, uma só tabela, uma rodada nova todo dia. Cada quadro é física real: nada é roteirizado. Escolha seu país e acompanhe-o até o topo.",
 "tr": "Physics Arena World League, 1. Maç Günü'nden başlayarak sırayla. 12 ülke, tek bir tablo, her gün yeni bir maç günü. Her kare gerçek fizik: hiçbir şey senaryolu değil. Ülkeni seç ve zirveye kadar takip et!",
 "vi": "World League của Physics Arena theo thứ tự, bắt đầu từ Vòng 1. 12 quốc gia, một bảng xếp hạng, mỗi ngày một vòng mới. Mọi khung hình đều là vật lý thật: không có gì được dàn dựng sẵn. Chọn đất nước của bạn và theo dõi đến tận đỉnh!"
+},
+"The losing ball gets the longest sword": {
+"ar": "الكرة الخاسرة تحصل على أطول سيف!",
+"de": "Die verlierende Kugel bekommt das längste Schwert!",
+"es": "¡La bola perdedora consigue la espada más larga!",
+"fr": "La bille perdante reçoit la plus longue épée !",
+"hi": "हारने वाली गेंद को सबसे लंबी तलवार मिलती है!",
+"id": "Bola yang kalah dapat pedang terpanjang!",
+"it": "La palla che perde riceve la spada più lunga!",
+"ja": "負けたボールが一番長い剣をゲット！",
+"ko": "지는 공이 가장 긴 검을 얻는다!",
+"pt": "A bola que perder ganha a espada mais longa!",
+"tr": "Kaybeden top en uzun kılıcı alıyor!",
+"vi": "Quả bóng thua sẽ nhận được thanh kiếm dài nhất!"
 },
 "The ring shrinks and the exits spin. The last one inside wins. Every frame is computed by real physics code.": {
 "ar": "تتقلص الحلقة وتدور المخارج. الأخير الباقي داخلها يفوز. كل إطار يُحسب بواسطة شيفرة فيزياء حقيقية.",
@@ -1791,6 +2295,20 @@
 "tr": "⏮ Önceki: 4. Hafta →",
 "vi": "⏮ Trước đó: Vòng 4 →"
 },
+"⏮ Previous: Matchday 5 →": {
+"ar": "⏮ السابق: الجولة 5 ←",
+"de": "⏮ Vorher: Spieltag 5 →",
+"es": "⏮ Anterior: Jornada 5 →",
+"fr": "⏮ Précédent : Journée 5 →",
+"hi": "⏮ पिछला: मैचडे 5 →",
+"id": "⏮ Sebelumnya: Pekan 5 →",
+"it": "⏮ Precedente: Giornata 5 →",
+"ja": "⏮ 前回：第5節 →",
+"ko": "⏮ 이전: 5라운드 →",
+"pt": "⏮ Anterior: Rodada 5 →",
+"tr": "⏮ Önceki: 5. Hafta →",
+"vi": "⏮ Trước đó: Vòng 5 →"
+},
 "▶️ More like this: the Bomb Tag playlist on the channel.": {
 "ar": "▶️ المزيد مثل هذا: قائمة تشغيل Bomb Tag على القناة.",
 "de": "▶️ Mehr davon: die Bomb-Tag-Playlist auf dem Kanal.",
@@ -1818,6 +2336,20 @@
 "pt": "▶️ Mais assim: a playlist de Marble Races no canal.",
 "tr": "▶️ Bunun gibi daha fazlası: kanaldaki Marble Races oynatma listesi.",
 "vi": "▶️ Xem thêm: danh sách phát Marble Races trên kênh."
+},
+"▶️ More like this: the Physics Grand Prix playlist on the channel.": {
+"ar": "▶️ المزيد من هذا النوع: قائمة تشغيل السباق الفيزيائي على القناة.",
+"de": "▶️ Mehr davon: die Physik-Grand-Prix-Playlist auf dem Kanal.",
+"es": "▶️ Más como esto: la lista de reproducción del Gran Premio de Física en el canal.",
+"fr": "▶️ Dans le même esprit : la playlist Grand Prix de Physique de la chaîne.",
+"hi": "▶️ ऐसे और वीडियो देखें: चैनल की फ़िज़िक्स ग्रैंड प्रिक्स प्लेलिस्ट।",
+"id": "▶️ Video serupa: playlist Grand Prix Fisika di channel.",
+"it": "▶️ Altri così: la playlist del Gran Premio di Fisica sul canale.",
+"ja": "▶️ 似た動画はこちら：チャンネルの物理グランプリ再生リスト。",
+"ko": "▶️ 이런 영상 더 보기: 채널의 물리 그랑프리 재생목록.",
+"pt": "▶️ Mais assim: a playlist do Grande Prêmio de Física no canal.",
+"tr": "▶️ Bunun gibi daha fazlası: kanaldaki Fizik Grand Prix oynatma listesi.",
+"vi": "▶️ Xem thêm video tương tự: danh sách phát Giải đua Vật lý trên kênh."
 },
 "▶️ More like this: the Physics Tournaments playlist on the channel.": {
 "ar": "▶️ المزيد من هذا النوع: قائمة تشغيل بطولات الفيزياء في القناة.",
@@ -1930,6 +2462,20 @@
 "pt": "🌍 Neste: 🇧🇪 Bélgica, 🇭🇺 Hungria, 🇧🇩 Bangladesh, 🇮🇸 Islândia, 🇮🇪 Irlanda, 🇯🇵 Japão, 🇮🇩 Indonésia, 🇳🇬 Nigéria, 🇫🇮 Finlândia, 🇺🇸 EUA, 🇩🇰 Dinamarca, 🇬🇧 Reino Unido, 🇳🇱 Países Baixos, 🇳🇴 Noruega, 🇵🇪 Peru, 🇩🇪 Alemanha, 🇱🇹 Lituânia, 🇨🇴 Colômbia, 🇸🇪 Suécia, 🇹🇭 Tailândia",
 "tr": "🌍 Bu videoda: 🇧🇪 Belçika, 🇭🇺 Macaristan, 🇧🇩 Bangladeş, 🇮🇸 İzlanda, 🇮🇪 İrlanda, 🇯🇵 Japonya, 🇮🇩 Endonezya, 🇳🇬 Nijerya, 🇫🇮 Finlandiya, 🇺🇸 ABD, 🇩🇰 Danimarka, 🇬🇧 Birleşik Krallık, 🇳🇱 Hollanda, 🇳🇴 Norveç, 🇵🇪 Peru, 🇩🇪 Almanya, 🇱🇹 Litvanya, 🇨🇴 Kolombiya, 🇸🇪 İsveç, 🇹🇭 Tayland",
 "vi": "🌍 Trong video này: 🇧🇪 Bỉ, 🇭🇺 Hungary, 🇧🇩 Bangladesh, 🇮🇸 Iceland, 🇮🇪 Ireland, 🇯🇵 Nhật Bản, 🇮🇩 Indonesia, 🇳🇬 Nigeria, 🇫🇮 Phần Lan, 🇺🇸 Mỹ, 🇩🇰 Đan Mạch, 🇬🇧 Anh, 🇳🇱 Hà Lan, 🇳🇴 Na Uy, 🇵🇪 Peru, 🇩🇪 Đức, 🇱🇹 Lithuania, 🇨🇴 Colombia, 🇸🇪 Thụy Điển, 🇹🇭 Thái Lan"
+},
+"🌍 In this one: 🇧🇪 Belgium, 🇳🇴 Norway, 🇸🇪 Sweden, 🇵🇱 Poland, 🇫🇷 France, 🇩🇪 Germany, 🇮🇪 Ireland, 🇦🇹 Austria": {
+"ar": "🌍 في هذه الحلقة: 🇧🇪 بلجيكا، 🇳🇴 النرويج، 🇸🇪 السويد، 🇵🇱 بولندا، 🇫🇷 فرنسا، 🇩🇪 ألمانيا، 🇮🇪 أيرلندا، 🇦🇹 النمسا",
+"de": "🌍 Dabei: 🇧🇪 Belgien, 🇳🇴 Norwegen, 🇸🇪 Schweden, 🇵🇱 Polen, 🇫🇷 Frankreich, 🇩🇪 Deutschland, 🇮🇪 Irland, 🇦🇹 Österreich",
+"es": "🌍 En este: 🇧🇪 Bélgica, 🇳🇴 Noruega, 🇸🇪 Suecia, 🇵🇱 Polonia, 🇫🇷 Francia, 🇩🇪 Alemania, 🇮🇪 Irlanda, 🇦🇹 Austria",
+"fr": "🌍 Au programme : 🇧🇪 Belgique, 🇳🇴 Norvège, 🇸🇪 Suède, 🇵🇱 Pologne, 🇫🇷 France, 🇩🇪 Allemagne, 🇮🇪 Irlande, 🇦🇹 Autriche",
+"hi": "🌍 इस बार: 🇧🇪 बेल्जियम, 🇳🇴 नॉर्वे, 🇸🇪 स्वीडन, 🇵🇱 पोलैंड, 🇫🇷 फ्रांस, 🇩🇪 जर्मनी, 🇮🇪 आयरलैंड, 🇦🇹 ऑस्ट्रिया",
+"id": "🌍 Di video ini: 🇧🇪 Belgia, 🇳🇴 Norwegia, 🇸🇪 Swedia, 🇵🇱 Polandia, 🇫🇷 Prancis, 🇩🇪 Jerman, 🇮🇪 Irlandia, 🇦🇹 Austria",
+"it": "🌍 In questo: 🇧🇪 Belgio, 🇳🇴 Norvegia, 🇸🇪 Svezia, 🇵🇱 Polonia, 🇫🇷 Francia, 🇩🇪 Germania, 🇮🇪 Irlanda, 🇦🇹 Austria",
+"ja": "🌍 今回の参加国：🇧🇪 ベルギー、🇳🇴 ノルウェー、🇸🇪 スウェーデン、🇵🇱 ポーランド、🇫🇷 フランス、🇩🇪 ドイツ、🇮🇪 アイルランド、🇦🇹 オーストリア",
+"ko": "🌍 이번 경기 참가국: 🇧🇪 벨기에, 🇳🇴 노르웨이, 🇸🇪 스웨덴, 🇵🇱 폴란드, 🇫🇷 프랑스, 🇩🇪 독일, 🇮🇪 아일랜드, 🇦🇹 오스트리아",
+"pt": "🌍 Neste: 🇧🇪 Bélgica, 🇳🇴 Noruega, 🇸🇪 Suécia, 🇵🇱 Polônia, 🇫🇷 França, 🇩🇪 Alemanha, 🇮🇪 Irlanda, 🇦🇹 Áustria",
+"tr": "🌍 Bu videoda: 🇧🇪 Belçika, 🇳🇴 Norveç, 🇸🇪 İsveç, 🇵🇱 Polonya, 🇫🇷 Fransa, 🇩🇪 Almanya, 🇮🇪 İrlanda, 🇦🇹 Avusturya",
+"vi": "🌍 Trận này có: 🇧🇪 Bỉ, 🇳🇴 Na Uy, 🇸🇪 Thụy Điển, 🇵🇱 Ba Lan, 🇫🇷 Pháp, 🇩🇪 Đức, 🇮🇪 Ireland, 🇦🇹 Áo"
 },
 "🌍 In this one: 🇩🇪 Germany, 🇺🇸 USA, 🇵🇱 Poland, 🇩🇰 Denmark, 🇳🇴 Norway, 🇸🇪 Sweden, 🇬🇧 UK, 🇮🇪 Ireland": {
 "ar": "🌍 في هذه الحلقة: 🇩🇪 ألمانيا، 🇺🇸 الولايات المتحدة، 🇵🇱 بولندا، 🇩🇰 الدنمارك، 🇳🇴 النرويج، 🇸🇪 السويد، 🇬🇧 المملكة المتحدة، 🇮🇪 أيرلندا",
@@ -2112,6 +2658,20 @@
 "pt": "🏆 Liga Mundial Physics Arena, Rodada 5 de 20. Pontos: 10/6/4/2/1 para os lugares 1 a 5. A nova tabela está no final do vídeo.",
 "tr": "🏆 Physics Arena Dünya Ligi, 20 haftanın 5. haftası. Puanlar: 1-5. sıralar için 10/6/4/2/1. Yeni puan durumu videonun sonunda.",
 "vi": "🏆 Physics Arena World League, vòng 5 trên 20. Điểm: 10/6/4/2/1 cho các vị trí 1-5. Bảng xếp hạng mới ở cuối video."
+},
+"🏆 Physics Arena World League, Matchday 6 of 20. Points: 10/6/4/2/1 for places 1-5. The new table is at the end of the video.": {
+"ar": "🏆 Physics Arena World League، الجولة 6 من 20. النقاط: 10/6/4/2/1 للمراكز 1-5. الترتيب الجديد في نهاية الفيديو.",
+"de": "🏆 Physics Arena World League, Spieltag 6 von 20. Punkte: 10/6/4/2/1 für Platz 1-5. Die neue Tabelle steht am Ende des Videos.",
+"es": "🏆 Physics Arena World League, Jornada 6 de 20. Puntos: 10/6/4/2/1 para los puestos 1-5. La nueva tabla está al final del video.",
+"fr": "🏆 Physics Arena World League, Journée 6 sur 20. Points : 10/6/4/2/1 pour les places 1 à 5. Le nouveau classement est à la fin de la vidéo.",
+"hi": "🏆 Physics Arena World League, 20 में से मैचडे 6। अंक: स्थान 1-5 के लिए 10/6/4/2/1। नई तालिका वीडियो के अंत में है।",
+"id": "🏆 Physics Arena World League, Pekan 6 dari 20. Poin: 10/6/4/2/1 untuk posisi 1-5. Klasemen terbaru ada di akhir video.",
+"it": "🏆 Physics Arena World League, Giornata 6 di 20. Punti: 10/6/4/2/1 per i posti 1-5. La nuova classifica è alla fine del video.",
+"ja": "🏆 Physics Arena World League、全20節中の第6節。順位点は1〜5位が10/6/4/2/1点。新しい順位表は動画の最後に。",
+"ko": "🏆 Physics Arena World League, 20라운드 중 6라운드. 순위 점수는 1~5위 10/6/4/2/1점. 새 순위표는 영상 마지막에 나와요.",
+"pt": "🏆 Physics Arena World League, Rodada 6 de 20. Pontos: 10/6/4/2/1 para os colocados de 1 a 5. A nova tabela está no final do vídeo.",
+"tr": "🏆 Physics Arena World League, 20 haftanın 6. haftası. Puanlar: 1-5. sıralar için 10/6/4/2/1. Yeni puan durumu videonun sonunda.",
+"vi": "🏆 Physics Arena World League, Vòng 6 trên tổng 20. Điểm: 10/6/4/2/1 cho hạng 1-5. Bảng xếp hạng mới ở cuối video."
 },
 "💬 Comment your color and I'll reply with where it finished.": {
 "ar": "💬 اكتب لونك في التعليقات وسأرد عليك بالمركز الذي حققه.",
