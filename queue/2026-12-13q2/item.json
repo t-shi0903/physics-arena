@@ -1,0 +1,45 @@
+{
+ "id": "2026-12-13q2",
+ "sim": "sword_battle",
+ "spec": {
+  "seed": 76466,
+  "twists": [
+   "shockwave"
+  ],
+  "n": 6,
+  "participants": "countries",
+  "league": true,
+  "hook_sub": "Hits grow your sword | Twist: Shockwaves"
+ },
+ "variant_key": "variety:sword_battle:shockwave:league:6",
+ "meta": {
+  "title": "Sword battle but shockwaves keep hitting · Matchday {md}",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "sword battle",
+   "battle",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "Every shockwave is a free reroll. Use it wisely."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "league",
+  "n": 6,
+  "rule": "sword_battle",
+  "format": "sword_battle",
+  "twist": "shockwave",
+  "rule_detail": "SHOCKWAVES",
+  "league": true,
+  "title_style": "twist+matchday_suffix",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "variety.py",
+  "novelty": "twist",
+  "role": "series"
+ },
+ "hypothesis": "シリーズ枠（ワールドリーグ第N節、形式は毎回ローテーション）。単発と比べて subs_per_1k と完走率が上がるか（labels.league / role=series） / 2026-12-11 点検: MD5 が早出しで1枠ずれたため、この1本を挟んで q=00:47 UTC(米国夜) に戻す"
+}

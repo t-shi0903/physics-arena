@@ -175,6 +175,21 @@ def checks(now):
             problems.append(f"直近24時間で produce が {len(recent)} 回失敗しています：{recent[0]['html_url']}")
     except Exception as e:  # noqa: BLE001
         info.append(f"（Actions の記録を読めませんでした：{e}）")
+    try:  # Facebook/Instagram cross-posts (2026-12-11: token stopped working and nobody noticed; chores give up after 3 tries)
+        errs = []
+        for f in sorted(glob.glob("videos/*/result.json"))[-12:]:
+            r = json.load(open(f))
+            if r.get("social_error") and dt.datetime.fromisoformat(r["posted_at"]) <= now:
+                errs.append((r["id"], r["social_error"]))
+        if errs:
+            info.append(f"Facebook/Instagram への転載失敗：{len(errs)} 本（最新 {errs[-1][0]}）")
+            if any("OAuthException" in e or "Cannot call API" in e or "access token" in e.lower() for _, e in errs):
+                problems.append("Facebook/Instagram への転載が鍵（トークン）のエラーで失敗しています。Facebook にログインして"
+                                "警告や本人確認が出ていないか確認し、グラフAPIエクスプローラでページの鍵を作り直して "
+                                "META_PAGE_TOKEN を差し替えてください（OWNER_TODO.md、Claudeが案内します）。"
+                                f"（最新の失敗：{errs[-1][0]}。詳しいエラーは videos/<id>/result.json の social_error）")
+    except Exception as e:  # noqa: BLE001
+        info.append(f"（転載の記録を読めませんでした：{e}）")
     try:  # Claude API credit for thought-out replies (prepaid; owner tops up when told)
         led = json.load(open(os.path.join(produce.ROOT, "engage", "api_usage.json")))
         left = led["credit_usd"] - led.get("spent_usd_est", 0)

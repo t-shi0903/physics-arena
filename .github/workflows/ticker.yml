@@ -26,7 +26,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
-          end=$(( $(date +%s) + 340*60 ))
+          # 2026-12-11: the loop used to run up to 340 + 30 min, past timeout-minutes (355), so the job was killed
+          # before it could dispatch the next ticker (12-10 17:52 run died 23:48, clock gone ~1 h). Now the last
+          # sleep is cut to what is left, and the next ticker goes out ~25 min before the timeout.
+          end=$(( $(date +%s) + 330*60 ))
           while [ "$(date +%s)" -lt "$end" ]; do
             busy=$(gh api "repos/$REPO/actions/workflows/produce.yml/runs?per_page=5" \
                    --jq '[.workflow_runs[] | select(.status != "completed")] | length' || echo 0)
@@ -35,6 +38,8 @@ jobs:
             else
               echo "$(date -u +%H:%M) produce already running"
             fi
-            sleep 1800
+            left=$(( end - $(date +%s) ))
+            [ "$left" -gt 0 ] || break
+            sleep $(( left < 1800 ? left : 1800 ))
           done
           gh workflow run ticker.yml --ref main -R "$REPO" || echo "::error::could not dispatch the next ticker"

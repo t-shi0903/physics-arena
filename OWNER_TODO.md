@@ -3,6 +3,15 @@
 Claudeが代わりにできない作業だけを、ここに書きます。終わったらチャットで「できた」と伝えてください。
 
 ---
+## ⑦ Facebook・Instagram の鍵を作り直す（2026-12-11、約5分）【未】
+2026-12-11 00:47 UTC 公開の Short（Matchday 4）から、Facebook/Instagram への転載が「Cannot call API for app … on behalf of user …」（鍵が無効）で失敗しています。
+Claude アプリ内ブラウザの Facebook もログアウト状態でした（セキュリティでセッションが切れると、ページの鍵も無効になります）。YouTube には影響ありません。
+1. Claude デスクトップアプリ内のブラウザで https://www.facebook.com にログイン（本人確認・警告が出たらその指示に従う）。
+2. チャットで「ログインした」と伝える → Claude がグラフAPIエクスプローラで新しいページの鍵を作ります。
+3. Claude が案内する画面で GitHub の `META_PAGE_TOKEN` を差し替える（鍵はチャットに貼らない）。
+差し替え後、Claude が ops-social-test で試し投稿して確認します。
+
+---
 ## ⑥ サムネのクリック率を測るAPIを有効にする（2026-12-10、約1分）【✅ 2026-12-10 完了】
 サムネの自動実験（pipeline/thumbs.py）は動いています（12-07l の長尺でサムネが日替わりで切り替わり中）。勝ち負けを決めるクリック率を取るには、Google Cloud で「YouTube Reporting API」を1回オンにする必要があります。
 1. YouTube用のGoogleアカウントで https://console.developers.google.com/apis/api/youtubereporting.googleapis.com/overview?project=943017862032 を開く。
