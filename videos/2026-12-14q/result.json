@@ -1,0 +1,241 @@
+{
+ "id": "2026-12-14q",
+ "posted_at": "2026-12-14T00:47:00+00:00",
+ "uploaded_at": "2026-12-12T02:07:26.437970+00:00",
+ "render": {
+  "duration": 19.6,
+  "winner": "DENMARK",
+  "participants": [
+   "UK",
+   "GERMANY",
+   "NORWAY",
+   "DENMARK",
+   "POLAND",
+   "USA"
+  ],
+  "ranking": [
+   "DENMARK",
+   "NORWAY",
+   "USA",
+   "GERMANY",
+   "UK",
+   "POLAND"
+  ],
+  "ko_order": [
+   "POLAND",
+   "UK",
+   "GERMANY",
+   "USA",
+   "NORWAY"
+  ],
+  "passes": 16,
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 1354
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-14q.mp4.sheet.png",
+  "spec": {
+   "seed": 1,
+   "n": 6,
+   "league": true,
+   "participants": "countries",
+   "matchday": 8,
+   "countries": [
+    "GB",
+    "DE",
+    "NO",
+    "DK",
+    "PL",
+    "US"
+   ],
+   "cta_text": "SUBSCRIBE to see who tops the table",
+   "start": "charge",
+   "_tuned": {
+    "winner_t": 14.02,
+    "max_quiet": 3.1,
+    "pacing_ok": true,
+    "max_no_hit": 0.39,
+    "climax_ratio": 2.44,
+    "climax_ok": true,
+    "passes": 16,
+    "final_passes": 4
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 1354,
+   "winner_t": 14.016666666668218,
+   "max_quiet": 3.1,
+   "pacing_ok": true,
+   "max_no_hit": 0.39,
+   "climax_ratio": 2.44,
+   "climax_ok": true,
+   "passes": 16,
+   "final_passes": 4
+  },
+  "league": {
+   "matchday": 8,
+   "gained": {
+    "DK": 10,
+    "NO": 6,
+    "US": 4,
+    "DE": 2,
+    "GB": 1,
+    "PL": 0
+   },
+   "card": "/home/runner/work/physics-arena/physics-arena/out/2026-12-14q.mp4.card.mp4.png",
+   "table": [
+    [
+     "IE",
+     28
+    ],
+    [
+     "DK",
+     26
+    ],
+    [
+     "NO",
+     20
+    ],
+    [
+     "FR",
+     18
+    ],
+    [
+     "AT",
+     16
+    ],
+    [
+     "PL",
+     16
+    ],
+    [
+     "FI",
+     15
+    ],
+    [
+     "SE",
+     14
+    ],
+    [
+     "GB",
+     11
+    ],
+    [
+     "US",
+     11
+    ],
+    [
+     "BE",
+     5
+    ],
+    [
+     "DE",
+     4
+    ]
+   ],
+   "table_before": [
+    [
+     "IE",
+     28
+    ],
+    [
+     "FR",
+     18
+    ],
+    [
+     "DK",
+     16
+    ],
+    [
+     "PL",
+     16
+    ],
+    [
+     "AT",
+     16
+    ],
+    [
+     "FI",
+     15
+    ],
+    [
+     "NO",
+     14
+    ],
+    [
+     "SE",
+     14
+    ],
+    [
+     "GB",
+     10
+    ],
+    [
+     "US",
+     7
+    ],
+    [
+     "BE",
+     5
+    ],
+    [
+     "DE",
+     2
+    ]
+   ],
+   "playlist": "PLcGx75vRp3-g"
+  },
+  "cold_open": {
+   "seconds": 1.2,
+   "from": 2.9,
+   "headline": "PASS IT OR POP!",
+   "source": "format"
+  },
+  "render_rules": "starts-pace-likesub-2026-12-12"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "1VxJvqVYho0",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-14T00:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "One bomb, six title hopes · Matchday 8"
+ },
+ "thumb_test": {
+  "kind": "short",
+  "arms": [
+   "action",
+   "hook"
+  ],
+  "current": "action",
+  "log": [],
+  "hook": {
+   "headline": "WHO GETS KNOCKED OUT?",
+   "kicker": "MATCHDAY 8",
+   "source": "format"
+  },
+  "files": {
+   "hook": "thumbs/hook.jpg",
+   "action": "thumbs/action.jpg",
+   "closeup": "thumbs/closeup.jpg"
+  }
+ },
+ "thumbnail": {
+  "ok": true
+ },
+ "pending": [
+  "first_comment",
+  "playlist",
+  "link_next",
+  "social"
+ ]
+}

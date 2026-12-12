@@ -8,7 +8,7 @@
   "participants": "countries"
  },
  "meta": {
-  "title": "One bomb, six title hopes · Matchday {md}",
+  "title": "One bomb, six title hopes · Matchday 8",
   "tags": [
    "physics",
    "simulation",
@@ -36,7 +36,9 @@
   "novelty": "new",
   "title_style": "matchup_first",
   "cta": "league_table",
-  "role": "series"
+  "role": "series",
+  "start": "charge",
+  "cold_open": "on"
  },
  "hypothesis": "リーグ戦（試合日・最後に順位表・『順位を見るために登録』CTA）。単発の同形式と比べて subs_per_1k と完走率が上がるか。 元の仮説: 爆弾タッチ2本目。12-12q（国8・約32秒）と参加者と長さを変える（色6・約22秒）。短い方が完走率で勝つか"
 }

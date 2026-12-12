@@ -139,6 +139,20 @@
 "tr": "10. 🇺🇸 ABD 6 puan",
 "vi": "10. 🇺🇸 Mỹ 6 điểm"
 },
+"10. 🇺🇸 USA 7 pts": {
+"ar": "10. 🇺🇸 الولايات المتحدة 7 نقاط",
+"de": "10. 🇺🇸 USA 7 Pkt.",
+"es": "10. 🇺🇸 EE. UU. 7 pts",
+"fr": "10. 🇺🇸 États-Unis 7 pts",
+"hi": "10. 🇺🇸 यूएसए 7 अंक",
+"id": "10. 🇺🇸 AS 7 poin",
+"it": "10. 🇺🇸 USA 7 pt",
+"ja": "10. 🇺🇸 アメリカ 7pt",
+"ko": "10. 🇺🇸 미국 7점",
+"pt": "10. 🇺🇸 EUA 7 pts",
+"tr": "10. 🇺🇸 ABD 7 puan",
+"vi": "10. 🇺🇸 Mỹ 7 điểm"
+},
 "11. 🇧🇪 Belgium 3 pts": {
 "ar": "11. 🇧🇪 بلجيكا 3 نقاط",
 "de": "11. 🇧🇪 Belgien 3 Pkt.",
@@ -377,6 +391,20 @@
 "tr": "2. 🇫🇮 Finlandiya 6 puan",
 "vi": "2. 🇫🇮 Phần Lan 6 điểm"
 },
+"2. 🇫🇷 France 18 pts": {
+"ar": "2. 🇫🇷 فرنسا 18 نقطة",
+"de": "2. 🇫🇷 Frankreich 18 Pkt.",
+"es": "2. 🇫🇷 Francia 18 pts",
+"fr": "2. 🇫🇷 France 18 pts",
+"hi": "2. 🇫🇷 फ़्रांस 18 अंक",
+"id": "2. 🇫🇷 Prancis 18 poin",
+"it": "2. 🇫🇷 Francia 18 pt",
+"ja": "2. 🇫🇷 フランス 18pt",
+"ko": "2. 🇫🇷 프랑스 18점",
+"pt": "2. 🇫🇷 França 18 pts",
+"tr": "2. 🇫🇷 Fransa 18 puan",
+"vi": "2. 🇫🇷 Pháp 18 điểm"
+},
 "2. 🇳🇴 Norway 14 pts": {
 "ar": "2. 🇳🇴 النرويج 14 نقطة",
 "de": "2. 🇳🇴 Norwegen 14 Pkt.",
@@ -474,6 +502,20 @@
 "pt": "3. 🇦🇹 Áustria 12 pts",
 "tr": "3. 🇦🇹 Avusturya 12 puan",
 "vi": "3. 🇦🇹 Áo 12 điểm"
+},
+"3. 🇩🇰 Denmark 16 pts": {
+"ar": "3. 🇩🇰 الدنمارك 16 نقطة",
+"de": "3. 🇩🇰 Dänemark 16 Pkt.",
+"es": "3. 🇩🇰 Dinamarca 16 pts",
+"fr": "3. 🇩🇰 Danemark 16 pts",
+"hi": "3. 🇩🇰 डेनमार्क 16 अंक",
+"id": "3. 🇩🇰 Denmark 16 poin",
+"it": "3. 🇩🇰 Danimarca 16 pt",
+"ja": "3. 🇩🇰 デンマーク 16pt",
+"ko": "3. 🇩🇰 덴마크 16점",
+"pt": "3. 🇩🇰 Dinamarca 16 pts",
+"tr": "3. 🇩🇰 Danimarka 16 puan",
+"vi": "3. 🇩🇰 Đan Mạch 16 điểm"
 },
 "3. 🇫🇮 Finland 6 pts": {
 "ar": "3. 🇫🇮 فنلندا 6 نقاط",
@@ -587,6 +629,20 @@
 "tr": "4. 🇬🇧 İngiltere 10 puan",
 "vi": "4. 🇬🇧 Anh 10 điểm"
 },
+"4. 🇵🇱 Poland 16 pts": {
+"ar": "4. 🇵🇱 بولندا 16 نقطة",
+"de": "4. 🇵🇱 Polen 16 Pkt.",
+"es": "4. 🇵🇱 Polonia 16 pts",
+"fr": "4. 🇵🇱 Pologne 16 pts",
+"hi": "4. 🇵🇱 पोलैंड 16 अंक",
+"id": "4. 🇵🇱 Polandia 16 poin",
+"it": "4. 🇵🇱 Polonia 16 pt",
+"ja": "4. 🇵🇱 ポーランド 16pt",
+"ko": "4. 🇵🇱 폴란드 16점",
+"pt": "4. 🇵🇱 Polônia 16 pts",
+"tr": "4. 🇵🇱 Polonya 16 puan",
+"vi": "4. 🇵🇱 Ba Lan 16 điểm"
+},
 "4. 🇵🇱 Poland 4 pts": {
 "ar": "4. 🇵🇱 بولندا 4 نقاط",
 "de": "4. 🇵🇱 Polen 4 Pkt",
@@ -628,6 +684,20 @@
 "pt": "5. 🇦🇹 Áustria 12 pts",
 "tr": "5. 🇦🇹 Avusturya 12 puan",
 "vi": "5. 🇦🇹 Áo 12 điểm"
+},
+"5. 🇦🇹 Austria 16 pts": {
+"ar": "5. 🇦🇹 النمسا 16 نقطة",
+"de": "5. 🇦🇹 Österreich 16 Pkt.",
+"es": "5. 🇦🇹 Austria 16 pts",
+"fr": "5. 🇦🇹 Autriche 16 pts",
+"hi": "5. 🇦🇹 ऑस्ट्रिया 16 अंक",
+"id": "5. 🇦🇹 Austria 16 poin",
+"it": "5. 🇦🇹 Austria 16 pt",
+"ja": "5. 🇦🇹 オーストリア 16pt",
+"ko": "5. 🇦🇹 오스트리아 16점",
+"pt": "5. 🇦🇹 Áustria 16 pts",
+"tr": "5. 🇦🇹 Avusturya 16 puan",
+"vi": "5. 🇦🇹 Áo 16 điểm"
 },
 "5. 🇦🇹 Austria 2 pts": {
 "ar": "5. 🇦🇹 النمسا نقطتان",
@@ -713,6 +783,20 @@
 "tr": "Kılıç dövüşünde 6 renk. Hangi renk kazanacak? Başlamadan önce rengini seç!",
 "vi": "6 màu trong trận chiến kiếm. Màu nào thắng? Chọn màu của bạn trước khi bắt đầu!"
 },
+"6 countries in a bomb tag battle. Which country wins? Pick yours before the start!": {
+"ar": "6 دول في معركة القنابل الجماعية! أي دولة ستفوز؟ اختر دولتك قبل البداية!",
+"de": "6 Länder in einem Bomben-Teamkampf. Welches Land gewinnt? Wähle deins vor dem Start!",
+"es": "6 países en una batalla de bombas por equipos. ¿Qué país gana? ¡Elige el tuyo antes del inicio!",
+"fr": "6 pays dans un combat de bombes par équipes. Quel pays gagne ? Choisis le tien avant le départ !",
+"hi": "बम टैग बैटल में 6 देश! कौन सा देश जीतेगा? शुरू होने से पहले अपना देश चुनो!",
+"id": "6 negara dalam duel bom beregu. Negara mana yang menang? Pilih jagoanmu sebelum mulai!",
+"it": "6 paesi in una sfida a bombe a squadre. Quale paese vince? Scegli il tuo prima dell'inizio!",
+"ja": "爆弾タッグバトル、6か国が参戦！どの国が勝つ？スタート前に応援する国を選ぼう！",
+"ko": "6개 나라가 펼치는 폭탄 태그 배틀! 어느 나라가 이길까? 시작 전에 응원할 나라를 고르세요!",
+"pt": "6 países numa batalha de bombas em equipe. Qual país vence? Escolha o seu antes de começar!",
+"tr": "Takım bomba savaşında 6 ülke! Hangi ülke kazanacak? Başlamadan önce ülkeni seç!",
+"vi": "6 quốc gia đấu bom theo đội. Quốc gia nào thắng? Chọn đội của bạn trước khi bắt đầu!"
+},
 "6 countries in a sword battle. Which country wins? Pick yours before the start!": {
 "ar": "6 دول في معركة السيوف! أي دولة ستفوز؟ اختر دولتك قبل البداية!",
 "de": "6 Länder im Schwertkampf! Welches Land gewinnt? Wähl dein Land, bevor es losgeht!",
@@ -796,6 +880,20 @@
 "pt": "6. 🇩🇰 Dinamarca 6 pts",
 "tr": "6. 🇩🇰 Danimarka 6 puan",
 "vi": "6. 🇩🇰 Đan Mạch 6 điểm"
+},
+"6. 🇫🇮 Finland 15 pts": {
+"ar": "6. 🇫🇮 فنلندا 15 نقطة",
+"de": "6. 🇫🇮 Finnland 15 Pkt.",
+"es": "6. 🇫🇮 Finlandia 15 pts",
+"fr": "6. 🇫🇮 Finlande 15 pts",
+"hi": "6. 🇫🇮 फ़िनलैंड 15 अंक",
+"id": "6. 🇫🇮 Finlandia 15 poin",
+"it": "6. 🇫🇮 Finlandia 15 pt",
+"ja": "6. 🇫🇮 フィンランド 15pt",
+"ko": "6. 🇫🇮 핀란드 15점",
+"pt": "6. 🇫🇮 Finlândia 15 pts",
+"tr": "6. 🇫🇮 Finlandiya 15 puan",
+"vi": "6. 🇫🇮 Phần Lan 15 điểm"
 },
 "6. 🇬🇧 UK 10 pts": {
 "ar": "6. 🇬🇧 المملكة المتحدة 10 نقاط",
@@ -922,6 +1020,20 @@
 "pt": "7. 🇫🇷 França 8 pts",
 "tr": "7. 🇫🇷 Fransa 8 puan",
 "vi": "7. 🇫🇷 Pháp 8 điểm"
+},
+"7. 🇳🇴 Norway 14 pts": {
+"ar": "7. 🇳🇴 النرويج 14 نقطة",
+"de": "7. 🇳🇴 Norwegen 14 Pkt.",
+"es": "7. 🇳🇴 Noruega 14 pts",
+"fr": "7. 🇳🇴 Norvège 14 pts",
+"hi": "7. 🇳🇴 नॉर्वे 14 अंक",
+"id": "7. 🇳🇴 Norwegia 14 poin",
+"it": "7. 🇳🇴 Norvegia 14 pt",
+"ja": "7. 🇳🇴 ノルウェー 14pt",
+"ko": "7. 🇳🇴 노르웨이 14점",
+"pt": "7. 🇳🇴 Noruega 14 pts",
+"tr": "7. 🇳🇴 Norveç 14 puan",
+"vi": "7. 🇳🇴 Na Uy 14 điểm"
 },
 "7. 🇸🇪 Sweden 4 pts": {
 "ar": "7. 🇸🇪 السويد 4 نقاط",
@@ -1119,6 +1231,20 @@
 "tr": "8. 🇵🇱 Polonya 5 puan",
 "vi": "8. 🇵🇱 Ba Lan 5 điểm"
 },
+"8. 🇸🇪 Sweden 14 pts": {
+"ar": "8. 🇸🇪 السويد 14 نقطة",
+"de": "8. 🇸🇪 Schweden 14 Pkt.",
+"es": "8. 🇸🇪 Suecia 14 pts",
+"fr": "8. 🇸🇪 Suède 14 pts",
+"hi": "8. 🇸🇪 स्वीडन 14 अंक",
+"id": "8. 🇸🇪 Swedia 14 poin",
+"it": "8. 🇸🇪 Svezia 14 pt",
+"ja": "8. 🇸🇪 スウェーデン 14pt",
+"ko": "8. 🇸🇪 스웨덴 14점",
+"pt": "8. 🇸🇪 Suécia 14 pts",
+"tr": "8. 🇸🇪 İsveç 14 puan",
+"vi": "8. 🇸🇪 Thụy Điển 14 điểm"
+},
 "9. 🇩🇰 Denmark 2 pts": {
 "ar": "9. 🇩🇰 الدنمارك نقطتان",
 "de": "9. 🇩🇰 Dänemark 2 Pkt",
@@ -1160,6 +1286,20 @@
 "pt": "9. 🇫🇷 França 0 pts",
 "tr": "9. 🇫🇷 Fransa 0 puan",
 "vi": "9. 🇫🇷 Pháp 0 điểm"
+},
+"9. 🇬🇧 UK 10 pts": {
+"ar": "9. 🇬🇧 المملكة المتحدة 10 نقاط",
+"de": "9. 🇬🇧 Großbritannien 10 Pkt.",
+"es": "9. 🇬🇧 Reino Unido 10 pts",
+"fr": "9. 🇬🇧 Royaume-Uni 10 pts",
+"hi": "9. 🇬🇧 यूके 10 अंक",
+"id": "9. 🇬🇧 Inggris 10 poin",
+"it": "9. 🇬🇧 Regno Unito 10 pt",
+"ja": "9. 🇬🇧 イギリス 10pt",
+"ko": "9. 🇬🇧 영국 10점",
+"pt": "9. 🇬🇧 Reino Unido 10 pts",
+"tr": "9. 🇬🇧 İngiltere 10 puan",
+"vi": "9. 🇬🇧 Anh 10 điểm"
 },
 "9. 🇵🇱 Poland 0 pts": {
 "ar": "9. 🇵🇱 بولندا 0 نقطة",
@@ -1889,6 +2029,20 @@
 "tr": "Bir top yanan bombayı taşır ve birine dokunarak bombayı devreder. Fitil bitince bombayı taşıyan elenir ve halka küçülür. Son ayakta kalan kazanır. Her kare gerçek fizik koduyla hesaplanır. Hiçbir şey senaryo ya da kurgu değildir.",
 "vi": "Một quả bóng mang quả bom đang cháy và chuyền đi khi chạm vào ai đó. Khi ngòi nổ cháy hết, người đang mang bom bị loại và vòng tròn thu nhỏ lại. Người cuối cùng còn trụ vững sẽ thắng. Mỗi khung hình đều được tính bằng mã vật lý thực. Không có kịch bản hay chỉnh sửa."
 },
+"One bomb, six title hopes · Matchday 8": {
+"ar": "قنبلة واحدة، ستة آمال باللقب · الجولة 8",
+"de": "Eine Bombe, sechs Titelchancen · Spieltag 8",
+"es": "Una bomba, seis sueños de título · Jornada 8",
+"fr": "Une bombe, six espoirs de titre · Journée 8",
+"hi": "एक बम, छह खिताबी उम्मीदें · मैचडे 8",
+"id": "Satu bom, enam peluang juara · Pekan 8",
+"it": "Una bomba, sei speranze di titolo · Giornata 8",
+"ja": "爆弾1つ、優勝のチャンスは6つ · 第8節",
+"ko": "폭탄 하나, 우승 기회 여섯 개 · 8라운드",
+"pt": "Uma bomba, seis chances de título · Rodada 8",
+"tr": "Tek bomba, altı şampiyonluk umudu · 8. Hafta",
+"vi": "Một quả bom, sáu cơ hội vô địch · Vòng 8"
+},
 "Outrun the lava: 8 flags, 1 survivor": {
 "ar": "اهرب من الحمم: 8 أعلام، ناجٍ واحد!",
 "de": "Entkomm der Lava: 8 Flaggen, 1 Überlebender!",
@@ -1958,6 +2112,20 @@
 "pt": "Escolha seu país antes de começar! Uma simulação de física de verdade: o anel encolhe, as saídas giram e o último lá dentro vence.",
 "tr": "Başlamadan ülkeni seç! Gerçek bir fizik simülasyonu: halka küçülür, çıkışlar döner, içeride kalan son kişi kazanır.",
 "vi": "Chọn quốc gia của bạn trước khi bắt đầu! Mô phỏng vật lý thực sự: vòng tròn co lại, các lối thoát xoay, ai ở trong cùng sẽ thắng."
+},
+"Poland, France, Sweden and Germany in a sword battle. Which country wins? Pick yours before the start!": {
+"ar": "بولندا وفرنسا والسويد وألمانيا في معركة سيوف. أي دولة ستفوز؟ اختر دولتك قبل البداية!",
+"de": "Polen, Frankreich, Schweden und Deutschland im Schwertkampf. Welches Land gewinnt? Wähle dein Land vor dem Start!",
+"es": "Polonia, Francia, Suecia y Alemania en una batalla de espadas. ¿Qué país gana? ¡Elige el tuyo antes del inicio!",
+"fr": "La Pologne, la France, la Suède et l'Allemagne s'affrontent à l'épée. Quel pays va gagner ? Choisis le tien avant le départ !",
+"hi": "पोलैंड, फ्रांस, स्वीडन और जर्मनी की तलवारों की जंग। कौन सा देश जीतेगा? शुरू होने से पहले अपना देश चुनो!",
+"id": "Polandia, Prancis, Swedia, dan Jerman bertarung dengan pedang. Negara mana yang menang? Pilih jagoanmu sebelum mulai!",
+"it": "Polonia, Francia, Svezia e Germania in una battaglia di spade. Quale paese vincerà? Scegli il tuo prima dell'inizio!",
+"ja": "ポーランド、フランス、スウェーデン、ドイツが剣で戦う！どの国が勝つ？スタート前に応援する国を選ぼう！",
+"ko": "폴란드, 프랑스, 스웨덴, 독일의 검 대결! 어느 나라가 이길까? 시작 전에 응원할 나라를 골라봐!",
+"pt": "Polônia, França, Suécia e Alemanha numa batalha de espadas. Qual país vai vencer? Escolha o seu antes de começar!",
+"tr": "Polonya, Fransa, İsveç ve Almanya kılıç dövüşünde. Hangi ülke kazanacak? Başlamadan önce ülkeni seç!",
+"vi": "Ba Lan, Pháp, Thụy Điển và Đức đấu kiếm. Nước nào sẽ thắng? Chọn đội của bạn trước khi bắt đầu!"
 },
 "Quarter-Final: DENMARK vs NORWAY": {
 "ar": "ربع النهائي: الدنمارك ضد النرويج",
@@ -2253,6 +2421,20 @@
 "tr": "Kılıç dövüşü ama şok dalgaları durmuyor · 7. Hafta",
 "vi": "Trận đấu kiếm nhưng sóng xung kích cứ liên tục ập tới · Vòng 7"
 },
+"Sword battle with bumpers everywhere": {
+"ar": "معركة سيوف مع مصدّات في كل مكان!",
+"de": "Schwertkampf mit Bumpern überall!",
+"es": "¡Batalla de espadas con topes por todas partes!",
+"fr": "Bataille d'épées avec des tampons partout !",
+"hi": "हर तरफ बंपर वाली तलवारों की लड़ाई!",
+"id": "Pertarungan pedang dengan bumper di mana-mana!",
+"it": "Battaglia di spade con paraurti ovunque!",
+"ja": "あちこちにバンパーがある剣の戦い！",
+"ko": "곳곳에 범퍼가 있는 검 싸움!",
+"pt": "Batalha de espadas com para-choques por todo lado!",
+"tr": "Her yerde tamponlu kılıç savaşı!",
+"vi": "Trận đấu kiếm với những cú va chạm khắp nơi!"
+},
 "Table before Matchday 2:": {
 "ar": "الترتيب قبل الجولة 2:",
 "de": "Tabelle vor Spieltag 2:",
@@ -2336,6 +2518,20 @@
 "pt": "Tabela antes da Rodada 7:",
 "tr": "7. Haftadan önceki tablo:",
 "vi": "Bảng xếp hạng trước Vòng 7:"
+},
+"Table before Matchday 8:": {
+"ar": "الترتيب قبل الجولة 8:",
+"de": "Tabelle vor Spieltag 8:",
+"es": "Tabla antes de la Jornada 8:",
+"fr": "Classement avant la Journée 8 :",
+"hi": "मैचडे 8 से पहले की तालिका:",
+"id": "Klasemen sebelum Pekan 8:",
+"it": "Classifica prima della Giornata 8:",
+"ja": "第8節前の順位表：",
+"ko": "8라운드 전 순위표:",
+"pt": "Tabela antes da Rodada 8:",
+"tr": "8. Haftadan önceki puan durumu:",
+"vi": "Bảng xếp hạng trước Vòng 8:"
 },
 "The Physics Arena World League in order, Matchday 1 first. 12 countries, one table, a new matchday every day. Every frame is real physics: nothing is scripted. Pick your country and follow it to the top.": {
 "ar": "دوري العالم في Physics Arena بالترتيب، ابتداءً من الجولة 1. 12 دولة، جدول واحد، وجولة جديدة كل يوم. كل إطار فيزياء حقيقية: لا شيء مُعدّ مسبقًا. اختر بلدك وتابعه حتى القمة!",
@@ -2589,6 +2785,20 @@
 "tr": "⏮ Önceki: 6. Hafta →",
 "vi": "⏮ Trước đó: Vòng 6 →"
 },
+"⏮ Previous: Matchday 7 →": {
+"ar": "⏮ السابق: الجولة 7 ←",
+"de": "⏮ Zurück: Spieltag 7 →",
+"es": "⏮ Anterior: Jornada 7 →",
+"fr": "⏮ Précédent : Journée 7 →",
+"hi": "⏮ पिछला: मैचडे 7 →",
+"id": "⏮ Sebelumnya: Pekan 7 →",
+"it": "⏮ Precedente: Giornata 7 →",
+"ja": "⏮ 前回：第7節 →",
+"ko": "⏮ 이전: 7라운드 →",
+"pt": "⏮ Anterior: Rodada 7 →",
+"tr": "⏮ Önceki: 7. Hafta →",
+"vi": "⏮ Trước: Vòng 7 →"
+},
 "▶️ More like this: the Bomb Tag playlist on the channel.": {
 "ar": "▶️ المزيد مثل هذا: قائمة تشغيل Bomb Tag على القناة.",
 "de": "▶️ Mehr davon: die Bomb-Tag-Playlist auf dem Kanal.",
@@ -2798,6 +3008,20 @@
 "pt": "🌍 Neste: 🇫🇮 Finlândia, 🇩🇰 Dinamarca, 🇺🇸 EUA, 🇬🇧 Reino Unido, 🇦🇹 Áustria, 🇫🇷 França",
 "tr": "🌍 Bu videoda: 🇫🇮 Finlandiya, 🇩🇰 Danimarka, 🇺🇸 ABD, 🇬🇧 İngiltere, 🇦🇹 Avusturya, 🇫🇷 Fransa",
 "vi": "🌍 Trong video này: 🇫🇮 Phần Lan, 🇩🇰 Đan Mạch, 🇺🇸 Mỹ, 🇬🇧 Anh, 🇦🇹 Áo, 🇫🇷 Pháp"
+},
+"🌍 In this one: 🇬🇧 UK, 🇩🇪 Germany, 🇳🇴 Norway, 🇩🇰 Denmark, 🇵🇱 Poland, 🇺🇸 USA": {
+"ar": "🌍 في هذه الحلقة: 🇬🇧 المملكة المتحدة، 🇩🇪 ألمانيا، 🇳🇴 النرويج، 🇩🇰 الدنمارك، 🇵🇱 بولندا، 🇺🇸 الولايات المتحدة",
+"de": "🌍 Dabei: 🇬🇧 Großbritannien, 🇩🇪 Deutschland, 🇳🇴 Norwegen, 🇩🇰 Dänemark, 🇵🇱 Polen, 🇺🇸 USA",
+"es": "🌍 En este: 🇬🇧 Reino Unido, 🇩🇪 Alemania, 🇳🇴 Noruega, 🇩🇰 Dinamarca, 🇵🇱 Polonia, 🇺🇸 EE. UU.",
+"fr": "🌍 Au programme : 🇬🇧 Royaume-Uni, 🇩🇪 Allemagne, 🇳🇴 Norvège, 🇩🇰 Danemark, 🇵🇱 Pologne, 🇺🇸 États-Unis",
+"hi": "🌍 इस बार: 🇬🇧 यूके, 🇩🇪 जर्मनी, 🇳🇴 नॉर्वे, 🇩🇰 डेनमार्क, 🇵🇱 पोलैंड, 🇺🇸 यूएसए",
+"id": "🌍 Di sini: 🇬🇧 Inggris, 🇩🇪 Jerman, 🇳🇴 Norwegia, 🇩🇰 Denmark, 🇵🇱 Polandia, 🇺🇸 AS",
+"it": "🌍 In questa: 🇬🇧 Regno Unito, 🇩🇪 Germania, 🇳🇴 Norvegia, 🇩🇰 Danimarca, 🇵🇱 Polonia, 🇺🇸 USA",
+"ja": "🌍 今回の出場国：🇬🇧 イギリス、🇩🇪 ドイツ、🇳🇴 ノルウェー、🇩🇰 デンマーク、🇵🇱 ポーランド、🇺🇸 アメリカ",
+"ko": "🌍 이번 참가국: 🇬🇧 영국, 🇩🇪 독일, 🇳🇴 노르웨이, 🇩🇰 덴마크, 🇵🇱 폴란드, 🇺🇸 미국",
+"pt": "🌍 Neste: 🇬🇧 Reino Unido, 🇩🇪 Alemanha, 🇳🇴 Noruega, 🇩🇰 Dinamarca, 🇵🇱 Polônia, 🇺🇸 EUA",
+"tr": "🌍 Bu bölümde: 🇬🇧 İngiltere, 🇩🇪 Almanya, 🇳🇴 Norveç, 🇩🇰 Danimarka, 🇵🇱 Polonya, 🇺🇸 ABD",
+"vi": "🌍 Trận này có: 🇬🇧 Anh, 🇩🇪 Đức, 🇳🇴 Na Uy, 🇩🇰 Đan Mạch, 🇵🇱 Ba Lan, 🇺🇸 Mỹ"
 },
 "🌍 In this one: 🇮🇪 Ireland, 🇦🇹 Austria, 🇳🇱 Netherlands, 🇧🇪 Belgium, 🇩🇪 Germany, 🇬🇧 UK, 🇨🇭 Switzerland": {
 "ar": "🌍 في هذا الفيديو: 🇮🇪 أيرلندا، 🇦🇹 النمسا، 🇳🇱 هولندا، 🇧🇪 بلجيكا، 🇩🇪 ألمانيا، 🇬🇧 المملكة المتحدة، 🇨🇭 سويسرا",
@@ -3022,6 +3246,20 @@
 "pt": "🏆 Physics Arena World League, Rodada 7 de 20. Pontos: 10/6/4/2/1 para os 1º-5º lugares. A nova tabela está no final do vídeo.",
 "tr": "🏆 Physics Arena World League, 20 haftanın 7. haftası. Puanlar: 1-5. sıralar için 10/6/4/2/1. Yeni tablo videonun sonunda.",
 "vi": "🏆 Physics Arena World League, Vòng 7/20. Điểm: 10/6/4/2/1 cho các vị trí 1-5. Bảng xếp hạng mới ở cuối video."
+},
+"🏆 Physics Arena World League, Matchday 8 of 20. Points: 10/6/4/2/1 for places 1-5. The new table is at the end of the video.": {
+"ar": "🏆 Physics Arena World League، الجولة 8 من 20. النقاط: 10/6/4/2/1 للمراكز من 1 إلى 5. الترتيب الجديد في نهاية الفيديو.",
+"de": "🏆 Physics Arena World League, Spieltag 8 von 20. Punkte: 10/6/4/2/1 für die Plätze 1-5. Die neue Tabelle steht am Ende des Videos.",
+"es": "🏆 Physics Arena World League, Jornada 8 de 20. Puntos: 10/6/4/2/1 para los puestos 1-5. La nueva tabla está al final del video.",
+"fr": "🏆 Physics Arena World League, Journée 8 sur 20. Points : 10/6/4/2/1 pour les places 1 à 5. Le nouveau classement est à la fin de la vidéo.",
+"hi": "🏆 Physics Arena World League, मैचडे 8 (कुल 20)। अंक: स्थान 1-5 के लिए 10/6/4/2/1। नई तालिका वीडियो के अंत में है।",
+"id": "🏆 Physics Arena World League, Pekan 8 dari 20. Poin: 10/6/4/2/1 untuk posisi 1-5. Klasemen terbaru ada di akhir video.",
+"it": "🏆 Physics Arena World League, Giornata 8 di 20. Punti: 10/6/4/2/1 per i posti 1-5. La nuova classifica è alla fine del video.",
+"ja": "🏆 Physics Arena World League、第8節（全20節）。順位ポイントは1〜5位で10/6/4/2/1。新しい順位表は動画の最後に！",
+"ko": "🏆 Physics Arena World League, 8라운드 (총 20라운드). 순위 점수는 1~5위가 10/6/4/2/1점. 새 순위표는 영상 끝에!",
+"pt": "🏆 Physics Arena World League, Rodada 8 de 20. Pontos: 10/6/4/2/1 para os lugares 1-5. A nova tabela está no final do vídeo.",
+"tr": "🏆 Physics Arena World League, 20 haftanın 8. haftası. Puanlar: 1-5. sıralar için 10/6/4/2/1. Yeni puan durumu videonun sonunda!",
+"vi": "🏆 Physics Arena World League, Vòng 8 trên tổng 20. Điểm: 10/6/4/2/1 cho các vị trí 1-5. Bảng xếp hạng mới ở cuối video."
 },
 "💬 Comment your color and I'll reply with where it finished.": {
 "ar": "💬 اكتب لونك في التعليقات وسأرد عليك بالمركز الذي حققه.",

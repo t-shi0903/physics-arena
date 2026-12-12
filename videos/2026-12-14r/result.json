@@ -1,0 +1,111 @@
+{
+ "id": "2026-12-14r",
+ "posted_at": "2026-12-14T05:47:00+00:00",
+ "uploaded_at": "2026-12-12T02:13:26.296700+00:00",
+ "render": {
+  "duration": 15.33,
+  "winner": "SWEDEN",
+  "participants": [
+   "POLAND",
+   "FRANCE",
+   "SWEDEN",
+   "GERMANY"
+  ],
+  "ko_order": [
+   "FRANCE",
+   "POLAND",
+   "GERMANY"
+  ],
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 813
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-14r.mp4.sheet.png",
+  "spec": {
+   "seed": 77496,
+   "twists": [
+    "bumpers"
+   ],
+   "n": 4,
+   "participants": "countries",
+   "countries": [
+    "PL",
+    "FR",
+    "SE",
+    "DE"
+   ],
+   "hook_sub": "Hits grow your sword | Twist: Bumper Arena",
+   "start": "fountain",
+   "damage": 22,
+   "damage_ramp": 0.06,
+   "_tuned": {
+    "winner_t": 11.37,
+    "max_quiet": 4.1,
+    "pacing_ok": true,
+    "max_no_hit": 0.43,
+    "climax_ratio": 1.26,
+    "climax_ok": true
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 813,
+   "winner_t": 11.366666666667804,
+   "max_quiet": 4.1,
+   "pacing_ok": true,
+   "max_no_hit": 0.43,
+   "climax_ratio": 1.26,
+   "climax_ok": true
+  },
+  "cold_open": {
+   "seconds": 1.2,
+   "from": 6.15,
+   "headline": "BUMPER ARENA!",
+   "source": "twist"
+  },
+  "render_rules": "starts-pace-likesub-2026-12-12"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "b7J3DEp8An4",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-14T05:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "Sword battle with bumpers everywhere"
+ },
+ "thumb_test": {
+  "kind": "short",
+  "arms": [
+   "hook",
+   "action"
+  ],
+  "current": "hook",
+  "log": [],
+  "hook": {
+   "headline": "BUMPER ARENA!",
+   "kicker": "NEW TWIST",
+   "source": "twist"
+  },
+  "files": {
+   "hook": "thumbs/hook.jpg",
+   "action": "thumbs/action.jpg",
+   "closeup": "thumbs/closeup.jpg"
+  }
+ },
+ "thumbnail": {
+  "ok": true
+ },
+ "pending": [
+  "first_comment",
+  "playlist",
+  "social"
+ ]
+}
