@@ -1483,6 +1483,20 @@
 "tr": "Bombayı tutma · 4. Maç Günü",
 "vi": "Đừng giữ quả bom · Vòng 4"
 },
+"Don't hold the bomb: 6 flags, 1 survivor": {
+"ar": "لا تمسك القنبلة: 6 أعلام، ناجٍ واحد!",
+"de": "Halt die Bombe nicht: 6 Flaggen, 1 Überlebender!",
+"es": "¡No te quedes con la bomba: 6 banderas, 1 sobreviviente!",
+"fr": "Ne garde pas la bombe : 6 drapeaux, 1 survivant !",
+"hi": "बम मत पकड़ो: 6 झंडे, 1 बचेगा!",
+"id": "Jangan pegang bomnya: 6 bendera, 1 yang selamat!",
+"it": "Non tenere la bomba: 6 bandiere, 1 sopravvissuto!",
+"ja": "爆弾を持つな！6つの国旗、生き残るのは1つ！",
+"ko": "폭탄을 들고 있지 마! 국기 6개, 생존자 1명!",
+"pt": "Não segure a bomba: 6 bandeiras, 1 sobrevivente!",
+"tr": "Bombayı tutma: 6 bayrak, 1 hayatta kalan!",
+"vi": "Đừng giữ quả bom: 6 lá cờ, 1 người sống sót!"
+},
 "Each ball paints the map: hitting another team's tile bounces it back and steals the tile. Every few seconds the team with the least area is out. Last two play a final; more land at the buzzer wins. Every frame is computed by real physics code. Nothing is scripted or edited.": {
 "ar": "كل كرة تلوّن الخريطة: إذا اصطدمت بمربع فريق آخر ارتدّت واستولت عليه. كل بضع ثوانٍ يُقصى الفريق ذو المساحة الأصغر. يلعب آخر فريقين النهائي؛ ومن يملك أرضًا أكثر عند صافرة النهاية يفوز. كل إطار محسوب بكود فيزياء حقيقي. لا شيء مُعدّ مسبقًا أو مُعدّل.",
 "de": "Jeder Ball bemalt die Karte: Trifft er das Feld eines anderen Teams, prallt er ab und klaut es. Alle paar Sekunden scheidet das Team mit der kleinsten Fläche aus. Die letzten zwei spielen das Finale; wer beim Abpfiff mehr Fläche hat, gewinnt. Jedes Bild wird von echtem Physikcode berechnet. Nichts ist gescriptet oder bearbeitet.",
@@ -3177,6 +3191,20 @@
 "tr": "🌍 Bu videoda: 🇺🇸 ABD, 🇳🇱 Hollanda, 🇸🇪 İsveç, 🇬🇧 İngiltere, 🇮🇹 İtalya, 🇵🇱 Polonya, 🇩🇪 Almanya",
 "vi": "🌍 Trong video này: 🇺🇸 Mỹ, 🇳🇱 Hà Lan, 🇸🇪 Thụy Điển, 🇬🇧 Anh, 🇮🇹 Ý, 🇵🇱 Ba Lan, 🇩🇪 Đức"
 },
+"🌍 In this one: 🇺🇸 USA, 🇵🇱 Poland, 🇩🇪 Germany, 🇬🇧 UK, 🇸🇪 Sweden, 🇳🇱 Netherlands": {
+"ar": "🌍 في هذا الفيديو: 🇺🇸 أمريكا، 🇵🇱 بولندا، 🇩🇪 ألمانيا، 🇬🇧 المملكة المتحدة، 🇸🇪 السويد، 🇳🇱 هولندا",
+"de": "🌍 Diesmal dabei: 🇺🇸 USA, 🇵🇱 Polen, 🇩🇪 Deutschland, 🇬🇧 Großbritannien, 🇸🇪 Schweden, 🇳🇱 Niederlande",
+"es": "🌍 En este: 🇺🇸 EE. UU., 🇵🇱 Polonia, 🇩🇪 Alemania, 🇬🇧 Reino Unido, 🇸🇪 Suecia, 🇳🇱 Países Bajos",
+"fr": "🌍 Dans celle-ci : 🇺🇸 États-Unis, 🇵🇱 Pologne, 🇩🇪 Allemagne, 🇬🇧 Royaume-Uni, 🇸🇪 Suède, 🇳🇱 Pays-Bas",
+"hi": "🌍 इस वीडियो में: 🇺🇸 अमेरिका, 🇵🇱 पोलैंड, 🇩🇪 जर्मनी, 🇬🇧 यूके, 🇸🇪 स्वीडन, 🇳🇱 नीदरलैंड्स",
+"id": "🌍 Di video ini: 🇺🇸 AS, 🇵🇱 Polandia, 🇩🇪 Jerman, 🇬🇧 Inggris, 🇸🇪 Swedia, 🇳🇱 Belanda",
+"it": "🌍 In questo: 🇺🇸 USA, 🇵🇱 Polonia, 🇩🇪 Germania, 🇬🇧 Regno Unito, 🇸🇪 Svezia, 🇳🇱 Paesi Bassi",
+"ja": "🌍 今回の参加国：🇺🇸 アメリカ、🇵🇱 ポーランド、🇩🇪 ドイツ、🇬🇧 イギリス、🇸🇪 スウェーデン、🇳🇱 オランダ",
+"ko": "🌍 이번 영상 출전국: 🇺🇸 미국, 🇵🇱 폴란드, 🇩🇪 독일, 🇬🇧 영국, 🇸🇪 스웨덴, 🇳🇱 네덜란드",
+"pt": "🌍 Neste: 🇺🇸 EUA, 🇵🇱 Polônia, 🇩🇪 Alemanha, 🇬🇧 Reino Unido, 🇸🇪 Suécia, 🇳🇱 Países Baixos",
+"tr": "🌍 Bu videoda: 🇺🇸 ABD, 🇵🇱 Polonya, 🇩🇪 Almanya, 🇬🇧 İngiltere, 🇸🇪 İsveç, 🇳🇱 Hollanda",
+"vi": "🌍 Trong video này: 🇺🇸 Mỹ, 🇵🇱 Ba Lan, 🇩🇪 Đức, 🇬🇧 Anh, 🇸🇪 Thụy Điển, 🇳🇱 Hà Lan"
+},
 "🏆 Full tournament (11 min, every match):": {
 "ar": "🏆 البطولة كاملة (11 دقيقة، كل المباريات):",
 "de": "🏆 Komplettes Turnier (11 Min, alle Matches):",
@@ -3204,6 +3232,20 @@
 "pt": "🏆 Vídeo completo (11 min): 16 países, 1 coroa: O Torneio de Física",
 "tr": "🏆 Tam video (11 dk): 16 Ülke, 1 Taç: Fizik Turnuvası",
 "vi": "🏆 Video đầy đủ (11 phút): 16 quốc gia, 1 vương miện: Giải đấu vật lý"
+},
+"🏆 Full video (9 min): 16 Countries, 15 Physics Events. Only One Wins.": {
+"ar": "🏆 الفيديو الكامل (9 دقائق): 16 دولة، 15 حدثًا فيزيائيًا. فائز واحد فقط.",
+"de": "🏆 Komplettes Video (9 Min): 16 Länder, 15 Physik-Events. Nur einer gewinnt.",
+"es": "🏆 Video completo (9 min): 16 países, 15 eventos físicos. Solo uno gana.",
+"fr": "🏆 Vidéo complète (9 min) : 16 pays, 15 événements physiques. Un seul gagne.",
+"hi": "🏆 पूरा वीडियो (9 मिनट): 16 देश, 15 फिजिक्स इवेंट। सिर्फ एक जीतेगा।",
+"id": "🏆 Video penuh (9 menit): 16 negara, 15 event fisika. Hanya satu yang menang.",
+"it": "🏆 Video completo (9 min): 16 paesi, 15 eventi di fisica. Vince solo uno.",
+"ja": "🏆 full動画（9分）：16カ国、15の物理イベント。勝つのは1つだけ。",
+"ko": "🏆 전체 영상 (9분): 16개국, 15개 물리 이벤트. 오직 한 나라만 우승!",
+"pt": "🏆 Vídeo completo (9 min): 16 países, 15 eventos de física. Só um vence.",
+"tr": "🏆 Tam video (9 dk): 16 ülke, 15 fizik olayı. Sadece biri kazanır.",
+"vi": "🏆 Video đầy đủ (9 phút): 16 quốc gia, 15 sự kiện vật lý. Chỉ một đội chiến thắng."
 },
 "🏆 Physics Arena World League, Matchday 1 of 20. Points: 10/6/4/2/1 for places 1-5. The new table is at the end of the video.": {
 "ar": "🏆 Physics Arena World League، الجولة 1 من 20. النقاط: 10/6/4/2/1 للمراكز 1-5. الجدول الجديد في نهاية الفيديو.",

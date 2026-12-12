@@ -12,7 +12,9 @@
    "GB",
    "SE",
    "NL"
-  ]
+  ],
+  "cta_text": "SUBSCRIBE + COMMENT YOUR COUNTRY TO ENTER",
+  "start": "crash"
  },
  "variant_key": "exploit:bomb_tag:Don't hold the bomb: 6 flags, 1 survivor",
  "meta": {
@@ -35,7 +37,10 @@
   "format": "bomb_tag",
   "source": "variety.py",
   "novelty": "exploit",
-  "trial": "4_per_day"
+  "trial": "4_per_day",
+  "cta": "join",
+  "start": "crash",
+  "cold_open": "on"
  },
  "hypothesis": "実績枠：これまで再生が良かった bomb_tag の作り直し（参加者・問いを変える）。冒険枠との差を labels.role で比較／4本/日の試行枠（2026-12-11〜17）：1本あたり再生が3本/日の時期と変わらないか"
 }

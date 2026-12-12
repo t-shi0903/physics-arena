@@ -1,0 +1,125 @@
+{
+ "id": "2026-12-14s",
+ "posted_at": "2026-12-14T10:47:00+00:00",
+ "uploaded_at": "2026-12-12T14:54:05.904899+00:00",
+ "render": {
+  "duration": 17.4,
+  "winner": "SWEDEN",
+  "participants": [
+   "USA",
+   "POLAND",
+   "GERMANY",
+   "UK",
+   "SWEDEN",
+   "NETHERLANDS"
+  ],
+  "ranking": [
+   "SWEDEN",
+   "USA",
+   "POLAND",
+   "UK",
+   "GERMANY",
+   "NETHERLANDS"
+  ],
+  "ko_order": [
+   "NETHERLANDS",
+   "GERMANY",
+   "UK",
+   "POLAND",
+   "USA"
+  ],
+  "passes": 17,
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 1406
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-14s.mp4.sheet.png",
+  "spec": {
+   "seed": 23883,
+   "n": 6,
+   "participants": "countries",
+   "countries": [
+    "US",
+    "PL",
+    "DE",
+    "GB",
+    "SE",
+    "NL"
+   ],
+   "cta_text": "SUBSCRIBE + COMMENT YOUR COUNTRY TO ENTER",
+   "start": "crash",
+   "_tuned": {
+    "winner_t": 14.02,
+    "max_quiet": 3.1,
+    "pacing_ok": true,
+    "max_no_hit": 0.42,
+    "climax_ratio": 2.79,
+    "climax_ok": true,
+    "passes": 17,
+    "final_passes": 4
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 1406,
+   "winner_t": 14.016666666668218,
+   "max_quiet": 3.1,
+   "pacing_ok": true,
+   "max_no_hit": 0.42,
+   "climax_ratio": 2.79,
+   "climax_ok": true,
+   "passes": 17,
+   "final_passes": 4
+  },
+  "cold_open": {
+   "seconds": 1.2,
+   "from": 2.9,
+   "headline": "WHO GETS KNOCKED OUT?",
+   "source": "format"
+  },
+  "render_rules": "starts-pace-likesub-2026-12-12"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "DY6h_otKDMY",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-14T10:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "Don't hold the bomb: 6 flags, 1 survivor"
+ },
+ "thumb_test": {
+  "kind": "short",
+  "arms": [
+   "closeup",
+   "hook"
+  ],
+  "current": "closeup",
+  "log": [],
+  "hook": {
+   "headline": "WHO GETS KNOCKED OUT?",
+   "kicker": null,
+   "source": "format"
+  },
+  "files": {
+   "hook": "thumbs/hook.jpg",
+   "action": "thumbs/action.jpg",
+   "closeup": "thumbs/closeup.jpg"
+  }
+ },
+ "thumbnail": {
+  "ok": true
+ },
+ "pending": [
+  "first_comment",
+  "playlist",
+  "social"
+ ]
+}
