@@ -180,17 +180,15 @@
  "thumbnail": {
   "ok": true
  },
- "pending": [
-  "social"
- ],
+ "pending": [],
  "first_comment": "UgzYR0ih3Q-2tyQ7r_p4AaABAg",
  "playlist": {
   "Marble Races": "UExMTGtOaUg5TnRhOC4yODlGNEE0NkRGMEEzMEQy"
  },
  "social": {},
- "social_error": "facebook: POST https://graph.facebook.com/v25.0/1554161387775140/video_reels -> 400 {'error': {'message': 'Cannot call API for app 1457108289932999 on behalf of user 122109144135566459', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'A5_uhx8B-VdRFxZLY6MbzOi'}}; instagram: POST https://graph.f",
+ "social_error": "facebook: POST https://graph.facebook.com/v25.0/1554161387775140/video_reels -> 400 {'error': {'message': 'Cannot call API for app 1457108289932999 on behalf of user 122109144135566459', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'AfZowexhyOvi8Q-73x9-YqM'}}; instagram: POST https://graph.f",
  "notify_entries": {
   "UgzTPftlxfuJPpuazwJ4AaABAg": "UgzTPftlxfuJPpuazwJ4AaABAg.AeDSK1hv3jqAeJ7duCHMnd"
  },
- "chore_tries": 3
+ "chore_tries": 4
 }
