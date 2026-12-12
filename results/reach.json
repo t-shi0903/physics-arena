@@ -32,15 +32,16 @@
   "20908070743",
   "20908103830",
   "20908111696",
+  "20913567727",
   "9908702235"
  ],
- "status": "1 new reach reports; daily views for 3 tested videos",
- "updated": "2026-12-11T12:20+00:00",
+ "status": "1 new reach reports; daily views for 4 tested videos",
+ "updated": "2026-12-12T01:32+00:00",
  "videos": {
   "2j7A2A0nfPQ": {
    "2026-12-07": {
     "ctr": 0.0,
-    "impr": 21
+    "impr": 22
    },
    "2026-12-08": {
     "ctr": 0.01429,
@@ -77,8 +78,8 @@
     "impr": 65
    },
    "2026-12-07": {
-    "ctr": 0.00704,
-    "impr": 142
+    "ctr": 0.00709,
+    "impr": 141
    },
    "2026-12-08": {
     "ctr": 0.01042,
@@ -167,8 +168,10 @@
     "views": 74
    },
    "2026-12-09": {
+    "avd": 98.0,
     "ctr": 0.03899,
-    "impr": 436
+    "impr": 436,
+    "views": 28
    }
   },
   "nlAg_Yf5XJY": {

@@ -1,14 +1,14 @@
 {
- "collected_at": "2026-12-11T12:20:25.441222+00:00",
+ "collected_at": "2026-12-12T01:32:02.629511+00:00",
  "channel": [
   {
    "id": "UChE-TJVOCdX_7yWfbHtphPw",
    "title": "Physics Arena",
    "stats": {
-    "viewCount": "16876",
+    "viewCount": "19512",
     "subscriberCount": "13",
     "hiddenSubscriberCount": false,
-    "videoCount": "18"
+    "videoCount": "20"
    }
   }
  ],
@@ -28,28 +28,28 @@
    },
    "title": "Which color survives the shrinking ring?",
    "duration": 24.32,
-   "age_hours": 121.9,
+   "age_hours": 135.1,
    "stats": {
-    "viewCount": "1287",
+    "viewCount": "1290",
     "likeCount": "6",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 4.66,
+    "likes_per_1k": 4.65,
     "comments_per_1k": 0.78,
     "subs_per_1k": 0.78,
     "shares_per_1k": 0.0,
-    "stayed_pct": 42.0,
-    "subs_per_1k_engaged": 1.85
+    "stayed_pct": 42.9,
+    "subs_per_1k_engaged": 1.81
    },
    "privacy": "public",
    "analytics": {
-    "views": 1250,
-    "engagedViews": 540,
-    "averageViewDuration": 25,
-    "averageViewPercentage": 109.74,
+    "views": 1276,
+    "engagedViews": 554,
+    "averageViewDuration": 24,
+    "averageViewPercentage": 108.27,
     "likes": 6,
     "comments": 1,
     "shares": 0,
@@ -59,103 +59,103 @@
    "retention": [
     [
      0.05,
-     1.53,
-     0.609
+     1.52,
+     0.605
     ],
     [
      0.1,
-     1.467,
-     0.578
+     1.458,
+     0.574
     ],
     [
      0.15,
-     1.441,
-     0.572
+     1.433,
+     0.566
     ],
     [
      0.2,
-     1.385,
-     0.575
+     1.376,
+     0.568
     ],
     [
      0.25,
-     1.244,
-     0.582
+     1.231,
+     0.575
     ],
     [
      0.3,
-     1.152,
-     0.594
+     1.135,
+     0.587
     ],
     [
      0.35,
-     1.094,
-     0.613
+     1.078,
+     0.605
     ],
     [
      0.4,
-     1.069,
-     0.639
+     1.05,
+     0.631
     ],
     [
      0.45,
-     1.037,
-     0.673
+     1.02,
+     0.665
     ],
     [
      0.5,
-     1.024,
-     0.712
+     1.007,
+     0.704
     ],
     [
      0.55,
-     1.011,
-     0.75
+     0.995,
+     0.743
     ],
     [
      0.6,
-     0.998,
-     0.78
+     0.98,
+     0.776
     ],
     [
      0.65,
-     0.994,
-     0.803
+     0.977,
+     0.8
     ],
     [
      0.7,
-     0.983,
-     0.82
+     0.966,
+     0.817
     ],
     [
      0.75,
-     0.978,
-     0.833
+     0.96,
+     0.83
     ],
     [
      0.8,
-     0.978,
-     0.841
+     0.96,
+     0.84
     ],
     [
      0.85,
-     0.972,
-     0.847
+     0.955,
+     0.846
     ],
     [
      0.9,
-     0.957,
-     0.851
+     0.94,
+     0.85
     ],
     [
      0.95,
-     0.837,
-     0.853
+     0.823,
+     0.852
     ],
     [
      1,
-     0.768,
-     0.854
+     0.755,
+     0.853
     ]
    ]
   },
@@ -174,30 +174,30 @@
    },
    "title": "8 countries enter. Only 1 survives.",
    "duration": 24.85,
-   "age_hours": 120.1,
+   "age_hours": 133.3,
    "stats": {
-    "viewCount": "1233",
+    "viewCount": "1234",
     "likeCount": "8",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "8"
    },
    "rates": {
-    "likes_per_1k": 6.49,
-    "comments_per_1k": 6.49,
+    "likes_per_1k": 6.48,
+    "comments_per_1k": 6.48,
     "subs_per_1k": 1.62,
     "shares_per_1k": 0.0,
-    "stayed_pct": 47.5,
-    "subs_per_1k_engaged": 3.41
+    "stayed_pct": 47.9,
+    "subs_per_1k_engaged": 3.38
    },
    "privacy": "public",
    "analytics": {
-    "views": 1223,
-    "engagedViews": 586,
+    "views": 1232,
+    "engagedViews": 591,
     "averageViewDuration": 18,
-    "averageViewPercentage": 73.05,
+    "averageViewPercentage": 72.97,
     "likes": 8,
-    "comments": 2,
+    "comments": 3,
     "shares": 0,
     "subscribersGained": 2
    },
@@ -205,103 +205,103 @@
    "retention": [
     [
      0.05,
-     1.21,
-     0.477
+     1.208,
+     0.478
     ],
     [
      0.1,
-     1.159,
+     1.156,
      0.414
     ],
     [
      0.15,
-     1.135,
-     0.377
+     1.132,
+     0.378
     ],
     [
      0.2,
-     1.041,
-     0.352
+     1.039,
+     0.354
     ],
     [
      0.25,
-     0.916,
-     0.337
+     0.915,
+     0.339
     ],
     [
      0.3,
-     0.863,
-     0.331
-    ],
-    [
-     0.35,
-     0.79,
+     0.861,
      0.333
     ],
     [
+     0.35,
+     0.788,
+     0.335
+    ],
+    [
      0.4,
-     0.739,
-     0.343
+     0.738,
+     0.346
     ],
     [
      0.45,
-     0.679,
-     0.361
+     0.678,
+     0.364
     ],
     [
      0.5,
      0.64,
-     0.388
+     0.391
     ],
     [
      0.55,
-     0.62,
-     0.425
+     0.619,
+     0.428
     ],
     [
      0.6,
      0.589,
-     0.467
+     0.47
     ],
     [
      0.65,
-     0.577,
-     0.508
+     0.575,
+     0.512
     ],
     [
      0.7,
-     0.568,
-     0.544
+     0.567,
+     0.547
     ],
     [
      0.75,
      0.565,
-     0.574
+     0.578
     ],
     [
      0.8,
-     0.561,
-     0.602
+     0.562,
+     0.606
     ],
     [
      0.85,
-     0.556,
-     0.632
+     0.557,
+     0.636
     ],
     [
      0.9,
-     0.551,
-     0.666
+     0.552,
+     0.67
     ],
     [
      0.95,
      0.42,
-     0.701
+     0.704
     ],
     [
      1,
      0.338,
-     0.727
+     0.729
     ]
    ]
   },
@@ -322,9 +322,9 @@
    },
    "title": "16 Countries, 1 Crown: The Physics Tournament",
    "duration": 630.34,
-   "age_hours": 70.1,
+   "age_hours": 83.3,
    "stats": {
-    "viewCount": "106",
+    "viewCount": "107",
     "likeCount": "0",
     "dislikeCount": "0",
     "favoriteCount": "0",
@@ -332,18 +332,18 @@
    },
    "rates": {
     "likes_per_1k": 0.0,
-    "comments_per_1k": 9.43,
-    "subs_per_1k": 9.43,
+    "comments_per_1k": 9.35,
+    "subs_per_1k": 9.35,
     "shares_per_1k": 0.0,
-    "stayed_pct": 57.5,
-    "subs_per_1k_engaged": 16.39
+    "stayed_pct": 75.7,
+    "subs_per_1k_engaged": 12.35
    },
    "privacy": "public",
    "analytics": {
-    "views": 74,
-    "engagedViews": 61,
-    "averageViewDuration": 109,
-    "averageViewPercentage": 17.33,
+    "views": 102,
+    "engagedViews": 81,
+    "averageViewDuration": 106,
+    "averageViewPercentage": 16.89,
     "likes": 0,
     "comments": 1,
     "shares": 0,
@@ -353,103 +353,103 @@
    "retention": [
     [
      0.05,
-     0.607,
-     0.316
+     0.617,
+     0.274
     ],
     [
      0.1,
-     0.459,
-     0.323
+     0.444,
+     0.28
     ],
     [
      0.15,
-     0.344,
-     0.216
+     0.321,
+     0.199
     ],
     [
      0.2,
-     0.328,
-     0.146
+     0.296,
+     0.136
     ],
     [
      0.25,
-     0.262,
-     0.09
+     0.259,
+     0.089
     ],
     [
      0.3,
-     0.18,
-     0.05
+     0.173,
+     0.051
     ],
     [
      0.35,
-     0.18,
+     0.173,
      0.049
     ],
     [
      0.4,
-     0.131,
+     0.123,
      0.049
     ],
     [
      0.45,
-     0.098,
-     0.051
+     0.099,
+     0.054
     ],
     [
      0.5,
-     0.098,
-     0.069
+     0.099,
+     0.074
     ],
     [
      0.55,
-     0.115,
-     0.052
+     0.111,
+     0.057
     ],
     [
      0.6,
-     0.066,
+     0.062,
      0.049
     ],
     [
      0.65,
      0.049,
-     0.049
+     0.05
     ],
     [
      0.7,
      0.049,
-     0.088
+     0.102
     ],
     [
      0.75,
-     0.066,
-     0.142
+     0.062,
+     0.27
     ],
     [
      0.8,
-     0.066,
-     0.061
+     0.062,
+     0.232
     ],
     [
      0.85,
-     0.033,
-     0.064
+     0.049,
+     0.227
     ],
     [
      0.9,
-     0.016,
-     0.356
+     0.037,
+     0.5
     ],
     [
      0.95,
-     0.049,
-     0.738
+     0.062,
+     0.692
     ],
     [
      1,
-     0.066,
-     0.953
+     0.074,
+     0.951
     ]
    ]
   },
@@ -468,9 +468,9 @@
    },
    "title": "4 countries, 4 swords. Every hit makes the sword longer",
    "duration": 30.45,
-   "age_hours": 110.3,
+   "age_hours": 123.5,
    "stats": {
-    "viewCount": "1422",
+    "viewCount": "1424",
     "likeCount": "7",
     "dislikeCount": "0",
     "favoriteCount": "0",
@@ -481,13 +481,13 @@
     "comments_per_1k": 0.7,
     "subs_per_1k": 0.7,
     "shares_per_1k": 0.0,
-    "stayed_pct": 48.0,
-    "subs_per_1k_engaged": 1.47
+    "stayed_pct": 48.1,
+    "subs_per_1k_engaged": 1.46
    },
    "privacy": "public",
    "analytics": {
-    "views": 1413,
-    "engagedViews": 682,
+    "views": 1419,
+    "engagedViews": 685,
     "averageViewDuration": 22,
     "averageViewPercentage": 73.45,
     "likes": 7,
@@ -499,103 +499,103 @@
    "retention": [
     [
      0.05,
-     1.236,
+     1.237,
      0.49
     ],
     [
      0.1,
-     1.217,
-     0.449
+     1.218,
+     0.45
     ],
     [
      0.15,
-     1.154,
+     1.155,
      0.443
     ],
     [
      0.2,
-     1.015,
+     1.016,
      0.446
     ],
     [
      0.25,
-     0.894,
-     0.453
+     0.895,
+     0.452
     ],
     [
      0.3,
      0.807,
-     0.462
+     0.461
     ],
     [
      0.35,
-     0.749,
-     0.472
+     0.75,
+     0.471
     ],
     [
      0.4,
-     0.723,
-     0.481
+     0.724,
+     0.48
     ],
     [
      0.45,
-     0.699,
-     0.491
+     0.701,
+     0.49
     ],
     [
      0.5,
      0.674,
-     0.505
+     0.504
     ],
     [
      0.55,
-     0.657,
-     0.521
+     0.655,
+     0.52
     ],
     [
      0.6,
-     0.632,
-     0.543
+     0.631,
+     0.542
     ],
     [
      0.65,
-     0.611,
-     0.574
+     0.61,
+     0.573
     ],
     [
      0.7,
-     0.597,
-     0.617
+     0.596,
+     0.616
     ],
     [
      0.75,
-     0.587,
+     0.585,
      0.658
     ],
     [
      0.8,
-     0.581,
+     0.58,
      0.684
     ],
     [
      0.85,
-     0.572,
+     0.571,
      0.697
     ],
     [
      0.9,
-     0.565,
-     0.7
+     0.564,
+     0.701
     ],
     [
      0.95,
      0.387,
-     0.698
+     0.699
     ],
     [
      1,
-     0.303,
-     0.694
+     0.304,
+     0.695
     ]
    ]
   },
@@ -614,29 +614,29 @@
    },
    "title": "16 countries, 2 exits, 1 winner. Is yours the last one?",
    "duration": 29.45,
-   "age_hours": 106.9,
+   "age_hours": 120.1,
    "stats": {
-    "viewCount": "1362",
+    "viewCount": "1364",
     "likeCount": "7",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 5.14,
+    "likes_per_1k": 5.13,
     "comments_per_1k": 0.73,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0,
-    "stayed_pct": 43.7,
+    "stayed_pct": 44.1,
     "subs_per_1k_engaged": 0.0
    },
    "privacy": "public",
    "analytics": {
-    "views": 1332,
-    "engagedViews": 595,
+    "views": 1347,
+    "engagedViews": 602,
     "averageViewDuration": 17,
-    "averageViewPercentage": 56.89999999999999,
-    "likes": 6,
+    "averageViewPercentage": 56.93,
+    "likes": 7,
     "comments": 1,
     "shares": 0,
     "subscribersGained": 0
@@ -645,103 +645,103 @@
    "retention": [
     [
      0.05,
-     1.119,
+     1.12,
      0.366
     ],
     [
      0.1,
-     1.101,
-     0.295
+     1.1,
+     0.296
     ],
     [
      0.15,
-     1.059,
-     0.265
+     1.06,
+     0.266
     ],
     [
      0.2,
-     0.879,
-     0.253
+     0.882,
+     0.254
     ],
     [
      0.25,
-     0.743,
-     0.255
+     0.744,
+     0.254
     ],
     [
      0.3,
-     0.674,
-     0.262
+     0.673,
+     0.26
     ],
     [
      0.35,
-     0.602,
-     0.27
+     0.601,
+     0.268
     ],
     [
      0.4,
-     0.546,
-     0.277
+     0.545,
+     0.275
     ],
     [
      0.45,
-     0.489,
-     0.286
+     0.488,
+     0.283
     ],
     [
      0.5,
      0.459,
-     0.3
+     0.297
     ],
     [
      0.55,
      0.437,
-     0.322
+     0.319
     ],
     [
      0.6,
      0.419,
-     0.353
+     0.35
     ],
     [
      0.65,
      0.39,
-     0.4
+     0.398
     ],
     [
      0.7,
-     0.371,
-     0.472
+     0.372,
+     0.47
     ],
     [
      0.75,
-     0.361,
-     0.547
+     0.362,
+     0.545
     ],
     [
      0.8,
-     0.351,
-     0.6
+     0.352,
+     0.597
     ],
     [
      0.85,
      0.35,
-     0.635
+     0.632
     ],
     [
      0.9,
-     0.353,
-     0.668
+     0.354,
+     0.665
     ],
     [
      0.95,
      0.296,
-     0.71
+     0.707
     ],
     [
      1,
      0.208,
-     0.745
+     0.742
     ]
    ]
   },
@@ -761,28 +761,28 @@
    },
    "title": "RED vs BLUE: getting hit makes your sword longer",
    "duration": 14.73,
-   "age_hours": 86.5,
+   "age_hours": 99.7,
    "stats": {
-    "viewCount": "1258",
+    "viewCount": "1262",
     "likeCount": "11",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 8.74,
+    "likes_per_1k": 8.72,
     "comments_per_1k": 0.79,
     "subs_per_1k": 0.79,
     "shares_per_1k": 0.0,
-    "stayed_pct": 47.3,
-    "subs_per_1k_engaged": 1.68
+    "stayed_pct": 47.5,
+    "subs_per_1k_engaged": 1.67
    },
    "privacy": "public",
    "analytics": {
-    "views": 1251,
-    "engagedViews": 595,
+    "views": 1260,
+    "engagedViews": 599,
     "averageViewDuration": 14,
-    "averageViewPercentage": 94.72,
+    "averageViewPercentage": 94.7,
     "likes": 11,
     "comments": 1,
     "shares": 0,
@@ -796,8 +796,8 @@
    "retention": [
     [
      0.05,
-     1.381,
-     0.696
+     1.38,
+     0.697
     ],
     [
      0.1,
@@ -807,12 +807,12 @@
     [
      0.15,
      1.301,
-     0.688
+     0.689
     ],
     [
      0.2,
      1.286,
-     0.678
+     0.679
     ],
     [
      0.25,
@@ -832,31 +832,31 @@
     [
      0.4,
      1.045,
-     0.63
+     0.631
     ],
     [
      0.45,
-     0.966,
+     0.967,
      0.622
     ],
     [
      0.5,
-     0.923,
-     0.616
+     0.921,
+     0.617
     ],
     [
      0.55,
-     0.874,
+     0.873,
      0.614
     ],
     [
      0.6,
-     0.847,
+     0.846,
      0.614
     ],
     [
      0.65,
-     0.805,
+     0.804,
      0.618
     ],
     [
@@ -886,13 +886,13 @@
     ],
     [
      0.95,
-     0.583,
-     0.691
+     0.584,
+     0.692
     ],
     [
      1,
-     0.569,
-     0.702
+     0.57,
+     0.703
     ]
    ]
   },
@@ -912,28 +912,28 @@
    },
    "title": "3 exits and low gravity. Pick your color!",
    "duration": 16.63,
-   "age_hours": 80.6,
+   "age_hours": 93.8,
    "stats": {
-    "viewCount": "1352",
+    "viewCount": "1361",
     "likeCount": "12",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 8.88,
-    "comments_per_1k": 0.74,
+    "likes_per_1k": 8.82,
+    "comments_per_1k": 0.73,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0,
-    "stayed_pct": 48.9,
+    "stayed_pct": 49.8,
     "subs_per_1k_engaged": 0.0
    },
    "privacy": "public",
    "analytics": {
-    "views": 1310,
-    "engagedViews": 661,
+    "views": 1345,
+    "engagedViews": 678,
     "averageViewDuration": 14,
-    "averageViewPercentage": 85.4,
+    "averageViewPercentage": 85.47,
     "likes": 12,
     "comments": 1,
     "shares": 0,
@@ -947,82 +947,82 @@
     [
      0.05,
      1.23,
-     0.551
+     0.552
     ],
     [
      0.1,
-     1.2,
-     0.53
+     1.199,
+     0.532
     ],
     [
      0.15,
      1.177,
-     0.51
+     0.512
     ],
     [
      0.2,
-     1.154,
-     0.493
+     1.155,
+     0.495
     ],
     [
      0.25,
-     1.136,
-     0.479
+     1.137,
+     0.481
     ],
     [
      0.3,
-     1.065,
-     0.467
+     1.066,
+     0.469
     ],
     [
      0.35,
-     1.006,
-     0.458
+     1.009,
+     0.46
     ],
     [
      0.4,
-     0.938,
-     0.451
+     0.94,
+     0.453
     ],
     [
      0.45,
-     0.887,
-     0.448
+     0.886,
+     0.449
     ],
     [
      0.5,
-     0.84,
-     0.447
+     0.839,
+     0.449
     ],
     [
      0.55,
-     0.815,
-     0.45
+     0.816,
+     0.451
     ],
     [
      0.6,
-     0.781,
-     0.456
+     0.782,
+     0.457
     ],
     [
      0.65,
-     0.761,
-     0.465
+     0.762,
+     0.466
     ],
     [
      0.7,
-     0.744,
+     0.743,
      0.478
     ],
     [
      0.75,
-     0.725,
+     0.724,
      0.493
     ],
     [
      0.8,
      0.702,
-     0.512
+     0.511
     ],
     [
      0.85,
@@ -1031,17 +1031,17 @@
     ],
     [
      0.9,
-     0.576,
+     0.578,
      0.551
     ],
     [
      0.95,
-     0.404,
-     0.569
+     0.406,
+     0.568
     ],
     [
      1,
-     0.392,
+     0.394,
      0.582
     ]
    ]
@@ -1063,32 +1063,32 @@
    },
    "title": "Northern Europe showdown. Which flag survives?",
    "duration": 16.15,
-   "age_hours": 66.6,
+   "age_hours": 79.8,
    "stats": {
-    "viewCount": "1042",
+    "viewCount": "1046",
     "likeCount": "11",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "3"
    },
    "rates": {
-    "likes_per_1k": 10.56,
-    "comments_per_1k": 2.88,
-    "subs_per_1k": 0.0,
+    "likes_per_1k": 10.52,
+    "comments_per_1k": 2.87,
+    "subs_per_1k": 1.91,
     "shares_per_1k": 0.0,
-    "stayed_pct": 8.8,
-    "subs_per_1k_engaged": 0.0
+    "stayed_pct": 29.2,
+    "subs_per_1k_engaged": 6.56
    },
    "privacy": "public",
    "analytics": {
-    "views": 220,
-    "engagedViews": 92,
-    "averageViewDuration": 14,
-    "averageViewPercentage": 83.75,
-    "likes": 2,
-    "comments": 0,
+    "views": 684,
+    "engagedViews": 305,
+    "averageViewDuration": 15,
+    "averageViewPercentage": 91.56,
+    "likes": 7,
+    "comments": 1,
     "shares": 0,
-    "subscribersGained": 0
+    "subscribersGained": 2
    },
    "quality": {
     "max_quiet": 3.0,
@@ -1097,103 +1097,103 @@
    "retention": [
     [
      0.05,
-     1.174,
-     0.525
+     1.361,
+     0.605
     ],
     [
      0.1,
-     1.163,
-     0.5
+     1.321,
+     0.582
     ],
     [
      0.15,
-     1.12,
-     0.476
+     1.279,
+     0.562
     ],
     [
      0.2,
-     1.109,
-     0.453
+     1.256,
+     0.546
     ],
     [
      0.25,
-     1.109,
-     0.433
+     1.236,
+     0.533
     ],
     [
      0.3,
-     1.087,
-     0.415
+     1.141,
+     0.523
     ],
     [
      0.35,
-     1.022,
-     0.399
+     1.066,
+     0.515
     ],
     [
      0.4,
-     0.967,
-     0.386
+     0.99,
+     0.509
     ],
     [
      0.45,
-     0.913,
-     0.375
+     0.944,
+     0.506
     ],
     [
      0.5,
-     0.87,
-     0.366
+     0.898,
+     0.506
     ],
     [
      0.55,
-     0.804,
-     0.359
+     0.859,
+     0.508
     ],
     [
      0.6,
-     0.761,
-     0.354
+     0.836,
+     0.513
     ],
     [
      0.65,
-     0.739,
-     0.352
+     0.813,
+     0.521
     ],
     [
      0.7,
-     0.728,
-     0.353
+     0.797,
+     0.53
     ],
     [
      0.75,
-     0.707,
-     0.358
+     0.787,
+     0.542
     ],
     [
      0.8,
-     0.717,
-     0.366
+     0.784,
+     0.555
     ],
     [
      0.85,
-     0.685,
-     0.378
+     0.757,
+     0.568
     ],
     [
      0.9,
-     0.511,
-     0.393
+     0.597,
+     0.58
     ],
     [
      0.95,
-     0.326,
-     0.408
+     0.374,
+     0.59
     ],
     [
      1,
-     0.326,
-     0.421
+     0.367,
+     0.598
     ]
    ]
   },
@@ -1218,28 +1218,28 @@
    },
    "title": "Matchday 1: 8 flags vs the lava",
    "duration": 26.48,
-   "age_hours": 59.6,
+   "age_hours": 72.8,
    "stats": {
-    "viewCount": "1295",
+    "viewCount": "1300",
     "likeCount": "5",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "3"
    },
    "rates": {
-    "likes_per_1k": 3.86,
-    "comments_per_1k": 2.32,
+    "likes_per_1k": 3.85,
+    "comments_per_1k": 2.31,
     "subs_per_1k": 0.77,
     "shares_per_1k": 0.0,
-    "stayed_pct": 32.3,
-    "subs_per_1k_engaged": 2.39
+    "stayed_pct": 32.8,
+    "subs_per_1k_engaged": 2.35
    },
    "privacy": "public",
    "analytics": {
-    "views": 999,
-    "engagedViews": 418,
-    "averageViewDuration": 41,
-    "averageViewPercentage": 153.03,
+    "views": 1016,
+    "engagedViews": 426,
+    "averageViewDuration": 40,
+    "averageViewPercentage": 151.1,
     "likes": 3,
     "comments": 1,
     "shares": 0,
@@ -1253,103 +1253,103 @@
    "retention": [
     [
      0.05,
-     2.086,
+     2.066,
      0.554
     ],
     [
      0.1,
-     2.062,
+     2.042,
      0.509
     ],
     [
      0.15,
-     2.048,
+     2.028,
      0.5
     ],
     [
      0.2,
-     1.921,
+     1.901,
      0.499
     ],
     [
      0.25,
-     1.797,
+     1.775,
      0.499
     ],
     [
      0.3,
-     1.691,
+     1.671,
      0.499
     ],
     [
      0.35,
-     1.603,
+     1.582,
      0.499
     ],
     [
      0.4,
-     1.548,
+     1.528,
      0.499
     ],
     [
      0.45,
-     1.502,
+     1.484,
      0.499
     ],
     [
      0.5,
-     1.462,
+     1.441,
      0.499
     ],
     [
      0.55,
-     1.431,
+     1.411,
      0.5
     ],
     [
      0.6,
-     1.411,
+     1.392,
      0.502
     ],
     [
      0.65,
-     1.392,
+     1.373,
      0.508
     ],
     [
      0.7,
-     1.376,
-     0.523
+     1.357,
+     0.521
     ],
     [
      0.75,
-     1.368,
-     0.545
+     1.35,
+     0.543
     ],
     [
      0.8,
-     1.359,
-     0.572
+     1.34,
+     0.569
     ],
     [
      0.85,
-     1.323,
-     0.595
+     1.305,
+     0.593
     ],
     [
      0.9,
-     1.189,
-     0.612
+     1.174,
+     0.609
     ],
     [
      0.95,
-     1.139,
-     0.622
+     1.117,
+     0.619
     ],
     [
      1,
-     1.124,
-     0.627
+     1.103,
+     0.624
     ]
    ]
   },
@@ -1375,9 +1375,9 @@
    },
    "title": "Matchday 2: six flags, six growing swords",
    "duration": 16.5,
-   "age_hours": 49.6,
+   "age_hours": 62.8,
    "stats": {
-    "viewCount": "1247",
+    "viewCount": "1252",
     "likeCount": "1",
     "dislikeCount": "0",
     "favoriteCount": "0",
@@ -1387,15 +1387,128 @@
     "likes_per_1k": 0.8,
     "comments_per_1k": 0.8,
     "subs_per_1k": 0.0,
-    "shares_per_1k": 0.0
+    "shares_per_1k": 0.0,
+    "stayed_pct": 25.7,
+    "subs_per_1k_engaged": 0.0
    },
    "privacy": "public",
-   "analytics": {},
+   "analytics": {
+    "views": 1099,
+    "engagedViews": 322,
+    "averageViewDuration": 12,
+    "averageViewPercentage": 72.13,
+    "likes": 1,
+    "comments": 6,
+    "shares": 0,
+    "subscribersGained": 0
+   },
    "quality": {
     "max_quiet": 3.43,
     "max_no_hit": 0.69,
     "climax_ratio": 1.27
-   }
+   },
+   "retention": [
+    [
+     0.05,
+     1.165,
+     0.43
+    ],
+    [
+     0.1,
+     1.149,
+     0.39
+    ],
+    [
+     0.15,
+     1.133,
+     0.359
+    ],
+    [
+     0.2,
+     1.127,
+     0.337
+    ],
+    [
+     0.25,
+     1.103,
+     0.322
+    ],
+    [
+     0.3,
+     0.95,
+     0.312
+    ],
+    [
+     0.35,
+     0.879,
+     0.306
+    ],
+    [
+     0.4,
+     0.82,
+     0.303
+    ],
+    [
+     0.45,
+     0.742,
+     0.303
+    ],
+    [
+     0.5,
+     0.705,
+     0.306
+    ],
+    [
+     0.55,
+     0.677,
+     0.311
+    ],
+    [
+     0.6,
+     0.649,
+     0.318
+    ],
+    [
+     0.65,
+     0.637,
+     0.328
+    ],
+    [
+     0.7,
+     0.615,
+     0.339
+    ],
+    [
+     0.75,
+     0.609,
+     0.352
+    ],
+    [
+     0.8,
+     0.444,
+     0.367
+    ],
+    [
+     0.85,
+     0.304,
+     0.384
+    ],
+    [
+     0.9,
+     0.252,
+     0.401
+    ],
+    [
+     0.95,
+     0.221,
+     0.417
+    ],
+    [
+     1,
+     0.214,
+     0.43
+    ]
+   ]
   },
   {
    "id": "2026-12-10p",
@@ -1415,26 +1528,139 @@
    },
    "title": "20 countries battle royale. Where does yours finish?",
    "duration": 23.47,
-   "age_hours": 42.6,
+   "age_hours": 55.8,
    "stats": {
-    "viewCount": "1240",
+    "viewCount": "1297",
     "likeCount": "8",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 6.45,
-    "comments_per_1k": 0.81,
+    "likes_per_1k": 6.17,
+    "comments_per_1k": 0.77,
     "subs_per_1k": 0.0,
-    "shares_per_1k": 0.0
+    "shares_per_1k": 0.0,
+    "stayed_pct": 48.5,
+    "subs_per_1k_engaged": 0.0
    },
    "privacy": "public",
-   "analytics": {},
+   "analytics": {
+    "views": 1186,
+    "engagedViews": 629,
+    "averageViewDuration": 16,
+    "averageViewPercentage": 63.25999999999999,
+    "likes": 8,
+    "comments": 5,
+    "shares": 0,
+    "subscribersGained": 0
+   },
    "quality": {
     "max_quiet": 3.85,
     "climax_ratio": 1.4
-   }
+   },
+   "retention": [
+    [
+     0.05,
+     1.124,
+     0.403
+    ],
+    [
+     0.1,
+     1.097,
+     0.323
+    ],
+    [
+     0.15,
+     1.086,
+     0.279
+    ],
+    [
+     0.2,
+     0.978,
+     0.255
+    ],
+    [
+     0.25,
+     0.871,
+     0.245
+    ],
+    [
+     0.3,
+     0.785,
+     0.244
+    ],
+    [
+     0.35,
+     0.723,
+     0.247
+    ],
+    [
+     0.4,
+     0.663,
+     0.253
+    ],
+    [
+     0.45,
+     0.582,
+     0.26
+    ],
+    [
+     0.5,
+     0.54,
+     0.272
+    ],
+    [
+     0.55,
+     0.506,
+     0.291
+    ],
+    [
+     0.6,
+     0.486,
+     0.322
+    ],
+    [
+     0.65,
+     0.463,
+     0.363
+    ],
+    [
+     0.7,
+     0.453,
+     0.405
+    ],
+    [
+     0.75,
+     0.442,
+     0.441
+    ],
+    [
+     0.8,
+     0.431,
+     0.473
+    ],
+    [
+     0.85,
+     0.421,
+     0.506
+    ],
+    [
+     0.9,
+     0.416,
+     0.546
+    ],
+    [
+     0.95,
+     0.315,
+     0.588
+    ],
+    [
+     1,
+     0.242,
+     0.622
+    ]
+   ]
   },
   {
    "id": "2026-12-10q",
@@ -1461,28 +1687,141 @@
    },
    "title": "Least land is OUT · Matchday 3",
    "duration": 24.72,
-   "age_hours": 35.6,
+   "age_hours": 48.8,
    "stats": {
-    "viewCount": "1212",
-    "likeCount": "8",
+    "viewCount": "1259",
+    "likeCount": "9",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 6.6,
-    "comments_per_1k": 0.83,
+    "likes_per_1k": 7.15,
+    "comments_per_1k": 0.79,
     "subs_per_1k": 0.0,
-    "shares_per_1k": 0.0
+    "shares_per_1k": 0.0,
+    "stayed_pct": 42.4,
+    "subs_per_1k_engaged": 0.0
    },
    "privacy": "public",
-   "analytics": {},
+   "analytics": {
+    "views": 1167,
+    "engagedViews": 534,
+    "averageViewDuration": 18,
+    "averageViewPercentage": 74.78,
+    "likes": 8,
+    "comments": 1,
+    "shares": 0,
+    "subscribersGained": 0
+   },
    "quality": {
     "max_quiet": 4.29,
     "max_no_hit": 0.8,
     "climax_ratio": 2.51,
     "lead_changes": 11
-   }
+   },
+   "retention": [
+    [
+     0.05,
+     1.238,
+     0.501
+    ],
+    [
+     0.1,
+     1.198,
+     0.449
+    ],
+    [
+     0.15,
+     1.178,
+     0.428
+    ],
+    [
+     0.2,
+     1.058,
+     0.419
+    ],
+    [
+     0.25,
+     0.955,
+     0.414
+    ],
+    [
+     0.3,
+     0.871,
+     0.412
+    ],
+    [
+     0.35,
+     0.813,
+     0.413
+    ],
+    [
+     0.4,
+     0.753,
+     0.417
+    ],
+    [
+     0.45,
+     0.713,
+     0.426
+    ],
+    [
+     0.5,
+     0.687,
+     0.44
+    ],
+    [
+     0.55,
+     0.668,
+     0.462
+    ],
+    [
+     0.6,
+     0.637,
+     0.492
+    ],
+    [
+     0.65,
+     0.62,
+     0.529
+    ],
+    [
+     0.7,
+     0.607,
+     0.564
+    ],
+    [
+     0.75,
+     0.595,
+     0.594
+    ],
+    [
+     0.8,
+     0.581,
+     0.618
+    ],
+    [
+     0.85,
+     0.579,
+     0.64
+    ],
+    [
+     0.9,
+     0.453,
+     0.663
+    ],
+    [
+     0.95,
+     0.307,
+     0.683
+    ],
+    [
+     1,
+     0.303,
+     0.695
+    ]
+   ]
   },
   {
    "id": "2026-12-10r",
@@ -1507,17 +1846,17 @@
    },
    "title": "Lava race: BOUNCY MARBLES + WIND GUSTS",
    "duration": 22.92,
-   "age_hours": 25.6,
+   "age_hours": 38.8,
    "stats": {
-    "viewCount": "1194",
-    "likeCount": "9",
+    "viewCount": "1207",
+    "likeCount": "8",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 7.54,
-    "comments_per_1k": 0.84,
+    "likes_per_1k": 6.63,
+    "comments_per_1k": 0.83,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
@@ -1548,17 +1887,17 @@
    },
    "title": "Get hit, grow FAST. Who survives?",
    "duration": 13.95,
-   "age_hours": 18.6,
+   "age_hours": 31.8,
    "stats": {
-    "viewCount": "1131",
+    "viewCount": "1146",
     "likeCount": "2",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 1.77,
-    "comments_per_1k": 0.88,
+    "likes_per_1k": 1.75,
+    "comments_per_1k": 0.87,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
@@ -1595,17 +1934,17 @@
    },
    "title": "Don't hold the bomb · Matchday 4",
    "duration": 29.35,
-   "age_hours": 11.6,
+   "age_hours": 24.8,
    "stats": {
-    "viewCount": "962",
+    "viewCount": "988",
     "likeCount": "6",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 6.24,
-    "comments_per_1k": 1.04,
+    "likes_per_1k": 6.07,
+    "comments_per_1k": 1.01,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
@@ -1639,17 +1978,17 @@
    },
    "title": "Sword battle but shockwaves keep hitting",
    "duration": 17.93,
-   "age_hours": 1.6,
+   "age_hours": 14.8,
    "stats": {
-    "viewCount": "57",
-    "likeCount": "0",
+    "viewCount": "541",
+    "likeCount": "3",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 0.0,
-    "comments_per_1k": 17.54,
+    "likes_per_1k": 5.55,
+    "comments_per_1k": 1.85,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
@@ -1682,17 +2021,17 @@
    },
    "title": "Zero gravity survival: 8 colors",
    "duration": 19.02,
-   "age_hours": 6.6,
+   "age_hours": 19.8,
    "stats": {
-    "viewCount": "1029",
+    "viewCount": "1031",
     "likeCount": "9",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "5"
    },
    "rates": {
-    "likes_per_1k": 8.75,
-    "comments_per_1k": 4.86,
+    "likes_per_1k": 8.73,
+    "comments_per_1k": 4.85,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
@@ -1701,6 +2040,47 @@
    "quality": {
     "max_quiet": 4.27,
     "climax_ratio": 2.18
+   }
+  },
+  {
+   "id": "2026-12-12p",
+   "video_id": "plEhm2ip-NQ",
+   "posted_at": "2026-12-11T17:47:00+00:00",
+   "labels": {
+    "participants": "colors",
+    "group": null,
+    "n": 8,
+    "rule": "survival_ring",
+    "rule_detail": "3 exits, low gravity",
+    "hook": "burst_start+pick_text",
+    "ending": "winner+question",
+    "length_target_s": 22,
+    "source": "variety.py",
+    "role": "exploit",
+    "format": "shrinking_arena",
+    "novelty": "exploit"
+   },
+   "title": "Low gravity, three exits. 8 colors fight to stay in",
+   "duration": 17.92,
+   "age_hours": 7.8,
+   "stats": {
+    "viewCount": "949",
+    "likeCount": "12",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "3"
+   },
+   "rates": {
+    "likes_per_1k": 12.64,
+    "comments_per_1k": 3.16,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {},
+   "quality": {
+    "max_quiet": 3.02,
+    "climax_ratio": 1.47
    }
   },
   {
@@ -1726,16 +2106,16 @@
    },
    "title": "Lava race: WIND GUSTS + HEAVY FINISH · Matchday 5",
    "duration": 24.15,
-   "age_hours": 22.0,
+   "age_hours": 35.2,
    "stats": {
-    "viewCount": "1115",
+    "viewCount": "1117",
     "likeCount": "4",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 3.59,
+    "likes_per_1k": 3.58,
     "comments_per_1k": 0.9,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
@@ -1747,38 +2127,87 @@
     "climax_ratio": 1.63,
     "lead_changes": 8
    }
+  },
+  {
+   "id": "2026-12-13p",
+   "video_id": "uewFDLoWNUQ",
+   "posted_at": "2026-12-12T00:47:00+00:00",
+   "labels": {
+    "participants": "colors",
+    "n": 4,
+    "rule": "comeback: hit ball's sword grows",
+    "rule_detail": "growth x1.18",
+    "hook": "who_wins+sword_rule",
+    "ending": "winner+question",
+    "length_target_s": 22,
+    "desc": "v2",
+    "role": "exploit"
+   },
+   "title": "The losing ball gets the longest sword",
+   "duration": 14.52,
+   "age_hours": 0.8,
+   "stats": {
+    "viewCount": "446",
+    "likeCount": "8",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 17.94,
+    "comments_per_1k": 2.24,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {},
+   "quality": {
+    "max_quiet": 5.64,
+    "max_no_hit": 0.97,
+    "climax_ratio": 2.17
+   }
   }
  ],
  "by_country_28d": [
   {
    "country": "US",
-   "views": 3745,
-   "estimatedMinutesWatched": 1006
+   "views": 4865,
+   "estimatedMinutesWatched": 1194
   },
   {
    "country": "ID",
-   "views": 1049,
-   "estimatedMinutesWatched": 146
-  },
-  {
-   "country": "VN",
-   "views": 595,
-   "estimatedMinutesWatched": 96
-  },
-  {
-   "country": "PH",
-   "views": 466,
-   "estimatedMinutesWatched": 106
-  },
-  {
-   "country": "BR",
-   "views": 224,
-   "estimatedMinutesWatched": 35
+   "views": 1480,
+   "estimatedMinutesWatched": 211
   },
   {
    "country": "JP",
-   "views": 202,
-   "estimatedMinutesWatched": 35
+   "views": 1065,
+   "estimatedMinutesWatched": 112
+  },
+  {
+   "country": "VN",
+   "views": 638,
+   "estimatedMinutesWatched": 103
+  },
+  {
+   "country": "PH",
+   "views": 590,
+   "estimatedMinutesWatched": 125
+  },
+  {
+   "country": "BR",
+   "views": 359,
+   "estimatedMinutesWatched": 58
+  },
+  {
+   "country": "IN",
+   "views": 220,
+   "estimatedMinutesWatched": 30
+  },
+  {
+   "country": "MY",
+   "views": 197,
+   "estimatedMinutesWatched": 29
   },
   {
    "country": "KR",
@@ -1786,91 +2215,86 @@
    "estimatedMinutesWatched": 25
   },
   {
-   "country": "IN",
-   "views": 158,
-   "estimatedMinutesWatched": 21
-  },
-  {
    "country": "BD",
-   "views": 142,
-   "estimatedMinutesWatched": 21
-  },
-  {
-   "country": "MY",
-   "views": 123,
-   "estimatedMinutesWatched": 19
+   "views": 174,
+   "estimatedMinutesWatched": 26
   },
   {
    "country": "AR",
-   "views": 99,
-   "estimatedMinutesWatched": 14
-  },
-  {
-   "country": "UZ",
-   "views": 99,
-   "estimatedMinutesWatched": 9
+   "views": 143,
+   "estimatedMinutesWatched": 21
   },
   {
    "country": "TR",
-   "views": 95,
-   "estimatedMinutesWatched": 29
+   "views": 141,
+   "estimatedMinutesWatched": 35
+  },
+  {
+   "country": "UZ",
+   "views": 138,
+   "estimatedMinutesWatched": 12
+  },
+  {
+   "country": "MX",
+   "views": 123,
+   "estimatedMinutesWatched": 20
   },
   {
    "country": "RU",
-   "views": 83,
-   "estimatedMinutesWatched": 11
-  },
-  {
-   "country": "KG",
-   "views": 71,
-   "estimatedMinutesWatched": 9
+   "views": 100,
+   "estimatedMinutesWatched": 13
   }
  ],
  "by_traffic_source_28d": [
   {
    "insightTrafficSourceType": "SHORTS",
-   "views": 8705,
-   "estimatedMinutesWatched": 1791
+   "views": 12571,
+   "estimatedMinutesWatched": 2335
   },
   {
    "insightTrafficSourceType": "YT_SEARCH",
-   "views": 167,
-   "estimatedMinutesWatched": 24
+   "views": 251,
+   "estimatedMinutesWatched": 38
   },
   {
    "insightTrafficSourceType": "RELATED_VIDEO",
-   "views": 65,
-   "estimatedMinutesWatched": 119
+   "views": 86,
+   "estimatedMinutesWatched": 167
   },
   {
    "insightTrafficSourceType": "YT_CHANNEL",
-   "views": 41,
-   "estimatedMinutesWatched": 8
+   "views": 83,
+   "estimatedMinutesWatched": 13
   },
   {
    "insightTrafficSourceType": "YT_OTHER_PAGE",
-   "views": 40,
-   "estimatedMinutesWatched": 7
+   "views": 70,
+   "estimatedMinutesWatched": 10
   },
   {
    "insightTrafficSourceType": "EXT_URL",
-   "views": 22,
-   "estimatedMinutesWatched": 5
+   "views": 23,
+   "estimatedMinutesWatched": 6
   },
   {
    "insightTrafficSourceType": "SUBSCRIBER",
-   "views": 14,
-   "estimatedMinutesWatched": 7
-  },
-  {
-   "insightTrafficSourceType": "NO_LINK_OTHER",
-   "views": 2,
-   "estimatedMinutesWatched": 0
+   "views": 22,
+   "estimatedMinutesWatched": 8
   },
   {
    "insightTrafficSourceType": "NOTIFICATION",
+   "views": 8,
+   "estimatedMinutesWatched": 8
+  },
+  {
+   "insightTrafficSourceType": "NO_LINK_OTHER",
+   "views": 3,
+   "estimatedMinutesWatched": 0
+  },
+  {
+   "insightTrafficSourceType": "SHORTS_CONTENT_LINKS",
    "views": 1,
-   "estimatedMinutesWatched": 6
+   "estimatedMinutesWatched": 0
   }
  ]
 }
