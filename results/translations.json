@@ -1833,6 +1833,20 @@
 "tr": "Büyük final",
 "vi": "Chung kết lớn"
 },
+"Grand prix: every country plays every event, points decide the champion. Newest first.": {
+"ar": "السباق الكبير: كل دولة تشارك في كل فعالية، والنقاط تحدد البطل. الأحدث أولاً.",
+"de": "Grand Prix: Jedes Land spielt jede Disziplin, die Punkte entscheiden den Champion. Neueste zuerst.",
+"es": "Gran Premio: cada país juega cada evento, los puntos deciden al campeón. Lo más nuevo primero.",
+"fr": "Grand Prix : chaque pays participe à chaque épreuve, et les points désignent le champion. Du plus récent au plus ancien.",
+"hi": "ग्रांड प्रिक्स: हर देश हर इवेंट में खेलता है, और अंक चैंपियन तय करते हैं। नए सबसे पहले।",
+"id": "Grand Prix: setiap negara ikut setiap acara, poin menentukan juara. Terbaru dulu.",
+"it": "Gran Premio: ogni paese gareggia in ogni evento, i punti decidono il campione. I più recenti per primi.",
+"ja": "グランプリ：すべての国がすべての種目に参加し、ポイントでチャンピオンが決まる。新しい順。",
+"ko": "그랑프리: 모든 나라가 모든 종목에 참가하고, 점수로 챔피언이 결정됩니다. 최신순.",
+"pt": "Grand Prix: cada país participa de todos os eventos, e os pontos decidem o campeão. Mais recentes primeiro.",
+"tr": "Grand Prix: her ülke her etkinlikte yarışır, puanlar şampiyonu belirler. En yeniler önce.",
+"vi": "Grand Prix: mọi quốc gia tham gia mọi nội dung, điểm số quyết định nhà vô địch. Mới nhất lên trước."
+},
 "Intro: meet the 16 countries": {
 "ar": "المقدمة: تعرّف على الدول الـ16",
 "de": "Intro: Lernt die 16 Länder kennen",
@@ -2084,6 +2098,20 @@
 "pt": "Fuja da lava: 8 bandeiras, 1 sobrevivente!",
 "tr": "Lavlerden kaç: 8 bayrak, 1 hayatta kalan!",
 "vi": "Thoát khỏi dung nham: 8 lá cờ, 1 người sống sót!"
+},
+"Physics Grand Prix": {
+"ar": "سباق الفيزياء الكبير",
+"de": "Physik-Grand-Prix",
+"es": "Gran Premio de Física",
+"fr": "Grand Prix de Physique",
+"hi": "भौतिकी ग्रांड प्रिक्स",
+"id": "Grand Prix Fisika",
+"it": "Gran Premio di Fisica",
+"ja": "物理グランプリ",
+"ko": "물리 그랑프리",
+"pt": "Grand Prix de Física",
+"tr": "Fizik Grand Prix",
+"vi": "Đại Prix Vật Lý"
 },
 "Physics Tournaments": {
 "ar": "بطولات الفيزياء",

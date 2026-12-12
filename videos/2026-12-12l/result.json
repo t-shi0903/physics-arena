@@ -679,9 +679,16 @@
  "thumbnail": {
   "ok": true
  },
- "pending": [
-  "first_comment",
-  "funnel",
-  "playlist"
- ]
+ "pending": [],
+ "first_comment": "Ugzhxy0djUoQDcgpX6F4AaABAg",
+ "funnel": {
+  "long": "7Lp7DhtCKNg",
+  "updated": 20,
+  "errors": []
+ },
+ "playlist": {
+  "Physics Grand Prix": "UExOS0x1WEc3d1dYWS41NkI0NEY2RDEwNTU3Q0M2",
+  "Full-Length Physics Battles": "UExCOUdMeFhPS0NTOC4yODlGNEE0NkRGMEEzMEQy"
+ },
+ "chore_tries": 1
 }
