@@ -242,9 +242,7 @@
  "thumbnail": {
   "ok": true
  },
- "pending": [
-  "social"
- ],
+ "pending": [],
  "first_comment": "UgzZrcSCcYvXzdMN2Zh4AaABAg",
  "playlist": {
   "World League": "UExjR3g3NXZScDMtZy5GNjNDRDREMDQxOThCMDQ2"
@@ -258,6 +256,6 @@
   }
  },
  "social": {},
- "social_error": "facebook: POST https://graph.facebook.com/v25.0/1554161387775140/video_reels -> 400 {'error': {'message': 'Cannot call API for app 1457108289932999 on behalf of user 122109144135566459', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'AUFf24Xcjs_1KEcR3p-XYVH'}}; instagram: POST https://graph.f",
- "chore_tries": 3
+ "social_error": "facebook: POST https://graph.facebook.com/v25.0/1554161387775140/video_reels -> 400 {'error': {'message': 'Cannot call API for app 1457108289932999 on behalf of user 122109144135566459', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'Aa5esCb4InGDysAq-t3rs-l'}}; instagram: POST https://graph.f",
+ "chore_tries": 4
 }
