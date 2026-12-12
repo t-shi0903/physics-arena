@@ -209,6 +209,34 @@
 "tr": "11. 🇺🇸 ABD 2 puan",
 "vi": "11. 🇺🇸 Mỹ 2 điểm"
 },
+"12 countries in a shrinking-ring battle royale. Which country wins? Pick yours before the start!": {
+"ar": "معركة البقاء في حلبة تتقلص، 12 دولة تتنافس. أي دولة ستفوز؟ اختر دولتك قبل بداية المعركة!",
+"de": "12 Länder im Battle-Royale mit schrumpfendem Ring. Welches Land gewinnt? Wähle deins, bevor es losgeht!",
+"es": "12 países en una batalla real con anillo que se encoge. ¿Qué país gana? ¡Elige el tuyo antes de que empiece!",
+"fr": "12 pays dans une bataille royale à anneau rétrécissant. Quel pays va gagner ? Choisis le tien avant le départ !",
+"hi": "सिकुड़ते घेरे वाली बैटल रॉयल में 12 देश। कौन सा देश जीतेगा? शुरू होने से पहले अपना देश चुनो!",
+"id": "12 negara dalam battle royale cincin menyusut. Negara mana yang menang? Pilih negaramu sebelum mulai!",
+"it": "12 paesi in una battle royale con anello che si restringe. Quale paese vince? Scegli il tuo prima dell'inizio!",
+"ja": "縮むリングのバトルロイヤル、12か国参戦。どの国が勝つ？スタート前に応援する国を選ぼう！",
+"ko": "줄어드는 링 배틀로열, 12개국 출전. 어느 나라가 우승할까? 시작 전에 응원할 나라를 골라 봐!",
+"pt": "12 países numa batalha real com anel que encolhe. Qual país vai vencer? Escolha o seu antes de começar!",
+"tr": "Küçülen halkada 12 ülkelik battle royale. Hangi ülke kazanacak? Başlamadan önce ülkeni seç!",
+"vi": "12 quốc gia trong trận chiến sinh tồn vòng tròn thu hẹp. Quốc gia nào sẽ thắng? Chọn đội của bạn trước khi bắt đầu!"
+},
+"12 countries: only one survives the shrinking ring": {
+"ar": "12 دولة: دولة واحدة فقط تنجو من الحلقة المتقلصة",
+"de": "12 Länder: Nur einer überlebt den schrumpfenden Ring",
+"es": "12 países: solo uno sobrevive al anillo que se encoge",
+"fr": "12 pays : un seul survit à l'anneau qui rétrécit",
+"hi": "12 देश: सिकुड़ते घेरे में सिर्फ़ एक ही बचेगा",
+"id": "12 negara: hanya satu yang selamat dari cincin yang menyusut",
+"it": "12 paesi: solo uno sopravvive all'anello che si restringe",
+"ja": "12か国：縮んでいくリングで生き残るのは1つだけ",
+"ko": "12개국: 줄어드는 링에서 살아남는 건 단 하나",
+"pt": "12 países: só um sobrevive ao anel que encolhe",
+"tr": "12 ülke: Küçülen halkada yalnızca biri hayatta kalıyor",
+"vi": "12 quốc gia: chỉ một đội sống sót trong vòng tròn thu hẹp"
+},
 "12. 🇩🇪 Germany 1 pt": {
 "ar": "12. 🇩🇪 ألمانيا نقطة واحدة",
 "de": "12. 🇩🇪 Deutschland 1 Pkt",
@@ -1189,6 +1217,20 @@
 "tr": "16 ülkenin tamamı her etkinliğe katılır (kaçış halkası, bomba topacı, haritayı boya, sword royale), her biri yeni bir arenada. Puanlar birikir, her aşamanın sonunda tablonun en altı elenir, sonraki etkinlikler iki ve üç kat değerinde olur, son dört ise sıfırdan başlar. Her kare gerçek fizik koduyla hesaplanır. Hiçbir şey senaryolu ya da düzenlenmiş değildir.",
 "vi": "Cả 16 quốc gia tham gia mọi nội dung (vòng thoát hiểm, đánh bom đuổi bắt, tô màu bản đồ, sword royale), mỗi nội dung trên một đấu trường mới. Điểm được cộng dồn, đội đứng cuối bảng bị loại sau mỗi vòng, các nội dung về sau được tính gấp đôi và gấp ba, và bốn đội vào chung kết bắt đầu lại từ số 0. Mọi khung hình đều được tính bằng mã vật lý thật. Không có kịch bản hay chỉnh sửa."
 },
+"BLUE vs ORANGE: every hit grows the sword": {
+"ar": "الأزرق ضد البرتقالي: كل ضربة تُكبّر السيف!",
+"de": "BLAU vs ORANGE: Jeder Treffer lässt das Schwert wachsen!",
+"es": "AZUL vs NARANJA: ¡cada golpe hace crecer la espada!",
+"fr": "BLEU vs ORANGE : chaque coup fait grandir l'épée !",
+"hi": "नीला vs नारंगी: हर वार से तलवार और बड़ी होती है!",
+"id": "BIRU vs ORANYE: setiap pukulan membuat pedang makin besar!",
+"it": "BLU vs ARANCIONE: ogni colpo fa crescere la spada!",
+"ja": "青 vs オレンジ：一撃ごとに剣が大きくなる！",
+"ko": "파랑 vs 주황: 한 번 맞을 때마다 칼이 커진다!",
+"pt": "AZUL vs LARANJA: cada golpe faz a espada crescer!",
+"tr": "MAVİ vs TURUNCU: her vuruşta kılıç büyüyor!",
+"vi": "XANH vs CAM: mỗi cú đánh lại làm thanh kiếm to thêm!"
+},
 "Balls with country flags and colors fight to stay inside a shrinking, spinning ring. Last one inside wins. Newest first.": {
 "ar": "كرات تحمل أعلام الدول وألوانها تتقاتل للبقاء داخل حلقة تتقلص وتدور! آخر كرة متبقية في الداخل تفوز. الأحدث أولاً.",
 "de": "Kugeln mit Länderflaggen und -farben kämpfen darum, im schrumpfenden, sich drehenden Ring zu bleiben! Wer als Letzter drinnen ist, gewinnt. Neueste zuerst.",
@@ -1202,6 +1244,20 @@
 "pt": "Bolinhas com bandeiras e cores de países lutam para ficar dentro de um anel que encolhe e gira! O último que sobrar lá dentro vence. Mais novos primeiro.",
 "tr": "Ülke bayrakları ve renkleri taşıyan toplar, küçülen ve dönen bir halkanın içinde kalmak için savaşıyor! İçeride en son kalan kazanır. En yeniler önce.",
 "vi": "Những quả bóng mang cờ và màu sắc quốc gia chiến đấu để ở lại trong vòng tròn đang thu nhỏ và xoay! Quả cuối cùng còn ở trong sẽ thắng. Mới nhất lên đầu."
+},
+"Blue vs Orange in a sword battle. Which color wins? Pick yours before the start!": {
+"ar": "الأزرق ضد البرتقالي في معركة سيوف. أي لون سيفوز؟ اختر لونك قبل أن تبدأ المعركة!",
+"de": "Blau gegen Orange in einem Schwertkampf. Welche Farbe gewinnt? Wähl deine vor dem Start!",
+"es": "¡Azul contra naranja en una batalla de espadas! ¿Qué color gana? ¡Elige el tuyo antes del inicio!",
+"fr": "Bleu contre orange dans une bataille d'épées. Quelle couleur va gagner ? Choisis la tienne avant le début !",
+"hi": "तलवार की लड़ाई में नीला बनाम नारंगी। कौन सा रंग जीतेगा? शुरू होने से पहले अपना रंग चुनो!",
+"id": "Biru melawan oranye dalam pertarungan pedang. Warna mana yang menang? Pilih warnamu sebelum mulai!",
+"it": "Blu contro arancione in una battaglia di spade. Quale colore vincerà? Scegli il tuo prima dell'inizio!",
+"ja": "剣の戦いで青 vs オレンジ。どちらの色が勝つ？スタート前に好きな色を選ぼう！",
+"ko": "칼싸움에서 파랑 대 주황! 어느 색이 이길까? 시작하기 전에 색을 골라 봐!",
+"pt": "Azul contra laranja numa batalha de espadas! Qual cor vence? Escolha a sua antes de começar!",
+"tr": "Kılıç savaşında mavi ile turuncu karşı karşıya. Hangi renk kazanacak? Başlamadan önce kendi rengini seç!",
+"vi": "Xanh đấu với cam trong trận chiến kiếm. Màu nào sẽ thắng? Chọn màu của bạn trước khi bắt đầu!"
 },
 "Bomb tag: CHAOS KICKS + GIANT MODE": {
 "ar": "كرة الإمساك: ركلات فوضوية + الوضع العملاق",
@@ -2784,6 +2840,20 @@
 "pt": "🌍 Neste: 🇳🇴 Noruega, 🇩🇰 Dinamarca, 🇧🇪 Bélgica, 🇮🇪 Irlanda, 🇫🇷 França, 🇺🇸 EUA, 🇸🇪 Suécia, 🇫🇮 Finlândia",
 "tr": "🌍 Bu videoda: 🇳🇴 Norveç, 🇩🇰 Danimarka, 🇧🇪 Belçika, 🇮🇪 İrlanda, 🇫🇷 Fransa, 🇺🇸 ABD, 🇸🇪 İsveç, 🇫🇮 Finlandiya",
 "vi": "🌍 Trong video này: 🇳🇴 Na Uy, 🇩🇰 Đan Mạch, 🇧🇪 Bỉ, 🇮🇪 Ireland, 🇫🇷 Pháp, 🇺🇸 Mỹ, 🇸🇪 Thụy Điển, 🇫🇮 Phần Lan"
+},
+"🌍 In this one: 🇳🇴 Norway, 🇹🇭 Thailand, 🇪🇪 Estonia, 🇦🇺 Australia, 🇮🇹 Italy, 🇺🇸 USA, 🇨🇴 Colombia, 🇬🇧 UK, 🇻🇳 Vietnam, 🇫🇷 France, 🇵🇱 Poland, 🇷🇴 Romania": {
+"ar": "🌍 في هذه: 🇳🇴 النرويج، 🇹🇭 تايلاند، 🇪🇪 إستونيا، 🇦🇺 أستراليا، 🇮🇹 إيطاليا، 🇺🇸 الولايات المتحدة، 🇨🇴 كولومبيا، 🇬🇧 المملكة المتحدة، 🇻🇳 فيتنام، 🇫🇷 فرنسا، 🇵🇱 بولندا، 🇷🇴 رومانيا",
+"de": "🌍 Dabei: 🇳🇴 Norwegen, 🇹🇭 Thailand, 🇪🇪 Estland, 🇦🇺 Australien, 🇮🇹 Italien, 🇺🇸 USA, 🇨🇴 Kolumbien, 🇬🇧 Großbritannien, 🇻🇳 Vietnam, 🇫🇷 Frankreich, 🇵🇱 Polen, 🇷🇴 Rumänien",
+"es": "🌍 En este: 🇳🇴 Noruega, 🇹🇭 Tailandia, 🇪🇪 Estonia, 🇦🇺 Australia, 🇮🇹 Italia, 🇺🇸 EE. UU., 🇨🇴 Colombia, 🇬🇧 Reino Unido, 🇻🇳 Vietnam, 🇫🇷 Francia, 🇵🇱 Polonia, 🇷🇴 Rumanía",
+"fr": "🌍 Dans celle-ci : 🇳🇴 Norvège, 🇹🇭 Thaïlande, 🇪🇪 Estonie, 🇦🇺 Australie, 🇮🇹 Italie, 🇺🇸 États-Unis, 🇨🇴 Colombie, 🇬🇧 Royaume-Uni, 🇻🇳 Vietnam, 🇫🇷 France, 🇵🇱 Pologne, 🇷🇴 Roumanie",
+"hi": "🌍 इस बार: 🇳🇴 नॉर्वे, 🇹🇭 थाईलैंड, 🇪🇪 एस्टोनिया, 🇦🇺 ऑस्ट्रेलिया, 🇮🇹 इटली, 🇺🇸 अमेरिका, 🇨🇴 कोलंबिया, 🇬🇧 यूके, 🇻🇳 वियतनाम, 🇫🇷 फ़्रांस, 🇵🇱 पोलैंड, 🇷🇴 रोमानिया",
+"id": "🌍 Di sini: 🇳🇴 Norwegia, 🇹🇭 Thailand, 🇪🇪 Estonia, 🇦🇺 Australia, 🇮🇹 Italia, 🇺🇸 AS, 🇨🇴 Kolombia, 🇬🇧 Inggris, 🇻🇳 Vietnam, 🇫🇷 Prancis, 🇵🇱 Polandia, 🇷🇴 Rumania",
+"it": "🌍 In questo: 🇳🇴 Norvegia, 🇹🇭 Thailandia, 🇪🇪 Estonia, 🇦🇺 Australia, 🇮🇹 Italia, 🇺🇸 USA, 🇨🇴 Colombia, 🇬🇧 Regno Unito, 🇻🇳 Vietnam, 🇫🇷 Francia, 🇵🇱 Polonia, 🇷🇴 Romania",
+"ja": "🌍 今回の出場国：🇳🇴 ノルウェー、🇹🇭 タイ、🇪🇪 エストニア、🇦🇺 オーストラリア、🇮🇹 イタリア、🇺🇸 アメリカ、🇨🇴 コロンビア、🇬🇧 イギリス、🇻🇳 ベトナム、🇫🇷 フランス、🇵🇱 ポーランド、🇷🇴 ルーマニア",
+"ko": "🌍 이번 참가국: 🇳🇴 노르웨이, 🇹🇭 태국, 🇪🇪 에스토니아, 🇦🇺 호주, 🇮🇹 이탈리아, 🇺🇸 미국, 🇨🇴 콜롬비아, 🇬🇧 영국, 🇻🇳 베트남, 🇫🇷 프랑스, 🇵🇱 폴란드, 🇷🇴 루마니아",
+"pt": "🌍 Neste: 🇳🇴 Noruega, 🇹🇭 Tailândia, 🇪🇪 Estônia, 🇦🇺 Austrália, 🇮🇹 Itália, 🇺🇸 EUA, 🇨🇴 Colômbia, 🇬🇧 Reino Unido, 🇻🇳 Vietnã, 🇫🇷 França, 🇵🇱 Polônia, 🇷🇴 Romênia",
+"tr": "🌍 Bu sefer: 🇳🇴 Norveç, 🇹🇭 Tayland, 🇪🇪 Estonya, 🇦🇺 Avustralya, 🇮🇹 İtalya, 🇺🇸 ABD, 🇨🇴 Kolombiya, 🇬🇧 İngiltere, 🇻🇳 Vietnam, 🇫🇷 Fransa, 🇵🇱 Polonya, 🇷🇴 Romanya",
+"vi": "🌍 Trận này có: 🇳🇴 Na Uy, 🇹🇭 Thái Lan, 🇪🇪 Estonia, 🇦🇺 Úc, 🇮🇹 Ý, 🇺🇸 Mỹ, 🇨🇴 Colombia, 🇬🇧 Anh, 🇻🇳 Việt Nam, 🇫🇷 Pháp, 🇵🇱 Ba Lan, 🇷🇴 Romania"
 },
 "🌍 In this one: 🇵🇱 Poland, 🇩🇪 Germany, 🇬🇧 UK, 🇦🇹 Austria, 🇳🇴 Norway, 🇮🇪 Ireland": {
 "ar": "🌍 في هذه الحلقة: 🇵🇱 بولندا، 🇩🇪 ألمانيا، 🇬🇧 المملكة المتحدة، 🇦🇹 النمسا، 🇳🇴 النرويج، 🇮🇪 أيرلندا",

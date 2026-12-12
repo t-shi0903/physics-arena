@@ -1,0 +1,114 @@
+{
+ "id": "2026-12-14p",
+ "posted_at": "2026-12-13T17:47:00+00:00",
+ "uploaded_at": "2026-12-12T01:39:16.661002+00:00",
+ "render": {
+  "duration": 26.53,
+  "winner": "AUSTRALIA",
+  "elimination_order": [
+   "UK",
+   "ITALY",
+   "USA",
+   "VIETNAM",
+   "POLAND",
+   "NORWAY",
+   "FRANCE",
+   "ESTONIA",
+   "COLOMBIA",
+   "ROMANIA",
+   "THAILAND"
+  ],
+  "participants": [
+   "NORWAY",
+   "THAILAND",
+   "ESTONIA",
+   "AUSTRALIA",
+   "ITALY",
+   "USA",
+   "COLOMBIA",
+   "UK",
+   "VIETNAM",
+   "FRANCE",
+   "POLAND",
+   "ROMANIA"
+  ],
+  "spec": {
+   "seed": 5155,
+   "participants": "countries",
+   "exits": 1,
+   "gravity": 650,
+   "spin_deg_per_s": 55,
+   "target_seconds": 26,
+   "n": 12,
+   "start": "pinwheel",
+   "gap_deg": 11.25,
+   "_tuned": {
+    "end_t": 22.17,
+    "first_out": 2.48,
+    "max_quiet": 4.52,
+    "pacing_ok": true,
+    "climax_ratio": 1.53,
+    "climax_ok": true
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "max_extra_jump_px": 0.2,
+   "pulled_back": 0,
+   "end_t": 22.17,
+   "max_quiet": 4.52,
+   "pacing_ok": true,
+   "climax_ratio": 1.53,
+   "climax_ok": true
+  },
+  "cold_open": {
+   "seconds": 1.2,
+   "from": 6.9,
+   "headline": "THE ARENA SHRINKS!",
+   "source": "format"
+  },
+  "render_rules": "starts-pace-likesub-2026-12-12",
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-14p.mp4.sheet.png"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "HQkhr1rga04",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-13T17:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "12 countries: only one survives the shrinking ring"
+ },
+ "thumb_test": {
+  "kind": "short",
+  "arms": [
+   "hook",
+   "action"
+  ],
+  "current": "hook",
+  "log": [],
+  "hook": {
+   "headline": "THE ARENA SHRINKS!",
+   "kicker": null,
+   "source": "format"
+  },
+  "files": {
+   "hook": "thumbs/hook.jpg",
+   "action": "thumbs/action.jpg",
+   "closeup": "thumbs/closeup.jpg"
+  }
+ },
+ "thumbnail": {
+  "ok": true
+ },
+ "pending": [
+  "first_comment",
+  "playlist",
+  "social"
+ ]
+}

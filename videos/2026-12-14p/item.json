@@ -8,7 +8,8 @@
   "gravity": 650,
   "spin_deg_per_s": 55,
   "target_seconds": 26,
-  "n": 12
+  "n": 12,
+  "start": "pinwheel"
  },
  "variant_key": "random12:classic",
  "meta": {
@@ -38,7 +39,10 @@
   "source": "variety.py",
   "role": "exploit",
   "format": "shrinking_arena",
-  "novelty": "exploit"
+  "novelty": "exploit",
+  "cta": "daily",
+  "start": "pinwheel",
+  "cold_open": "on"
  },
  "hypothesis": "実績枠：これまで再生が良かった shrinking_arena の作り直し（参加者・問いを変える）。冒険枠との差を labels.role で比較"
 }

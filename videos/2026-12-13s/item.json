@@ -11,7 +11,8 @@
   "n": 2,
   "damage": null,
   "growth": 1.12,
-  "target_seconds": 18
+  "target_seconds": 18,
+  "start": "crash"
  },
  "variant_key": "exploit:sword_battle:BLUE vs ORANGE: every hit grows the sword",
  "meta": {
@@ -37,7 +38,9 @@
   "format": "sword_battle",
   "source": "variety.py",
   "novelty": "exploit",
-  "trial": "4_per_day"
+  "trial": "4_per_day",
+  "start": "crash",
+  "cold_open": "on"
  },
  "hypothesis": "実績枠：これまで再生が良かった sword_battle の作り直し（参加者・問いを変える）。冒険枠との差を labels.role で比較／4本/日の試行枠（2026-12-11〜17）：1本あたり再生が3本/日の時期と変わらないか"
 }
