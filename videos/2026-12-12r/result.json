@@ -1,104 +1,107 @@
 {
-  "id": "2026-12-12r",
-  "posted_at": "2026-12-12T10:47:00+00:00",
-  "uploaded_at": "2026-12-10T01:43:29.243676+00:00",
-  "render": {
-    "duration": 22.93,
-    "winner": "IRELAND",
-    "participants": [
-      "IRELAND",
-      "AUSTRIA",
-      "NETHERLANDS",
-      "BELGIUM",
-      "GERMANY",
-      "UK",
-      "SWITZERLAND"
-    ],
-    "ranking": [
-      "IRELAND",
-      "UK",
-      "NETHERLANDS",
-      "BELGIUM",
-      "SWITZERLAND",
-      "GERMANY",
-      "AUSTRIA"
-    ],
-    "ko_order": [
-      "AUSTRIA",
-      "GERMANY",
-      "SWITZERLAND",
-      "BELGIUM",
-      "NETHERLANDS",
-      "UK"
-    ],
-    "passes": 28,
-    "world_check": {
-      "ok": true,
-      "problems": [],
-      "max_speed": 1553
-    },
-    "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-12r.mp4.sheet.png",
-    "spec": {
-      "seed": 59988,
-      "twists": [
-        "chaos",
-        "giant"
-      ],
-      "n": 7,
-      "participants": "countries",
-      "countries": [
-        "IE",
-        "AT",
-        "NL",
-        "BE",
-        "DE",
-        "GB",
-        "CH"
-      ],
-      "hook_sub": "Touch to pass it | Twist: Chaos Kicks + Giant Mode",
-      "_tuned": {
-        "winner_t": 20.75,
-        "max_quiet": 4.0,
-        "pacing_ok": true,
-        "max_no_hit": 0.28,
-        "climax_ratio": 2.42,
-        "climax_ok": true,
-        "passes": 28,
-        "final_passes": 5
-      }
-    },
-    "sanity": {
-      "ok": true,
-      "problems": [],
-      "max_speed": 1553,
-      "winner_t": 20.749999999999567,
-      "max_quiet": 4.0,
-      "pacing_ok": true,
-      "max_no_hit": 0.28,
-      "climax_ratio": 2.42,
-      "climax_ok": true,
-      "passes": 28,
-      "final_passes": 5
-    }
-  },
-  "scheduled": true,
-  "youtube": {
-    "video_id": "0QkL0nQespM",
-    "status": {
-      "uploadStatus": "uploaded",
-      "privacyStatus": "private",
-      "publishAt": "2026-12-12T10:47:00Z",
-      "license": "youtube",
-      "embeddable": true,
-      "publicStatsViewable": true,
-      "selfDeclaredMadeForKids": false
-    },
-    "title": "Bomb tag: CHAOS KICKS + GIANT MODE"
-  },
-  "playlist": "UExkNDJpVzB1TlZvSS41NkI0NEY2RDEwNTU3Q0M2",
-  "pending": [
-    "first_comment",
-    "social"
+ "id": "2026-12-12r",
+ "posted_at": "2026-12-12T10:47:00+00:00",
+ "uploaded_at": "2026-12-10T01:43:29.243676+00:00",
+ "render": {
+  "duration": 22.93,
+  "winner": "IRELAND",
+  "participants": [
+   "IRELAND",
+   "AUSTRIA",
+   "NETHERLANDS",
+   "BELGIUM",
+   "GERMANY",
+   "UK",
+   "SWITZERLAND"
   ],
-  "related_video": "gS1hKlRNzyo"
+  "ranking": [
+   "IRELAND",
+   "UK",
+   "NETHERLANDS",
+   "BELGIUM",
+   "SWITZERLAND",
+   "GERMANY",
+   "AUSTRIA"
+  ],
+  "ko_order": [
+   "AUSTRIA",
+   "GERMANY",
+   "SWITZERLAND",
+   "BELGIUM",
+   "NETHERLANDS",
+   "UK"
+  ],
+  "passes": 28,
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 1553
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-12r.mp4.sheet.png",
+  "spec": {
+   "seed": 59988,
+   "twists": [
+    "chaos",
+    "giant"
+   ],
+   "n": 7,
+   "participants": "countries",
+   "countries": [
+    "IE",
+    "AT",
+    "NL",
+    "BE",
+    "DE",
+    "GB",
+    "CH"
+   ],
+   "hook_sub": "Touch to pass it | Twist: Chaos Kicks + Giant Mode",
+   "_tuned": {
+    "winner_t": 20.75,
+    "max_quiet": 4.0,
+    "pacing_ok": true,
+    "max_no_hit": 0.28,
+    "climax_ratio": 2.42,
+    "climax_ok": true,
+    "passes": 28,
+    "final_passes": 5
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 1553,
+   "winner_t": 20.749999999999567,
+   "max_quiet": 4.0,
+   "pacing_ok": true,
+   "max_no_hit": 0.28,
+   "climax_ratio": 2.42,
+   "climax_ok": true,
+   "passes": 28,
+   "final_passes": 5
+  }
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "0QkL0nQespM",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-12T10:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "Bomb tag: CHAOS KICKS + GIANT MODE"
+ },
+ "playlist": "UExkNDJpVzB1TlZvSS41NkI0NEY2RDEwNTU3Q0M2",
+ "pending": [
+  "social"
+ ],
+ "related_video": "gS1hKlRNzyo",
+ "first_comment": "UgxI890KkWmYmGMUknh4AaABAg",
+ "social": {},
+ "social_error": "facebook: POST https://graph.facebook.com/v25.0/1554161387775140/video_reels -> 400 {'error': {'message': 'Cannot call API for app 1457108289932999 on behalf of user 122109144135566459', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'AeDtTsnXinQ6iWcqd4OT30G'}}; instagram: POST https://graph.f",
+ "chore_tries": 1
 }
