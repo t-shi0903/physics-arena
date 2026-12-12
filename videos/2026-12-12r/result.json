@@ -96,12 +96,10 @@
   "title": "Bomb tag: CHAOS KICKS + GIANT MODE"
  },
  "playlist": "UExkNDJpVzB1TlZvSS41NkI0NEY2RDEwNTU3Q0M2",
- "pending": [
-  "social"
- ],
+ "pending": [],
  "related_video": "gS1hKlRNzyo",
  "first_comment": "UgxI890KkWmYmGMUknh4AaABAg",
  "social": {},
- "social_error": "facebook: POST https://graph.facebook.com/v25.0/1554161387775140/video_reels -> 400 {'error': {'message': 'Cannot call API for app 1457108289932999 on behalf of user 122109144135566459', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'A3tyyLKyg_bvob1a7QOoo6W'}}; instagram: POST https://graph.f",
- "chore_tries": 3
+ "social_error": "facebook: POST https://graph.facebook.com/v25.0/1554161387775140/video_reels -> 400 {'error': {'message': 'Cannot call API for app 1457108289932999 on behalf of user 122109144135566459', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'A0_Da7WDYB_nQ2Yq7O10mmq'}}; instagram: POST https://graph.f",
+ "chore_tries": 4
 }
