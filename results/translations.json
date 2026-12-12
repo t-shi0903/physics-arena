@@ -1399,6 +1399,34 @@
 "tr": "Kılıç savaşında mavi ile turuncu karşı karşıya. Hangi renk kazanacak? Başlamadan önce kendi rengini seç!",
 "vi": "Xanh đấu với cam trong trận chiến kiếm. Màu nào sẽ thắng? Chọn màu của bạn trước khi bắt đầu!"
 },
+"Bomb Tag": {
+"ar": "Bomb Tag",
+"de": "Bomb Tag",
+"es": "Bomb Tag",
+"fr": "Bomb Tag",
+"hi": "Bomb Tag",
+"id": "Bomb Tag",
+"it": "Bomb Tag",
+"ja": "Bomb Tag",
+"ko": "Bomb Tag",
+"pt": "Bomb Tag",
+"tr": "Bomb Tag",
+"vi": "Bomb Tag"
+},
+"Bomb tag in a physics arena: don't hold the bomb when it explodes. Newest first.": {
+"ar": "Bomb Tag في ساحة الفيزياء: لا تمسك القنبلة عندما تنفجر. الأحدث أولاً.",
+"de": "Bomb Tag in einer Physik-Arena: Halt die Bombe nicht, wenn sie explodiert. Neueste zuerst.",
+"es": "Bomb Tag en una arena de física: no tengas la bomba cuando explote. Lo más nuevo primero.",
+"fr": "Bomb Tag dans une arène de physique : ne gardez pas la bombe quand elle explose. Les plus récents en premier.",
+"hi": "फिजिक्स एरीना में Bomb Tag: बम फटने के समय उसे अपने पास मत रखो। सबसे नए पहले।",
+"id": "Bomb Tag di arena fisika: jangan pegang bom saat meledak. Terbaru duluan.",
+"it": "Bomb Tag in un'arena di fisica: non tenere la bomba quando esplode. I più recenti per primi.",
+"ja": "物理アリーナでのBomb Tag：爆発の瞬間に爆弾を持っていないように！新着順。",
+"ko": "물리 아레나의 Bomb Tag: 폭탄이 터질 때 들고 있지 마세요. 최신순.",
+"pt": "Bomb Tag numa arena de física: não fique com a bomba quando ela explodir. Mais recentes primeiro.",
+"tr": "Fizik arenasında Bomb Tag: bomba patladığında elinde tutma. En yeniler önce.",
+"vi": "Bomb Tag trong đấu trường vật lý: đừng cầm quả bom khi nó nổ. Mới nhất lên đầu."
+},
 "Bomb tag: CHAOS KICKS + GIANT MODE": {
 "ar": "كرة الإمساك: ركلات فوضوية + الوضع العملاق",
 "de": "Bomb Tag: CHAOS-TRITTE + RIESENMODUS",
