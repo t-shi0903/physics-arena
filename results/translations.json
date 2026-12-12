@@ -1637,6 +1637,20 @@
 "tr": "Ülkeler arasında eleme turnuvaları, her maç baştan simüle edildi. En yeniler önce.",
 "vi": "Giải đấu loại trực tiếp giữa các quốc gia, mỗi trận đấu được mô phỏng mới hoàn toàn. Mới nhất lên đầu."
 },
+"Lava race but gravity switches off": {
+"ar": "سباق في الحمم لكن الجاذبية تنطفئ!",
+"de": "Lava-Rennen, aber die Schwerkraft schaltet sich ab!",
+"es": "¡Carrera de lava pero la gravedad se apaga!",
+"fr": "Course dans la lave mais la gravité s'éteint !",
+"hi": "लावा रेस, लेकिन गुरुत्वाकर्षण बंद हो जाता है!",
+"id": "Balapan lava tapi gravitasinya mati!",
+"it": "Gara nella lava ma la gravità si spegne!",
+"ja": "溶岩レース！でも重力がオフに！",
+"ko": "용암 레이스인데 중력이 꺼진다!",
+"pt": "Corrida de lava, mas a gravidade desliga!",
+"tr": "Lav yarışı ama yerçekimi kapanıyor!",
+"vi": "Đua trong dung nham nhưng trọng lực tắt ngấm!"
+},
 "Lava race: BOUNCY MARBLES + WIND GUSTS": {
 "ar": "سباق الحمم: كريات قافزة + هبات رياح",
 "de": "Lava-Rennen: HÜPFENDE MURMELN + WINDBÖEN",
@@ -2672,6 +2686,20 @@
 "pt": "🌍 Neste: 🇧🇪 Bélgica, 🇭🇺 Hungria, 🇧🇩 Bangladesh, 🇮🇸 Islândia, 🇮🇪 Irlanda, 🇯🇵 Japão, 🇮🇩 Indonésia, 🇳🇬 Nigéria, 🇫🇮 Finlândia, 🇺🇸 EUA, 🇩🇰 Dinamarca, 🇬🇧 Reino Unido, 🇳🇱 Países Baixos, 🇳🇴 Noruega, 🇵🇪 Peru, 🇩🇪 Alemanha, 🇱🇹 Lituânia, 🇨🇴 Colômbia, 🇸🇪 Suécia, 🇹🇭 Tailândia",
 "tr": "🌍 Bu videoda: 🇧🇪 Belçika, 🇭🇺 Macaristan, 🇧🇩 Bangladeş, 🇮🇸 İzlanda, 🇮🇪 İrlanda, 🇯🇵 Japonya, 🇮🇩 Endonezya, 🇳🇬 Nijerya, 🇫🇮 Finlandiya, 🇺🇸 ABD, 🇩🇰 Danimarka, 🇬🇧 Birleşik Krallık, 🇳🇱 Hollanda, 🇳🇴 Norveç, 🇵🇪 Peru, 🇩🇪 Almanya, 🇱🇹 Litvanya, 🇨🇴 Kolombiya, 🇸🇪 İsveç, 🇹🇭 Tayland",
 "vi": "🌍 Trong video này: 🇧🇪 Bỉ, 🇭🇺 Hungary, 🇧🇩 Bangladesh, 🇮🇸 Iceland, 🇮🇪 Ireland, 🇯🇵 Nhật Bản, 🇮🇩 Indonesia, 🇳🇬 Nigeria, 🇫🇮 Phần Lan, 🇺🇸 Mỹ, 🇩🇰 Đan Mạch, 🇬🇧 Anh, 🇳🇱 Hà Lan, 🇳🇴 Na Uy, 🇵🇪 Peru, 🇩🇪 Đức, 🇱🇹 Lithuania, 🇨🇴 Colombia, 🇸🇪 Thụy Điển, 🇹🇭 Thái Lan"
+},
+"🌍 In this one: 🇧🇪 Belgium, 🇮🇪 Ireland, 🇩🇪 Germany, 🇺🇸 USA, 🇳🇱 Netherlands, 🇬🇧 UK, 🇦🇹 Austria, 🇨🇭 Switzerland": {
+"ar": "🌍 في هذا: 🇧🇪 بلجيكا، 🇮🇪 أيرلندا، 🇩🇪 ألمانيا، 🇺🇸 الولايات المتحدة، 🇳🇱 هولندا، 🇬🇧 المملكة المتحدة، 🇦🇹 النمسا، 🇨🇭 سويسرا",
+"de": "🌍 Dabei: 🇧🇪 Belgien, 🇮🇪 Irland, 🇩🇪 Deutschland, 🇺🇸 USA, 🇳🇱 Niederlande, 🇬🇧 Großbritannien, 🇦🇹 Österreich, 🇨🇭 Schweiz",
+"es": "🌍 En este: 🇧🇪 Bélgica, 🇮🇪 Irlanda, 🇩🇪 Alemania, 🇺🇸 EE. UU., 🇳🇱 Países Bajos, 🇬🇧 Reino Unido, 🇦🇹 Austria, 🇨🇭 Suiza",
+"fr": "🌍 Dans celle-ci : 🇧🇪 Belgique, 🇮🇪 Irlande, 🇩🇪 Allemagne, 🇺🇸 États-Unis, 🇳🇱 Pays-Bas, 🇬🇧 Royaume-Uni, 🇦🇹 Autriche, 🇨🇭 Suisse",
+"hi": "🌍 इसमें: 🇧🇪 बेल्जियम, 🇮🇪 आयरलैंड, 🇩🇪 जर्मनी, 🇺🇸 अमेरिका, 🇳🇱 नीदरलैंड, 🇬🇧 यूके, 🇦🇹 ऑस्ट्रिया, 🇨🇭 स्विट्जरलैंड",
+"id": "🌍 Di sini: 🇧🇪 Belgia, 🇮🇪 Irlandia, 🇩🇪 Jerman, 🇺🇸 AS, 🇳🇱 Belanda, 🇬🇧 Inggris, 🇦🇹 Austria, 🇨🇭 Swiss",
+"it": "🌍 In questa: 🇧🇪 Belgio, 🇮🇪 Irlanda, 🇩🇪 Germania, 🇺🇸 USA, 🇳🇱 Paesi Bassi, 🇬🇧 Regno Unito, 🇦🇹 Austria, 🇨🇭 Svizzera",
+"ja": "🌍 今回の参加国: 🇧🇪 ベルギー、🇮🇪 アイルランド、🇩🇪 ドイツ、🇺🇸 アメリカ、🇳🇱 オランダ、🇬🇧 イギリス、🇦🇹 オーストリア、🇨🇭 スイス",
+"ko": "🌍 이번 참가국: 🇧🇪 벨기에, 🇮🇪 아일랜드, 🇩🇪 독일, 🇺🇸 미국, 🇳🇱 네덜란드, 🇬🇧 영국, 🇦🇹 오스트리아, 🇨🇭 스위스",
+"pt": "🌍 Neste: 🇧🇪 Bélgica, 🇮🇪 Irlanda, 🇩🇪 Alemanha, 🇺🇸 EUA, 🇳🇱 Países Baixos, 🇬🇧 Reino Unido, 🇦🇹 Áustria, 🇨🇭 Suíça",
+"tr": "🌍 Bu videoda: 🇧🇪 Belçika, 🇮🇪 İrlanda, 🇩🇪 Almanya, 🇺🇸 ABD, 🇳🇱 Hollanda, 🇬🇧 İngiltere, 🇦🇹 Avusturya, 🇨🇭 İsviçre",
+"vi": "🌍 Trong trận này: 🇧🇪 Bỉ, 🇮🇪 Ireland, 🇩🇪 Đức, 🇺🇸 Mỹ, 🇳🇱 Hà Lan, 🇬🇧 Anh, 🇦🇹 Áo, 🇨🇭 Thụy Sĩ"
 },
 "🌍 In this one: 🇧🇪 Belgium, 🇳🇴 Norway, 🇸🇪 Sweden, 🇵🇱 Poland, 🇫🇷 France, 🇩🇪 Germany, 🇮🇪 Ireland, 🇦🇹 Austria": {
 "ar": "🌍 في هذه الحلقة: 🇧🇪 بلجيكا، 🇳🇴 النرويج، 🇸🇪 السويد، 🇵🇱 بولندا، 🇫🇷 فرنسا، 🇩🇪 ألمانيا، 🇮🇪 أيرلندا، 🇦🇹 النمسا",

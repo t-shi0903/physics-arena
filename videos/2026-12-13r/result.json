@@ -1,0 +1,191 @@
+{
+ "id": "2026-12-13r",
+ "posted_at": "2026-12-13T05:47:00+00:00",
+ "uploaded_at": "2026-12-12T01:07:48.278415+00:00",
+ "render": {
+  "duration": 24.15,
+  "winner": "IRELAND",
+  "finish_order": [
+   "IRELAND",
+   "AUSTRIA"
+  ],
+  "out_order": [
+   "BELGIUM",
+   "USA",
+   "UK",
+   "NETHERLANDS",
+   "GERMANY",
+   "SWITZERLAND"
+  ],
+  "saved": [
+   "USA",
+   "SWITZERLAND"
+  ],
+  "participants": [
+   "BELGIUM",
+   "IRELAND",
+   "GERMANY",
+   "USA",
+   "NETHERLANDS",
+   "UK",
+   "AUSTRIA",
+   "SWITZERLAND"
+  ],
+  "sections": [
+   "belts",
+   "pins",
+   "portals",
+   "gate",
+   "belts",
+   "springs",
+   "gate",
+   "final"
+  ],
+  "theme": "toxic",
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 2219
+  },
+  "pacing": {
+   "max_quiet": 1.95,
+   "pacing_ok": true,
+   "climax_ratio": 2.49,
+   "climax_ok": true,
+   "outs": 6,
+   "max_quiet_outs": 5.59,
+   "lead_changes": 12,
+   "late_lead_changes": 4,
+   "saves": 2,
+   "max_slow": 0.57,
+   "unjams": 2,
+   "warps": 1,
+   "stages": [
+    "belts",
+    "pins",
+    "portals",
+    "gate",
+    "belts",
+    "springs",
+    "gate",
+    "final"
+   ],
+   "wasted_saves": 1,
+   "margin": 0.41
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-13r.mp4.sheet.png",
+  "spec": {
+   "seed": 29659,
+   "twists": [
+    "low_gravity"
+   ],
+   "n": 8,
+   "participants": "countries",
+   "countries": [
+    "BE",
+    "IE",
+    "DE",
+    "US",
+    "NL",
+    "GB",
+    "AT",
+    "CH"
+   ],
+   "target_seconds": 20,
+   "cta_text": "SUBSCRIBE + COMMENT YOUR COUNTRY TO ENTER",
+   "sections": 7,
+   "last_out_frac": 0.74,
+   "_tuned": {
+    "winner_t": 19.2667,
+    "max_quiet": 1.95,
+    "climax_ratio": 2.49,
+    "outs": 6,
+    "lead_changes": 12,
+    "late_lead_changes": 4,
+    "saves": 2,
+    "wasted_saves": 1,
+    "margin": 0.41,
+    "unjams": 2,
+    "max_slow": 0.57
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 2219,
+   "winner_t": 19.26666666666695,
+   "max_quiet": 1.95,
+   "pacing_ok": true,
+   "climax_ratio": 2.49,
+   "climax_ok": true,
+   "outs": 6,
+   "max_quiet_outs": 5.59,
+   "lead_changes": 12,
+   "late_lead_changes": 4,
+   "saves": 2,
+   "max_slow": 0.57,
+   "unjams": 2,
+   "warps": 1,
+   "stages": [
+    "belts",
+    "pins",
+    "portals",
+    "gate",
+    "belts",
+    "springs",
+    "gate",
+    "final"
+   ],
+   "wasted_saves": 1,
+   "margin": 0.41
+  },
+  "cold_open": {
+   "seconds": 1.2,
+   "from": 5.4,
+   "headline": "LOW GRAVITY ZONE!",
+   "source": "twist"
+  },
+  "render_rules": "starts-pace-likesub-2026-12-12"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "MrAu9oviR2Y",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-13T05:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "Lava race but gravity switches off"
+ },
+ "thumb_test": {
+  "kind": "short",
+  "arms": [
+   "hook",
+   "action"
+  ],
+  "current": "hook",
+  "log": [],
+  "hook": {
+   "headline": "LOW GRAVITY ZONE!",
+   "kicker": "NEW TWIST",
+   "source": "twist"
+  },
+  "files": {
+   "hook": "thumbs/hook.jpg",
+   "action": "thumbs/action.jpg",
+   "closeup": "thumbs/closeup.jpg"
+  }
+ },
+ "thumbnail": {
+  "ok": true
+ },
+ "pending": [
+  "first_comment",
+  "playlist",
+  "social"
+ ]
+}

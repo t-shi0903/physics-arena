@@ -18,7 +18,8 @@
    "AT",
    "CH"
   ],
-  "target_seconds": 20
+  "target_seconds": 20,
+  "cta_text": "SUBSCRIBE + COMMENT YOUR COUNTRY TO ENTER"
  },
  "variant_key": "variety:marble_race:low_gravity:west:10",
  "meta": {
@@ -49,7 +50,9 @@
   "ending": "winner+question",
   "source": "variety.py",
   "novelty": "twist",
-  "role": "explore"
+  "role": "explore",
+  "cta": "join",
+  "cold_open": "on"
  },
  "hypothesis": "ツイスト『LOW GRAVITY ZONE』（marble_race）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
 }
