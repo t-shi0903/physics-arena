@@ -243,9 +243,21 @@
   "ok": true
  },
  "pending": [
-  "first_comment",
-  "playlist",
-  "link_next",
   "social"
- ]
+ ],
+ "first_comment": "UgzZrcSCcYvXzdMN2Zh4AaABAg",
+ "playlist": {
+  "World League": "UExjR3g3NXZScDMtZy5GNjNDRDREMDQxOThCMDQ2"
+ },
+ "link_next": {
+  "next_on_prev": {
+   "updated": true
+  },
+  "prev_on_this": {
+   "unchanged": true
+  }
+ },
+ "social": {},
+ "social_error": "facebook: POST https://graph.facebook.com/v25.0/1554161387775140/video_reels -> 400 {'error': {'message': 'Cannot call API for app 1457108289932999 on behalf of user 122109144135566459', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'AL6q3vTyUHEzgyCq0f89ZeE'}}; instagram: POST https://graph.f",
+ "chore_tries": 1
 }
