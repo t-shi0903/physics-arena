@@ -1,12 +1,12 @@
 {
- "collected_at": "2026-12-12T01:32:02.629511+00:00",
+ "collected_at": "2026-12-12T04:30:31.523221+00:00",
  "channel": [
   {
    "id": "UChE-TJVOCdX_7yWfbHtphPw",
    "title": "Physics Arena",
    "stats": {
     "viewCount": "19512",
-    "subscriberCount": "13",
+    "subscriberCount": "14",
     "hiddenSubscriberCount": false,
     "videoCount": "20"
    }
@@ -28,7 +28,7 @@
    },
    "title": "Which color survives the shrinking ring?",
    "duration": 24.32,
-   "age_hours": 135.1,
+   "age_hours": 138.1,
    "stats": {
     "viewCount": "1290",
     "likeCount": "6",
@@ -49,7 +49,7 @@
     "views": 1276,
     "engagedViews": 554,
     "averageViewDuration": 24,
-    "averageViewPercentage": 108.27,
+    "averageViewPercentage": 108.25,
     "likes": 6,
     "comments": 1,
     "shares": 0,
@@ -174,7 +174,7 @@
    },
    "title": "8 countries enter. Only 1 survives.",
    "duration": 24.85,
-   "age_hours": 133.3,
+   "age_hours": 136.3,
    "stats": {
     "viewCount": "1234",
     "likeCount": "8",
@@ -195,7 +195,7 @@
     "views": 1232,
     "engagedViews": 591,
     "averageViewDuration": 18,
-    "averageViewPercentage": 72.97,
+    "averageViewPercentage": 72.93,
     "likes": 8,
     "comments": 3,
     "shares": 0,
@@ -322,7 +322,7 @@
    },
    "title": "16 Countries, 1 Crown: The Physics Tournament",
    "duration": 630.34,
-   "age_hours": 83.3,
+   "age_hours": 86.2,
    "stats": {
     "viewCount": "107",
     "likeCount": "0",
@@ -468,7 +468,7 @@
    },
    "title": "4 countries, 4 swords. Every hit makes the sword longer",
    "duration": 30.45,
-   "age_hours": 123.5,
+   "age_hours": 126.5,
    "stats": {
     "viewCount": "1424",
     "likeCount": "7",
@@ -489,7 +489,7 @@
     "views": 1419,
     "engagedViews": 685,
     "averageViewDuration": 22,
-    "averageViewPercentage": 73.45,
+    "averageViewPercentage": 73.7,
     "likes": 7,
     "comments": 1,
     "shares": 0,
@@ -614,7 +614,7 @@
    },
    "title": "16 countries, 2 exits, 1 winner. Is yours the last one?",
    "duration": 29.45,
-   "age_hours": 120.1,
+   "age_hours": 123.1,
    "stats": {
     "viewCount": "1364",
     "likeCount": "7",
@@ -632,10 +632,10 @@
    },
    "privacy": "public",
    "analytics": {
-    "views": 1347,
+    "views": 1346,
     "engagedViews": 602,
-    "averageViewDuration": 17,
-    "averageViewPercentage": 56.93,
+    "averageViewDuration": 16,
+    "averageViewPercentage": 56.61000000000001,
     "likes": 7,
     "comments": 1,
     "shares": 0,
@@ -645,18 +645,18 @@
    "retention": [
     [
      0.05,
-     1.12,
+     1.119,
      0.366
     ],
     [
      0.1,
-     1.1,
+     1.099,
      0.296
     ],
     [
      0.15,
      1.06,
-     0.266
+     0.265
     ],
     [
      0.2,
@@ -665,7 +665,7 @@
     ],
     [
      0.25,
-     0.744,
+     0.745,
      0.254
     ],
     [
@@ -675,72 +675,72 @@
     ],
     [
      0.35,
-     0.601,
-     0.268
+     0.602,
+     0.267
     ],
     [
      0.4,
-     0.545,
+     0.546,
      0.275
     ],
     [
      0.45,
-     0.488,
+     0.489,
      0.283
     ],
     [
      0.5,
      0.459,
-     0.297
+     0.296
     ],
     [
      0.55,
-     0.437,
+     0.436,
      0.319
     ],
     [
      0.6,
-     0.419,
+     0.418,
      0.35
     ],
     [
      0.65,
      0.39,
-     0.398
+     0.397
     ],
     [
      0.7,
-     0.372,
-     0.47
+     0.371,
+     0.469
     ],
     [
      0.75,
-     0.362,
-     0.545
+     0.361,
+     0.544
     ],
     [
      0.8,
      0.352,
-     0.597
+     0.596
     ],
     [
      0.85,
      0.35,
-     0.632
+     0.631
     ],
     [
      0.9,
-     0.354,
+     0.353,
      0.665
     ],
     [
      0.95,
-     0.296,
+     0.295,
      0.707
     ],
     [
      1,
-     0.208,
+     0.207,
      0.742
     ]
    ]
@@ -761,7 +761,7 @@
    },
    "title": "RED vs BLUE: getting hit makes your sword longer",
    "duration": 14.73,
-   "age_hours": 99.7,
+   "age_hours": 102.6,
    "stats": {
     "viewCount": "1262",
     "likeCount": "11",
@@ -774,15 +774,15 @@
     "comments_per_1k": 0.79,
     "subs_per_1k": 0.79,
     "shares_per_1k": 0.0,
-    "stayed_pct": 47.5,
+    "stayed_pct": 47.4,
     "subs_per_1k_engaged": 1.67
    },
    "privacy": "public",
    "analytics": {
-    "views": 1260,
-    "engagedViews": 599,
+    "views": 1257,
+    "engagedViews": 598,
     "averageViewDuration": 14,
-    "averageViewPercentage": 94.7,
+    "averageViewPercentage": 94.69,
     "likes": 11,
     "comments": 1,
     "shares": 0,
@@ -912,7 +912,7 @@
    },
    "title": "3 exits and low gravity. Pick your color!",
    "duration": 16.63,
-   "age_hours": 93.8,
+   "age_hours": 96.7,
    "stats": {
     "viewCount": "1361",
     "likeCount": "12",
@@ -930,7 +930,7 @@
    },
    "privacy": "public",
    "analytics": {
-    "views": 1345,
+    "views": 1334,
     "engagedViews": 678,
     "averageViewDuration": 14,
     "averageViewPercentage": 85.47,
@@ -1063,7 +1063,7 @@
    },
    "title": "Northern Europe showdown. Which flag survives?",
    "duration": 16.15,
-   "age_hours": 79.8,
+   "age_hours": 82.7,
    "stats": {
     "viewCount": "1046",
     "likeCount": "11",
@@ -1218,7 +1218,7 @@
    },
    "title": "Matchday 1: 8 flags vs the lava",
    "duration": 26.48,
-   "age_hours": 72.8,
+   "age_hours": 75.7,
    "stats": {
     "viewCount": "1300",
     "likeCount": "5",
@@ -1253,103 +1253,103 @@
    "retention": [
     [
      0.05,
-     2.066,
+     2.076,
      0.554
     ],
     [
      0.1,
-     2.042,
+     2.052,
      0.509
     ],
     [
      0.15,
-     2.028,
+     2.038,
      0.5
     ],
     [
      0.2,
-     1.901,
+     1.91,
      0.499
     ],
     [
      0.25,
-     1.775,
+     1.782,
      0.499
     ],
     [
      0.3,
-     1.671,
+     1.678,
      0.499
     ],
     [
      0.35,
-     1.582,
+     1.589,
      0.499
     ],
     [
      0.4,
-     1.528,
+     1.534,
      0.499
     ],
     [
      0.45,
-     1.484,
+     1.492,
      0.499
     ],
     [
      0.5,
-     1.441,
+     1.452,
      0.499
     ],
     [
      0.55,
-     1.411,
+     1.423,
      0.5
     ],
     [
      0.6,
-     1.392,
+     1.404,
      0.502
     ],
     [
      0.65,
-     1.373,
-     0.508
+     1.385,
+     0.509
     ],
     [
      0.7,
-     1.357,
-     0.521
+     1.369,
+     0.523
     ],
     [
      0.75,
-     1.35,
-     0.543
+     1.362,
+     0.545
     ],
     [
      0.8,
-     1.34,
-     0.569
+     1.352,
+     0.571
     ],
     [
      0.85,
-     1.305,
-     0.593
+     1.314,
+     0.594
     ],
     [
      0.9,
-     1.174,
-     0.609
+     1.182,
+     0.611
     ],
     [
      0.95,
-     1.117,
-     0.619
+     1.125,
+     0.621
     ],
     [
      1,
-     1.103,
-     0.624
+     1.111,
+     0.625
     ]
    ]
   },
@@ -1375,7 +1375,7 @@
    },
    "title": "Matchday 2: six flags, six growing swords",
    "duration": 16.5,
-   "age_hours": 62.8,
+   "age_hours": 65.7,
    "stats": {
     "viewCount": "1252",
     "likeCount": "1",
@@ -1528,20 +1528,20 @@
    },
    "title": "20 countries battle royale. Where does yours finish?",
    "duration": 23.47,
-   "age_hours": 55.8,
+   "age_hours": 58.7,
    "stats": {
-    "viewCount": "1297",
+    "viewCount": "1299",
     "likeCount": "8",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 6.17,
+    "likes_per_1k": 6.16,
     "comments_per_1k": 0.77,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0,
-    "stayed_pct": 48.5,
+    "stayed_pct": 48.4,
     "subs_per_1k_engaged": 0.0
    },
    "privacy": "public",
@@ -1687,20 +1687,20 @@
    },
    "title": "Least land is OUT · Matchday 3",
    "duration": 24.72,
-   "age_hours": 48.8,
+   "age_hours": 51.7,
    "stats": {
-    "viewCount": "1259",
+    "viewCount": "1263",
     "likeCount": "9",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 7.15,
+    "likes_per_1k": 7.13,
     "comments_per_1k": 0.79,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0,
-    "stayed_pct": 42.4,
+    "stayed_pct": 42.3,
     "subs_per_1k_engaged": 0.0
    },
    "privacy": "public",
@@ -1846,7 +1846,7 @@
    },
    "title": "Lava race: BOUNCY MARBLES + WIND GUSTS",
    "duration": 22.92,
-   "age_hours": 38.8,
+   "age_hours": 41.7,
    "stats": {
     "viewCount": "1207",
     "likeCount": "8",
@@ -1887,7 +1887,7 @@
    },
    "title": "Get hit, grow FAST. Who survives?",
    "duration": 13.95,
-   "age_hours": 31.8,
+   "age_hours": 34.7,
    "stats": {
     "viewCount": "1146",
     "likeCount": "2",
@@ -1934,16 +1934,16 @@
    },
    "title": "Don't hold the bomb · Matchday 4",
    "duration": 29.35,
-   "age_hours": 24.8,
+   "age_hours": 27.7,
    "stats": {
-    "viewCount": "988",
+    "viewCount": "991",
     "likeCount": "6",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 6.07,
+    "likes_per_1k": 6.05,
     "comments_per_1k": 1.01,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
@@ -1978,17 +1978,17 @@
    },
    "title": "Sword battle but shockwaves keep hitting",
    "duration": 17.93,
-   "age_hours": 14.8,
+   "age_hours": 17.7,
    "stats": {
-    "viewCount": "541",
+    "viewCount": "549",
     "likeCount": "3",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 5.55,
-    "comments_per_1k": 1.85,
+    "likes_per_1k": 5.46,
+    "comments_per_1k": 1.82,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
@@ -2021,17 +2021,17 @@
    },
    "title": "Zero gravity survival: 8 colors",
    "duration": 19.02,
-   "age_hours": 19.8,
+   "age_hours": 22.7,
    "stats": {
-    "viewCount": "1031",
+    "viewCount": "1033",
     "likeCount": "9",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "5"
    },
    "rates": {
-    "likes_per_1k": 8.73,
-    "comments_per_1k": 4.85,
+    "likes_per_1k": 8.71,
+    "comments_per_1k": 4.84,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
@@ -2062,17 +2062,17 @@
    },
    "title": "Low gravity, three exits. 8 colors fight to stay in",
    "duration": 17.92,
-   "age_hours": 7.8,
+   "age_hours": 10.7,
    "stats": {
-    "viewCount": "949",
+    "viewCount": "958",
     "likeCount": "12",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "3"
    },
    "rates": {
-    "likes_per_1k": 12.64,
-    "comments_per_1k": 3.16,
+    "likes_per_1k": 12.53,
+    "comments_per_1k": 3.13,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
@@ -2106,17 +2106,17 @@
    },
    "title": "Lava race: WIND GUSTS + HEAVY FINISH · Matchday 5",
    "duration": 24.15,
-   "age_hours": 35.2,
+   "age_hours": 38.2,
    "stats": {
-    "viewCount": "1117",
+    "viewCount": "1311",
     "likeCount": "4",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 3.58,
-    "comments_per_1k": 0.9,
+    "likes_per_1k": 3.05,
+    "comments_per_1k": 0.76,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
@@ -2145,17 +2145,17 @@
    },
    "title": "The losing ball gets the longest sword",
    "duration": 14.52,
-   "age_hours": 0.8,
+   "age_hours": 3.7,
    "stats": {
-    "viewCount": "446",
-    "likeCount": "8",
+    "viewCount": "1096",
+    "likeCount": "11",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 17.94,
-    "comments_per_1k": 2.24,
+    "likes_per_1k": 10.04,
+    "comments_per_1k": 0.91,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
@@ -2248,13 +2248,18 @@
  "by_traffic_source_28d": [
   {
    "insightTrafficSourceType": "SHORTS",
-   "views": 12571,
-   "estimatedMinutesWatched": 2335
+   "views": 12546,
+   "estimatedMinutesWatched": 2331
   },
   {
    "insightTrafficSourceType": "YT_SEARCH",
-   "views": 251,
+   "views": 253,
    "estimatedMinutesWatched": 38
+  },
+  {
+   "insightTrafficSourceType": "YT_CHANNEL",
+   "views": 101,
+   "estimatedMinutesWatched": 18
   },
   {
    "insightTrafficSourceType": "RELATED_VIDEO",
@@ -2262,14 +2267,9 @@
    "estimatedMinutesWatched": 167
   },
   {
-   "insightTrafficSourceType": "YT_CHANNEL",
-   "views": 83,
-   "estimatedMinutesWatched": 13
-  },
-  {
    "insightTrafficSourceType": "YT_OTHER_PAGE",
-   "views": 70,
-   "estimatedMinutesWatched": 10
+   "views": 64,
+   "estimatedMinutesWatched": 9
   },
   {
    "insightTrafficSourceType": "EXT_URL",
