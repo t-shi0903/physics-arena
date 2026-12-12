@@ -95,6 +95,6 @@
   "Sword Battles": "UExIZFMweTJoQm43RS4wOTA3OTZBNzVEMTUzOTMy"
  },
  "social": {},
- "social_error": "facebook: POST https://graph.facebook.com/v25.0/1554161387775140/video_reels -> 400 {'error': {'message': 'Cannot call API for app 1457108289932999 on behalf of user 122109144135566459', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'AZTIFKWgYQSC_Qb2mKXfprO'}}; instagram: POST https://graph.f",
- "chore_tries": 1
+ "social_error": "facebook: POST https://graph.facebook.com/v25.0/1554161387775140/video_reels -> 400 {'error': {'message': 'Cannot call API for app 1457108289932999 on behalf of user 122109144135566459', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'AIzok42VycGfMPIIIEZgk8O'}}; instagram: POST https://graph.f",
+ "chore_tries": 2
 }
