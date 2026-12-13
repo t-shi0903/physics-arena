@@ -699,10 +699,11 @@ def video_winner(r):
 
 
 def decide(kind, champ, ch, pooled, n_videos):
-    """'win' / 'lose' / None (keep testing) for challenger ch vs champion champ."""
+    """'win' / 'lose' / 'no_data' (rotate, too few impressions) / None (keep testing) for challenger ch vs champion champ."""
     a, b = pooled.get(ch), pooled.get(champ)
     if not a or not b or min(a[0], b[0]) < MIN_IMPR[kind]:
-        return "lose" if n_videos >= MAX_VIDEOS[kind] else None
+        # not enough impressions to judge (Shorts: the feed shows no thumbnail, so impressions stay tiny)
+        return "no_data" if n_videos >= MAX_VIDEOS[kind] else None
     ctr_a, ctr_b = a[1] / a[0], b[1] / b[0]
     z = z_test(a[:2], b[:2])
     avd_a = a[3] / a[2] if a[2] else 0
