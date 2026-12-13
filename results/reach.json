@@ -37,8 +37,8 @@
   "20914757130",
   "9908702235"
  ],
- "status": "1 new reach reports; daily views for 5 tested videos",
- "updated": "2026-12-12T12:29+00:00",
+ "status": "0 new reach reports; daily views for 8 tested videos",
+ "updated": "2026-12-13T01:36+00:00",
  "videos": {
   "2j7A2A0nfPQ": {
    "2026-12-07": {
@@ -148,8 +148,10 @@
   },
   "Oxba27xv4Ug": {
    "2026-12-10": {
+    "avd": 14.0,
     "ctr": 0.3,
-    "impr": 10
+    "impr": 10,
+    "views": 1023
    }
   },
   "RRFaD4QTlEE": {
@@ -224,8 +226,10 @@
   },
   "bK8836GBycU": {
    "2026-12-10": {
+    "avd": 17.0,
     "ctr": 0.07895,
-    "impr": 38
+    "impr": 38,
+    "views": 1113
    }
   },
   "gS1hKlRNzyo": {
@@ -242,8 +246,10 @@
     "views": 28
    },
    "2026-12-10": {
+    "avd": 6.0,
     "ctr": 0.02299,
-    "impr": 87
+    "impr": 87,
+    "views": 4
    }
   },
   "nlAg_Yf5XJY": {
