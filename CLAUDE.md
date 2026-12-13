@@ -135,9 +135,13 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
    Claude in Chrome (owner's Chrome, signed in to the channel), open YouTube Studio for every league video in
    `videos/` (public or scheduled) whose result.json has no `related_video`, set its related video to the previous
    matchday (`league.episode_video(md - 1)`), save, and record `"related_video": "<id>"` in its result.json.
-   **Every other Short too (owner 2026-12-10)**: related video = the newest public long-form (revenue route: watch
-   hours + ~10x RPM; currently gS1hKlRNzyo); a future long-form of the same format wins over a newer one of another
-   format. Matchday 1 also gets the long-form. Only public/unlisted videos appear in the picker, so a matchday waits
+   **Every other Short too (owner 2026-12-10, rule 2026-12-13)**: related video = the newest PUBLIC long-form that
+   contains the Short's format (else the newest public long); Matchday 1 too. **`python pipeline/related.py` prints
+   the exact to-do list (SET = do now, WAIT = target not public yet); after saving run `related.py mark <id> <target>`.**
+   Every new long-form takes over its formats' Shorts on the day it goes public (Tue/Sat): a long left without these
+   links got 0 views in 16 h (2026-12-13), the first long's views came from RELATED_VIDEO. So whenever a long-form
+   has gone public since the last run, do this step first. Fastest: load one Studio page, define a helper that opens
+   each /video/<id>/edit in a same-origin iframe and runs the steps below, run the whole list in the background. Only public/unlisted videos appear in the picker, so a matchday waits
    until the previous one is public; scheduled videos themselves can be edited. Fast path in Studio: on
    /video/<id>/edit run JS: click `#linked-video-editor-link ytcp-dropdown-trigger`, click the `ytcp-entity-card`
    whose text has the target title, click `ytcp-button#save`, done when it becomes disabled.

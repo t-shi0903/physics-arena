@@ -865,9 +865,20 @@ def promote_long(n=20):
             continue
         if r.get("youtube", {}).get("video_id"):
             shorts.append((r["posted_at"], r["youtube"]["video_id"]))
+    import related   # same long the Studio "related video" points to: the newest long containing the Short's format
+    vs = related.videos()
+    sim_of = {v["video_id"]: v["sim"] for v in vs}
     for _, vid in sorted(shorts)[-n:]:
+        lv_v = lv
         try:
-            youtube.update_description(vid, lambda d: metadata.with_promo(d, lv))
+            t, _hit = related.long_for(sim_of.get(vid), vs=vs)
+            if t:
+                lv_v = {"video_id": t["video_id"], "title": t["item"]["meta"]["title"],
+                        "minutes": max(1, round((t["result"].get("render") or {}).get("duration", 600) / 60))}
+        except Exception:
+            pass
+        try:
+            youtube.update_description(vid, lambda d, lv_v=lv_v: metadata.with_promo(d, lv_v))
             done += 1
         except Exception as e:
             errors.append(f"{vid}: {str(e)[:120]}")

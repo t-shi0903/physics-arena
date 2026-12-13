@@ -47,5 +47,22 @@ def main(vid):
         sys.exit(1)
 
 
+def check():
+    """Token check without posting: read the Page and the Instagram account (same token/app as posting)."""
+    import requests
+    out = {}
+    for name, obj, fields, ig in (("facebook", os.environ.get("META_PAGE_ID"), "id,name", False),
+                                  ("instagram", os.environ.get("META_IG_USER_ID"), "id,username", True)):
+        try:
+            j = social._check(requests.get(f"{social.GRAPH}/{obj}",
+                                           params={"fields": fields, "access_token": social._tok(ig)}, timeout=30))
+            out[name] = "ok " + str(j.get("name") or j.get("username"))
+        except Exception as e:  # noqa: BLE001
+            out[name] = "ERROR " + str(e)[:300]
+    print(json.dumps(out, ensure_ascii=False))
+    if any(v.startswith("ERROR") for v in out.values()):
+        sys.exit(1)
+
+
 if __name__ == "__main__":
-    main(sys.argv[1])
+    check() if sys.argv[1] == "check" else main(sys.argv[1])
