@@ -1,111 +1,112 @@
 {
- "id": "2026-12-11s",
- "posted_at": "2026-12-11T05:47:00+00:00",
- "uploaded_at": "2026-12-11T02:05:19.901394+00:00",
- "render": {
-  "duration": 19.02,
-  "winner": "GREEN",
-  "elimination_order": [
-   "RED",
-   "ORANGE",
-   "YELLOW",
-   "PINK",
-   "CYAN",
-   "PURPLE",
-   "BLUE"
-  ],
-  "participants": [
-   "RED",
-   "ORANGE",
-   "YELLOW",
-   "GREEN",
-   "CYAN",
-   "BLUE",
-   "PURPLE",
-   "PINK"
-  ],
-  "spec": {
-   "seed": 4246,
-   "participants": "colors",
-   "exits": 2,
-   "gravity": 0,
-   "spin_deg_per_s": 60,
-   "target_seconds": 22,
-   "speed_start": 700,
-   "speed_end": 850,
-   "gap_deg": 21.75,
-   "_tuned": {
-    "end_t": 15.85,
-    "first_out": 2.88,
-    "max_quiet": 4.27,
-    "pacing_ok": true,
-    "climax_ratio": 2.18,
-    "climax_ok": true
-   }
+  "id": "2026-12-11s",
+  "posted_at": "2026-12-11T05:47:00+00:00",
+  "uploaded_at": "2026-12-11T02:05:19.901394+00:00",
+  "render": {
+    "duration": 19.02,
+    "winner": "GREEN",
+    "elimination_order": [
+      "RED",
+      "ORANGE",
+      "YELLOW",
+      "PINK",
+      "CYAN",
+      "PURPLE",
+      "BLUE"
+    ],
+    "participants": [
+      "RED",
+      "ORANGE",
+      "YELLOW",
+      "GREEN",
+      "CYAN",
+      "BLUE",
+      "PURPLE",
+      "PINK"
+    ],
+    "spec": {
+      "seed": 4246,
+      "participants": "colors",
+      "exits": 2,
+      "gravity": 0,
+      "spin_deg_per_s": 60,
+      "target_seconds": 22,
+      "speed_start": 700,
+      "speed_end": 850,
+      "gap_deg": 21.75,
+      "_tuned": {
+        "end_t": 15.85,
+        "first_out": 2.88,
+        "max_quiet": 4.27,
+        "pacing_ok": true,
+        "climax_ratio": 2.18,
+        "climax_ok": true
+      }
+    },
+    "sanity": {
+      "ok": true,
+      "max_extra_jump_px": 0.0,
+      "pulled_back": 0,
+      "end_t": 15.85,
+      "max_quiet": 4.27,
+      "pacing_ok": true,
+      "climax_ratio": 2.18,
+      "climax_ok": true
+    },
+    "render_rules": "framing-stages-2026-12-10",
+    "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-11s.mp4.sheet.png"
   },
-  "sanity": {
-   "ok": true,
-   "max_extra_jump_px": 0.0,
-   "pulled_back": 0,
-   "end_t": 15.85,
-   "max_quiet": 4.27,
-   "pacing_ok": true,
-   "climax_ratio": 2.18,
-   "climax_ok": true
+  "scheduled": true,
+  "youtube": {
+    "video_id": "Oxba27xv4Ug",
+    "status": {
+      "uploadStatus": "uploaded",
+      "privacyStatus": "private",
+      "publishAt": "2026-12-11T05:47:00Z",
+      "license": "youtube",
+      "embeddable": true,
+      "publicStatsViewable": true,
+      "selfDeclaredMadeForKids": false
+    },
+    "title": "Zero gravity survival: 8 colors"
   },
-  "render_rules": "framing-stages-2026-12-10",
-  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-11s.mp4.sheet.png"
- },
- "scheduled": true,
- "youtube": {
-  "video_id": "Oxba27xv4Ug",
-  "status": {
-   "uploadStatus": "uploaded",
-   "privacyStatus": "private",
-   "publishAt": "2026-12-11T05:47:00Z",
-   "license": "youtube",
-   "embeddable": true,
-   "publicStatsViewable": true,
-   "selfDeclaredMadeForKids": false
+  "thumb_test": {
+    "kind": "short",
+    "arms": [
+      "hook",
+      "action"
+    ],
+    "current": "hook",
+    "log": [
+      [
+        "2026-12-11T08:05+00:00",
+        "action"
+      ],
+      [
+        "2026-12-12T08:06+00:00",
+        "hook"
+      ]
+    ],
+    "hook": {
+      "headline": "DON'T FALL OUT!",
+      "kicker": null,
+      "source": "format"
+    },
+    "files": {
+      "hook": "thumbs/hook.jpg",
+      "action": "thumbs/action.jpg"
+    }
   },
-  "title": "Zero gravity survival: 8 colors"
- },
- "thumb_test": {
-  "kind": "short",
-  "arms": [
-   "hook",
-   "action"
-  ],
-  "current": "hook",
-  "log": [
-   [
-    "2026-12-11T08:05+00:00",
-    "action"
-   ],
-   [
-    "2026-12-12T08:06+00:00",
-    "hook"
-   ]
-  ],
-  "hook": {
-   "headline": "DON'T FALL OUT!",
-   "kicker": null,
-   "source": "format"
+  "thumbnail": {
+    "ok": true
   },
-  "files": {
-   "hook": "thumbs/hook.jpg",
-   "action": "thumbs/action.jpg"
-  }
- },
- "thumbnail": {
-  "ok": true
- },
- "pending": [],
- "first_comment": "Ugzr7n16qUPSe5A8jdx4AaABAg",
- "playlist": {
-  "Ring Survival": "UExOblAzMEMtLUw2WS45NDk1REZENzhEMzU5MDQz"
- },
- "social": {},
- "social_error": "facebook: POST https://graph.facebook.com/v25.0/1554161387775140/video_reels -> 400 {'error': {'message': 'Cannot call API for app 1457108289932999 on behalf of user 122109144135566459', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'ARAZGuzKRBSC98lDSy8IR3v'}}; instagram: POST https://graph.f",
- "chore_tries": 4
+  "pending": [],
+  "first_comment": "Ugzr7n16qUPSe5A8jdx4AaABAg",
+  "playlist": {
+    "Ring Survival": "UExOblAzMEMtLUw2WS45NDk1REZENzhEMzU5MDQz"
+  },
+  "social": {},
+  "social_error": "facebook: POST https://graph.facebook.com/v25.0/1554161387775140/video_reels -> 400 {'error': {'message': 'Cannot call API for app 1457108289932999 on behalf of user 122109144135566459', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'ARAZGuzKRBSC98lDSy8IR3v'}}; instagram: POST https://graph.f",
+  "chore_tries": 4,
+  "related_video": "7Lp7DhtCKNg"
 }

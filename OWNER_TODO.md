@@ -3,7 +3,7 @@
 Claudeが代わりにできない作業だけを、ここに書きます。終わったらチャットで「できた」と伝えてください。
 
 ---
-## ⑦ Facebook・Instagram の鍵を作り直す（2026-12-11、約5分）【未】
+## ⑦ Facebook・Instagram の鍵を作り直す（2026-12-11、約5分）【✅ 2026-12-13 完了：原因は Meta 開発者アカウントのブロック。オーナーが認証して解除し、鍵はそのままで接続OK（ops-social-test の video=check で確認）】
 2026-12-11 00:47 UTC 公開の Short（Matchday 4）から、Facebook/Instagram への転載が「Cannot call API for app … on behalf of user …」（鍵が無効）で失敗しています。
 Claude アプリ内ブラウザの Facebook もログアウト状態でした（セキュリティでセッションが切れると、ページの鍵も無効になります）。YouTube には影響ありません。
 1. Claude デスクトップアプリ内のブラウザで https://www.facebook.com にログイン（本人確認・警告が出たらその指示に従う）。
