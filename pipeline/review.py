@@ -191,6 +191,12 @@ def main():
         print(compare(sub, "cta", m))
     if not any(r["ret3s"] for r in rs):
         print("- 視聴維持の曲線がまだ無い（Analytics は1〜2日遅れ）。冒頭・離脱点の考察は sheet.jpg と体感で仮説に留める")
+    try:   # early-stall watch (pipeline/early.py): views vs usual at the same age, automatic causes, avoided twists
+        import early
+        print()
+        print(early.report())
+    except Exception as e:  # noqa: BLE001
+        print("early report failed:", e)
     longform()
     try:   # thumbnail switchback tests (pipeline/thumbs.py): champion vs challenger, CTR from results/reach.json
         import thumbs

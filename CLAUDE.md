@@ -87,6 +87,14 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   `labels.cold_open` on/off; `info.cold_open.seconds` shifts every in-video time (review.py drop points, thumbnails).
   The end CTA (`engine.cta`) is two animated buttons, LIKE + SUBSCRIBE only (owner 2026-12-12; a tap ripple presses
   each; no caption, no bell, no platform logos).
+- **Early-stall watch (owner 2026-12-13: "こういうのもしっかり分析して改善", `pipeline/early.py`)**: produce samples every
+  public Short's views every ~30 min for 72 h (`results/early.json`) and compares them with the usual views at the same
+  age -> STALL (<35 %) / WEAK (<65 %), with automatic cause candidates and ruled-out alternatives (review.py "初動チェック").
+  A twist (or format+twist) with 2 stalls or stall + weak is AVOIDED, one stall rests 10 days: variety.py skips it and
+  `produce` swaps it out of a queued Short before rendering (`labels.rerolled`; exceptions: early.json `allow`). Twist
+  Shorts' cold open must show the twist acting (`engine.twist_sound` marks -> `coldopen`, `cold_open.twist_shown`).
+  Planner: confirm/reject each automatic diagnosis by looking at the video (ANALYSIS_METHOD 8); type Studio's
+  "stayed to watch" with `python pipeline/early.py studio <id> <pct> [views age_h]` when you have it.
 - **Openings rotate + no quiet stretch (owner 2026-12-12, PLAYBOOK 27)**: arena formats start in one of
   `engine.START_STYLES` (burst/crash/pinwheel/charge/fountain; `produce.pick_start` = least used in the last 16, never
   the previous; `labels.start`). Something visible every ~2 s: sword lunge after 1.3 s without a hit, ring gap pulse

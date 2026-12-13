@@ -71,16 +71,61 @@ def _focus(mp4, t, w, h):
     return min(max(fx, 0.3), 0.7), min(max(fy, 0.35), 0.7)
 
 
-def pick_moment(mp4, info):
-    """Busiest moment after the normal hook and well before the decisive moment (no spoiler)."""
+TWIST_HOLD = 2.2   # s after a twist acts (sound mark) that still show it acting (shockwave burst, items, swaps...)
+
+
+def twist_marks(mp4):
+    """Video times when the twist acted (engine.twist_sound -> <mp4>.twists.json), or None when not recorded."""
+    f = mp4 + ".twists.json"
+    try:
+        return json.load(open(f)) if os.path.exists(f) else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def twist_windows(marks, lo, hi, state=False):
+    """Stretches of [lo, hi] in which the twist is visibly acting. state=True (gravity/vortex/magnet/laser: the rule
+    stays on after it switches on) -> from each mark to the next one (at most 6 s), else TWIST_HOLD after each mark."""
+    out = []
+    ms = sorted(marks or [])
+    for i, m in enumerate(ms):
+        end = m + TWIST_HOLD
+        if state and i + 1 < len(ms):
+            end = max(end, min(ms[i + 1], m + 6.0))
+        a, b = max(lo, m + 0.15), min(hi, end)
+        if b - a >= 0.6:
+            out.append((a, b))
+    return out
+
+
+STATE_TWISTS = {"low_gravity", "heavy_end", "magnet", "vortex", "laser"}
+
+
+def pick_moment(mp4, info, twists=None):
+    """Busiest moment after the normal hook and well before the decisive moment (no spoiler).
+    2026-12-13 (early.py, ANALYSIS): when the video has a twist, the teaser must SHOW the twist acting - the title
+    and the headline promise it, and 13r ("gravity switches off") teased a moment before it switched off (16 %
+    kept watching vs 40-53 %). Returns (t, twist_shown) where twist_shown is None for videos without a twist."""
     import thumbs
     dur = float(info["duration"])
     san = info.get("sanity") if isinstance(info.get("sanity"), dict) else {}
     wt = san.get("winner_t") or info.get("winner_t") or dur * 0.65
     lo, hi = 2.4, min(float(wt) - 1.5, dur * 0.7)
     if hi - lo < 1.5:
-        return None
-    return thumbs.best_moments(mp4, lo, hi, k=1)[0]
+        return None, None
+    marks = twist_marks(mp4) if twists else None
+    if twists and marks:
+        if min(marks) < 1.0 and not any(m > lo for m in marks):   # acts from the start (giant, bouncy, tiny...)
+            return thumbs.best_moments(mp4, lo, hi, k=1)[0], True
+        wins = twist_windows(marks, lo, hi, state=bool(set(twists) & STATE_TWISTS))
+        if wins:
+            best = [(thumbs.best_moments(mp4, a, b, k=1)[0], a, b) for a, b in wins[:3]]
+            # busiest of the first windows: an early one keeps the tease short of the ending
+            return best[0][0] if len(best) == 1 else max(best, key=lambda x: x[2] - x[1])[0], True
+        return thumbs.best_moments(mp4, lo, hi, k=1)[0], False
+    if twists:   # no marks (old render / sim without twist_sound): unknown
+        return thumbs.best_moments(mp4, lo, hi, k=1)[0], None
+    return thumbs.best_moments(mp4, lo, hi, k=1)[0], None
 
 
 def _ease(x):
@@ -197,11 +242,16 @@ def apply(mp4, info, item, max_seconds=59):
     add = TEASE_S + REWIND_S
     if float(info["duration"]) + add > max_seconds:
         return None
-    t = pick_moment(mp4, info)
+    twists = [k for k in (spec.get("twists") or []) if k]
+    t, shown = pick_moment(mp4, info, twists)
     if t is None:
         return None
     import thumbs
     headline, kicker, source = thumbs.hook_of(item, info, random.Random(str(item.get("id"))))
+    if source == "twist" and shown is False:   # never promise a twist the teaser does not show
+        headline, kicker, source = thumbs.hook_of(dict(item, spec=dict(spec, twists=[])),
+                                                  dict(info, spec=dict(info.get("spec") or {}, twists=[])),
+                                                  random.Random(str(item.get("id"))))
     global FPS
     w, h, FPS = _probe(mp4)
     t0 = max(0.0, t - TEASE_S / 2)
@@ -231,7 +281,7 @@ def apply(mp4, info, item, max_seconds=59):
             os.remove(f)
     secs = round(len(pics) / FPS, 2)
     info["duration"] = round(float(info["duration"]) + secs, 2)
-    return {"seconds": secs, "from": round(t, 2), "headline": headline, "source": source}
+    return {"seconds": secs, "from": round(t, 2), "headline": headline, "source": source, "twist_shown": shown}
 
 
 if __name__ == "__main__":   # python pipeline/coldopen.py in.mp4 info.json [item.json] -> in.mp4 changed in place

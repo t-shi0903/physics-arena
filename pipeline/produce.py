@@ -402,6 +402,11 @@ def main():
     if not ok:
         return
     finish_published(now)
+    try:   # early view curve of every Short < 72 h old (pipeline/early.py): finds stalls hours, not days, later
+        import early
+        print("early samples:", early.snapshot(now))
+    except Exception as e:  # noqa: BLE001
+        print("early snapshot failed:", e)
     try:   # long-form supply: Tue + Sat items queued 14 days ahead, each one different (pipeline/longgen.py)
         import longgen
         for it in longgen.top_up(now.date()):
@@ -581,6 +586,17 @@ def post_one(item_id, publish_at=None):
                 return "rejected"
             tries.append(dt.datetime.now(dt.timezone.utc).isoformat())
             json.dump(tries, open(af, "w"), indent=1)
+        if item.get("format", "short") != "long":
+            # early-stall watch (pipeline/early.py, 2026-12-13): a twist that stalled / kept few viewers is swapped
+            # for a good one before rendering (same id, slot and participants), so a known-weak element is not re-run
+            try:
+                import early
+                item, note = early.vet(item, os.path.join(src, "item.json"))
+                if note:
+                    print("early.vet swapped twist:", note)
+                    spec = item["spec"]
+            except Exception as e:  # noqa: BLE001
+                print("early.vet skipped:", e)
         try:
             if not spec.get("league"):
                 apply_entries(item, spec)   # CTA A/B + "comment your country to enter" (pipeline/entries.py)

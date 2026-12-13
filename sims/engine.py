@@ -10,6 +10,7 @@ Provides:
 
 New sims should use this module so they automatically get the quality checks.
 """
+import json
 import math
 import os
 import subprocess
@@ -678,6 +679,10 @@ def twist_fx(fx, label, y=H / 2, w=None, idx=-1):
 
 
 def twist_sound(au, t):
+    # every sim plays this at the VIDEO time a twist acts: remember it, so the cold open can show the twist itself
+    # (2026-12-13: "gravity switches off" teased a moment before gravity switched off -> 16 % kept watching)
+    if hasattr(au, "marks"):
+        au.marks.append(round(float(t), 2))
     n = int(SR * 0.35)
     sw = np.sin(2 * np.pi * np.cumsum(np.linspace(220, 1600, n)) / SR).astype(np.float32)
     au.add(t, sw * np.linspace(0.3, 0, n).astype(np.float32))
@@ -1286,6 +1291,7 @@ def midi(n):
 class Audio:
     def __init__(self, seconds):
         self.buf = np.zeros(int(SR * (seconds + 2)), np.float32)
+        self.marks = []   # video times when a twist acted (twist_sound) -> <out>.twists.json for coldopen.py
 
     def add(self, t, snd):
         k = int(t * SR)
@@ -1298,6 +1304,9 @@ class Audio:
         with wave.open(path, "wb") as wf:
             wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR)
             wf.writeframes((b * 32767).astype(np.int16).tobytes())
+        if path.endswith(".wav"):   # sidecar next to the video: <out>.mp4.twists.json (empty list = no twist acted)
+            with open(path[:-4] + ".twists.json", "w") as f:
+                json.dump(sorted(set(self.marks)), f)
 
 
 # ------------------------------------------------------------------ visual effects (shared by all sims)

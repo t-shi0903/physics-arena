@@ -1,0 +1,34 @@
+{
+ "_doc": "pipeline/early.py: samples = [age_h, views] per Short (produce, every ~30 min); studio = numbers typed from YouTube Studio (stayed = 'kept watching' %), earlier than the API; allow = twists to never block",
+ "allow": [],
+ "samples": {},
+ "studio": {
+  "2026-12-11r": {
+   "stayed": 33
+  },
+  "2026-12-12r": {
+   "stayed": 39
+  },
+  "2026-12-12s": {
+   "stayed": 32
+  },
+  "2026-12-13p": {
+   "stayed": 50
+  },
+  "2026-12-13q": {
+   "stayed": 53
+  },
+  "2026-12-13q2": {
+   "age_h": 7.5,
+   "note": "Studio 2026-12-13 08:30 UTC",
+   "stayed": 26,
+   "views": 288
+  },
+  "2026-12-13r": {
+   "age_h": 3.0,
+   "note": "Studio 2026-12-13 08:30 UTC",
+   "stayed": 16,
+   "views": 297
+  }
+ }
+}

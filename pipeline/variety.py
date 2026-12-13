@@ -127,9 +127,18 @@ def used():
     return keys, titles, comments
 
 
+def _blocked(sim, tw):
+    try:   # pipeline/early.py: twists that stalled / kept few viewers are avoided (or rest PROBATION_DAYS)
+        import early
+        return early.blocked(sim, tw)
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def candidates():
     for sim, (tws, ns, *_rest) in FORMATS.items():
         combos = [(t,) for t in tws] + list(PAIRS.get(sim, []))
+        combos = [c for c in combos if not _blocked(sim, c)]
         for tw, grp, n in itertools.product(combos, GROUPS, ns):
             if sim == "sword_battle" and n == 2 and grp == "league":
                 continue
