@@ -1525,6 +1525,20 @@
 "tr": "Bomb Tag",
 "vi": "Bomb Tag"
 },
+"Bomb tag but mystery items drop in": {
+"ar": "لعبة القنبلة، لكن عناصر غامضة بدأت تتساقط!",
+"de": "Bomb Tag, aber mysteriöse Items fallen herab",
+"es": "Bomb tag pero caen objetos misteriosos",
+"fr": "Bomb tag mais des objets mystères tombent",
+"hi": "बम टैग, लेकिन रहस्यमयी आइटम गिरने लगते हैं",
+"id": "Bomb tag tapi item misterius mulai berjatuhan",
+"it": "Bomb tag ma iniziano a cadere oggetti misteriosi",
+"ja": "ボムタッグだけど、謎のアイテムが降ってくる！",
+"ko": "폭탄 태그인데 미스터리 아이템이 떨어져요!",
+"pt": "Bomb tag, mas itens misteriosos começam a cair",
+"tr": "Bomb tag ama gizemli eşyalar düşmeye başlıyor",
+"vi": "Bom tag nhưng vật phẩm bí ẩn rơi xuống"
+},
 "Bomb tag in a physics arena: don't hold the bomb when it explodes. Newest first.": {
 "ar": "Bomb Tag في ساحة الفيزياء: لا تمسك القنبلة عندما تنفجر. الأحدث أولاً.",
 "de": "Bomb Tag in einer Physik-Arena: Halt die Bombe nicht, wenn sie explodiert. Neueste zuerst.",
@@ -3386,6 +3400,20 @@
 "pt": "🌍 Neste: 🇸🇪 Suécia, 🇫🇮 Finlândia, 🇩🇰 Dinamarca, 🇳🇴 Noruega, 🇮🇸 Islândia, 🇩🇪 Alemanha, 🇳🇱 Países Baixos, 🇵🇱 Polônia",
 "tr": "🌍 Bu videoda: 🇸🇪 İsveç, 🇫🇮 Finlandiya, 🇩🇰 Danimarka, 🇳🇴 Norveç, 🇮🇸 İzlanda, 🇩🇪 Almanya, 🇳🇱 Hollanda, 🇵🇱 Polonya",
 "vi": "🌍 Trong video này: 🇸🇪 Thụy Điển, 🇫🇮 Phần Lan, 🇩🇰 Đan Mạch, 🇳🇴 Na Uy, 🇮🇸 Iceland, 🇩🇪 Đức, 🇳🇱 Hà Lan, 🇵🇱 Ba Lan"
+},
+"🌍 In this one: 🇸🇪 Sweden, 🇺🇸 USA, 🇩🇪 Germany, 🇵🇱 Poland, 🇫🇷 France, 🇬🇧 UK, 🇮🇹 Italy": {
+"ar": "🌍 في هذا: 🇸🇪 السويد، 🇺🇸 الولايات المتحدة، 🇩🇪 ألمانيا، 🇵🇱 بولندا، 🇫🇷 فرنسا، 🇬🇧 المملكة المتحدة، 🇮🇹 إيطاليا",
+"de": "🌍 Diesmal dabei: 🇸🇪 Schweden, 🇺🇸 USA, 🇩🇪 Deutschland, 🇵🇱 Polen, 🇫🇷 Frankreich, 🇬🇧 Großbritannien, 🇮🇹 Italien",
+"es": "🌍 En este: 🇸🇪 Suecia, 🇺🇸 EE. UU., 🇩🇪 Alemania, 🇵🇱 Polonia, 🇫🇷 Francia, 🇬🇧 Reino Unido, 🇮🇹 Italia",
+"fr": "🌍 Dans celui-ci : 🇸🇪 Suède, 🇺🇸 États-Unis, 🇩🇪 Allemagne, 🇵🇱 Pologne, 🇫🇷 France, 🇬🇧 Royaume-Uni, 🇮🇹 Italie",
+"hi": "🌍 इस बार: 🇸🇪 स्वीडन, 🇺🇸 अमेरिका, 🇩🇪 जर्मनी, 🇵🇱 पोलैंड, 🇫🇷 फ़्रांस, 🇬🇧 ब्रिटेन, 🇮🇹 इटली",
+"id": "🌍 Di video ini: 🇸🇪 Swedia, 🇺🇸 AS, 🇩🇪 Jerman, 🇵🇱 Polandia, 🇫🇷 Prancis, 🇬🇧 Inggris, 🇮🇹 Italia",
+"it": "🌍 In questo: 🇸🇪 Svezia, 🇺🇸 USA, 🇩🇪 Germania, 🇵🇱 Polonia, 🇫🇷 Francia, 🇬🇧 Regno Unito, 🇮🇹 Italia",
+"ja": "🌍 今回の参加国：🇸🇪 スウェーデン、🇺🇸 アメリカ、🇩🇪 ドイツ、🇵🇱 ポーランド、🇫🇷 フランス、🇬🇧 イギリス、🇮🇹 イタリア",
+"ko": "🌍 이번 참가국: 🇸🇪 스웨덴, 🇺🇸 미국, 🇩🇪 독일, 🇵🇱 폴란드, 🇫🇷 프랑스, 🇬🇧 영국, 🇮🇹 이탈리아",
+"pt": "🌍 Neste: 🇸🇪 Suécia, 🇺🇸 EUA, 🇩🇪 Alemanha, 🇵🇱 Polônia, 🇫🇷 França, 🇬🇧 Reino Unido, 🇮🇹 Itália",
+"tr": "🌍 Bu videoda: 🇸🇪 İsveç, 🇺🇸 ABD, 🇩🇪 Almanya, 🇵🇱 Polonya, 🇫🇷 Fransa, 🇬🇧 İngiltere, 🇮🇹 İtalya",
+"vi": "🌍 Trong video này: 🇸🇪 Thụy Điển, 🇺🇸 Mỹ, 🇩🇪 Đức, 🇵🇱 Ba Lan, 🇫🇷 Pháp, 🇬🇧 Anh, 🇮🇹 Ý"
 },
 "🌍 In this one: 🇺🇸 USA, 🇳🇱 Netherlands, 🇸🇪 Sweden, 🇬🇧 UK, 🇮🇹 Italy, 🇵🇱 Poland, 🇩🇪 Germany": {
 "ar": "🌍 في هذا الفيديو: 🇺🇸 الولايات المتحدة، 🇳🇱 هولندا، 🇸🇪 السويد، 🇬🇧 المملكة المتحدة، 🇮🇹 إيطاليا، 🇵🇱 بولندا، 🇩🇪 ألمانيا",
