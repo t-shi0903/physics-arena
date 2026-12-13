@@ -263,7 +263,8 @@ def render(spec, out_path):
             fxs["ev"] += 1
             if kind == "sd":
                 fx.ring(CX, CY, (1, 0.3, 0.3), r0=R_ARENA + 120, r1=R_ARENA, life=0.5, width=14)
-                fx.popup("THE ARENA IS CLOSING!", CX, CY - 40, (1, 0.45, 0.45), life=1.3, size=50)
+                # below the arena, never over the fighters (2026-12-13: it sat on top of the balls)
+                fx.popup("THE ARENA IS CLOSING!", CX, CY + R_ARENA + 110, (1, 0.45, 0.45), life=1.3, size=50)
                 fx.shake(10, 0.3)
                 continue
             if kind == "twist":
@@ -336,11 +337,13 @@ def render(spec, out_path):
             ctx.move_to(a.x, a.y); ctx.line_to(c.x, c.y); ctx.stroke()
             ctx.new_path(); ctx.set_source_rgb(*b["part"]["rgb"]); ctx.set_line_width(9)
             ctx.move_to(a.x, a.y); ctx.line_to(c.x, c.y); ctx.stroke()
-            flash = w.t - b["hit_flash"] < 0.12
+            # physics time stops at the KO: without the winner check the last hit flash / spark ring stayed on
+            # screen for the whole ending (2026-12-13s: winner turned pale, a ring stuck on its blade)
+            flash = winner is None and w.t - b["hit_flash"] < 0.12
             E.disc(ctx, b["part"], p.x, p.y, b["r"], 1.0, ang)
             if flash:
                 ctx.new_path(); ctx.set_source_rgba(1, 1, 1, 0.6); ctx.arc(p.x, p.y, b["r"], 0, 2 * math.pi); ctx.fill()
-        for (t0, pt, rgb) in sparks:
+        for (t0, pt, rgb) in (sparks if winner is None else []):
             age = w.t - t0
             if 0 <= age < 0.25:
                 ctx.new_path(); ctx.set_source_rgba(*rgb, 1 - age / 0.25); ctx.set_line_width(5)
@@ -380,7 +383,10 @@ def render(spec, out_path):
             if any(k == "sd" for (_, k, _, _) in w.events):
                 E.text(ctx, "SUDDEN DEATH!", E.W / 2, 330, 92 * (1 + 0.05 * math.sin(tv * 12)), (1, 0.35, 0.35))
             else:
-                E.text(ctx, "FINAL DUEL!" if left == 2 and n > 2 else f"{left} LEFT", E.W / 2, 330, 92)
+                if n == 2:   # a 1-v-1 never shows "2 LEFT" (meaningless): the matchup instead
+                    E.text(ctx, f"{w.balls[0]['part']['name']} vs {w.balls[1]['part']['name']}", E.W / 2, 330, 92)
+                else:
+                    E.text(ctx, "FINAL DUEL!" if left == 2 else f"{left} LEFT", E.W / 2, 330, 92)
         for st in snaps:
             if st not in vw.snapshots and tv >= st:
                 vw.write(snapshot_key=st)

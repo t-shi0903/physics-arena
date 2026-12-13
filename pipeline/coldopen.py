@@ -177,8 +177,8 @@ def _draw(frames, w, h, focus, headline, kicker):
                 c.paint()
         else:
             g = cairo.LinearGradient(0, 0, 0, h * 0.27)   # dark top band: the headline pops, HUD text hides
-            g.add_color_stop_rgba(0, 0, 0, 0, 0.85)
-            g.add_color_stop_rgba(0.75, 0, 0, 0, 0.7)
+            g.add_color_stop_rgba(0, 0, 0, 0, 0.97)   # 2026-12-13: at 0.7-0.85 the video's own title showed
+            g.add_color_stop_rgba(0.75, 0, 0, 0, 0.93)  # through behind the headline (double text)
             g.add_color_stop_rgba(1, 0, 0, 0, 0)
             c.set_source(g)
             c.rectangle(0, 0, w, h * 0.27)

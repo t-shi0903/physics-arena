@@ -488,7 +488,7 @@ def apply_entries(item, spec):
 
 # Bump when on-screen rules change so renders kept in actions/cache are made again (flag respect rule 2026-12-10:
 # flags upright and whole, no flag-coloured debris, no X over a flag).
-RENDER_RULES = "starts-pace-likesub-2026-12-12"
+RENDER_RULES = "sword-end-coldband-2026-12-13"
 
 
 START_SIMS = {"bomb_tag", "sword_battle", "shrinking_arena", "survival_ring", "territory_war"}
