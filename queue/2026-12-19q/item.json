@@ -1,0 +1,44 @@
+{
+ "id": "2026-12-19q",
+ "sim": "shrinking_arena",
+ "spec": {
+  "seed": 1999,
+  "n": 8,
+  "league": true,
+  "participants": "countries",
+  "exits": 2,
+  "gravity": 650,
+  "spin_deg_per_s": 55,
+  "target_seconds": 22
+ },
+ "variant_key": "series:shrinking_arena:2exits:league",
+ "meta": {
+  "title": "Two exits, one ring, eight flags · Matchday {md}",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "battle royale",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "The exits spin. The table doesn't care."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "league_roster",
+  "n": 8,
+  "rule": "survival_ring",
+  "rule_detail": "2 exits",
+  "format": "shrinking_arena",
+  "role": "series",
+  "league": true,
+  "novelty": "exploit",
+  "title_style": "count_first",
+  "cta": "league_table",
+  "hook": "burst_start+pick_text",
+  "ending": "winner+question",
+  "source": "planner-2026-12-13"
+ },
+ "hypothesis": "シリーズ枠。リーグでリングはまだ少ない＝シリーズの形式を回す（直前 18q 爆弾）。ツイストなし（13q2 のツイスト再演が失速したので、シリーズは素のルールで比較）"
+}

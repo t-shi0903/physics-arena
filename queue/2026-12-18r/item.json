@@ -1,0 +1,55 @@
+{
+ "id": "2026-12-18r",
+ "sim": "marble_race",
+ "spec": {
+  "seed": 1959,
+  "twists": [
+   "rocket"
+  ],
+  "n": 8,
+  "participants": "countries",
+  "countries": [
+   "IT",
+   "NL",
+   "FR",
+   "SE",
+   "PL",
+   "GB",
+   "US",
+   "DE"
+  ],
+  "target_seconds": 20
+ },
+ "variant_key": "variety:marble_race:rocket:big5:8",
+ "meta": {
+  "title": "Lava race but last place gets a rocket",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "marble race",
+   "lava",
+   "race",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "Falling behind is now a launch strategy."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "big5",
+  "n": 8,
+  "rule": "marble_race",
+  "format": "marble_race",
+  "twist": "rocket",
+  "rule_detail": "LAST-PLACE ROCKET",
+  "league": false,
+  "title_style": "twist_suffix",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "planner-2026-12-13",
+  "novelty": "twist",
+  "role": "explore"
+ },
+ "hypothesis": "冒険枠：新ツイスト LAST-PLACE ROCKET（溶岩に一番近い玉が0.9秒の推進＋炎、最後は2個＝見える逆転装置）。seed 303系で WorldMonitor/pacing/climax 合格・描画確認済み。v24h と 3秒維持を溶岩レースのツイストなし回と比べる"
+}

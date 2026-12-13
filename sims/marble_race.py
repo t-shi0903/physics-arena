@@ -750,7 +750,7 @@ def _twist_chip(ctx, w, tv):
     x0 = E.W / 2 - gap * (len(keys) - 1) / 2
     for j, k in enumerate(keys):
         on = (k == "wind" and wind) or (k == "low_gravity" and g < 0.9) or (k == "heavy_end" and g > 1.2) or \
-            k in ("bouncy", "tiny")
+            k in ("bouncy", "tiny") or (k == "rocket" and any(b.get("rkt_until", -1) > w.t for b in w.balls))
         pulse = 1 + 0.12 * math.sin(tv * 12) if on and k not in ("bouncy", "tiny") else 1.0
         rgb = (0.45, 1.0, 0.95) if on else (0.45, 0.6, 0.65)
         E.draw_icon(ctx, k, x0 + j * gap, 520, sz * pulse, tv, rgb, alpha=1.0 if on else 0.7,
@@ -1052,6 +1052,16 @@ def render(spec, out_path):
                 ctx.new_path(); ctx.set_source_rgba(1, 0.55, 0.1, a_); ctx.arc(p.x, p.y, b["r"] * 1.7, 0, 2 * math.pi); ctx.fill()
                 ctx.new_path(); ctx.set_source_rgba(1, 0.9, 0.4, 0.9); ctx.set_line_width(4)
                 ctx.arc(p.x, p.y, b["r"] * 1.7, 0, 2 * math.pi); ctx.stroke()
+            if b.get("rkt_until", -1) > w.t:   # LAST-PLACE ROCKET: flame jet behind the marble along its path
+                v = b["body"].velocity
+                vl = max(v.length, 1.0)
+                ux, uy = v.x / vl, v.y / vl
+                for j in range(7):
+                    L = b["r"] * (1.2 + 0.55 * j) * (1 + 0.15 * math.sin(tv * 40 + j))
+                    rr = b["r"] * (0.95 - 0.11 * j)
+                    ctx.new_path()
+                    ctx.set_source_rgba(1.0, 0.9 - 0.1 * j, 0.35 - 0.04 * j, 0.85 - 0.1 * j)
+                    ctx.arc(p.x - ux * L, p.y - uy * L, max(3.0, rr), 0, 2 * math.pi); ctx.fill()
             if bouncy:   # rubber marbles: a springy cyan rim that wobbles
                 ctx.new_path(); ctx.set_source_rgba(0.45, 1.0, 0.95, 0.7); ctx.set_line_width(5)
                 ctx.arc(p.x, p.y, b["r"] + 4 + 2 * math.sin(tv * 18 + b["idx"]), 0, 2 * math.pi); ctx.stroke()

@@ -244,7 +244,13 @@ TWISTS = {
                   "events": [(0.30, "wind", "WIND ->", 1), (0.50, "wind", "<- WIND", -1), (0.72, "wind", "STORM ->", 1.4)]},
     "tiny":      {"kinds": ("course",), "name": "TINY MARBLES", "title": "with tiny marbles",
                   "events": [(0.02, "announce", "TINY MODE!")], "radius_mul": 0.8},
+    # visible comeback device (2026-12-13): the marble nearest the lava gets a rocket -- ~0.9 s of thrust along its
+    # own path with a flame trail; the final one fires for the last two (same rule for everyone, no words needed)
+    "rocket":    {"kinds": ("course",), "name": "LAST-PLACE ROCKET", "title": "but last place gets a rocket",
+                  "events": [(0.22, "rocket", "ROCKET!", 1), (0.44, "rocket", "ROCKET!!", 1),
+                             (0.68, "rocket", "DOUBLE ROCKET!", 2)]},
 }
+ROCKET_S, ROCKET_A, ROCKET_VMAX = 0.9, 2600.0, 1900.0
 
 
 # Owner 2026-12-10: gimmicks must read on first watch WITHOUT words: each twist has a pictogram (draw_icon) shown
@@ -407,10 +413,23 @@ def _twist_tick(w, h):
         elif kind == "grav":
             g0 = tw["g0"]
             w.space.gravity = (g0[0] * arg, g0[1] * arg)
+        elif kind == "rocket":
+            order = sorted(live, key=lambda b: b["body"].position.y)   # course: progress = y; smallest = nearest the lava
+            for b in order[:min(int(arg or 1), max(0, len(order) - 1))]:
+                b["rkt_until"] = t + ROCKET_S
+                tw.setdefault("rockets", []).append((t, b["idx"]))
         elif kind == "wind":
             tw["wind"] = (t + WIND_S, arg)
             for b in live:
                 b["body"].velocity += (0, -60)
+    if tw.get("rockets"):
+        for b in _live(w):
+            if b.get("rkt_until", -1) > t:
+                v = b["body"].velocity
+                vl = v.length
+                d = v / vl if vl > 60 else pymunk.Vec2d(0, 1)
+                if vl < ROCKET_VMAX:
+                    b["body"].velocity = v + d * ROCKET_A * h
     if tw.get("wind") and t < tw["wind"][0]:
         for b in _live(w):
             b["body"].velocity += (WIND_A * tw["wind"][1] * h, 0)
@@ -624,6 +643,14 @@ def draw_icon(ctx, key, x, y, size, t=0.0, rgb=(0.45, 1.0, 0.95), alpha=1.0, d=1
         ctx.close_path(); ctx.stroke()
         _arrow(ctx, 0.3 * s, -0.4 * s, 0.75 * s, -0.75 * s, lw * 0.7, s * 0.16)
         _arrow(ctx, -0.75 * s, 0.45 * s, -0.42 * s, 0.25 * s, lw * 0.7, s * 0.16)
+    elif key == "rocket":                       # ball with a flame tail behind it (it shoots forward)
+        ctx.new_path(); ctx.arc(0.18 * s, -0.18 * s, 0.3 * s, 0, 2 * math.pi); ctx.fill()
+        fl = 1 + 0.15 * math.sin(t * 30)
+        ctx.set_source_rgba(1.0, 0.55, 0.1, alpha)
+        ctx.new_path(); ctx.move_to(-0.05 * s, 0.05 * s); ctx.line_to(-0.75 * s * fl, 0.75 * s * fl)
+        ctx.line_to(0.12 * s, 0.22 * s); ctx.close_path(); ctx.fill()
+        ctx.new_path(); ctx.move_to(-0.1 * s, -0.12 * s); ctx.line_to(-0.62 * s * fl, 0.2 * s); ctx.line_to(0.0, 0.08 * s)
+        ctx.close_path(); ctx.fill()
     elif key == "TURBO":                        # double chevron
         for xx in (-0.3, 0.15):
             ctx.new_path(); ctx.move_to(xx * s, -0.45 * s); ctx.line_to((xx + 0.35) * s, 0); ctx.line_to(xx * s, 0.45 * s); ctx.stroke()

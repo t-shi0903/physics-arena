@@ -176,11 +176,16 @@ def checks(now):
     except Exception as e:  # noqa: BLE001
         info.append(f"（Actions の記録を読めませんでした：{e}）")
     try:  # Facebook/Instagram cross-posts (2026-12-11: token stopped working and nobody noticed; chores give up after 3 tries)
-        errs = []
-        for f in sorted(glob.glob("videos/*/result.json"))[-12:]:
+        # only failures after the newest successful cross-post count (2026-12-13: alarm kept firing after the
+        # owner had fixed the token, because older failures stayed in the window); order by publish time, not id
+        tried = []
+        for f in sorted(glob.glob("videos/*/result.json"))[-16:]:
             r = json.load(open(f))
-            if r.get("social_error") and dt.datetime.fromisoformat(r["posted_at"]) <= now:
-                errs.append((r["id"], r["social_error"]))
+            if r.get("posted_at") and dt.datetime.fromisoformat(r["posted_at"]) <= now and (r.get("social_error") or r.get("social")):
+                tried.append((r["posted_at"], r["id"], r.get("social_error")))
+        tried.sort()
+        last_ok = max((i for i, t in enumerate(tried) if not t[2]), default=-1)
+        errs = [(i_d, e) for _, i_d, e in tried[last_ok + 1:] if e]
         if errs:
             info.append(f"Facebook/Instagram への転載失敗：{len(errs)} 本（最新 {errs[-1][0]}）")
             if any("OAuthException" in e or "Cannot call API" in e or "access token" in e.lower() for _, e in errs):

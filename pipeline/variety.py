@@ -49,6 +49,7 @@ TWIST_TEXT = {
     "heavy_end": ("and gravity doubles at the end", ["Last stretch weighs double. Like Mondays.", "The final drop hits different."]),
     "wind": ("in crazy wind", ["Blame the wind. Everybody else will.", "The forecast said 'chaos' and meant it."]),
     "tiny": ("with tiny marbles", ["Tiny marbles, giant drama.", "Small balls, big lava energy."]),
+    "rocket": ("but last place gets a rocket", ["Being last finally has a perk.", "Falling behind is now a launch strategy."]),
 }
 
 FORMATS = {
@@ -57,7 +58,7 @@ FORMATS = {
                  "Bomb tag", "Bomb tag · Matchday {md}", ["hot potato", "bomb"]),
     "sword_battle": (["shockwave", "vortex", "chaos", "bumpers", "items", "laser"], [2, 4, 6],
                      "Sword battle", "Sword battle · Matchday {md}", ["sword battle", "battle"]),
-    "marble_race": (["bouncy", "low_gravity", "heavy_end", "wind", "tiny"], [8, 10],
+    "marble_race": (["bouncy", "low_gravity", "heavy_end", "wind", "tiny", "rocket"], [8, 10],
                     "Lava race", "Lava race · Matchday {md}", ["marble race", "lava", "race"]),
 }
 # compatible twist pairs (a second twist doubles the number of distinct videos)

@@ -1,0 +1,37 @@
+{
+ "id": "2026-12-19p",
+ "sim": "territory_war",
+ "spec": {
+  "seed": 1919,
+  "n": 6,
+  "participants": "colors"
+ },
+ "variant_key": "exploit:territory_war:colors6",
+ "meta": {
+  "title": "6 colors, one map. Least land is OUT",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "paint the map",
+   "colors",
+   "map"
+  ],
+  "first_comment": "Grey squares are the only real estate still affordable."
+ },
+ "labels": {
+  "participants": "colors",
+  "group": "colors",
+  "n": 6,
+  "rule": "territory_war",
+  "format": "territory_war",
+  "role": "exploit",
+  "novelty": "exploit",
+  "league": false,
+  "title_style": "count_first",
+  "hook": "burst_start+question",
+  "ending": "winner+question",
+  "source": "planner-2026-12-13"
+ },
+ "hypothesis": "実績枠：陣取りは v24h 上位（10q 1,212・13q 1,415、どちらもリーグ・国旗）。単発・色で作り直し＝リーグ/国旗なしでも同じ帯に乗るかを見る（変える要素：リーグ→単発、国→色）"
+}
