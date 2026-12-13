@@ -2561,6 +2561,20 @@
 "tr": "KIRMIZI vs MAVİ: vurulduğunda kılıcın uzar!",
 "vi": "ĐỎ vs XANH: bị đánh trúng thì kiếm của bạn dài hơn!"
 },
+"RED vs GREEN: every hit grows the sword": {
+"ar": "الأحمر ضد الأخضر: كل ضربة تُكبّر السيف",
+"de": "ROT vs GRÜN: Jeder Treffer lässt das Schwert wachsen",
+"es": "ROJO vs VERDE: cada golpe hace crecer la espada",
+"fr": "ROUGE vs VERT : chaque coup fait grandir l'épée",
+"hi": "लाल बनाम हरा: हर वार से तलवार और बड़ी होती है",
+"id": "MERAH vs HIJAU: setiap pukulan membuat pedang makin besar",
+"it": "ROSSO vs VERDE: ogni colpo fa crescere la spada",
+"ja": "赤 vs 緑：一撃ごとに剣が大きくなる",
+"ko": "빨강 vs 초록: 한 대 맞을 때마다 검이 커진다",
+"pt": "VERMELHO vs VERDE: cada golpe faz a espada crescer",
+"tr": "KIRMIZI vs YEŞİL: her vuruşta kılıç büyüyor",
+"vi": "ĐỎ vs XANH: mỗi cú đánh làm thanh kiếm lớn thêm"
+},
 "Red vs Blue in a sword battle. Which color wins? Pick yours before the start!": {
 "ar": "معركة سيوف بين الأحمر والأزرق. أي لون سيفوز؟ اختر لونك قبل البداية!",
 "de": "Rot gegen Blau im Schwertkampf. Welche Farbe gewinnt? Wähl deine, bevor es losgeht!",
@@ -2574,6 +2588,20 @@
 "pt": "Vermelho vs Azul numa batalha de espadas. Qual cor vence? Escolha a sua antes do início!",
 "tr": "Kırmızı ile mavinin kılıç savaşı. Hangi renk kazanacak? Başlamadan önce rengini seç!",
 "vi": "Đỏ đấu Xanh trong trận kiếm. Màu nào thắng? Chọn màu của bạn trước khi bắt đầu!"
+},
+"Red vs Green in a sword battle. Which color wins? Pick yours before the start!": {
+"ar": "الأحمر ضد الأخضر في معركة السيوف. أي لون سيفوز؟ اختر لونك قبل البداية!",
+"de": "Rot gegen Grün im Schwertkampf. Welche Farbe gewinnt? Wähle deine vor dem Start!",
+"es": "Rojo vs Verde en una batalla de espadas. ¡¿Qué color gana?! ¡Elige el tuyo antes del inicio!",
+"fr": "Rouge contre Vert dans un combat d'épées. Quelle couleur va gagner ? Choisis la tienne avant le départ !",
+"hi": "तलवारों की लड़ाई में लाल बनाम हरा। कौन सा रंग जीतेगा? शुरू होने से पहले अपना रंग चुनो!",
+"id": "Merah vs Hijau dalam pertarungan pedang. Warna mana yang menang? Pilih warnamu sebelum mulai!",
+"it": "Rosso contro Verde in una battaglia di spade. Quale colore vincerà? Scegli il tuo prima dell'inizio!",
+"ja": "赤対緑の剣バトル。どちらの色が勝つ？スタート前に好きな色を選ぼう！",
+"ko": "빨강과 초록의 검 대결. 어느 색이 이길까? 시작 전에 색을 골라 보세요!",
+"pt": "Vermelho vs Verde numa batalha de espadas. Qual cor vai vencer? Escolha a sua antes de começar!",
+"tr": "Kılıç dövüşünde Kırmızı vs Yeşil. Hangi renk kazanacak? Başlamadan önce rengini seç!",
+"vi": "Đỏ đấu với Xanh trong trận chiến kiếm. Màu nào sẽ thắng? Chọn màu của bạn trước khi bắt đầu!"
 },
 "Red, Orange, Yellow and Green in a sword battle. Which color wins? Pick yours before the start!": {
 "ar": "الأحمر والبرتقالي والأصفر والأخضر في معركة السيوف! أي لون سيفوز؟ اختر لونك قبل البداية!",
