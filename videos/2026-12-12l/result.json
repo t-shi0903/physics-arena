@@ -662,8 +662,13 @@
    "versus",
    "question"
   ],
-  "current": "versus",
-  "log": [],
+  "current": "question",
+  "log": [
+   [
+    "2026-12-13T08:07+00:00",
+    "question"
+   ]
+  ],
   "hook": {
    "headline": "WHO SURVIVES THE CUTS?",
    "kicker": "16 COUNTRIES",
