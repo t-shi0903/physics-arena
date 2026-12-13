@@ -1,0 +1,234 @@
+{
+ "id": "2026-12-15q",
+ "posted_at": "2026-12-15T00:47:00+00:00",
+ "uploaded_at": "2026-12-13T01:43:14.401788+00:00",
+ "render": {
+  "duration": 21.15,
+  "winner": "UK",
+  "participants": [
+   "FINLAND",
+   "BELGIUM",
+   "IRELAND",
+   "SWEDEN",
+   "UK",
+   "DENMARK"
+  ],
+  "ko_order": [
+   "DENMARK",
+   "SWEDEN",
+   "BELGIUM",
+   "FINLAND",
+   "IRELAND"
+  ],
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 813
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-15q.mp4.sheet.png",
+  "spec": {
+   "seed": 15279,
+   "twists": [
+    "chaos"
+   ],
+   "n": 6,
+   "participants": "countries",
+   "league": true,
+   "hook_sub": "Matchday 9 · Hits grow your sword | Twist: Chaos Kicks",
+   "matchday": 9,
+   "countries": [
+    "FI",
+    "BE",
+    "IE",
+    "SE",
+    "GB",
+    "DK"
+   ],
+   "cta_text": "SUBSCRIBE to see who tops the table",
+   "start": "charge",
+   "damage": 27,
+   "damage_ramp": 0.06,
+   "_tuned": {
+    "winner_t": 14.94,
+    "max_quiet": 3.97,
+    "pacing_ok": true,
+    "max_no_hit": 0.61,
+    "climax_ratio": 1.23,
+    "climax_ok": true
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 813,
+   "winner_t": 14.944444444446141,
+   "max_quiet": 3.97,
+   "pacing_ok": true,
+   "max_no_hit": 0.61,
+   "climax_ratio": 1.23,
+   "climax_ok": true
+  },
+  "league": {
+   "matchday": 9,
+   "gained": {
+    "GB": 10,
+    "IE": 6,
+    "FI": 4,
+    "BE": 2,
+    "SE": 1,
+    "DK": 0
+   },
+   "card": "/home/runner/work/physics-arena/physics-arena/out/2026-12-15q.mp4.card.mp4.png",
+   "table": [
+    [
+     "IE",
+     34
+    ],
+    [
+     "DK",
+     26
+    ],
+    [
+     "GB",
+     21
+    ],
+    [
+     "NO",
+     20
+    ],
+    [
+     "FI",
+     19
+    ],
+    [
+     "FR",
+     18
+    ],
+    [
+     "AT",
+     16
+    ],
+    [
+     "PL",
+     16
+    ],
+    [
+     "SE",
+     15
+    ],
+    [
+     "US",
+     11
+    ],
+    [
+     "BE",
+     7
+    ],
+    [
+     "DE",
+     4
+    ]
+   ],
+   "table_before": [
+    [
+     "IE",
+     28
+    ],
+    [
+     "DK",
+     26
+    ],
+    [
+     "NO",
+     20
+    ],
+    [
+     "FR",
+     18
+    ],
+    [
+     "AT",
+     16
+    ],
+    [
+     "PL",
+     16
+    ],
+    [
+     "FI",
+     15
+    ],
+    [
+     "SE",
+     14
+    ],
+    [
+     "GB",
+     11
+    ],
+    [
+     "US",
+     11
+    ],
+    [
+     "BE",
+     5
+    ],
+    [
+     "DE",
+     4
+    ]
+   ],
+   "playlist": "PLcGx75vRp3-g"
+  },
+  "cold_open": {
+   "seconds": 1.2,
+   "from": 9.4,
+   "headline": "CHAOS KICKS!",
+   "source": "twist"
+  },
+  "render_rules": "starts-pace-likesub-2026-12-12"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "eJMoZ02VPhQ",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-15T00:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "Swords with random chaos kicks · Matchday 9"
+ },
+ "thumb_test": {
+  "kind": "short",
+  "arms": [
+   "closeup",
+   "hook"
+  ],
+  "current": "closeup",
+  "log": [],
+  "hook": {
+   "headline": "CHAOS KICKS!",
+   "kicker": "MATCHDAY 9",
+   "source": "twist"
+  },
+  "files": {
+   "hook": "thumbs/hook.jpg",
+   "action": "thumbs/action.jpg",
+   "closeup": "thumbs/closeup.jpg"
+  }
+ },
+ "thumbnail": {
+  "ok": true
+ },
+ "pending": [
+  "first_comment",
+  "playlist",
+  "link_next",
+  "social"
+ ]
+}

@@ -13,7 +13,7 @@
  },
  "variant_key": "variety:sword_battle:chaos:league:4",
  "meta": {
-  "title": "Swords with random chaos kicks · Matchday {md}",
+  "title": "Swords with random chaos kicks · Matchday 9",
   "tags": [
    "physics",
    "simulation",
@@ -39,7 +39,9 @@
   "ending": "winner+question",
   "source": "variety.py",
   "novelty": "twist",
-  "role": "series"
+  "role": "series",
+  "start": "charge",
+  "cold_open": "on"
  },
  "hypothesis": "ツイスト『CHAOS KICKS』（sword_battle）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
 }
