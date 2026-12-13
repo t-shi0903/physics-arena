@@ -191,6 +191,6 @@
   "Marble Races": "UExMTGtOaUg5TnRhOC4wMTcyMDhGQUE4NTIzM0Y5"
  },
  "social": {},
- "social_error": "facebook: POST https://graph.facebook.com/v25.0/1554161387775140/video_reels -> 400 {'error': {'message': 'Cannot call API for app 1457108289932999 on behalf of user 122109144135566459', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'A7E_YnNTcoxoJcwHA0Tv3kf'}}; instagram: POST https://graph.f",
- "chore_tries": 1
+ "social_error": "facebook: POST https://graph.facebook.com/v25.0/1554161387775140/video_reels -> 400 {'error': {'message': 'Cannot call API for app 1457108289932999 on behalf of user 122109144135566459', 'type': 'OAuthException', 'code': 200, 'fbtrace_id': 'ArcdSSAliQ7iat5jBACgFCS'}}; instagram: POST https://graph.f",
+ "chore_tries": 2
 }
