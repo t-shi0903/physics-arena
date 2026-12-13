@@ -1,11 +1,11 @@
 {
- "collected_at": "2026-12-13T01:36:41.992723+00:00",
+ "collected_at": "2026-12-13T03:17:48.050705+00:00",
  "channel": [
   {
    "id": "UChE-TJVOCdX_7yWfbHtphPw",
    "title": "Physics Arena",
    "stats": {
-    "viewCount": "23893",
+    "viewCount": "26180",
     "subscriberCount": "18",
     "hiddenSubscriberCount": false,
     "videoCount": "25"
@@ -28,7 +28,7 @@
    },
    "title": "Which color survives the shrinking ring?",
    "duration": 24.32,
-   "age_hours": 159.2,
+   "age_hours": 160.8,
    "stats": {
     "viewCount": "1292",
     "likeCount": "6",
@@ -174,7 +174,7 @@
    },
    "title": "8 countries enter. Only 1 survives.",
    "duration": 24.85,
-   "age_hours": 157.4,
+   "age_hours": 159.1,
    "stats": {
     "viewCount": "1235",
     "likeCount": "8",
@@ -322,7 +322,7 @@
    },
    "title": "16 Countries, 1 Crown: The Physics Tournament",
    "duration": 630.34,
-   "age_hours": 107.3,
+   "age_hours": 109.0,
    "stats": {
     "viewCount": "111",
     "likeCount": "0",
@@ -468,9 +468,9 @@
    },
    "title": "4 countries, 4 swords. Every hit makes the sword longer",
    "duration": 30.45,
-   "age_hours": 147.6,
+   "age_hours": 149.2,
    "stats": {
-    "viewCount": "1425",
+    "viewCount": "1426",
     "likeCount": "7",
     "dislikeCount": "0",
     "favoriteCount": "0",
@@ -614,7 +614,7 @@
    },
    "title": "16 countries, 2 exits, 1 winner. Is yours the last one?",
    "duration": 29.45,
-   "age_hours": 144.2,
+   "age_hours": 145.9,
    "stats": {
     "viewCount": "1365",
     "likeCount": "7",
@@ -761,7 +761,7 @@
    },
    "title": "RED vs BLUE: getting hit makes your sword longer",
    "duration": 14.73,
-   "age_hours": 123.8,
+   "age_hours": 125.4,
    "stats": {
     "viewCount": "1264",
     "likeCount": "11",
@@ -912,7 +912,7 @@
    },
    "title": "3 exits and low gravity. Pick your color!",
    "duration": 16.63,
-   "age_hours": 117.8,
+   "age_hours": 119.5,
    "stats": {
     "viewCount": "1362",
     "likeCount": "12",
@@ -1063,7 +1063,7 @@
    },
    "title": "Northern Europe showdown. Which flag survives?",
    "duration": 16.15,
-   "age_hours": 103.8,
+   "age_hours": 105.5,
    "stats": {
     "viewCount": "1047",
     "likeCount": "11",
@@ -1218,7 +1218,7 @@
    },
    "title": "Matchday 1: 8 flags vs the lava",
    "duration": 26.48,
-   "age_hours": 96.8,
+   "age_hours": 98.5,
    "stats": {
     "viewCount": "1300",
     "likeCount": "5",
@@ -1375,7 +1375,7 @@
    },
    "title": "Matchday 2: six flags, six growing swords",
    "duration": 16.5,
-   "age_hours": 86.8,
+   "age_hours": 88.5,
    "stats": {
     "viewCount": "1251",
     "likeCount": "1",
@@ -1528,16 +1528,16 @@
    },
    "title": "20 countries battle royale. Where does yours finish?",
    "duration": 23.47,
-   "age_hours": 79.8,
+   "age_hours": 81.5,
    "stats": {
-    "viewCount": "1332",
+    "viewCount": "1333",
     "likeCount": "8",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 6.01,
+    "likes_per_1k": 6.0,
     "comments_per_1k": 0.75,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0,
@@ -1687,7 +1687,7 @@
    },
    "title": "Least land is OUT · Matchday 3",
    "duration": 24.72,
-   "age_hours": 72.8,
+   "age_hours": 74.5,
    "stats": {
     "viewCount": "1271",
     "likeCount": "9",
@@ -1846,7 +1846,7 @@
    },
    "title": "Lava race: BOUNCY MARBLES + WIND GUSTS",
    "duration": 22.92,
-   "age_hours": 62.8,
+   "age_hours": 64.5,
    "stats": {
     "viewCount": "1209",
     "likeCount": "8",
@@ -2000,7 +2000,7 @@
    },
    "title": "Get hit, grow FAST. Who survives?",
    "duration": 13.95,
-   "age_hours": 55.8,
+   "age_hours": 57.5,
    "stats": {
     "viewCount": "1281",
     "likeCount": "2",
@@ -2160,7 +2160,7 @@
    },
    "title": "Don't hold the bomb · Matchday 4",
    "duration": 29.35,
-   "age_hours": 48.8,
+   "age_hours": 50.5,
    "stats": {
     "viewCount": "997",
     "likeCount": "6",
@@ -2317,16 +2317,16 @@
    },
    "title": "Sword battle but shockwaves keep hitting",
    "duration": 17.93,
-   "age_hours": 38.8,
+   "age_hours": 40.5,
    "stats": {
-    "viewCount": "907",
+    "viewCount": "908",
     "likeCount": "3",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 3.31,
+    "likes_per_1k": 3.3,
     "comments_per_1k": 1.1,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
@@ -2360,7 +2360,7 @@
    },
    "title": "Zero gravity survival: 8 colors",
    "duration": 19.02,
-   "age_hours": 43.8,
+   "age_hours": 45.5,
    "stats": {
     "viewCount": "1039",
     "likeCount": "9",
@@ -2512,7 +2512,7 @@
    },
    "title": "16 Countries, 15 Physics Events. Only One Wins.",
    "duration": 525.86,
-   "age_hours": 12.8,
+   "age_hours": 14.5,
    "stats": {
     "viewCount": "0",
     "likeCount": "0",
@@ -2550,7 +2550,7 @@
    },
    "title": "Low gravity, three exits. 8 colors fight to stay in",
    "duration": 17.92,
-   "age_hours": 31.8,
+   "age_hours": 33.5,
    "stats": {
     "viewCount": "954",
     "likeCount": "11",
@@ -2594,7 +2594,7 @@
    },
    "title": "Lava race: WIND GUSTS + HEAVY FINISH · Matchday 5",
    "duration": 24.15,
-   "age_hours": 59.3,
+   "age_hours": 61.0,
    "stats": {
     "viewCount": "1349",
     "likeCount": "4",
@@ -2752,9 +2752,9 @@
    },
    "title": "Bomb tag: CHAOS KICKS + GIANT MODE",
    "duration": 22.93,
-   "age_hours": 14.8,
+   "age_hours": 16.5,
    "stats": {
-    "viewCount": "839",
+    "viewCount": "840",
     "likeCount": "2",
     "dislikeCount": "0",
     "favoriteCount": "0",
@@ -2795,7 +2795,7 @@
    },
    "title": "Outrun the lava: 8 flags, 1 survivor",
    "duration": 23.92,
-   "age_hours": 19.8,
+   "age_hours": 21.5,
    "stats": {
     "viewCount": "1040",
     "likeCount": "5",
@@ -2834,7 +2834,7 @@
    },
    "title": "The losing ball gets the longest sword",
    "duration": 14.52,
-   "age_hours": 24.8,
+   "age_hours": 26.5,
    "stats": {
     "viewCount": "1109",
     "likeCount": "11",
@@ -2881,17 +2881,17 @@
    },
    "title": "8 countries paint the map · Matchday 6",
    "duration": 31.9,
-   "age_hours": 7.8,
+   "age_hours": 9.5,
    "stats": {
-    "viewCount": "1254",
+    "viewCount": "1307",
     "likeCount": "4",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 3.19,
-    "comments_per_1k": 0.8,
+    "likes_per_1k": 3.06,
+    "comments_per_1k": 0.77,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
@@ -2926,17 +2926,17 @@
    },
    "title": "Sword battle but shockwaves keep hitting · Matchday 7",
    "duration": 17.98,
-   "age_hours": 0.8,
+   "age_hours": 2.5,
    "stats": {
-    "viewCount": "12",
-    "likeCount": "1",
+    "viewCount": "166",
+    "likeCount": "2",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 83.33,
-    "comments_per_1k": 83.33,
+    "likes_per_1k": 12.05,
+    "comments_per_1k": 6.02,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
