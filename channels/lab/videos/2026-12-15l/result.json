@@ -1,0 +1,117 @@
+{
+ "id": "2026-12-15l",
+ "posted_at": "2026-12-14T18:30:00+00:00",
+ "uploaded_at": "2026-12-14T09:42:39.239681+00:00",
+ "render": {
+  "duration": 15.2,
+  "participants": [],
+  "fps": 30,
+  "sim": "lab3d",
+  "exp": "bounce",
+  "values": [
+   0,
+   25,
+   50,
+   75,
+   100
+  ],
+  "layout_audit": {},
+  "hits": [
+   0.53,
+   3.13,
+   3.5,
+   5.73,
+   6.3,
+   6.67,
+   8.33,
+   9.03,
+   9.63,
+   10.13,
+   10.93,
+   11.73,
+   12.53,
+   12.93,
+   13.43
+  ],
+  "segments": [
+   {
+    "value": 0,
+    "start": 0.0
+   },
+   {
+    "value": 25,
+    "start": 2.6
+   },
+   {
+    "value": 50,
+    "start": 5.2
+   },
+   {
+    "value": 75,
+    "start": 7.8
+   },
+   {
+    "value": 100,
+    "start": 10.4
+   }
+  ],
+  "sheet": "out/2026-12-15l_sheet.jpg",
+  "spec": {
+   "exp": "bounce",
+   "obstacle": "stairs",
+   "shape": "sphere",
+   "palette": "lime",
+   "seed": 51352,
+   "render_id": "2026-12-15l",
+   "cold_open": false,
+   "_ab": {},
+   "values": [
+    0,
+    25,
+    50,
+    75,
+    100
+   ],
+   "drop": 3.71,
+   "tilt": [
+    -0.08,
+    -0.23,
+    -0.12
+   ],
+   "cam_yaw": -0.15,
+   "cam_r": 9.8,
+   "lens": 26,
+   "cam_tz": 2.0
+  },
+  "sanity": {
+   "max_quiet": 1.7,
+   "pacing_ok": true,
+   "climax_ok": true,
+   "climax_ratio": 9.9,
+   "note": "climax = largest value in the last step",
+   "problems": [],
+   "ok": true
+  },
+  "render_rules": "moments-endblur-bombpass-2026-12-14",
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/channels/lab/out/2026-12-15l.mp4.sheet.png"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "CzRYpUQwF4U",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-14T18:30:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "0% vs 100% Bounciness Down the Stairs"
+ },
+ "thumbnail_error": "403 Forbidden: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n       ",
+ "pending": [
+  "first_comment",
+  "playlist"
+ ]
+}

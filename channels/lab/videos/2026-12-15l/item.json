@@ -8,7 +8,8 @@
   "palette": "lime",
   "seed": 51352,
   "render_id": "2026-12-15l",
-  "cold_open": false
+  "cold_open": false,
+  "_ab": {}
  },
  "variant_key": "lab3d:bounce:stairs:sphere",
  "meta": {

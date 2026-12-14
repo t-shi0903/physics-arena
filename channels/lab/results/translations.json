@@ -1,4 +1,18 @@
 {
+"0% vs 100% Bounciness Down the Stairs": {
+"ar": "0% مقابل 100% من الارتداد على الدرج",
+"de": "0% vs 100% Sprungkraft beim Treppenabstieg",
+"es": "0% vs 100% de rebote bajando las escaleras",
+"fr": "0% vs 100% de rebond en descendant les escaliers",
+"hi": "सीढ़ियों से नीचे: 0% बनाम 100% उछाल",
+"id": "0% vs 100% Memantul Menuruni Tangga",
+"it": "0% vs 100% di rimbalzo scendendo le scale",
+"ja": "階段を下る！反発力0% vs 100%",
+"ko": "계단 내려가기 튕김력 0% vs 100%",
+"pt": "0% vs 100% de quicar descendo a escada",
+"tr": "Merdivenden inerken 0% vs 100% zıplama",
+"vi": "0% vs 100% độ nảy xuống cầu thang"
+},
 "0% vs 100% Softness on a Bed of Spikes": {
 "ar": "نعومة 0% مقابل 100% على سرير من المسامير",
 "de": "0% vs 100% Weichheit auf einem Nagelbett",
@@ -26,6 +40,20 @@
 "pt": "Só uma coisa muda, de 0% a 100%, e todo o resto continua igual, então você vê exatamente o que ela faz. Cada quadro é calculado por código de física real e renderizado em 3D. Nada é animado quadro a quadro.",
 "tr": "%0'dan %100'e sadece bir şey değişiyor, geri kalan her şey aynı kalıyor; böylece tam olarak ne yaptığını görüyorsun. Her kare gerçek fizik koduyla hesaplanıyor ve 3D olarak işleniyor. Hiçbir şey elle animasyonlanmıyor.",
 "vi": "Chỉ có một thứ thay đổi từ 0% đến 100%, mọi thứ khác giữ nguyên, nên bạn thấy rõ nó tác động thế nào. Mỗi khung hình được tính bằng mã vật lý thật và dựng 3D. Không có gì được tạo hoạt ảnh bằng tay."
+},
+"What does bounciness really do? A jelly ball meets the stairs at 0%, then step by step up to 100%.": {
+"ar": "ماذا يفعل الارتداد حقًا؟ كرة الجيلي تواجه الدرج بنسبة 0%، ثم خطوة بخطوة حتى 100%!",
+"de": "Was bringt Sprungkraft wirklich? Ein Gelee-Ball trifft die Treppe bei 0%, dann Stufe für Stufe bis zu 100%.",
+"es": "¿Qué hace realmente el rebote? Una bola de gelatina baja las escaleras con 0%, y luego, paso a paso, hasta 100%.",
+"fr": "À quoi sert vraiment le rebond ? Une balle gélatineuse affronte les escaliers à 0 %, puis marche après marche jusqu'à 100 %.",
+"hi": "उछाल असल में क्या करता है? जेली बॉल 0% से सीढ़ियों का सामना करती है, फिर कदम-दर-कदम 100% तक।",
+"id": "Apa sih sebenarnya fungsi memantul? Bola jeli menghadapi tangga dengan 0%, lalu naik selangkah demi selangkah hingga 100%.",
+"it": "A cosa serve davvero il rimbalzo? Una palla di gelatina affronta le scale con lo 0%, poi gradino dopo gradino fino al 100%.",
+"ja": "反発力って本当は何をするの？ゼリーボールが0%から始まり、一段ずつ100%まで試していく。",
+"ko": "튕김력은 정말 무슨 역할을 할까? 젤리 공이 0%로 계단을 만나고, 한 단계씩 100%까지 올라간다!",
+"pt": "O que o quique realmente faz? Uma bola de gelatina encara a escada com 0%, e depois, degrau por degrau, até 100%.",
+"tr": "Zıplama gerçekte ne işe yarar? Jöle top merdivenlerle %0 ile karşılaşıyor, sonra adım adım %100'e kadar!",
+"vi": "Độ nảy thực sự làm gì? Quả bóng thạch đối mặt cầu thang với 0%, rồi từng bậc tăng dần đến 100%!"
 },
 "What does softness really do? A jelly cube meets a bed of spikes at 0%, then step by step up to 100%.": {
 "ar": "ماذا تفعل النعومة فعلاً؟ مكعب هلامي يسقط على سرير من المسامير عند 0%، ثم نرفعها خطوة بخطوة حتى 100%.",
