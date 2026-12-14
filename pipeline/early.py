@@ -541,9 +541,49 @@ def ab_report(P=None, cur=None, d=None):
             parts.append(f"{arm}: n={len(vs)} 比の中央値 {round(stt.median(rs), 2) if rs else '-'} 不調 {bad} "
                          f"継続 {round(stt.median(ss)) if ss else '-'}%")
         ns = [len(v) for v in arms.values()]
-        ready = "判定可（各3本以上）" if len(ns) >= 2 and min(ns) >= 3 else "データ待ち（各3本で判定）"
+        win = ab_decision(k)
+        ready = (f"決着：{win}（produce が以後この設定に固定）" if win else
+                 "データ待ち（公開3時間後の伸びで判定。各2本で一方が全滅なら即決、各3本で差0.3以上）")
         lines.append(f"- A/B {k}: " + " / ".join(parts) + f" → {ready}")
     return lines
+
+
+def ab_decision(test, now=None):
+    """Winner arm of a running ON/OFF test as soon as the early curves make it clear, else None (owner 2026-12-14:
+    "PDCAを最速で"). Early ratio is known ~3-6 h after publish (a stall shows in the first 1-2 h), so this needs no
+    2-day API lag. Clear = each arm n >= 3 and the medians differ by >= 0.3 with >= 2 more bad videos in the loser,
+    or each arm n >= 2 and one arm all bad while the other has none."""
+    d = _load()
+    P = posted(now)
+    cur = curves(d)
+    fv = _final_views()
+    med = _final_median(P, fv)
+    arms = {}
+    for vid, p in P.items():
+        arm = (p["item"].get("labels") or {}).get(test)
+        if not arm:
+            continue
+        st, ratio = health(vid, P, cur, d, fv, med)
+        age = (status(vid, cur, d, set(P)).get("age_h") or 99)
+        if st == "NO DATA" or ratio is None or (age < 3 and st not in ("STALL",)):
+            continue   # too young to call (a stall is already visible; a normal one needs ~3 h)
+        arms.setdefault(arm, []).append((st in ("STALL", "WEAK"), ratio))
+    if len(arms) != 2:
+        return None
+    (a, va), (b, vb) = sorted(arms.items())
+    bad_a, bad_b = sum(x for x, _ in va), sum(x for x, _ in vb)
+    if min(len(va), len(vb)) >= 2:
+        if bad_a == len(va) and bad_b == 0:
+            return b
+        if bad_b == len(vb) and bad_a == 0:
+            return a
+    if min(len(va), len(vb)) >= 3:
+        ma, mb = stt.median(r for _, r in va), stt.median(r for _, r in vb)
+        if ma - mb >= 0.3 and bad_b - bad_a >= 2:
+            return a
+        if mb - ma >= 0.3 and bad_a - bad_b >= 2:
+            return b
+    return None
 
 
 # ------------------------------------------------------------------ report (review.py / CLI)

@@ -564,6 +564,17 @@ def cold_open_ab(item, spec):
     >= 3 public Shorts per arm. Remove this function (or pin an arm) once decided."""
     if item.get("format") == "long" or item.get("sim") == "lab3d" or "cold_open" in spec:
         return
+    try:   # decided by the early curves -> every Short uses the winner from now on (no human in the loop)
+        import early
+        win = early.ab_decision("cold_open_ab")
+    except Exception as e:  # noqa: BLE001
+        print("cold open A/B decision skipped:", e)
+        win = None
+    if win:
+        if win == "off":
+            spec["cold_open"] = False
+        item.setdefault("labels", {})["cold_open_decided"] = win
+        return
     last = None
     vdir = os.path.join(ROOT, "videos")
     for vid in sorted(os.listdir(vdir)) if os.path.isdir(vdir) else []:
