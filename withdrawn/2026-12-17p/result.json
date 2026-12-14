@@ -113,5 +113,17 @@
   "first_comment",
   "playlist",
   "social"
- ]
+ ],
+ "withdrawn": {
+  "at": "2026-12-14T08:44:46.400158+00:00",
+  "status": {
+   "uploadStatus": "processed",
+   "privacyStatus": "private",
+   "license": "youtube",
+   "embeddable": false,
+   "publicStatsViewable": false,
+   "madeForKids": false,
+   "selfDeclaredMadeForKids": false
+  }
+ }
 }
