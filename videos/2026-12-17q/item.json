@@ -8,7 +8,7 @@
   "participants": "countries"
  },
  "meta": {
-  "title": "8 flags, one map, nobody shares · Matchday {md}",
+  "title": "8 flags, one map, nobody shares · Matchday 11",
   "tags": [
    "physics",
    "simulation",
@@ -35,7 +35,9 @@
   "novelty": "exploit",
   "title_style": "matchup_first",
   "cta": "league_table",
-  "role": "series"
+  "role": "series",
+  "start": "burst",
+  "cold_open": "on"
  },
  "hypothesis": "シリーズ枠。陣取りは v24h 1,212（n=1）で全形式トップ＝リーグでもう一度（MD6 と同条件、seed のみ変更）。n=2 で陣取りが他形式より上かを見る"
 }

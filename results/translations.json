@@ -69,6 +69,20 @@
 "tr": "1. 🇮🇪 İrlanda 34 puan",
 "vi": "1. 🇮🇪 Ireland 34 điểm"
 },
+"1. 🇮🇪 Ireland 44 pts": {
+"ar": "1. 🇮🇪 أيرلندا 44 نقطة",
+"de": "1. 🇮🇪 Irland 44 Pkt",
+"es": "1. 🇮🇪 Irlanda 44 pts",
+"fr": "1. 🇮🇪 Irlande 44 pts",
+"hi": "1. 🇮🇪 आयरलैंड 44 अंक",
+"id": "1. 🇮🇪 Irlandia 44 poin",
+"it": "1. 🇮🇪 Irlanda 44 pt",
+"ja": "1. 🇮🇪 アイルランド 44pt",
+"ko": "1. 🇮🇪 아일랜드 44점",
+"pt": "1. 🇮🇪 Irlanda 44 pts",
+"tr": "1. 🇮🇪 İrlanda 44 puan",
+"vi": "1. 🇮🇪 Ireland 44 điểm"
+},
 "10. 🇧🇪 Belgium 3 pts": {
 "ar": "10. 🇧🇪 بلجيكا 3 نقاط",
 "de": "10. 🇧🇪 Belgien 3 Pkt",
@@ -223,6 +237,20 @@
 "tr": "11. 🇧🇪 Belçika 7 puan",
 "vi": "11. 🇧🇪 Bỉ 7 điểm"
 },
+"11. 🇩🇪 Germany 8 pts": {
+"ar": "11. 🇩🇪 ألمانيا 8 نقاط",
+"de": "11. 🇩🇪 Deutschland 8 Pkt",
+"es": "11. 🇩🇪 Alemania 8 pts",
+"fr": "11. 🇩🇪 Allemagne 8 pts",
+"hi": "11. 🇩🇪 जर्मनी 8 अंक",
+"id": "11. 🇩🇪 Jerman 8 poin",
+"it": "11. 🇩🇪 Germania 8 pt",
+"ja": "11. 🇩🇪 ドイツ 8pt",
+"ko": "11. 🇩🇪 독일 8점",
+"pt": "11. 🇩🇪 Alemanha 8 pts",
+"tr": "11. 🇩🇪 Almanya 8 puan",
+"vi": "11. 🇩🇪 Đức 8 điểm"
+},
 "11. 🇸🇪 Sweden 0 pts": {
 "ar": "11. 🇸🇪 السويد 0 نقاط",
 "de": "11. 🇸🇪 Schweden 0 Pkt",
@@ -292,6 +320,20 @@
 "pt": "12 países: só um sobrevive ao anel que encolhe",
 "tr": "12 ülke: Küçülen halkada yalnızca biri hayatta kalıyor",
 "vi": "12 quốc gia: chỉ một đội sống sót trong vòng tròn thu hẹp"
+},
+"12. 🇧🇪 Belgium 7 pts": {
+"ar": "12. 🇧🇪 بلجيكا 7 نقاط",
+"de": "12. 🇧🇪 Belgien 7 Pkt",
+"es": "12. 🇧🇪 Bélgica 7 pts",
+"fr": "12. 🇧🇪 Belgique 7 pts",
+"hi": "12. 🇧🇪 बेल्जियम 7 अंक",
+"id": "12. 🇧🇪 Belgia 7 poin",
+"it": "12. 🇧🇪 Belgio 7 pt",
+"ja": "12. 🇧🇪 ベルギー 7pt",
+"ko": "12. 🇧🇪 벨기에 7점",
+"pt": "12. 🇧🇪 Bélgica 7 pts",
+"tr": "12. 🇧🇪 Belçika 7 puan",
+"vi": "12. 🇧🇪 Bỉ 7 điểm"
 },
 "12. 🇩🇪 Germany 1 pt": {
 "ar": "12. 🇩🇪 ألمانيا نقطة واحدة",
@@ -825,6 +867,20 @@
 "tr": "4. 🇸🇪 İsveç 14 puan",
 "vi": "4. 🇸🇪 Thụy Điển 14 điểm"
 },
+"4. 🇸🇪 Sweden 21 pts": {
+"ar": "4. 🇸🇪 السويد 21 نقطة",
+"de": "4. 🇸🇪 Schweden 21 Pkt",
+"es": "4. 🇸🇪 Suecia 21 pts",
+"fr": "4. 🇸🇪 Suède 21 pts",
+"hi": "4. 🇸🇪 स्वीडन 21 अंक",
+"id": "4. 🇸🇪 Swedia 21 poin",
+"it": "4. 🇸🇪 Svezia 21 pt",
+"ja": "4. 🇸🇪 スウェーデン 21pt",
+"ko": "4. 🇸🇪 스웨덴 21점",
+"pt": "4. 🇸🇪 Suécia 21 pts",
+"tr": "4. 🇸🇪 İsveç 21 puan",
+"vi": "4. 🇸🇪 Thụy Điển 21 điểm"
+},
 "5. 🇦🇹 Austria 12 pts": {
 "ar": "5. 🇦🇹 النمسا 12 نقطة",
 "de": "5. 🇦🇹 Österreich 12 Pkt.",
@@ -936,6 +992,20 @@
 "pt": "5. 🇫🇷 França 6 pts",
 "tr": "5. 🇫🇷 Fransa 6 puan",
 "vi": "5. 🇫🇷 Pháp 6 điểm"
+},
+"5. 🇳🇴 Norway 20 pts": {
+"ar": "5. 🇳🇴 النرويج 20 نقطة",
+"de": "5. 🇳🇴 Norwegen 20 Pkt",
+"es": "5. 🇳🇴 Noruega 20 pts",
+"fr": "5. 🇳🇴 Norvège 20 pts",
+"hi": "5. 🇳🇴 नॉर्वे 20 अंक",
+"id": "5. 🇳🇴 Norwegia 20 poin",
+"it": "5. 🇳🇴 Norvegia 20 pt",
+"ja": "5. 🇳🇴 ノルウェー 20pt",
+"ko": "5. 🇳🇴 노르웨이 20점",
+"pt": "5. 🇳🇴 Noruega 20 pts",
+"tr": "5. 🇳🇴 Norveç 20 puan",
+"vi": "5. 🇳🇴 Na Uy 20 điểm"
 },
 "6 colors in a sword battle. Which color wins? Pick yours before the start!": {
 "ar": "6 ألوان في معركة سيوف. أي لون سيفوز؟ اختر لونك قبل البداية!",
@@ -1062,6 +1132,20 @@
 "pt": "6. 🇫🇮 Finlândia 15 pts",
 "tr": "6. 🇫🇮 Finlandiya 15 puan",
 "vi": "6. 🇫🇮 Phần Lan 15 điểm"
+},
+"6. 🇫🇮 Finland 19 pts": {
+"ar": "6. 🇫🇮 فنلندا 19 نقطة",
+"de": "6. 🇫🇮 Finnland 19 Pkt",
+"es": "6. 🇫🇮 Finlandia 19 pts",
+"fr": "6. 🇫🇮 Finlande 19 pts",
+"hi": "6. 🇫🇮 फ़िनलैंड 19 अंक",
+"id": "6. 🇫🇮 Finlandia 19 poin",
+"it": "6. 🇫🇮 Finlandia 19 pt",
+"ja": "6. 🇫🇮 フィンランド 19pt",
+"ko": "6. 🇫🇮 핀란드 19점",
+"pt": "6. 🇫🇮 Finlândia 19 pts",
+"tr": "6. 🇫🇮 Finlandiya 19 puan",
+"vi": "6. 🇫🇮 Phần Lan 19 điểm"
 },
 "6. 🇫🇷 France 18 pts": {
 "ar": "6. 🇫🇷 فرنسا 18 نقطة",
@@ -1217,6 +1301,20 @@
 "tr": "7. 🇫🇷 Fransa 12 puan",
 "vi": "7. 🇫🇷 Pháp 12 điểm"
 },
+"7. 🇫🇷 France 19 pts": {
+"ar": "7. 🇫🇷 فرنسا 19 نقطة",
+"de": "7. 🇫🇷 Frankreich 19 Pkt",
+"es": "7. 🇫🇷 Francia 19 pts",
+"fr": "7. 🇫🇷 France 19 pts",
+"hi": "7. 🇫🇷 फ़्रांस 19 अंक",
+"id": "7. 🇫🇷 Prancis 19 poin",
+"it": "7. 🇫🇷 Francia 19 pt",
+"ja": "7. 🇫🇷 フランス 19pt",
+"ko": "7. 🇫🇷 프랑스 19점",
+"pt": "7. 🇫🇷 França 19 pts",
+"tr": "7. 🇫🇷 Fransa 19 puan",
+"vi": "7. 🇫🇷 Pháp 19 điểm"
+},
 "7. 🇫🇷 France 6 pts": {
 "ar": "7. 🇫🇷 فرنسا 6 نقاط",
 "de": "7. 🇫🇷 Frankreich 6 Pkt",
@@ -1371,6 +1469,20 @@
 "tr": "8 ülke haritayı boyuyor · 6. Hafta",
 "vi": "8 quốc gia tô màu bản đồ · Vòng 6"
 },
+"8 flags, one map, nobody shares · Matchday 11": {
+"ar": "8 أعلام، خريطة واحدة، ولا أحد يشارك · الجولة 11",
+"de": "8 Flaggen, eine Karte, niemand teilt · Spieltag 11",
+"es": "8 banderas, un mapa, nadie comparte · Jornada 11",
+"fr": "8 drapeaux, une carte, personne ne partage · Journée 11",
+"hi": "8 झंडे, एक नक्शा, कोई शेयर नहीं करता · मैचडे 11",
+"id": "8 bendera, satu peta, tidak ada yang berbagi · Pekan 11",
+"it": "8 bandiere, una mappa, nessuno condivide · Giornata 11",
+"ja": "旗8つ、マップ1つ、誰もシェアしない · 第11節",
+"ko": "깃발 8개, 맵 하나, 아무도 나눠 갖지 않아 · 11라운드",
+"pt": "8 bandeiras, um mapa, ninguém divide · Rodada 11",
+"tr": "8 bayrak, tek harita, kimse paylaşmıyor · 11. Hafta",
+"vi": "8 lá cờ, một bản đồ, không ai chia sẻ · Vòng 11"
+},
 "8 flags, two spinning exits. Who stays inside the longest?": {
 "ar": "8 أعلام، ومخرجان يدوران. من سيبقى بالداخل لأطول وقت؟",
 "de": "8 Flaggen, zwei sich drehende Ausgänge. Wer bleibt am längsten drin?",
@@ -1384,6 +1496,20 @@
 "pt": "8 bandeiras, duas saídas giratórias. Quem fica lá dentro por mais tempo?",
 "tr": "8 bayrak, dönen iki çıkış. İçeride en uzun kim kalacak?",
 "vi": "8 lá cờ, hai lối thoát đang xoay. Ai trụ lại bên trong lâu nhất?"
+},
+"8. 🇦🇹 Austria 18 pts": {
+"ar": "8. 🇦🇹 النمسا 18 نقطة",
+"de": "8. 🇦🇹 Österreich 18 Pkt",
+"es": "8. 🇦🇹 Austria 18 pts",
+"fr": "8. 🇦🇹 Autriche 18 pts",
+"hi": "8. 🇦🇹 ऑस्ट्रिया 18 अंक",
+"id": "8. 🇦🇹 Austria 18 poin",
+"it": "8. 🇦🇹 Austria 18 pt",
+"ja": "8. 🇦🇹 オーストリア 18pt",
+"ko": "8. 🇦🇹 오스트리아 18점",
+"pt": "8. 🇦🇹 Áustria 18 pts",
+"tr": "8. 🇦🇹 Avusturya 18 puan",
+"vi": "8. 🇦🇹 Áo 18 điểm"
 },
 "8. 🇧🇪 Belgium 3 pts": {
 "ar": "8. 🇧🇪 بلجيكا 3 نقاط",
@@ -1580,6 +1706,20 @@
 "pt": "9. 🇵🇱 Polônia 0 pts",
 "tr": "9. 🇵🇱 Polonya 0 puan",
 "vi": "9. 🇵🇱 Ba Lan 0 điểm"
+},
+"9. 🇵🇱 Poland 16 pts": {
+"ar": "9. 🇵🇱 بولندا 16 نقطة",
+"de": "9. 🇵🇱 Polen 16 Pkt",
+"es": "9. 🇵🇱 Polonia 16 pts",
+"fr": "9. 🇵🇱 Pologne 16 pts",
+"hi": "9. 🇵🇱 पोलैंड 16 अंक",
+"id": "9. 🇵🇱 Polandia 16 poin",
+"it": "9. 🇵🇱 Polonia 16 pt",
+"ja": "9. 🇵🇱 ポーランド 16pt",
+"ko": "9. 🇵🇱 폴란드 16점",
+"pt": "9. 🇵🇱 Polônia 16 pts",
+"tr": "9. 🇵🇱 Polonya 16 puan",
+"vi": "9. 🇵🇱 Ba Lan 16 điểm"
 },
 "9. 🇸🇪 Sweden 15 pts": {
 "ar": "9. 🇸🇪 السويد 15 نقطة",
@@ -3023,6 +3163,20 @@
 "tr": "Maç Günü 10 öncesi puan durumu:",
 "vi": "Bảng xếp hạng trước Vòng 10:"
 },
+"Table before Matchday 11:": {
+"ar": "الترتيب قبل الجولة 11:",
+"de": "Tabelle vor Spieltag 11:",
+"es": "Tabla antes de la Jornada 11:",
+"fr": "Classement avant la Journée 11 :",
+"hi": "मैचडे 11 से पहले की तालिका:",
+"id": "Klasemen sebelum Pekan 11:",
+"it": "Classifica prima della Giornata 11:",
+"ja": "第11節前の順位表：",
+"ko": "11라운드 전 순위표:",
+"pt": "Tabela antes da Rodada 11:",
+"tr": "11. Haftadan önceki tablo:",
+"vi": "Bảng xếp hạng trước Vòng 11:"
+},
 "Table before Matchday 2:": {
 "ar": "الترتيب قبل الجولة 2:",
 "de": "Tabelle vor Spieltag 2:",
@@ -3372,6 +3526,20 @@
 "pt": "⏮ Anterior: Rodada 1 →",
 "tr": "⏮ Önceki: 1. Maç Günü →",
 "vi": "⏮ Trước đó: Vòng 1 →"
+},
+"⏮ Previous: Matchday 10 →": {
+"ar": "⏮ السابق: الجولة 10 →",
+"de": "⏮ Vorher: Spieltag 10 →",
+"es": "⏮ Anterior: Jornada 10 →",
+"fr": "⏮ Précédent : Journée 10 →",
+"hi": "⏮ पिछला: मैचडे 10 →",
+"id": "⏮ Sebelumnya: Pekan 10 →",
+"it": "⏮ Precedente: Giornata 10 →",
+"ja": "⏮ 前へ：第10節 →",
+"ko": "⏮ 이전: 10라운드 →",
+"pt": "⏮ Anterior: Rodada 10 →",
+"tr": "⏮ Önceki: 10. Hafta →",
+"vi": "⏮ Trước đó: Vòng 10 →"
 },
 "⏮ Previous: Matchday 2 →": {
 "ar": "⏮ السابق: الجولة 2 ←",
@@ -3765,6 +3933,20 @@
 "tr": "🌍 Bu videoda: 🇳🇴 Norveç, 🇩🇰 Danimarka, 🇧🇪 Belçika, 🇮🇪 İrlanda, 🇫🇷 Fransa, 🇺🇸 ABD, 🇸🇪 İsveç, 🇫🇮 Finlandiya",
 "vi": "🌍 Trong video này: 🇳🇴 Na Uy, 🇩🇰 Đan Mạch, 🇧🇪 Bỉ, 🇮🇪 Ireland, 🇫🇷 Pháp, 🇺🇸 Mỹ, 🇸🇪 Thụy Điển, 🇫🇮 Phần Lan"
 },
+"🌍 In this one: 🇳🇴 Norway, 🇫🇮 Finland, 🇧🇪 Belgium, 🇵🇱 Poland, 🇦🇹 Austria, 🇩🇪 Germany, 🇩🇰 Denmark, 🇫🇷 France": {
+"ar": "🌍 في هذا الفيديو: 🇳🇴 النرويج، 🇫🇮 فنلندا، 🇧🇪 بلجيكا، 🇵🇱 بولندا، 🇦🇹 النمسا، 🇩🇪 ألمانيا، 🇩🇰 الدنمارك، 🇫🇷 فرنسا",
+"de": "🌍 Diesmal dabei: 🇳🇴 Norwegen, 🇫🇮 Finnland, 🇧🇪 Belgien, 🇵🇱 Polen, 🇦🇹 Österreich, 🇩🇪 Deutschland, 🇩🇰 Dänemark, 🇫🇷 Frankreich",
+"es": "🌍 En este: 🇳🇴 Noruega, 🇫🇮 Finlandia, 🇧🇪 Bélgica, 🇵🇱 Polonia, 🇦🇹 Austria, 🇩🇪 Alemania, 🇩🇰 Dinamarca, 🇫🇷 Francia",
+"fr": "🌍 Dans celle-ci : 🇳🇴 Norvège, 🇫🇮 Finlande, 🇧🇪 Belgique, 🇵🇱 Pologne, 🇦🇹 Autriche, 🇩🇪 Allemagne, 🇩🇰 Danemark, 🇫🇷 France",
+"hi": "🌍 इसमें: 🇳🇴 नॉर्वे, 🇫🇮 फ़िनलैंड, 🇧🇪 बेल्जियम, 🇵🇱 पोलैंड, 🇦🇹 ऑस्ट्रिया, 🇩🇪 जर्मनी, 🇩🇰 डेनमार्क, 🇫🇷 फ़्रांस",
+"id": "🌍 Di video ini: 🇳🇴 Norwegia, 🇫🇮 Finlandia, 🇧🇪 Belgia, 🇵🇱 Polandia, 🇦🇹 Austria, 🇩🇪 Jerman, 🇩🇰 Denmark, 🇫🇷 Prancis",
+"it": "🌍 In questo: 🇳🇴 Norvegia, 🇫🇮 Finlandia, 🇧🇪 Belgio, 🇵🇱 Polonia, 🇦🇹 Austria, 🇩🇪 Germania, 🇩🇰 Danimarca, 🇫🇷 Francia",
+"ja": "🌍 今回の参加国：🇳🇴 ノルウェー、🇫🇮 フィンランド、🇧🇪 ベルギー、🇵🇱 ポーランド、🇦🇹 オーストリア、🇩🇪 ドイツ、🇩🇰 デンマーク、🇫🇷 フランス",
+"ko": "🌍 이번 참가국: 🇳🇴 노르웨이, 🇫🇮 핀란드, 🇧🇪 벨기에, 🇵🇱 폴란드, 🇦🇹 오스트리아, 🇩🇪 독일, 🇩🇰 덴마크, 🇫🇷 프랑스",
+"pt": "🌍 Neste: 🇳🇴 Noruega, 🇫🇮 Finlândia, 🇧🇪 Bélgica, 🇵🇱 Polônia, 🇦🇹 Áustria, 🇩🇪 Alemanha, 🇩🇰 Dinamarca, 🇫🇷 França",
+"tr": "🌍 Bu videoda: 🇳🇴 Norveç, 🇫🇮 Finlandiya, 🇧🇪 Belçika, 🇵🇱 Polonya, 🇦🇹 Avusturya, 🇩🇪 Almanya, 🇩🇰 Danimarka, 🇫🇷 Fransa",
+"vi": "🌍 Trong video này: 🇳🇴 Na Uy, 🇫🇮 Phần Lan, 🇧🇪 Bỉ, 🇵🇱 Ba Lan, 🇦🇹 Áo, 🇩🇪 Đức, 🇩🇰 Đan Mạch, 🇫🇷 Pháp"
+},
 "🌍 In this one: 🇳🇴 Norway, 🇹🇭 Thailand, 🇪🇪 Estonia, 🇦🇺 Australia, 🇮🇹 Italy, 🇺🇸 USA, 🇨🇴 Colombia, 🇬🇧 UK, 🇻🇳 Vietnam, 🇫🇷 France, 🇵🇱 Poland, 🇷🇴 Romania": {
 "ar": "🌍 في هذه: 🇳🇴 النرويج، 🇹🇭 تايلاند، 🇪🇪 إستونيا، 🇦🇺 أستراليا، 🇮🇹 إيطاليا، 🇺🇸 الولايات المتحدة، 🇨🇴 كولومبيا، 🇬🇧 المملكة المتحدة، 🇻🇳 فيتنام، 🇫🇷 فرنسا، 🇵🇱 بولندا، 🇷🇴 رومانيا",
 "de": "🌍 Dabei: 🇳🇴 Norwegen, 🇹🇭 Thailand, 🇪🇪 Estland, 🇦🇺 Australien, 🇮🇹 Italien, 🇺🇸 USA, 🇨🇴 Kolumbien, 🇬🇧 Großbritannien, 🇻🇳 Vietnam, 🇫🇷 Frankreich, 🇵🇱 Polen, 🇷🇴 Rumänien",
@@ -3960,6 +4142,20 @@
 "pt": "🏆 Physics Arena World League, Rodada 10 de 20. Pontos: 10/6/4/2/1 para as posições 1-5. A nova tabela está no final do vídeo.",
 "tr": "🏆 Physics Arena World League, Maç Günü 10 / 20. Puanlar: 1-5. sıralar için 10/6/4/2/1. Yeni puan durumu videonun sonunda.",
 "vi": "🏆 Physics Arena World League, Vòng 10 trên 20. Điểm: 10/6/4/2/1 cho các hạng 1-5. Bảng xếp hạng mới ở cuối video."
+},
+"🏆 Physics Arena World League, Matchday 11 of 20. Points: 10/6/4/2/1 for places 1-5. The new table is at the end of the video.": {
+"ar": "🏆 Physics Arena World League، الجولة 11 من 20. النقاط: 10/6/4/2/1 للمراكز 1-5. الترتيب الجديد في نهاية الفيديو.",
+"de": "🏆 Physics Arena World League, Spieltag 11 von 20. Punkte: 10/6/4/2/1 für die Plätze 1-5. Die neue Tabelle gibt's am Ende des Videos.",
+"es": "🏆 Physics Arena World League, Jornada 11 de 20. Puntos: 10/6/4/2/1 para los puestos 1-5. La nueva tabla está al final del video.",
+"fr": "🏆 Physics Arena World League, Journée 11 sur 20. Points : 10/6/4/2/1 pour les places 1 à 5. Le nouveau classement est à la fin de la vidéo.",
+"hi": "🏆 Physics Arena World League, मैचडे 11 of 20. अंक: स्थान 1-5 के लिए 10/6/4/2/1. नई तालिका वीडियो के अंत में है।",
+"id": "🏆 Physics Arena World League, Pekan 11 dari 20. Poin: 10/6/4/2/1 untuk peringkat 1-5. Klasemen terbaru ada di akhir video.",
+"it": "🏆 Physics Arena World League, Giornata 11 di 20. Punti: 10/6/4/2/1 per i posti 1-5. La nuova classifica è alla fine del video.",
+"ja": "🏆 Physics Arena World League、第11節／全20節。ポイント：1〜5位は10/6/4/2/1点。新しい順位表は動画の最後にあります。",
+"ko": "🏆 Physics Arena World League, 11라운드 / 총 20라운드. 점수: 1~5위는 10/6/4/2/1점. 새 순위표는 영상 끝에 있어요.",
+"pt": "🏆 Physics Arena World League, Rodada 11 de 20. Pontos: 10/6/4/2/1 para os lugares 1-5. A nova tabela está no final do vídeo.",
+"tr": "🏆 Physics Arena World League, 20 haftanın 11.'si. Puanlar: 1-5. sıralar için 10/6/4/2/1. Yeni tablo videonun sonunda!",
+"vi": "🏆 Physics Arena World League, Vòng 11 trên 20. Điểm: 10/6/4/2/1 cho các vị trí 1-5. Bảng xếp hạng mới ở cuối video."
 },
 "🏆 Physics Arena World League, Matchday 2 of 20. Points: 10/6/4/2/1 for places 1-5. The new table is at the end of the video.": {
 "ar": "🏆 Physics Arena World League، الجولة 2 من 20. النقاط: 10/6/4/2/1 للمراكز 1-5. الترتيب الجديد في نهاية الفيديو.",
