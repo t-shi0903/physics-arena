@@ -14,7 +14,7 @@
  },
  "variant_key": "variety:marble_race:bouncy+heavy_end:league:8",
  "meta": {
-  "title": "Lava race: BOUNCY MARBLES + HEAVY FINISH · Matchday {md}",
+  "title": "Lava race: BOUNCY MARBLES + HEAVY FINISH · Matchday 10",
   "tags": [
    "physics",
    "simulation",
@@ -41,7 +41,8 @@
   "ending": "winner+question",
   "source": "variety.py",
   "novelty": "twist",
-  "role": "series"
+  "role": "series",
+  "cold_open": "on"
  },
  "hypothesis": "シリーズ枠（ワールドリーグ第N節、形式は毎回ローテーション）。単発と比べて subs_per_1k と完走率が上がるか（labels.league / role=series）"
 }

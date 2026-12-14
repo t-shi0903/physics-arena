@@ -55,6 +55,20 @@
 "tr": "1. 🇮🇪 İrlanda 28 puan",
 "vi": "1. 🇮🇪 Ireland 28 điểm"
 },
+"1. 🇮🇪 Ireland 34 pts": {
+"ar": "1. 🇮🇪 أيرلندا 34 نقطة",
+"de": "1. 🇮🇪 Irland 34 Pkt",
+"es": "1. 🇮🇪 Irlanda 34 pts",
+"fr": "1. 🇮🇪 Irlande 34 pts",
+"hi": "1. 🇮🇪 आयरलैंड 34 अंक",
+"id": "1. 🇮🇪 Irlandia 34 poin",
+"it": "1. 🇮🇪 Irlanda 34 pt",
+"ja": "1. 🇮🇪 アイルランド 34pts",
+"ko": "1. 🇮🇪 아일랜드 34점",
+"pt": "1. 🇮🇪 Irlanda 34 pts",
+"tr": "1. 🇮🇪 İrlanda 34 puan",
+"vi": "1. 🇮🇪 Ireland 34 điểm"
+},
 "10. 🇧🇪 Belgium 3 pts": {
 "ar": "10. 🇧🇪 بلجيكا 3 نقاط",
 "de": "10. 🇧🇪 Belgien 3 Pkt",
@@ -194,6 +208,20 @@
 "pt": "11. 🇧🇪 Bélgica 5 pts",
 "tr": "11. 🇧🇪 Belçika 5 puan",
 "vi": "11. 🇧🇪 Bỉ 5 điểm"
+},
+"11. 🇧🇪 Belgium 7 pts": {
+"ar": "11. 🇧🇪 بلجيكا 7 نقاط",
+"de": "11. 🇧🇪 Belgien 7 Pkt",
+"es": "11. 🇧🇪 Bélgica 7 pts",
+"fr": "11. 🇧🇪 Belgique 7 pts",
+"hi": "11. 🇧🇪 बेल्जियम 7 अंक",
+"id": "11. 🇧🇪 Belgia 7 poin",
+"it": "11. 🇧🇪 Belgio 7 pt",
+"ja": "11. 🇧🇪 ベルギー 7pts",
+"ko": "11. 🇧🇪 벨기에 7점",
+"pt": "11. 🇧🇪 Bélgica 7 pts",
+"tr": "11. 🇧🇪 Belçika 7 puan",
+"vi": "11. 🇧🇪 Bỉ 7 điểm"
 },
 "11. 🇸🇪 Sweden 0 pts": {
 "ar": "11. 🇸🇪 السويد 0 نقاط",
@@ -601,6 +629,20 @@
 "tr": "3. 🇫🇮 Finlandiya 6 puan",
 "vi": "3. 🇫🇮 Phần Lan 6 điểm"
 },
+"3. 🇬🇧 UK 21 pts": {
+"ar": "3. 🇬🇧 المملكة المتحدة 21 نقطة",
+"de": "3. 🇬🇧 Vereinigtes Königreich 21 Pkt",
+"es": "3. 🇬🇧 Reino Unido 21 pts",
+"fr": "3. 🇬🇧 Royaume-Uni 21 pts",
+"hi": "3. 🇬🇧 यूके 21 अंक",
+"id": "3. 🇬🇧 Inggris 21 poin",
+"it": "3. 🇬🇧 Regno Unito 21 pt",
+"ja": "3. 🇬🇧 イギリス 21pts",
+"ko": "3. 🇬🇧 영국 21점",
+"pt": "3. 🇬🇧 Reino Unido 21 pts",
+"tr": "3. 🇬🇧 Birleşik Krallık 21 puan",
+"vi": "3. 🇬🇧 Anh 21 điểm"
+},
 "3. 🇳🇴 Norway 14 pts": {
 "ar": "3. 🇳🇴 النرويج 14 نقطة",
 "de": "3. 🇳🇴 Norwegen 14 Pkt.",
@@ -727,6 +769,20 @@
 "tr": "4. 🇬🇧 İngiltere 10 puan",
 "vi": "4. 🇬🇧 Anh 10 điểm"
 },
+"4. 🇳🇴 Norway 20 pts": {
+"ar": "4. 🇳🇴 النرويج 20 نقطة",
+"de": "4. 🇳🇴 Norwegen 20 Pkt",
+"es": "4. 🇳🇴 Noruega 20 pts",
+"fr": "4. 🇳🇴 Norvège 20 pts",
+"hi": "4. 🇳🇴 नॉर्वे 20 अंक",
+"id": "4. 🇳🇴 Norwegia 20 poin",
+"it": "4. 🇳🇴 Norvegia 20 pt",
+"ja": "4. 🇳🇴 ノルウェー 20pts",
+"ko": "4. 🇳🇴 노르웨이 20점",
+"pt": "4. 🇳🇴 Noruega 20 pts",
+"tr": "4. 🇳🇴 Norveç 20 puan",
+"vi": "4. 🇳🇴 Na Uy 20 điểm"
+},
 "4. 🇵🇱 Poland 16 pts": {
 "ar": "4. 🇵🇱 بولندا 16 نقطة",
 "de": "4. 🇵🇱 Polen 16 Pkt.",
@@ -838,6 +894,20 @@
 "pt": "5. 🇫🇮 Finlândia 13 pts",
 "tr": "5. 🇫🇮 Finlandiya 13 puan",
 "vi": "5. 🇫🇮 Phần Lan 13 điểm"
+},
+"5. 🇫🇮 Finland 19 pts": {
+"ar": "5. 🇫🇮 فنلندا 19 نقطة",
+"de": "5. 🇫🇮 Finnland 19 Pkt",
+"es": "5. 🇫🇮 Finlandia 19 pts",
+"fr": "5. 🇫🇮 Finlande 19 pts",
+"hi": "5. 🇫🇮 फ़िनलैंड 19 अंक",
+"id": "5. 🇫🇮 Finlandia 19 poin",
+"it": "5. 🇫🇮 Finlandia 19 pt",
+"ja": "5. 🇫🇮 フィンランド 19pts",
+"ko": "5. 🇫🇮 핀란드 19점",
+"pt": "5. 🇫🇮 Finlândia 19 pts",
+"tr": "5. 🇫🇮 Finlandiya 19 puan",
+"vi": "5. 🇫🇮 Phần Lan 19 điểm"
 },
 "5. 🇫🇮 Finland 7 pts": {
 "ar": "5. 🇫🇮 فنلندا 7 نقاط",
@@ -993,6 +1063,20 @@
 "tr": "6. 🇫🇮 Finlandiya 15 puan",
 "vi": "6. 🇫🇮 Phần Lan 15 điểm"
 },
+"6. 🇫🇷 France 18 pts": {
+"ar": "6. 🇫🇷 فرنسا 18 نقطة",
+"de": "6. 🇫🇷 Frankreich 18 Pkt",
+"es": "6. 🇫🇷 Francia 18 pts",
+"fr": "6. 🇫🇷 France 18 pts",
+"hi": "6. 🇫🇷 फ्रांस 18 अंक",
+"id": "6. 🇫🇷 Prancis 18 poin",
+"it": "6. 🇫🇷 Francia 18 pt",
+"ja": "6. 🇫🇷 フランス 18pts",
+"ko": "6. 🇫🇷 프랑스 18점",
+"pt": "6. 🇫🇷 França 18 pts",
+"tr": "6. 🇫🇷 Fransa 18 puan",
+"vi": "6. 🇫🇷 Pháp 18 điểm"
+},
 "6. 🇬🇧 UK 10 pts": {
 "ar": "6. 🇬🇧 المملكة المتحدة 10 نقاط",
 "de": "6. 🇬🇧 Großbritannien 10 Pkt.",
@@ -1062,6 +1146,20 @@
 "pt": "7 países numa corrida de bolinhas de gude. Qual país vai ganhar? Escolha o seu antes da largada!",
 "tr": "Bilye yarışında 7 ülke! Hangi ülke kazanacak? Başlamadan önce ülkeni seç!",
 "vi": "7 quốc gia tranh tài trong cuộc đua bi! Nước nào sẽ thắng? Chọn đội của bạn trước khi bắt đầu!"
+},
+"7. 🇦🇹 Austria 16 pts": {
+"ar": "7. 🇦🇹 النمسا 16 نقطة",
+"de": "7. 🇦🇹 Österreich 16 Pkt",
+"es": "7. 🇦🇹 Austria 16 pts",
+"fr": "7. 🇦🇹 Autriche 16 pts",
+"hi": "7. 🇦🇹 ऑस्ट्रिया 16 अंक",
+"id": "7. 🇦🇹 Austria 16 poin",
+"it": "7. 🇦🇹 Austria 16 pt",
+"ja": "7. 🇦🇹 オーストリア 16pts",
+"ko": "7. 🇦🇹 오스트리아 16점",
+"pt": "7. 🇦🇹 Áustria 16 pts",
+"tr": "7. 🇦🇹 Avusturya 16 puan",
+"vi": "7. 🇦🇹 Áo 16 điểm"
 },
 "7. 🇧🇪 Belgium 1 pt": {
 "ar": "7. 🇧🇪 بلجيكا نقطة",
@@ -1273,6 +1371,20 @@
 "tr": "8 ülke haritayı boyuyor · 6. Hafta",
 "vi": "8 quốc gia tô màu bản đồ · Vòng 6"
 },
+"8 flags, two spinning exits. Who stays inside the longest?": {
+"ar": "8 أعلام، ومخرجان يدوران. من سيبقى بالداخل لأطول وقت؟",
+"de": "8 Flaggen, zwei sich drehende Ausgänge. Wer bleibt am längsten drin?",
+"es": "8 banderas, dos salidas giratorias. ¿Quién aguanta más tiempo adentro?",
+"fr": "8 drapeaux, deux sorties qui tournent. Qui reste à l'intérieur le plus longtemps ?",
+"hi": "8 झंडे, दो घूमते हुए निकास। अंदर सबसे देर तक कौन टिकेगा?",
+"id": "8 bendera, dua pintu keluar yang berputar. Siapa paling lama bertahan di dalam?",
+"it": "8 bandiere, due uscite che girano. Chi resta dentro più a lungo?",
+"ja": "8つの旗、回転する2つの出口。一番長く中に残るのは誰？",
+"ko": "깃발 8개, 회전하는 출구 두 개. 누가 제일 오래 버틸까?",
+"pt": "8 bandeiras, duas saídas giratórias. Quem fica lá dentro por mais tempo?",
+"tr": "8 bayrak, dönen iki çıkış. İçeride en uzun kim kalacak?",
+"vi": "8 lá cờ, hai lối thoát đang xoay. Ai trụ lại bên trong lâu nhất?"
+},
 "8. 🇧🇪 Belgium 3 pts": {
 "ar": "8. 🇧🇪 بلجيكا 3 نقاط",
 "de": "8. 🇧🇪 Belgien 3 Pkt",
@@ -1342,6 +1454,20 @@
 "pt": "8. 🇬🇧 Reino Unido 10 pts",
 "tr": "8. 🇬🇧 İngiltere 10 puan",
 "vi": "8. 🇬🇧 Anh 10 điểm"
+},
+"8. 🇵🇱 Poland 16 pts": {
+"ar": "8. 🇵🇱 بولندا 16 نقطة",
+"de": "8. 🇵🇱 Polen 16 Pkt",
+"es": "8. 🇵🇱 Polonia 16 pts",
+"fr": "8. 🇵🇱 Pologne 16 pts",
+"hi": "8. 🇵🇱 पोलैंड 16 अंक",
+"id": "8. 🇵🇱 Polandia 16 poin",
+"it": "8. 🇵🇱 Polonia 16 pt",
+"ja": "8. 🇵🇱 ポーランド 16pts",
+"ko": "8. 🇵🇱 폴란드 16점",
+"pt": "8. 🇵🇱 Polônia 16 pts",
+"tr": "8. 🇵🇱 Polonya 16 puan",
+"vi": "8. 🇵🇱 Ba Lan 16 điểm"
 },
 "8. 🇵🇱 Poland 5 pts": {
 "ar": "8. 🇵🇱 بولندا 5 نقاط",
@@ -1455,6 +1581,20 @@
 "tr": "9. 🇵🇱 Polonya 0 puan",
 "vi": "9. 🇵🇱 Ba Lan 0 điểm"
 },
+"9. 🇸🇪 Sweden 15 pts": {
+"ar": "9. 🇸🇪 السويد 15 نقطة",
+"de": "9. 🇸🇪 Schweden 15 Pkt",
+"es": "9. 🇸🇪 Suecia 15 pts",
+"fr": "9. 🇸🇪 Suède 15 pts",
+"hi": "9. 🇸🇪 स्वीडन 15 अंक",
+"id": "9. 🇸🇪 Swedia 15 poin",
+"it": "9. 🇸🇪 Svezia 15 pt",
+"ja": "9. 🇸🇪 スウェーデン 15pts",
+"ko": "9. 🇸🇪 스웨덴 15점",
+"pt": "9. 🇸🇪 Suécia 15 pts",
+"tr": "9. 🇸🇪 İsveç 15 puan",
+"vi": "9. 🇸🇪 Thụy Điển 15 điểm"
+},
 "9. 🇸🇪 Sweden 4 pts": {
 "ar": "9. 🇸🇪 السويد 4 نقاط",
 "de": "9. 🇸🇪 Schweden 4 Pkt",
@@ -1552,6 +1692,20 @@
 "pt": "Bomb Tag",
 "tr": "Bomb Tag",
 "vi": "Bomb Tag"
+},
+"Bomb tag but a laser sweeps the arena": {
+"ar": "لعبة القنبلة، لكن ليزر يجتاح الساحة",
+"de": "Bomb Tag, aber ein Laser fegt durch die Arena",
+"es": "Bomb tag pero un láser barre la arena",
+"fr": "Pégue-bombe, mais un laser balaie l'arène",
+"hi": "बम टैग, लेकिन एक लेज़र पूरे एरीना में घूम रहा है",
+"id": "Bomb tag tapi laser menyapu arena",
+"it": "Bomb tag ma un laser spazza l'arena",
+"ja": "爆弾鬼ごっこだけど、レーザーがアリーナをなぎ払う！",
+"ko": "폭탄 태그인데 레이저가 경기장을 휩쓸어요",
+"pt": "Pega-bomba, mas um laser varre a arena",
+"tr": "Bomba tag ama bir lazer arenayı süpürüyor",
+"vi": "Trò chơi tag bom nhưng có tia laser quét khắp đấu trường"
 },
 "Bomb tag but mystery items drop in": {
 "ar": "لعبة القنبلة، لكن عناصر غامضة بدأت تتساقط!",
@@ -2197,6 +2351,20 @@
 "tr": "Lav yarışı ama yerçekimi kapanıyor!",
 "vi": "Đua trong dung nham nhưng trọng lực tắt ngấm!"
 },
+"Lava race: BOUNCY MARBLES + HEAVY FINISH · Matchday 10": {
+"ar": "سباق الحمم: كرات قافزة + نهاية ثقيلة · الجولة 10",
+"de": "Lavarennen: HÜPFENDE MURMELN + SCHWERES FINISH · Spieltag 10",
+"es": "Carrera de lava: CANICAS REBOTONAS + META PESADA · Jornada 10",
+"fr": "Course de lave : BILLES REBONDISSANTES + ARRIVÉE LOURDE · Journée 10",
+"hi": "लावा रेस: उछलती गोलियाँ + भारी फिनिश · मैचडे 10",
+"id": "Lomba Lava: KELERENG MEMANTUL + FINIS BERAT · Matchday 10",
+"it": "Corsa di lava: BIGLIE RIMBALZANTI + ARRIVO PESANTE · Giornata 10",
+"ja": "溶岩レース：はずむビー玉 ＋ 重いフィニッシュ · 第10節",
+"ko": "용암 레이스: 통통 튀는 구슬 + 무거운 결승선 · 10라운드",
+"pt": "Corrida de lava: BOLINHAS QUICAS + CHEGADA PESADA · Rodada 10",
+"tr": "Lav yarışı: ZIPLAYAN BİLYELER + AĞIR FİNİŞ · Maç Günü 10",
+"vi": "Đua dung nham: BI NẨY + VỀ ĐÍCH NẶNG · Vòng 10"
+},
 "Lava race: BOUNCY MARBLES + WIND GUSTS": {
 "ar": "سباق الحمم: كريات قافزة + هبات رياح",
 "de": "Lava-Rennen: HÜPFENDE MURMELN + WINDBÖEN",
@@ -2841,6 +3009,20 @@
 "tr": "Rastgele kaos tekmeleriyle kılıç dövüşü · 9. Hafta",
 "vi": "Kiếm với những cú đá hỗn loạn ngẫu nhiên · Vòng 9"
 },
+"Table before Matchday 10:": {
+"ar": "الترتيب قبل الجولة 10:",
+"de": "Tabelle vor Spieltag 10:",
+"es": "Tabla antes de la Jornada 10:",
+"fr": "Classement avant la Journée 10 :",
+"hi": "मैचडे 10 से पहले की तालिका:",
+"id": "Klasemen sebelum Matchday 10:",
+"it": "Classifica prima della Giornata 10:",
+"ja": "第10節前の順位表：",
+"ko": "10라운드 전 순위표:",
+"pt": "Tabela antes da Rodada 10:",
+"tr": "Maç Günü 10 öncesi puan durumu:",
+"vi": "Bảng xếp hạng trước Vòng 10:"
+},
 "Table before Matchday 2:": {
 "ar": "الترتيب قبل الجولة 2:",
 "de": "Tabelle vor Spieltag 2:",
@@ -3275,6 +3457,20 @@
 "tr": "⏮ Önceki: 8. Hafta →",
 "vi": "⏮ Trước đó: Vòng 8 →"
 },
+"⏮ Previous: Matchday 9 →": {
+"ar": "⏮ السابق: الجولة 9 ←",
+"de": "⏮ Vorherige: Spieltag 9 →",
+"es": "⏮ Anterior: Jornada 9 →",
+"fr": "⏮ Précédent : Journée 9 →",
+"hi": "⏮ पिछला: मैचडे 9 →",
+"id": "⏮ Sebelumnya: Matchday 9 →",
+"it": "⏮ Precedente: Giornata 9 →",
+"ja": "⏮ 前回：第9節 →",
+"ko": "⏮ 이전: 9라운드 →",
+"pt": "⏮ Anterior: Rodada 9 →",
+"tr": "⏮ Önceki: Maç Günü 9 →",
+"vi": "⏮ Trước đó: Vòng 9 →"
+},
 "▶️ More like this: the Bomb Tag playlist on the channel.": {
 "ar": "▶️ المزيد مثل هذا: قائمة تشغيل Bomb Tag على القناة.",
 "de": "▶️ Mehr davon: die Bomb-Tag-Playlist auf dem Kanal.",
@@ -3583,6 +3779,20 @@
 "tr": "🌍 Bu videoda: 🇵🇱 Polonya, 🇩🇪 Almanya, 🇬🇧 Birleşik Krallık, 🇦🇹 Avusturya, 🇳🇴 Norveç, 🇮🇪 İrlanda",
 "vi": "🌍 Trong video này: 🇵🇱 Ba Lan, 🇩🇪 Đức, 🇬🇧 Anh, 🇦🇹 Áo, 🇳🇴 Na Uy, 🇮🇪 Ireland"
 },
+"🌍 In this one: 🇵🇱 Poland, 🇺🇸 USA, 🇫🇷 France, 🇩🇪 Germany, 🇸🇪 Sweden, 🇮🇪 Ireland, 🇧🇪 Belgium, 🇦🇹 Austria": {
+"ar": "🌍 في هذه الحلقة: 🇵🇱 بولندا، 🇺🇸 الولايات المتحدة، 🇫🇷 فرنسا، 🇩🇪 ألمانيا، 🇸🇪 السويد، 🇮🇪 أيرلندا، 🇧🇪 بلجيكا، 🇦🇹 النمسا",
+"de": "🌍 Diesmal dabei: 🇵🇱 Polen, 🇺🇸 USA, 🇫🇷 Frankreich, 🇩🇪 Deutschland, 🇸🇪 Schweden, 🇮🇪 Irland, 🇧🇪 Belgien, 🇦🇹 Österreich",
+"es": "🌍 En este: 🇵🇱 Polonia, 🇺🇸 EE. UU., 🇫🇷 Francia, 🇩🇪 Alemania, 🇸🇪 Suecia, 🇮🇪 Irlanda, 🇧🇪 Bélgica, 🇦🇹 Austria",
+"fr": "🌍 Dans celle-ci : 🇵🇱 Pologne, 🇺🇸 États-Unis, 🇫🇷 France, 🇩🇪 Allemagne, 🇸🇪 Suède, 🇮🇪 Irlande, 🇧🇪 Belgique, 🇦🇹 Autriche",
+"hi": "🌍 इस वीडियो में: 🇵🇱 पोलैंड, 🇺🇸 अमेरिका, 🇫🇷 फ्रांस, 🇩🇪 जर्मनी, 🇸🇪 स्वीडन, 🇮🇪 आयरलैंड, 🇧🇪 बेल्जियम, 🇦🇹 ऑस्ट्रिया",
+"id": "🌍 Di video ini: 🇵🇱 Polandia, 🇺🇸 AS, 🇫🇷 Prancis, 🇩🇪 Jerman, 🇸🇪 Swedia, 🇮🇪 Irlandia, 🇧🇪 Belgia, 🇦🇹 Austria",
+"it": "🌍 In questo: 🇵🇱 Polonia, 🇺🇸 USA, 🇫🇷 Francia, 🇩🇪 Germania, 🇸🇪 Svezia, 🇮🇪 Irlanda, 🇧🇪 Belgio, 🇦🇹 Austria",
+"ja": "🌍 今回の参加国：🇵🇱 ポーランド、🇺🇸 アメリカ、🇫🇷 フランス、🇩🇪 ドイツ、🇸🇪 スウェーデン、🇮🇪 アイルランド、🇧🇪 ベルギー、🇦🇹 オーストリア",
+"ko": "🌍 이번 출전국: 🇵🇱 폴란드, 🇺🇸 미국, 🇫🇷 프랑스, 🇩🇪 독일, 🇸🇪 스웨덴, 🇮🇪 아일랜드, 🇧🇪 벨기에, 🇦🇹 오스트리아",
+"pt": "🌍 Neste: 🇵🇱 Polônia, 🇺🇸 EUA, 🇫🇷 França, 🇩🇪 Alemanha, 🇸🇪 Suécia, 🇮🇪 Irlanda, 🇧🇪 Bélgica, 🇦🇹 Áustria",
+"tr": "🌍 Bu videoda: 🇵🇱 Polonya, 🇺🇸 ABD, 🇫🇷 Fransa, 🇩🇪 Almanya, 🇸🇪 İsveç, 🇮🇪 İrlanda, 🇧🇪 Belçika, 🇦🇹 Avusturya",
+"vi": "🌍 Trong video này: 🇵🇱 Ba Lan, 🇺🇸 Mỹ, 🇫🇷 Pháp, 🇩🇪 Đức, 🇸🇪 Thụy Điển, 🇮🇪 Ireland, 🇧🇪 Bỉ, 🇦🇹 Áo"
+},
 "🌍 In this one: 🇸🇪 Sweden, 🇫🇮 Finland, 🇩🇰 Denmark, 🇳🇴 Norway, 🇮🇸 Iceland, 🇩🇪 Germany, 🇳🇱 Netherlands, 🇵🇱 Poland": {
 "ar": "🌍 في هذا الفيديو: 🇸🇪 السويد، 🇫🇮 فنلندا، 🇩🇰 الدنمارك، 🇳🇴 النرويج، 🇮🇸 آيسلندا، 🇩🇪 ألمانيا، 🇳🇱 هولندا، 🇵🇱 بولندا",
 "de": "🌍 Diesmal dabei: 🇸🇪 Schweden, 🇫🇮 Finnland, 🇩🇰 Dänemark, 🇳🇴 Norwegen, 🇮🇸 Island, 🇩🇪 Deutschland, 🇳🇱 Niederlande, 🇵🇱 Polen",
@@ -3597,6 +3807,20 @@
 "tr": "🌍 Bu videoda: 🇸🇪 İsveç, 🇫🇮 Finlandiya, 🇩🇰 Danimarka, 🇳🇴 Norveç, 🇮🇸 İzlanda, 🇩🇪 Almanya, 🇳🇱 Hollanda, 🇵🇱 Polonya",
 "vi": "🌍 Trong video này: 🇸🇪 Thụy Điển, 🇫🇮 Phần Lan, 🇩🇰 Đan Mạch, 🇳🇴 Na Uy, 🇮🇸 Iceland, 🇩🇪 Đức, 🇳🇱 Hà Lan, 🇵🇱 Ba Lan"
 },
+"🌍 In this one: 🇸🇪 Sweden, 🇫🇮 Finland, 🇩🇰 Denmark, 🇳🇴 Norway, 🇮🇸 Iceland, 🇪🇪 Estonia, 🇱🇹 Lithuania, 🇩🇪 Germany": {
+"ar": "🌍 في هذه الحلقة: 🇸🇪 السويد، 🇫🇮 فنلندا، 🇩🇰 الدنمارك، 🇳🇴 النرويج، 🇮🇸 آيسلندا، 🇪🇪 إستونيا، 🇱🇹 ليتوانيا، 🇩🇪 ألمانيا",
+"de": "🌍 Dieses Mal dabei: 🇸🇪 Schweden, 🇫🇮 Finnland, 🇩🇰 Dänemark, 🇳🇴 Norwegen, 🇮🇸 Island, 🇪🇪 Estland, 🇱🇹 Litauen, 🇩🇪 Deutschland",
+"es": "🌍 En este: 🇸🇪 Suecia, 🇫🇮 Finlandia, 🇩🇰 Dinamarca, 🇳🇴 Noruega, 🇮🇸 Islandia, 🇪🇪 Estonia, 🇱🇹 Lituania, 🇩🇪 Alemania",
+"fr": "🌍 Dans celle-ci : 🇸🇪 Suède, 🇫🇮 Finlande, 🇩🇰 Danemark, 🇳🇴 Norvège, 🇮🇸 Islande, 🇪🇪 Estonie, 🇱🇹 Lituanie, 🇩🇪 Allemagne",
+"hi": "🌍 इसमें: 🇸🇪 स्वीडन, 🇫🇮 फ़िनलैंड, 🇩🇰 डेनमार्क, 🇳🇴 नॉर्वे, 🇮🇸 आइसलैंड, 🇪🇪 एस्टोनिया, 🇱🇹 लिथुआनिया, 🇩🇪 जर्मनी",
+"id": "🌍 Di sini: 🇸🇪 Swedia, 🇫🇮 Finlandia, 🇩🇰 Denmark, 🇳🇴 Norwegia, 🇮🇸 Islandia, 🇪🇪 Estonia, 🇱🇹 Lituania, 🇩🇪 Jerman",
+"it": "🌍 In questo: 🇸🇪 Svezia, 🇫🇮 Finlandia, 🇩🇰 Danimarca, 🇳🇴 Norvegia, 🇮🇸 Islanda, 🇪🇪 Estonia, 🇱🇹 Lituania, 🇩🇪 Germania",
+"ja": "🌍 今回の参加国: 🇸🇪 スウェーデン、🇫🇮 フィンランド、🇩🇰 デンマーク、🇳🇴 ノルウェー、🇮🇸 アイスランド、🇪🇪 エストニア、🇱🇹 リトアニア、🇩🇪 ドイツ",
+"ko": "🌍 이번 대결: 🇸🇪 스웨덴, 🇫🇮 핀란드, 🇩🇰 덴마크, 🇳🇴 노르웨이, 🇮🇸 아이슬란드, 🇪🇪 에스토니아, 🇱🇹 리투아니아, 🇩🇪 독일",
+"pt": "🌍 Nesta: 🇸🇪 Suécia, 🇫🇮 Finlândia, 🇩🇰 Dinamarca, 🇳🇴 Noruega, 🇮🇸 Islândia, 🇪🇪 Estônia, 🇱🇹 Lituânia, 🇩🇪 Alemanha",
+"tr": "🌍 Bu videoda: 🇸🇪 İsveç, 🇫🇮 Finlandiya, 🇩🇰 Danimarka, 🇳🇴 Norveç, 🇮🇸 İzlanda, 🇪🇪 Estonya, 🇱🇹 Litvanya, 🇩🇪 Almanya",
+"vi": "🌍 Trong trận này: 🇸🇪 Thụy Điển, 🇫🇮 Phần Lan, 🇩🇰 Đan Mạch, 🇳🇴 Na Uy, 🇮🇸 Iceland, 🇪🇪 Estonia, 🇱🇹 Litva, 🇩🇪 Đức"
+},
 "🌍 In this one: 🇸🇪 Sweden, 🇺🇸 USA, 🇩🇪 Germany, 🇵🇱 Poland, 🇫🇷 France, 🇬🇧 UK, 🇮🇹 Italy": {
 "ar": "🌍 في هذا: 🇸🇪 السويد، 🇺🇸 الولايات المتحدة، 🇩🇪 ألمانيا، 🇵🇱 بولندا، 🇫🇷 فرنسا، 🇬🇧 المملكة المتحدة، 🇮🇹 إيطاليا",
 "de": "🌍 Diesmal dabei: 🇸🇪 Schweden, 🇺🇸 USA, 🇩🇪 Deutschland, 🇵🇱 Polen, 🇫🇷 Frankreich, 🇬🇧 Großbritannien, 🇮🇹 Italien",
@@ -3610,6 +3834,20 @@
 "pt": "🌍 Neste: 🇸🇪 Suécia, 🇺🇸 EUA, 🇩🇪 Alemanha, 🇵🇱 Polônia, 🇫🇷 França, 🇬🇧 Reino Unido, 🇮🇹 Itália",
 "tr": "🌍 Bu videoda: 🇸🇪 İsveç, 🇺🇸 ABD, 🇩🇪 Almanya, 🇵🇱 Polonya, 🇫🇷 Fransa, 🇬🇧 İngiltere, 🇮🇹 İtalya",
 "vi": "🌍 Trong video này: 🇸🇪 Thụy Điển, 🇺🇸 Mỹ, 🇩🇪 Đức, 🇵🇱 Ba Lan, 🇫🇷 Pháp, 🇬🇧 Anh, 🇮🇹 Ý"
+},
+"🌍 In this one: 🇺🇸 USA, 🇬🇧 UK, 🇩🇪 Germany, 🇫🇷 France, 🇸🇪 Sweden, 🇨🇦 Canada, 🇳🇴 Norway": {
+"ar": "🌍 في هذا الفيديو: 🇺🇸 الولايات المتحدة، 🇬🇧 المملكة المتحدة، 🇩🇪 ألمانيا، 🇫🇷 فرنسا، 🇸🇪 السويد، 🇨🇦 كندا، 🇳🇴 النرويج",
+"de": "🌍 Diesmal dabei: 🇺🇸 USA, 🇬🇧 UK, 🇩🇪 Deutschland, 🇫🇷 Frankreich, 🇸🇪 Schweden, 🇨🇦 Kanada, 🇳🇴 Norwegen",
+"es": "🌍 En este: 🇺🇸 EE. UU., 🇬🇧 Reino Unido, 🇩🇪 Alemania, 🇫🇷 Francia, 🇸🇪 Suecia, 🇨🇦 Canadá, 🇳🇴 Noruega",
+"fr": "🌍 Dans celui-ci : 🇺🇸 États-Unis, 🇬🇧 Royaume-Uni, 🇩🇪 Allemagne, 🇫🇷 France, 🇸🇪 Suède, 🇨🇦 Canada, 🇳🇴 Norvège",
+"hi": "🌍 इस बार: 🇺🇸 अमेरिका, 🇬🇧 ब्रिटेन, 🇩🇪 जर्मनी, 🇫🇷 फ्रांस, 🇸🇪 स्वीडन, 🇨🇦 कनाडा, 🇳🇴 नॉर्वे",
+"id": "🌍 Di video ini: 🇺🇸 AS, 🇬🇧 Inggris, 🇩🇪 Jerman, 🇫🇷 Prancis, 🇸🇪 Swedia, 🇨🇦 Kanada, 🇳🇴 Norwegia",
+"it": "🌍 In questo: 🇺🇸 USA, 🇬🇧 Regno Unito, 🇩🇪 Germania, 🇫🇷 Francia, 🇸🇪 Svezia, 🇨🇦 Canada, 🇳🇴 Norvegia",
+"ja": "🌍 今回の参加国：🇺🇸 アメリカ、🇬🇧 イギリス、🇩🇪 ドイツ、🇫🇷 フランス、🇸🇪 スウェーデン、🇨🇦 カナダ、🇳🇴 ノルウェー",
+"ko": "🌍 이번 참가국: 🇺🇸 미국, 🇬🇧 영국, 🇩🇪 독일, 🇫🇷 프랑스, 🇸🇪 스웨덴, 🇨🇦 캐나다, 🇳🇴 노르웨이",
+"pt": "🌍 Neste: 🇺🇸 EUA, 🇬🇧 Reino Unido, 🇩🇪 Alemanha, 🇫🇷 França, 🇸🇪 Suécia, 🇨🇦 Canadá, 🇳🇴 Noruega",
+"tr": "🌍 Bu videoda: 🇺🇸 ABD, 🇬🇧 İngiltere, 🇩🇪 Almanya, 🇫🇷 Fransa, 🇸🇪 İsveç, 🇨🇦 Kanada, 🇳🇴 Norveç",
+"vi": "🌍 Trong video này: 🇺🇸 Mỹ, 🇬🇧 Anh, 🇩🇪 Đức, 🇫🇷 Pháp, 🇸🇪 Thụy Điển, 🇨🇦 Canada, 🇳🇴 Na Uy"
 },
 "🌍 In this one: 🇺🇸 USA, 🇳🇱 Netherlands, 🇸🇪 Sweden, 🇬🇧 UK, 🇮🇹 Italy, 🇵🇱 Poland, 🇩🇪 Germany": {
 "ar": "🌍 في هذا الفيديو: 🇺🇸 الولايات المتحدة، 🇳🇱 هولندا، 🇸🇪 السويد، 🇬🇧 المملكة المتحدة، 🇮🇹 إيطاليا، 🇵🇱 بولندا، 🇩🇪 ألمانيا",
@@ -3694,6 +3932,20 @@
 "pt": "🏆 Liga Mundial Physics Arena, Rodada 1 de 20. Pontos: 10/6/4/2/1 para os lugares 1-5. A nova tabela está no final do vídeo.",
 "tr": "🏆 Physics Arena World League, 20 haftanın 1. haftası. Puanlar: 1-5. sıralar için 10/6/4/2/1. Yeni puan durumu videonun sonunda.",
 "vi": "🏆 Physics Arena World League, Vòng 1 trên 20. Điểm: 10/6/4/2/1 cho các vị trí 1-5. Bảng xếp hạng mới ở cuối video."
+},
+"🏆 Physics Arena World League, Matchday 10 of 20. Points: 10/6/4/2/1 for places 1-5. The new table is at the end of the video.": {
+"ar": "🏆 Physics Arena World League، الجولة 10 من 20. النقاط: 10/6/4/2/1 للمراكز 1-5. الترتيب الجديد في نهاية الفيديو.",
+"de": "🏆 Physics Arena World League, Spieltag 10 von 20. Punkte: 10/6/4/2/1 für die Plätze 1–5. Die neue Tabelle steht am Ende des Videos.",
+"es": "🏆 Liga Mundial de Physics Arena, Jornada 10 de 20. Puntos: 10/6/4/2/1 para los puestos 1-5. La nueva tabla está al final del video.",
+"fr": "🏆 Physics Arena World League, Journée 10 sur 20. Points : 10/6/4/2/1 pour les places 1 à 5. Le nouveau classement est à la fin de la vidéo.",
+"hi": "🏆 Physics Arena World League, मैचडे 10 / 20। अंक: स्थान 1-5 के लिए 10/6/4/2/1। नई तालिका वीडियो के अंत में है।",
+"id": "🏆 Physics Arena World League, Matchday 10 dari 20. Poin: 10/6/4/2/1 untuk posisi 1-5. Klasemen terbaru ada di akhir video.",
+"it": "🏆 Physics Arena World League, Giornata 10 di 20. Punti: 10/6/4/2/1 per i posti 1-5. La nuova classifica è alla fine del video.",
+"ja": "🏆 Physics Arena World League、第10節（全20節）。ポイント：1〜5位は10/6/4/2/1。新しい順位表は動画の最後にあります。",
+"ko": "🏆 Physics Arena World League, 10라운드 / 총 20라운드. 점수: 1~5위는 10/6/4/2/1점. 새로운 순위표는 영상 끝에 있어요.",
+"pt": "🏆 Physics Arena World League, Rodada 10 de 20. Pontos: 10/6/4/2/1 para as posições 1-5. A nova tabela está no final do vídeo.",
+"tr": "🏆 Physics Arena World League, Maç Günü 10 / 20. Puanlar: 1-5. sıralar için 10/6/4/2/1. Yeni puan durumu videonun sonunda.",
+"vi": "🏆 Physics Arena World League, Vòng 10 trên 20. Điểm: 10/6/4/2/1 cho các hạng 1-5. Bảng xếp hạng mới ở cuối video."
 },
 "🏆 Physics Arena World League, Matchday 2 of 20. Points: 10/6/4/2/1 for places 1-5. The new table is at the end of the video.": {
 "ar": "🏆 Physics Arena World League، الجولة 2 من 20. النقاط: 10/6/4/2/1 للمراكز 1-5. الترتيب الجديد في نهاية الفيديو.",
