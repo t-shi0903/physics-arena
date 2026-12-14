@@ -1,6 +1,6 @@
 name: ops-channel-cleanup
-# Lists every upload of a channel (audit) or deletes leftover PRIVATE, unscheduled, unreferenced uploads
-# (withdrawn old versions, tests) via scripts/channel_cleanup.py. Public/unlisted/scheduled videos are never touched.
+# Lists every upload of a channel (audit) or deletes leftover private/unlisted, unscheduled, unreferenced uploads
+# (withdrawn old versions, tests) via scripts/channel_cleanup.py. Public and scheduled videos are never touched.
 # Deleting needs the owner's explicit OK (owner OK'd 2026-12-14 cleanup of old unneeded private videos).
 on:
   workflow_dispatch:

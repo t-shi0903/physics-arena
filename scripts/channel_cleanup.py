@@ -3,8 +3,8 @@
   python scripts/channel_cleanup.py audit            -> every upload with privacy, publishAt and repo reference
   python scripts/channel_cleanup.py delete ID [ID..] -> deletes only ids that are still deletable (see below)
 
-Deletable = private, no publishAt (not scheduled), and not the current video of any record outside withdrawn/
-(videos/*/result.json, queue, channels/*). Public, unlisted and scheduled videos are never touched.
+Deletable = private or unlisted (withdrawn versions are sometimes left unlisted), no publishAt (not scheduled), and not the current video of any record outside withdrawn/
+(videos/*/result.json, queue, channels/*). Public and scheduled videos are never touched; ids must be listed explicitly.
 Deleting needs the owner's explicit OK (CLAUDE.md hard rule); the owner OK'd this cleanup 2026-12-14.
 Data root: PA_DATA (default "."). Credentials: YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN.
 """
@@ -73,7 +73,7 @@ def rows():
     for v in vids:
         s = v["status"]
         ref = refs.get(v["id"], ("none", ""))
-        deletable = s["privacyStatus"] == "private" and not s.get("publishAt") and ref[0] != "current"
+        deletable = s["privacyStatus"] in ("private", "unlisted") and not s.get("publishAt") and ref[0] != "current"
         out.append({"id": v["id"], "title": v["snippet"]["title"], "published": v["snippet"].get("publishedAt"),
                     "privacy": s["privacyStatus"], "publishAt": s.get("publishAt"), "ref": ref[0], "file": ref[1],
                     "deletable": deletable})
@@ -98,7 +98,10 @@ if __name__ == "__main__":
             elif not r["deletable"]:
                 res.append({"id": vid, "result": f"skipped ({r['privacy']}, publishAt={r['publishAt']}, ref={r['ref']})"})
             else:
-                res.append(yt.delete_if_private(vid))
+                d = requests.delete(f"{yt.API}/videos", params={"id": vid},
+                                    headers={"Authorization": f"Bearer {yt.access_token()}"}, timeout=60)
+                yt.check(d)
+                res.append({"id": vid, "result": "deleted", "was": r["privacy"], "title": r["title"]})
         print(json.dumps(res, ensure_ascii=False, indent=1))
     else:
         raise SystemExit(f"unknown command {cmd}")
