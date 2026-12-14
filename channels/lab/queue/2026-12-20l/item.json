@@ -1,0 +1,46 @@
+{
+ "id": "2026-12-20l",
+ "sim": "lab3d",
+ "spec": {
+  "exp": "bounce",
+  "obstacle": "stairs",
+  "shape": "box",
+  "palette": "berry",
+  "seed": 86506,
+  "render_id": "2026-12-20l",
+  "cold_open": false
+ },
+ "variant_key": "lab3d:bounce:stairs:box",
+ "meta": {
+  "title": "0% vs 100% Bounciness: a Cube Down the Stairs",
+  "thumb_text": "0% VS 100% BOUNCINESS",
+  "lead": "What does bounciness really do? A jelly cube meets the stairs at 0%, then step by step up to 100%.",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "3d",
+   "bounciness",
+   "blender"
+  ],
+  "first_comment": "A bouncy cube is just a ball with corners and anger issues."
+ },
+ "labels": {
+  "format": "lab3d",
+  "rule": "lab3d_bounce",
+  "rule_detail": "stairs/box",
+  "participants": "object",
+  "n": 1,
+  "hook": "percent_sweep",
+  "ending": "climax_max_value",
+  "role": "explore",
+  "pilot": "lab3d",
+  "pilot_n": 7,
+  "render": "blender_cycles",
+  "length_target_s": 18,
+  "cold_open": "off",
+  "source": "lab3dgen.py",
+  "novelty": "new_format"
+ },
+ "hypothesis": "3D の1物体実験（0%→100%）は2Dの乱戦より『視聴を続けた割合』とヒット率（7日で1万回）が高い（ジャンル調査 2026-12-14）。パイロット10本で判定。"
+}
