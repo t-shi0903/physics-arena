@@ -41,6 +41,20 @@
 "tr": "%0 vs %100 Yumuşaklık vs Tek Direk",
 "vi": "0% vs 100% Độ mềm vs Một cột trụ"
 },
+"10% vs 1000% Gravity on Spikes": {
+"ar": "جاذبية 10% ضد 1000% على الأشواك",
+"de": "10% vs 1000% Schwerkraft auf Spitzen",
+"es": "10% vs 1000% de gravedad en las púas",
+"fr": "10 % vs 1000 % de gravité sur les pics",
+"hi": "कांटों पर 10% बनाम 1000% गुरुत्वाकर्षण",
+"id": "Gravitasi 10% vs 1000% di Duri",
+"it": "10% vs 1000% di gravità sulle punte",
+"ja": "トゲの上で重力10％ vs 1000％",
+"ko": "가시 위에서 중력 10% vs 1000%",
+"pt": "10% vs 1000% de gravidade nos espinhos",
+"tr": "Dikenlerde %10 vs %1000 Yerçekimi",
+"vi": "Trọng lực 10% vs 1000% trên gai nhọn"
+},
 "10% vs 1000% Gravity on a Bed of Nails": {
 "ar": "جاذبية 10% مقابل 1000% على سرير من المسامير",
 "de": "10% vs 1000% Schwerkraft auf einem Nagelbett",
@@ -96,6 +110,20 @@
 "pt": "O que o quique realmente faz? Uma bola de gelatina encara a escada com 0%, e depois, degrau por degrau, até 100%.",
 "tr": "Zıplama gerçekte ne işe yarar? Jöle top merdivenlerle %0 ile karşılaşıyor, sonra adım adım %100'e kadar!",
 "vi": "Độ nảy thực sự làm gì? Quả bóng thạch đối mặt cầu thang với 0%, rồi từng bậc tăng dần đến 100%!"
+},
+"What does gravity really do? A jelly ball meets a bed of spikes at 10%, then step by step up to 1000%.": {
+"ar": "ماذا تفعل الجاذبية حقًا؟ كرة هلامية تواجه فراشًا من الأشواك بجاذبية 10%، ثم خطوة بخطوة حتى 1000%!",
+"de": "Was bewirkt die Schwerkraft wirklich? Ein Gummiball trifft bei 10% auf ein Bett aus Spitzen, dann Schritt für Schritt bis 1000%.",
+"es": "¿Qué hace realmente la gravedad? Una bola de gelatina se enfrenta a un lecho de púas con 10%, y luego, paso a paso, hasta 1000%.",
+"fr": "À quoi sert vraiment la gravité ? Une boule de gelée affronte un lit de pics à 10 %, puis, étape par étape, jusqu'à 1000 %.",
+"hi": "गुरुत्वाकर्षण असल में क्या करता है? एक जेली बॉल 10% पर कांटों के बिस्तर से टकराती है, फिर धीरे-धीरे 1000% तक!",
+"id": "Apa sih sebenarnya yang dilakukan gravitasi? Bola jeli bertemu ranjang duri di 10%, lalu naik selangkah demi selangkah sampai 1000%.",
+"it": "Cosa fa davvero la gravità? Una palla di gelatina incontra un letto di punte al 10%, poi, passo dopo passo, fino al 1000%.",
+"ja": "重力は本当に何をするの？ゼリーボールが10％からスタートし、少しずつ1000％まで上げていくとトゲのベッドに直面！",
+"ko": "중력은 대체 무슨 일을 할까? 젤리 공이 10%에서 가시 침대와 만나고, 한 단계씩 1000%까지 올라갑니다!",
+"pt": "O que a gravidade realmente faz? Uma bola de gelatina encara uma cama de espinhos com 10%, e depois, passo a passo, até 1000%.",
+"tr": "Yerçekimi gerçekte ne yapıyor? Bir jöle top %10'da dikenli bir yatakla karşılaşıyor, sonra adım adım %1000'e kadar!",
+"vi": "Trọng lực thực sự làm gì? Quả bóng thạch gặp giường gai ở mức 10%, rồi tăng dần từng bước đến 1000%."
 },
 "What does gravity really do? A jelly cube meets a bed of nails at 10%, then step by step up to 1000%.": {
 "ar": "ماذا تفعل الجاذبية حقًا؟ مكعب من الجيلي يواجه سريرًا من المسامير بجاذبية 10%، ثم نرفعها خطوة بخطوة حتى 1000%.",
