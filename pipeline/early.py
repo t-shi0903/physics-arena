@@ -157,9 +157,24 @@ def _prior(age):
     return pts[-1][1]
 
 
+_WEAK = None
+
+
+def _known_weak():
+    """Shorts whose final views (results/latest.json, collected daily) ended below WEAK x the channel median."""
+    global _WEAK
+    if _WEAK is None:
+        fv = _final_views()
+        vals = [v for v in fv.values() if v > 0]
+        med = stt.median(vals) if vals else 0
+        _WEAK = {k for k, v in fv.items() if med and 0 < v < WEAK * med}
+    return _WEAK
+
+
 def baseline(age, cur, exclude=(), shorts=None):
     """Median views of earlier Shorts at the same age (PRIOR when fewer than MIN_BASE have a sample there)."""
-    vals = [x for k, c in cur.items() if k not in exclude and (shorts is None or k in shorts)
+    weak = _known_weak()   # 2026-12-14: stalled Shorts must not drag "usual" down (14q looked normal at 0.68)
+    vals = [x for k, c in cur.items() if k not in exclude and k not in weak and (shorts is None or k in shorts)
             for x in [views_at(c, age)] if x is not None]
     return (stt.median(vals), len(vals)) if len(vals) >= MIN_BASE else (_prior(age), 0)
 
@@ -344,6 +359,16 @@ def diagnose(vid, P=None, cur=None, d=None):
             ruled_out.append(f"コールドオープンなし：同じくなしの {', '.join(sorted(ok_without)[-2:])} は普通に伸びた")
         else:
             causes.append("コールドオープンなし（冒頭が静かな配置のまま）")
+    rr = (r.get("render") or {}).get("render_rules")
+    if rr:   # 4. a render version that is doing badly as a whole (12-12 batch, owner 2026-12-14)
+        try:
+            for ver, vs in batches(P, cur, d):
+                if ver == rr:
+                    bad = [k for k, s_, _ in vs if s_ in ("STALL", "WEAK") and k != vid]
+                    if len(vs) >= 3 and len(bad) + 1 >= len(vs) / 2:
+                        causes.append(f"同じ描画版（{rr}）の {', '.join(bad[-3:])} も不調：この版の変更（冒頭・開始・ボタン等）を疑う")
+        except Exception:  # noqa: BLE001
+            pass
     # alternatives: posting hour / same-day siblings that did fine
     hour = p["at"].hour
     fine_same_hour = [k for k, q in earlier if q["at"].hour == hour and status(k, cur, d, set(P))["state"] in ("OK", "STRONG")]
@@ -416,6 +441,111 @@ def vet(item, write_path=None):
         return item, None
 
 
+# ------------------------------------------------------------------ 4. render batches + running A/B tests
+def _final_views():
+    try:
+        L = json.load(open(os.path.join(ROOT, "results", "latest.json")))
+        return {v["id"]: int((v.get("stats") or {}).get("viewCount") or 0) for v in L.get("videos", [])}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _final_median(P, fv):
+    vals = [fv[k] for k in P if fv.get(k)]
+    return stt.median(vals) if vals else None
+
+
+def health(vid, P, cur, d, fv=None, med_final=None):
+    """STALL / WEAK / OK for any public Short: the early curve when sampled, else final views vs the median
+    (Shorts stop growing after ~24 h, so final views of an older Short are a fair same-age number)."""
+    st = status(vid, cur, d, set(P))
+    if st["state"] != "NO DATA":
+        return st["state"], st["ratio"]
+    v = (fv or {}).get(vid)
+    if v is None or not med_final:
+        return "NO DATA", None
+    r = v / med_final
+    return ("STALL" if r < STALL else "WEAK" if r < WEAK else "OK"), round(r, 2)
+
+
+def batches(P=None, cur=None, d=None):
+    """[(render_rules, [(id, state, ratio)])] in posting order: which render version each Short came from.
+    Owner 2026-12-14: one change batch (12-12: cold open + start styles + buttons) stalled 4 of 5 Shorts and it was
+    only found by hand 2 days later; this makes it visible automatically."""
+    d = d or _load()
+    P = P or posted()
+    cur = cur or curves(d)
+    fv = _final_views()
+    med = _final_median(P, fv)
+    out = []
+    for vid in sorted(P, key=lambda k: P[k]["at"]):
+        rr = (P[vid]["result"].get("render") or {}).get("render_rules") or "-"
+        st, ratio = health(vid, P, cur, d, fv, med)
+        if not out or out[-1][0] != rr:
+            out.append((rr, []))
+        out[-1][1].append((vid, st, ratio))
+    return out
+
+
+def _merged(B):
+    merged, order = {}, []
+    for rr, vs in B:
+        if rr not in merged:
+            order.append(rr)
+        merged.setdefault(rr, []).extend(vs)
+    return [(rr, merged[rr]) for rr in order]
+
+
+def batch_alarm(B):
+    """Text when the newest render version with >= 3 judged Shorts does clearly worse than everything before it."""
+    def rate(vs):
+        j = [s for _, s, _ in vs if s != "NO DATA"]
+        return sum(s in ("STALL", "WEAK") for s in j), len(j)
+    merged, order = {}, []
+    for rr, vs in B:
+        if rr not in merged:
+            order.append(rr)
+        merged.setdefault(rr, []).extend(vs)
+    for i in range(len(order) - 1, 0, -1):
+        bad, n = rate(merged[order[i]])
+        if n >= 3:
+            pb, pn = rate(sum((merged[o] for o in order[:i]), []))
+            if pn and bad / n >= 0.5 and bad / n >= 2 * (pb / pn) + 0.2:
+                return (f"描画版 {order[i]} で不調 {bad}/{n}（それ以前は {pb}/{pn}）→ この版で入った変更を疑う"
+                        f"（git log -S '{order[i]}' で中身を確認し、1要素ずつ ON/OFF の A/B で確かめる）")
+            return None
+    return None
+
+
+def ab_report(P=None, cur=None, d=None):
+    """Running ON/OFF tests (labels.<test>_ab = arm, e.g. produce.cold_open_ab), on early ratio and stayed."""
+    d = d or _load()
+    P = P or posted()
+    cur = cur or curves(d)
+    fv = _final_views()
+    med = _final_median(P, fv)
+    tests = {}
+    for vid, p in P.items():
+        for k, arm in (p["item"].get("labels") or {}).items():
+            if k.endswith("_ab") and arm:
+                st, ratio = health(vid, P, cur, d, fv, med)
+                stayed = status(vid, cur, d, set(P)).get("stayed")
+                tests.setdefault(k, {}).setdefault(arm, []).append((vid, st, ratio, stayed))
+    lines = []
+    for k, arms in sorted(tests.items()):
+        parts = []
+        for arm, vs in sorted(arms.items()):
+            rs = [r for _, _, r, _ in vs if r is not None]
+            ss = [x for *_, x in vs if x is not None]
+            bad = sum(s in ("STALL", "WEAK") for _, s, _, _ in vs)
+            parts.append(f"{arm}: n={len(vs)} 比の中央値 {round(stt.median(rs), 2) if rs else '-'} 不調 {bad} "
+                         f"継続 {round(stt.median(ss)) if ss else '-'}%")
+        ns = [len(v) for v in arms.values()]
+        ready = "判定可（各3本以上）" if len(ns) >= 2 and min(ns) >= 3 else "データ待ち（各3本で判定）"
+        lines.append(f"- A/B {k}: " + " / ".join(parts) + f" → {ready}")
+    return lines
+
+
 # ------------------------------------------------------------------ report (review.py / CLI)
 def report(now=None, days=3):
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -441,6 +571,16 @@ def report(now=None, days=3):
                 lines.append(f"    否定: {c}")
     if fine:
         lines.append("- 普通（比）: " + ", ".join(fine))
+    try:
+        B = batches(P, cur, d)
+        alarm = batch_alarm(B)
+        if alarm:
+            lines.append("- ⚠ " + alarm)
+        lines.append("- 描画版ごとの不調（新しい順）: " + "; ".join(
+            f"{rr} {sum(s in ('STALL', 'WEAK') for _, s, _ in vs)}/{len(vs)}" for rr, vs in _merged(B)[-4:][::-1]))
+        lines += ab_report(P, cur, d)
+    except Exception as ex:  # noqa: BLE001  (never stop the report over this block)
+        lines.append(f"- 描画版/A/B の集計に失敗: {ex}")
     bm = blocked_map(now)
     lines.append("- 自動で避けている要素（variety が選ばない／produce が描画前に差し替え）: " +
                  ("; ".join(f"{k} {v}" for k, v in sorted(bm.items())) or "なし"))

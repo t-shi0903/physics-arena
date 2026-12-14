@@ -111,6 +111,16 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   Shorts' cold open must show the twist acting (`engine.twist_sound` marks -> `coldopen`, `cold_open.twist_shown`).
   Planner: confirm/reject each automatic diagnosis by looking at the video (ANALYSIS_METHOD 8); type Studio's
   "stayed to watch" with `python pipeline/early.py studio <id> <pct> [views age_h]` when you have it.
+- **Change batches ship as ON/OFF tests (owner 2026-12-14: "こういうのを自動でできるように")**: the 12-12 render batch
+  (cold open + start styles + LIKE/SUB buttons, render_rules starts-pace-likesub-2026-12-12) stalled 3-4 of its first
+  5 Shorts vs 2/23 before, found by hand 2 days later. Now `early.py` groups Shorts by `render_rules` and prints
+  "⚠ 描画版 X で不調" (review.py 初動チェック) plus a diagnosis candidate per stalled video, and lists every running
+  A/B (`labels.<name>_ab`). Running: `produce.cold_open_ab` alternates the cold open OFF/ON by render order (first
+  OFF; judge at >= 3 public Shorts per arm on early ratio + stayed; then pin the winner and remove the A/B).
+  **Rule for every new on-screen change: put it behind an `_ab` label (half the renders) instead of switching all
+  Shorts at once**, so a bad change costs half and is identified by itself. "Stayed to watch" comes from the API
+  (`engagedViews`/views = `rates.stayed_pct`, ~2 days late); early.py's view curve is the same-day signal; Studio
+  (owner's Chrome signed in to the channel account) is only for the first hours.
 - **Openings rotate + no quiet stretch (owner 2026-12-12, PLAYBOOK 27)**: arena formats start in one of
   `engine.START_STYLES` (burst/crash/pinwheel/charge/fountain; `produce.pick_start` = least used in the last 16, never
   the previous; `labels.start`). Something visible every ~2 s: sword lunge after 1.3 s without a hit, ring gap pulse

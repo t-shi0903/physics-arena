@@ -557,6 +557,29 @@ def pick_start(item, spec):
     item.setdefault("labels", {})["start"] = spec["start"]
 
 
+def cold_open_ab(item, spec):
+    """Owner chose 2026-12-14 (thread アリーナの再生と登録が伸びない原因を調べる): since the 12-12 render batch
+    (cold open + start styles + LIKE/SUB buttons) 4 of 5 Shorts stalled vs 19/21 normal before. Alternate the cold
+    open ON/OFF by render order (labels.cold_open_ab = arm) so review.py / early.py can compare the arms; judge at
+    >= 3 public Shorts per arm. Remove this function (or pin an arm) once decided."""
+    if item.get("format") == "long" or item.get("sim") == "lab3d" or "cold_open" in spec:
+        return
+    last = None
+    vdir = os.path.join(ROOT, "videos")
+    for vid in sorted(os.listdir(vdir)) if os.path.isdir(vdir) else []:
+        try:
+            arm = json.load(open(os.path.join(vdir, vid, "item.json"))).get("labels", {}).get("cold_open_ab")
+        except (OSError, ValueError):
+            continue
+        if arm:
+            last = arm
+    arm = "on" if last == "off" else "off"   # the first A/B item is OFF (every scheduled Short through 12-17 is ON)
+    if arm == "off":
+        spec["cold_open"] = False
+    spec["cold_open_ab"] = arm               # kept in the cached render's spec too
+    item.setdefault("labels", {})["cold_open_ab"] = arm
+
+
 def not_before_matchday(md):
     """Earliest publish time for league Matchday md: 30 min after the latest earlier matchday goes public."""
     import glob
@@ -606,6 +629,8 @@ def post_one(item_id, publish_at=None):
             item["labels"]["requested"] = [e["code"] for e in item["spec"]["entries"]]
         if item.get("format", "short") != "long":
             item.setdefault("labels", {})["cold_open"] = "on" if info.get("cold_open") else "off"
+            if info["spec"].get("cold_open_ab"):
+                item["labels"]["cold_open_ab"] = info["spec"]["cold_open_ab"]
         print("reusing cached render", mp4)
     else:
         if item.get("format") == "long":
@@ -642,6 +667,7 @@ def post_one(item_id, publish_at=None):
                 import league
                 spec, md = league.prepare_spec(item, spec)
             pick_start(item, spec)   # rotating opening style (owner 2026-12-12)
+            cold_open_ab(item, spec)   # cold open ON/OFF A/B (owner 2026-12-14)
             if hasattr(mod, "prepare"):
                 spec = mod.prepare(spec)
             info = mod.render(spec, mp4)
