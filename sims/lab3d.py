@@ -33,9 +33,9 @@ sys.path.insert(0, HERE)
 import lab3d_phys as P  # noqa: E402
 
 FPS = 30
-SEG_FRAMES = 96           # 3.2 s per step (11-20 s Shorts get the most views: research 2026-12-14)
-LAST_FRAMES = 126         # the last (most extreme) step runs longer: the climax
-END_S = 1.6               # end screen (LIKE / SUBSCRIBE over the mosaic)
+SEG_FRAMES = 78           # 2.6 s per step: impact at ~0.5 s, then the reaction, no still tail (11-20 s Shorts get the most views: research 2026-12-14)
+LAST_FRAMES = 96          # the last (most extreme) step runs a little longer: the climax
+END_S = 1.6               # end screen (LIKE / SUBSCRIBE over the blurred last frame)
 RES = (720, 1280)         # Blender render size; upscaled to 1080x1920 at compose
 
 # ------------------------------------------------------------------ experiments
@@ -64,7 +64,10 @@ def body_params(spec, k):
     p = {"soft": base_soft, "restitution": 0.0, "gravity": 1.0, "v0": 0.0, "vx": 0.0, "decay": 0.45}
     if exp == "softness":
         p["soft"] = val / 100
-        p["restitution"] = max(0.0, 0.75 - 2.0 * p["soft"])
+        if val == 0:   # 0 % = a hard block: rigid-body impulses, it lands ON the spike tips and bounces
+            p["rigid"] = True
+            p["restitution"] = 0.35
+            p["spin"] = (0.8, -0.6, 0.0)
     elif exp == "bounce":
         p["rigid"] = True                               # a hard ball: real impulses, restitution = bounciness
         p["restitution"] = 0.97 * (val / 100) ** 0.5     # spread the visible difference over the 5 steps
@@ -108,7 +111,7 @@ def obstacle(kind, rng):
 
 def stiffness_of(soft):
     """0 % = rigid block, 100 % = jelly that splats (shape-matching pull per step, log scale)."""
-    return 1.0 if soft <= 0 else 10 ** (-0.15 - 1.75 * soft)
+    return 1.0 if soft <= 0 else 10 ** (-0.35 - 2.1 * soft)
 
 
 def prepare(spec):
@@ -119,7 +122,7 @@ def prepare(spec):
     spec.setdefault("shape", "box")
     spec.setdefault("palette", "berry")
     spec.setdefault("values", EXPERIMENTS[spec["exp"]]["values"])
-    spec.setdefault("drop", round(float(rng.uniform(4.2, 4.8)), 2))
+    spec.setdefault("drop", round(float(rng.uniform(3.5, 3.8)), 2))
     spec.setdefault("tilt", [round(float(v), 2) for v in rng.uniform(-0.3, 0.3, 3)])
     spec.setdefault("cam_yaw", round(float(rng.uniform(-0.35, 0.35)), 2))
     if spec["obstacle"] == "stairs":          # wider shot: the object travels down to the right
@@ -156,7 +159,7 @@ def segment_physics(spec, k):
         poses, events = P.rigid_simulate(pts, I, (x0, 0.04, spec["drop"]), tuple(tilt), (bp["vx"], 0, bp["v0"]),
                                          bp.get("spin", (0, 0, 0)), cols, seconds, fps=FPS,
                                          restitution=bp["restitution"], friction=0.5, gravity=bp["gravity"],
-                                         planar=spec["obstacle"] == "stairs")
+                                         planar=spec["obstacle"] == "stairs", sdf=P.body_sdf(spec["shape"], size))
         verts = np.array([V @ R.T + x for R, x in poses])
         frames = np.array([pts @ R.T + x for R, x in poses])
         return {"frames": frames, "events": events, "verts": verts, "faces": np.array(F), "colliders": cols}
@@ -367,17 +370,19 @@ def _compose(spec, work, out_mp4, E, cairo):
                     dx += amp * math.sin(fi * 2.1)
                     dy += amp * math.cos(fi * 2.7)
         sx = 1080 / img.get_width()
+        z = 1.02 + (0.08 * math.exp(-t_seg * 14) if (k > 0 and not ending) else 0.0)   # punch-in on every new step
         ctx.save()
         ctx.translate(dx, dy)
-        ctx.scale(sx * 1.02, sx * 1.02)
-        ctx.translate(-img.get_width() * 0.01, -img.get_height() * 0.01)
+        ctx.translate(540, 960)
+        ctx.scale(sx * z, sx * z)
+        ctx.translate(-img.get_width() / 2, -img.get_height() / 2)
         ctx.set_source_surface(img, 0, 0)
         ctx.get_source().set_filter(cairo.FILTER_GOOD)
         ctx.paint()
         ctx.restore()
         # top HUD: parameter name, the big value, progress pips
         frac = vals[k] / max(vals[-1], 1)
-        pop = 1.0 + 0.45 * math.exp(-t_seg * 9) if not ending else 1.0
+        pop = 1.0 + 0.15 * math.exp(-t_seg * 10) if not ending else 1.0
         ctx.save()
         g = cairo.LinearGradient(0, 0, 0, 520)
         g.add_color_stop_rgba(0, 0, 0, 0, 0.55)
@@ -387,8 +392,8 @@ def _compose(spec, work, out_mp4, E, cairo):
         ctx.fill()
         ctx.restore()
         if not ending:
-            outlined(ctx, E, exp["label"], 540, 175, 66, (1, 1, 1), stroke=8)
-            outlined(ctx, E, f"{vals[k]}{exp['unit']}", 540, 345, 165 * pop, value_rgb(frac), stroke=12)
+            outlined(ctx, E, exp["label"], 540, 160, 62, (1, 1, 1), stroke=8)
+            outlined(ctx, E, f"{vals[k]}{exp['unit']}", 540, 340 + 30 * (pop - 1), 160 * pop, value_rgb(frac), stroke=12)
             for j in range(nseg):
                 x = 540 + (j - (nseg - 1) / 2) * 74
                 ctx.new_path()
@@ -400,10 +405,6 @@ def _compose(spec, work, out_mp4, E, cairo):
                     ctx.set_source_rgba(1, 1, 1, 0.35)
                     ctx.set_line_width(3)
                     ctx.stroke()
-            # segment transition: white flash at the start of each step
-            if t_seg < 0.12 and k > 0:
-                ctx.set_source_rgba(1, 1, 1, 0.55 * (1 - t_seg / 0.12))
-                ctx.paint()
             for (t, pos, speed) in seg_events[k]:
                 if abs(t_seg - t) < 0.5 / FPS:
                     hits.append(fi / FPS)

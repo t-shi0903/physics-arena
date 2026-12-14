@@ -82,17 +82,20 @@ SDF = {"cone": _cone, "box": _box, "cyl": _cyl, "sphere": _sphere}
 def collide(p, v, colliders, rad, friction, floor=0.0):
     """Push particles out of every collider; returns indices + normals of contacts (for events)."""
     hit = np.zeros(len(p), bool)
+    N = np.zeros_like(p)                  # contact normal per particle (last collider that touched it)
     under = p[:, 2] < floor + rad
     if under.any():
         p[under, 2] = floor + rad
         hit |= under
-        p[under, :2] -= friction * (p[under, :2] - (p[under, :2] - v[under, :2] * 0))  # tangential handled in vel
+        N[under] = (0, 0, 1)
     for c in colliders:
         d, n = SDF[c["type"]](p, c)
         m = d < rad
         if m.any():
             p[m] += (rad - d[m])[:, None] * n[m]
             hit |= m
+            N[m] = n[m]
+    collide.normals = N
     return hit
 
 
@@ -116,6 +119,7 @@ class Body:
         self.stiffness, self.beta, self.damping = stiffness, beta, damping
         self.friction, self.restitution, self.plastic = friction, restitution, plastic
         qq = self.q[self.keep]
+        self.reach = float(np.linalg.norm(qq, axis=1).max())
         self.Aqq = np.linalg.inv(qq.T @ qq)
 
     def goal(self, p):
@@ -170,13 +174,26 @@ def simulate(body, colliders, seconds, fps=30, sub=12, gravity=1.0, floor=0.0, k
             p = x + v * dt
             vin = v.copy()
             hit = collide(p, v, colliders, body.rad, body.friction, floor)
+            N1 = collide.normals
             g, Rm, c = body.goal(p)
             p[k] += a * (g[k] - p[k])
+            # strain limit: even 100 % jelly holds together (a puddle, never an endless smear)
+            d = p[k] - g[k]
+            dl = np.linalg.norm(d, axis=1, keepdims=True)
+            lim = 0.8 * body.reach
+            p[k] -= d * np.clip(1 - lim / np.maximum(dl, 1e-9), 0, None)
             hit2 = collide(p, v, colliders, body.rad, body.friction, floor)
+            N2 = collide.normals
             hit |= hit2
             nv = (p - x) / dt
             if hit.any():   # friction: damp the tangential motion of touching particles
-                nv[hit, :2] *= (1 - body.friction * 0.25)
+                # Coulomb-like friction along the touched surface (also along a spike's side): a soft body
+                # pierced by spikes grips them and gets stuck part-way instead of sliding down through them
+                Nc = np.where(hit2[:, None], N2, N1)[hit]
+                vh = nv[hit]
+                vn = (vh * Nc).sum(1, keepdims=True)
+                vt = vh - vn * Nc
+                nv[hit] = vh - vt * body.friction
             new = hit & ~was
             if new[k].sum() >= 1:
                 speed = float(np.linalg.norm(vin[new].mean(0)))
@@ -301,8 +318,34 @@ def _rodrigues(w, dt):
     return np.eye(3) + np.sin(th) * K + (1 - np.cos(th)) * K @ K
 
 
+def features(colliders):
+    """Sharp points of the static colliders (spike tips, post rims): tested against the rigid body's own shape, so
+    a spike tip can never slip between the body's sample points (a hard cube rests ON the spikes)."""
+    out = []
+    for c in colliders:
+        x, y, z = c["pos"]
+        if c["type"] == "cone":
+            out.append((x, y, z + c["h"]))
+        elif c["type"] == "cyl":
+            out += [(x + c["r"] * np.cos(a), y + c["r"] * np.sin(a), z + c["h"]) for a in np.linspace(0, 2 * np.pi, 8, endpoint=False)]
+            out.append((x, y, z + c["h"]))
+    return np.array(out, float).reshape(-1, 3)
+
+
+def body_sdf(shape, size, round_frac=0.16):
+    h = size / 2
+    if shape == "sphere":
+        return lambda q: np.linalg.norm(q, axis=1) - h
+    r = round_frac * size
+
+    def f(q):
+        a = np.abs(q) - (h - r)
+        return np.linalg.norm(np.maximum(a, 0), axis=1) + np.minimum(a.max(1), 0) - r
+    return f
+
+
 def rigid_simulate(points, inertia, pos, rot, vel, spin, colliders, seconds, fps=30, sub=20, restitution=0.5,
-                   friction=0.5, gravity=1.0, floor=0.0, iters=4, planar=False):
+                   friction=0.5, gravity=1.0, floor=0.0, iters=4, planar=False, sdf=None):
     """Rigid body (mass 1) with surface sample `points` (rest frame, centred). Returns per-frame (R, x) and events."""
     dt = 1.0 / fps / sub
     x = np.asarray(pos, float).copy()
@@ -312,6 +355,8 @@ def rigid_simulate(points, inertia, pos, rot, vel, spin, colliders, seconds, fps
     I0inv = np.linalg.inv(inertia)
     poses, events = [], []
     last_hit_t = -1.0
+    feat = features(colliders) if sdf is not None else np.zeros((0, 3))
+    eps = 1e-4
     for f in range(int(seconds * fps)):
         for s in range(sub):
             t = (f * sub + s) * dt
@@ -325,6 +370,17 @@ def rigid_simulate(points, inertia, pos, rot, vel, spin, colliders, seconds, fps
             R = U @ Vt
             P = points @ R.T + x
             d, n = _all_sdf(P, colliders, floor)
+            if len(feat):   # spike tips inside the body: contact at the tip, pushing the body out along its surface normal
+                q = (feat - x) @ R
+                df = sdf(q)
+                inside = df < 0
+                if inside.any():
+                    qi = q[inside]
+                    g = np.stack([(sdf(qi + e) - sdf(qi - e)) / (2 * eps) for e in np.eye(3) * eps], 1)
+                    g /= np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-9)
+                    P = np.vstack([P, feat[inside]])
+                    d = np.concatenate([d, df[inside]])
+                    n = np.vstack([n, -(g @ R.T)])
             pen = d < 0
             if not pen.any():
                 continue
