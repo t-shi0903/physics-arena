@@ -33,6 +33,7 @@ sys.path.insert(0, HERE)
 import lab3d_phys as P  # noqa: E402
 
 FPS = 30
+FRAME_SHIFT = 150   # px (1080x1920 output): keeps the dropped object clear of the HUD
 SEG_FRAMES = 78           # 2.6 s per step: impact at ~0.5 s, then the reaction, no still tail (11-20 s Shorts get the most views: research 2026-12-14)
 LAST_FRAMES = 96          # the last (most extreme) step runs a little longer: the climax
 END_S = 1.6               # end screen (LIKE / SUBSCRIBE over the blurred last frame)
@@ -376,11 +377,14 @@ def _compose(spec, work, out_mp4, E, cairo):
         z = 1.02 + (0.08 * math.exp(-t_seg * 14) if (k > 0 and not ending) else 0.0)   # punch-in on every new step
         ctx.save()
         ctx.translate(dx, dy)
-        ctx.translate(540, 960)
+        # the render sits FRAME_SHIFT px lower so a falling object never passes behind the HUD; the gap at the top is
+        # the backdrop's own top row stretched (EXTEND_PAD), so it reads as more dark studio wall
+        ctx.translate(540, 960 + FRAME_SHIFT)
         ctx.scale(sx * z, sx * z)
         ctx.translate(-img.get_width() / 2, -img.get_height() / 2)
         ctx.set_source_surface(img, 0, 0)
         ctx.get_source().set_filter(cairo.FILTER_GOOD)
+        ctx.get_source().set_extend(cairo.EXTEND_PAD)
         ctx.paint()
         ctx.restore()
         # top HUD: parameter name, the big value, progress pips
