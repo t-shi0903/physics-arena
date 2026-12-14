@@ -109,9 +109,18 @@
  "thumbnail": {
   "ok": true
  },
- "pending": [
-  "first_comment",
-  "playlist",
-  "social"
- ]
+ "pending": [],
+ "first_comment": "UgzIBIW1XMZEVtp9nF14AaABAg",
+ "playlist": {
+  "Ring Survival": "UExOblAzMEMtLUw2WS40NzZCMERDMjVEN0RFRThB"
+ },
+ "social": {
+  "facebook": {
+   "video_id": "1013171988051689"
+  },
+  "instagram": {
+   "media_id": "18020351531969848"
+  }
+ },
+ "chore_tries": 1
 }
