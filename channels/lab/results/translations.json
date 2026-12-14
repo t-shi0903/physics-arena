@@ -69,6 +69,20 @@
 "tr": "Çivi Yatağında %10 vs %1000 Yerçekimi",
 "vi": "Trọng lực 10% vs 1000% trên giường đinh"
 },
+"3D physics experiments: one setting goes from 0% to 100% (softness, gravity, bounce...) and you watch what it does. Real physics, rendered in 3D. Newest first.": {
+"ar": "تجارب فيزياء ثلاثية الأبعاد: إعداد واحد يتدرج من 0% إلى 100% (النعومة، الجاذبية، الارتداد...) وتشاهد ما يحدث. فيزياء حقيقية معروضة بتقنية ثلاثية الأبعاد. الأحدث أولاً.",
+"de": "Physik-Experimente in 3D: Eine Einstellung läuft von 0 % bis 100 % (Weichheit, Schwerkraft, Sprungkraft...) und du siehst, was passiert. Echte Physik, in 3D gerendert. Neueste zuerst.",
+"es": "Experimentos de física en 3D: un ajuste va de 0% a 100% (suavidad, gravedad, rebote...) y ves qué pasa. Física real, renderizada en 3D. Lo más nuevo primero.",
+"fr": "Expériences de physique en 3D : un réglage passe de 0 % à 100 % (mollesse, gravité, rebond...) et vous voyez ce qui se passe. Une vraie physique, rendue en 3D. Les plus récents en premier.",
+"hi": "3D भौतिकी प्रयोग: एक सेटिंग 0% से 100% तक जाती है (मुलायमपन, गुरुत्वाकर्षण, उछाल...) और आप देखते हैं कि क्या होता है। असली भौतिकी, 3D में रेंडर की गई। सबसे नए पहले।",
+"id": "Eksperimen fisika 3D: satu pengaturan bergerak dari 0% ke 100% (kelembutan, gravitasi, pantulan...) dan kamu lihat apa yang terjadi. Fisika nyata, dirender dalam 3D. Terbaru dulu.",
+"it": "Esperimenti di fisica in 3D: un'impostazione va dallo 0% al 100% (morbidezza, gravità, rimbalzo...) e guardi cosa succede. Fisica reale, resa in 3D. Prima i più recenti.",
+"ja": "3D物理実験：ひとつの設定を0%から100%（柔らかさ、重力、跳ね返り…）まで動かして、何が起こるか見てみよう。本物の物理を3Dで表現。新しいものから順に。",
+"ko": "3D 물리 실험: 설정 하나를 0%에서 100%까지(부드러움, 중력, 튕김…) 올려 보고 무슨 일이 일어나는지 지켜보세요. 실제 물리를 3D로 렌더링. 최신순.",
+"pt": "Experimentos de física em 3D: uma configuração vai de 0% a 100% (maciez, gravidade, quique...) e você vê o que acontece. Física real, renderizada em 3D. Os mais novos primeiro.",
+"tr": "3D fizik deneyleri: bir ayar %0'dan %100'e çıkıyor (yumuşaklık, yerçekimi, zıplama...) ve ne olduğunu izliyorsun. Gerçek fizik, 3D olarak çizildi. En yeniler önce.",
+"vi": "Thí nghiệm vật lý 3D: một thiết lập chạy từ 0% đến 100% (độ mềm, trọng lực, độ nảy...) và bạn sẽ thấy chuyện gì xảy ra. Vật lý thật, dựng hình 3D. Mới nhất lên đầu."
+},
 "Jelly Cube vs One Pole: 0% to 100% Softness": {
 "ar": "مكعب الجيلي ضد عمود واحد: من 0% إلى 100% ليونة",
 "de": "Gelee-Würfel vs. ein Pfosten: von 0% bis 100% Weichheit",
@@ -96,6 +110,20 @@
 "pt": "Só uma coisa muda, de 0% a 100%, e todo o resto continua igual, então você vê exatamente o que ela faz. Cada quadro é calculado por código de física real e renderizado em 3D. Nada é animado quadro a quadro.",
 "tr": "%0'dan %100'e sadece bir şey değişiyor, geri kalan her şey aynı kalıyor; böylece tam olarak ne yaptığını görüyorsun. Her kare gerçek fizik koduyla hesaplanıyor ve 3D olarak işleniyor. Hiçbir şey elle animasyonlanmıyor.",
 "vi": "Chỉ có một thứ thay đổi từ 0% đến 100%, mọi thứ khác giữ nguyên, nên bạn thấy rõ nó tác động thế nào. Mỗi khung hình được tính bằng mã vật lý thật và dựng 3D. Không có gì được tạo hoạt ảnh bằng tay."
+},
+"Physics Lab 3D": {
+"ar": "مختبر الفيزياء ثلاثي الأبعاد",
+"de": "Physiklabor 3D",
+"es": "Laboratorio de Física 3D",
+"fr": "Laboratoire de Physique 3D",
+"hi": "3D भौतिकी प्रयोगशाला",
+"id": "Lab Fisika 3D",
+"it": "Laboratorio di Fisica 3D",
+"ja": "3D物理実験室",
+"ko": "3D 물리 실험실",
+"pt": "Laboratório de Física 3D",
+"tr": "3D Fizik Laboratuvarı",
+"vi": "Phòng Thí Nghiệm Vật Lý 3D"
 },
 "What does bounciness really do? A jelly ball meets the stairs at 0%, then step by step up to 100%.": {
 "ar": "ماذا يفعل الارتداد حقًا؟ كرة الجيلي تواجه الدرج بنسبة 0%، ثم خطوة بخطوة حتى 100%!",
