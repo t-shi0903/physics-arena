@@ -12,5 +12,6 @@
 # 2026-12-16r (done)
 # 2026-12-17p (done)
 # 2026-12-14 run 2: the old 16p line made run 1 stop after 16p/15p/15r
-2026-12-16r
+# 2026-12-16r (done)
 2026-12-17p
+# retry: 17p got a stale 'unlisted' read
