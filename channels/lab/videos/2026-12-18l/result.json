@@ -1,0 +1,128 @@
+{
+ "id": "2026-12-18l",
+ "posted_at": "2026-12-15T18:30:00+00:00",
+ "uploaded_at": "2026-12-14T11:12:35.451798+00:00",
+ "render": {
+  "duration": 15.2,
+  "participants": [],
+  "fps": 30,
+  "sim": "lab3d",
+  "exp": "softness",
+  "values": [
+   0,
+   25,
+   50,
+   75,
+   100
+  ],
+  "layout_audit": {},
+  "hits": [
+   0.33,
+   1.47,
+   2.9,
+   3.03,
+   3.13,
+   5.5,
+   5.63,
+   5.73,
+   5.87,
+   8.1,
+   8.2,
+   8.33,
+   8.47,
+   8.57,
+   8.73,
+   10.7,
+   10.83,
+   10.97,
+   11.07,
+   11.2,
+   11.33,
+   11.43,
+   11.57,
+   11.73,
+   11.93,
+   12.07,
+   12.23,
+   12.37,
+   12.63
+  ],
+  "segments": [
+   {
+    "value": 0,
+    "start": 0.0
+   },
+   {
+    "value": 25,
+    "start": 2.6
+   },
+   {
+    "value": 50,
+    "start": 5.2
+   },
+   {
+    "value": 75,
+    "start": 7.8
+   },
+   {
+    "value": 100,
+    "start": 10.4
+   }
+  ],
+  "sheet": "out/2026-12-18l_sheet.jpg",
+  "spec": {
+   "exp": "softness",
+   "obstacle": "pole",
+   "shape": "box",
+   "palette": "violet",
+   "seed": 63517,
+   "render_id": "2026-12-18l",
+   "cold_open": false,
+   "_ab": {},
+   "values": [
+    0,
+    25,
+    50,
+    75,
+    100
+   ],
+   "drop": 3.77,
+   "tilt": [
+    -0.25,
+    -0.26,
+    0.15
+   ],
+   "cam_yaw": 0.11
+  },
+  "sanity": {
+   "max_quiet": 2.06,
+   "pacing_ok": true,
+   "climax_ok": true,
+   "climax_ratio": 9.9,
+   "note": "climax = largest value in the last step",
+   "problems": [],
+   "ok": true
+  },
+  "render_rules": "moments-endblur-bombpass-2026-12-14",
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/channels/lab/out/2026-12-18l.mp4.sheet.png"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "D6bsOBBfFJE",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-15T18:30:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "Jelly Cube vs One Pole: 0% to 100% Softness"
+ },
+ "thumbnail_error": "403 Forbidden: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n       ",
+ "pending": [
+  "first_comment",
+  "playlist"
+ ]
+}

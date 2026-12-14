@@ -55,6 +55,20 @@
 "tr": "Çivi Yatağında %10 vs %1000 Yerçekimi",
 "vi": "Trọng lực 10% vs 1000% trên giường đinh"
 },
+"Jelly Cube vs One Pole: 0% to 100% Softness": {
+"ar": "مكعب الجيلي ضد عمود واحد: من 0% إلى 100% ليونة",
+"de": "Gelee-Würfel vs. ein Pfosten: von 0% bis 100% Weichheit",
+"es": "Cubo de gelatina vs Un poste: del 0% al 100% de suavidad",
+"fr": "Cube gélatineux vs Un pôle : de 0% à 100% de souplesse",
+"hi": "जेली क्यूब बनाम एक पोल: 0% से 100% सॉफ्टनेस",
+"id": "Kubus Jelly vs Satu Tiang: Kelembutan 0% sampai 100%",
+"it": "Cubo di gelatina vs Un palo: dallo 0% al 100% di morbidezza",
+"ja": "ゼリーキューブ vs 一本の柱：柔らかさ 0% から 100%",
+"ko": "젤리 큐브 vs 기둥 하나: 부드러움 0%에서 100%까지",
+"pt": "Cubo de gelatina vs Um poste: de 0% a 100% de maciez",
+"tr": "Jöle Küp vs Tek Direk: %0'dan %100 Yumuşaklığa",
+"vi": "Khối thạch vs Một cột trụ: Độ mềm từ 0% đến 100%"
+},
 "One thing changes from 0% to 100% and everything else stays the same, so you see exactly what it does. Every frame is computed by real physics code and rendered in 3D. Nothing is keyframed.": {
 "ar": "يتغير شيء واحد فقط من 0% إلى 100% ويبقى كل شيء آخر كما هو، فترى بالضبط ما الذي تفعله. كل إطار يُحسب بكود فيزيائي حقيقي ويُعرض بتقنية ثلاثية الأبعاد. لا شيء مُحرَّك يدوياً.",
 "de": "Nur eine Sache ändert sich von 0% bis 100%, alles andere bleibt gleich, so siehst du genau, was sie bewirkt. Jedes Bild wird von echtem Physik-Code berechnet und in 3D gerendert. Nichts ist von Hand animiert.",
@@ -124,6 +138,20 @@
 "pt": "Para que serve mesmo a maciez? Um cubo de gelatina cai numa cama de espinhos com 0%, e depois vai subindo passo a passo até 100%.",
 "tr": "Yumuşaklık gerçekte ne yapıyor? Bir jöle küp %0 yumuşaklıkla çivi yatağına düşüyor, sonra adım adım %100'e çıkıyoruz.",
 "vi": "Độ mềm thực sự làm gì? Một khối thạch rơi xuống giường gai nhọn ở mức 0%, rồi tăng dần từng bước lên 100%."
+},
+"What does softness really do? A jelly cube meets one pole at 0%, then step by step up to 100%.": {
+"ar": "ماذا تفعل الليونة فعلاً؟ يلتقي مكعب الجيلي بعمود عند 0%، ثم يرتفع خطوة بخطوة حتى 100%.",
+"de": "Was bewirkt Weichheit wirklich? Ein Gelee-Würfel trifft bei 0% auf einen Pfosten und wird dann Schritt für Schritt bis auf 100% weicher.",
+"es": "¿Qué hace realmente la suavidad? Un cubo de gelatina se encuentra con un poste al 0%, y luego sube paso a paso hasta el 100%.",
+"fr": "À quoi sert vraiment la souplesse ? Un cube gélatineux rencontre un pôle à 0%, puis monte étape par étape jusqu'à 100%.",
+"hi": "सॉफ्टनेस असल में क्या करती है? एक जेली क्यूब 0% पर एक पोल से टकराता है, फिर धीरे-धीरे 100% तक जाता है।",
+"id": "Apa sih sebenarnya efek kelembutan? Kubus jelly bertemu tiang pada 0%, lalu naik selangkah demi selangkah sampai 100%.",
+"it": "Cosa fa davvero la morbidezza? Un cubo di gelatina incontra un palo allo 0%, poi sale passo dopo passo fino al 100%.",
+"ja": "柔らかさは実際に何をするの？ゼリーキューブが0%で柱にぶつかり、そこから100%まで一段ずつ上げていきます。",
+"ko": "부드러움은 대체 무슨 역할을 할까? 젤리 큐브가 0%에서 기둥과 부딪히고, 한 단계씩 100%까지 올라갑니다.",
+"pt": "O que a maciez realmente faz? Um cubo de gelatina encontra um poste com 0%, e depois sobe passo a passo até 100%.",
+"tr": "Yumuşaklık gerçekte ne yapar? Jöle küp %0'da bir direkle karşılaşır, sonra adım adım %100'e kadar çıkar.",
+"vi": "Độ mềm thật sự có tác dụng gì? Khối thạch gặp cột trụ ở 0%, rồi tăng dần từng bước lên 100%."
 },
 "▶️ More experiments: the Physics Lab 3D playlist on the channel.": {
 "ar": "▶️ المزيد من التجارب: قائمة تشغيل Physics Lab 3D على القناة.",
