@@ -100,5 +100,11 @@
   "first_comment",
   "playlist",
   "social"
- ]
+ ],
+ "withdrawn": {
+  "deleted": {
+   "at": "2026-12-14T09:29:01.586189+00:00",
+   "result": "deleted"
+  }
+ }
 }

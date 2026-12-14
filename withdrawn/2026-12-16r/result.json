@@ -140,6 +140,10 @@
    "publicStatsViewable": false,
    "madeForKids": false,
    "selfDeclaredMadeForKids": false
+  },
+  "deleted": {
+   "at": "2026-12-14T09:29:01.586783+00:00",
+   "result": "deleted"
   }
  }
 }
