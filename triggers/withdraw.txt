@@ -4,3 +4,10 @@
 # 2026-12-12q (done)
 # 2026-12-13: 1v1 sword showed "2 LEFT", winner hit-flash stuck, cold-open double text
 2026-12-16p
+# 2026-12-14: old render batch (starts-pace-likesub-2026-12-12) stalled 3-4 of 5; owner "他にできることあればやっておこう".
+# Re-render the non-league ones with the 12-14 version + cold open OFF/ON A/B (league q items and 14s left as they are)
+2026-12-15p
+2026-12-15r
+2026-12-16p
+2026-12-16r
+2026-12-17p
