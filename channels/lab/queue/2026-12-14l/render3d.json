@@ -1,0 +1,15 @@
+{
+ "asset": "https://github.com/t-shi0903/physics-arena/releases/download/lab3d-renders/2026-12-14l.mp4",
+ "rendered_at": "2026-12-14T09:08:11+00:00",
+ "duration": 15.2,
+ "sanity": {
+  "max_quiet": 1.94,
+  "pacing_ok": true,
+  "climax_ok": true,
+  "climax_ratio": 9.9,
+  "note": "climax = largest value in the last step",
+  "problems": [],
+  "ok": true
+ },
+ "render_rules": null
+}
