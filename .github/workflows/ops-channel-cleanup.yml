@@ -1,0 +1,67 @@
+name: ops-channel-cleanup
+# Lists every upload of a channel (audit) or deletes leftover PRIVATE, unscheduled, unreferenced uploads
+# (withdrawn old versions, tests) via scripts/channel_cleanup.py. Public/unlisted/scheduled videos are never touched.
+# Deleting needs the owner's explicit OK (owner OK'd 2026-12-14 cleanup of old unneeded private videos).
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "main or lab"
+        default: main
+      mode:
+        description: "audit or delete"
+        default: audit
+      ids:
+        description: "video ids to delete (space separated, delete mode only)"
+        default: ""
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CHANNEL: ${{ inputs.channel }}
+      MODE: ${{ inputs.mode }}
+      IDS: ${{ inputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - name: Run
+        env:
+          MAIN_ID: ${{ secrets.YT_CLIENT_ID }}
+          MAIN_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          MAIN_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          LAB_ID: ${{ secrets.YT_LAB_CLIENT_ID }}
+          LAB_SECRET: ${{ secrets.YT_LAB_CLIENT_SECRET }}
+          LAB_TOKEN: ${{ secrets.YT_LAB_REFRESH_TOKEN }}
+        run: |
+          if [ "$CHANNEL" = "lab" ]; then
+            export YT_CLIENT_ID="$LAB_ID" YT_CLIENT_SECRET="$LAB_SECRET" YT_REFRESH_TOKEN="$LAB_TOKEN" PA_DATA=channels/lab
+          else
+            export YT_CLIENT_ID="$MAIN_ID" YT_CLIENT_SECRET="$MAIN_SECRET" YT_REFRESH_TOKEN="$MAIN_TOKEN"
+          fi
+          if [ "$MODE" = "delete" ]; then
+            python scripts/channel_cleanup.py delete $IDS | tee /tmp/deleted.json
+            python3 - <<'PY'
+          import glob, json, os, datetime as dt
+          res = {d["id"]: d["result"] for d in json.load(open("/tmp/deleted.json"))}
+          root = os.environ.get("PA_DATA", ".")
+          for f in glob.glob(os.path.join(root, "withdrawn", "**", "result.json"), recursive=True):
+              r = json.load(open(f))
+              vid = (r.get("youtube") or {}).get("video_id")
+              if res.get(vid) == "deleted":
+                  r.setdefault("withdrawn", {})["deleted"] = {"at": dt.datetime.now(dt.timezone.utc).isoformat(), "result": "deleted"}
+                  json.dump(r, open(f, "w"), indent=1, ensure_ascii=False)
+          PY
+          else
+            python scripts/channel_cleanup.py audit
+          fi
+      - name: Commit record
+        if: inputs.mode == 'delete'
+        run: |
+          git config user.name "physics-arena-bot"
+          git config user.email "physics-arena-bot@users.noreply.github.com"
+          git add -A withdrawn channels/lab 2>/dev/null || true
+          git commit -m "ops: delete leftover private videos" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
