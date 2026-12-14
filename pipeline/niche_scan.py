@@ -31,7 +31,7 @@ REPORT = os.path.join(ROOT, "research", "niche_scan_summary.md")
 API = "https://www.googleapis.com/youtube/v3"
 SINCE = "2025-06-01T00:00:00Z"      # "recent" winners
 NEW_CHANNEL = "2025-01-01"           # channel created on/after this = a new channel
-BUDGET = 1500
+BUDGET = 4000
 WINDOW_UTC = (7, 8)                  # hours [start, end) before the Pacific-midnight quota reset
 
 # niche -> search query (English, global). Faceless + automatable candidates, incl. our own genre.
@@ -100,13 +100,13 @@ def run(budget=BUDGET, force=False):
         return
     d = load()
     today = now.strftime("%Y-%m-%d")
-    if not force and any(r["date"] == today for r in d["runs"]):
+    if not force and any(r["date"] == today and not r.get("forced") for r in d["runs"]):
         print("already ran today")
         return
     todo = [(n, o) for n in NICHES for o in ORDERS if f"{n}|{o}" not in d["searches"]]
     import youtube
     tok = youtube.access_token()
-    spent, log = 0, {"date": today, "searches": 0, "stopped": None}
+    spent, log = 0, {"date": today, "searches": 0, "stopped": None, "forced": force}
     try:
         for niche, order in todo:
             if spent + 100 > budget:

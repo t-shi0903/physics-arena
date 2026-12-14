@@ -1,12 +1,19 @@
 name: ops-niche-scan
 # Genre research (owner 2026-12-14): pipeline/niche_scan.py collects real YouTube data on which faceless niches grow
-# for new channels. Uses only the last hour before the daily quota reset (07:00-07:59 UTC), stops at 1,500 units or
+# for new channels. Uses only the last hour before the daily quota reset (07:00-07:59 UTC), stops at 4,000 units (enough for the whole scan; unused units are lost at the reset anyway) or
 # at quotaExceeded, so uploads are never blocked. Ticker dispatches it in that hour (cron is unreliable here).
 on:
   schedule:
     - cron: "12 7 * * *"
     - cron: "37 7 * * *"
   workflow_dispatch:
+    inputs:
+      budget:
+        description: "max quota units for this run"
+        default: "4000"
+      force:
+        description: "run outside the 07:00 UTC window (yes/no)"
+        default: "no"
   push:
     branches: [main]
     paths: ["triggers/niche-scan-now.txt"]
@@ -33,7 +40,11 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: python pipeline/niche_scan.py run 1500
+          BUDGET: ${{ inputs.budget || '4000' }}
+          FORCE: ${{ inputs.force || 'no' }}
+        run: |
+          case "$BUDGET" in ''|*[!0-9]*) BUDGET=4000;; esac
+          if [ "$FORCE" = "yes" ]; then python pipeline/niche_scan.py run "$BUDGET" --force; else python pipeline/niche_scan.py run "$BUDGET"; fi
       - name: Commit
         run: |
           git config user.name "physics-arena-bot"
