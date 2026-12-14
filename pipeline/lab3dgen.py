@@ -28,14 +28,14 @@ PILOT = [
      "The 100% one took the stairs personally."),
     ("gravity", "spikes", "sphere", "gold", "10% vs 1000% Gravity on Spikes",
      "Low gravity: a gentle landing. High gravity: a life lesson."),
-    ("bounce", "pins", "box", "berry", "0% vs 100% Bounciness on a Bed of Nails",
-     "Bouncing on nails is a strategy. Not a good one."),
+    ("bounce", "stairs", "box", "berry", "0% vs 100% Bounciness: a Cube Down the Stairs",
+     "A bouncy cube is just a ball with corners and anger issues."),
     ("softness", "pins", "sphere", "cyan", "0% vs 100% Softness on a Bed of Nails",
      "Fakir training, jelly edition."),
     ("gravity", "stairs", "sphere", "lime", "10% vs 1000% Gravity Down the Stairs",
      "Same ball, same stairs, very different Monday."),
-    ("bounce", "spikes", "sphere", "orange", "0% vs 100% Bounciness on Spikes",
-     "Bounciness: great on a trampoline. Questionable on spikes."),
+    ("gravity", "pole", "box", "orange", "10% vs 1000% Gravity vs One Pole",
+     "At 1000% gravity the pole is the only one still standing."),
 ]
 
 

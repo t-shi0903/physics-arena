@@ -178,7 +178,7 @@ def simulate(body, colliders, seconds, fps=30, sub=12, gravity=1.0, floor=0.0, k
             if hit.any():   # friction: damp the tangential motion of touching particles
                 nv[hit, :2] *= (1 - body.friction * 0.25)
             new = hit & ~was
-            if new[k].sum() >= 3:
+            if new[k].sum() >= 1:
                 speed = float(np.linalg.norm(vin[new].mean(0)))
                 if speed > 1.2 and t - last_hit_t > 0.12:
                     events.append((round(t, 3), [float(u) for u in p[new].mean(0)], round(speed, 2)))
@@ -197,7 +197,7 @@ def simulate(body, colliders, seconds, fps=30, sub=12, gravity=1.0, floor=0.0, k
                     c0 = p[k].mean(0)
                     nv[k, 2] += -body.restitution * e_left * impact
                     nv[k] += np.cross(spin_kick * e_left, p[k] - c0)
-                    e_left *= 0.45
+                    e_left *= getattr(body, "bounce_decay", 0.45)
                     impact = 0.0
             was = hit
             v = nv
@@ -277,3 +277,88 @@ def lattice_weights(body, V):
 
 def skin(frames, idx, wts):
     return np.einsum("fvkc,vk->fvc", frames[:, idx], wts)
+
+
+# ------------------------------------------------------------------ rigid body (impulses), for bouncy/hard objects
+def _all_sdf(P, colliders, floor=0.0):
+    d = P[:, 2] - floor
+    n = np.zeros_like(P)
+    n[:, 2] = 1.0
+    for c in colliders:
+        dc, nc = SDF[c["type"]](P, c)
+        m = dc < d
+        d = np.where(m, dc, d)
+        n[m] = nc[m]
+    return d, n
+
+
+def _rodrigues(w, dt):
+    th = np.linalg.norm(w) * dt
+    if th < 1e-12:
+        return np.eye(3)
+    k = w / np.linalg.norm(w)
+    K = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]])
+    return np.eye(3) + np.sin(th) * K + (1 - np.cos(th)) * K @ K
+
+
+def rigid_simulate(points, inertia, pos, rot, vel, spin, colliders, seconds, fps=30, sub=20, restitution=0.5,
+                   friction=0.5, gravity=1.0, floor=0.0, iters=4, planar=False):
+    """Rigid body (mass 1) with surface sample `points` (rest frame, centred). Returns per-frame (R, x) and events."""
+    dt = 1.0 / fps / sub
+    x = np.asarray(pos, float).copy()
+    R = rot_matrix(rot)
+    v = np.asarray(vel, float).copy()
+    w = np.asarray(spin, float).copy()
+    I0inv = np.linalg.inv(inertia)
+    poses, events = [], []
+    last_hit_t = -1.0
+    for f in range(int(seconds * fps)):
+        for s in range(sub):
+            t = (f * sub + s) * dt
+            v = v + G * gravity * dt
+            if planar:   # motion stays in the x-z plane (rolls/bounces down the stairs, not out of the shot)
+                v[1] = 0.0
+                w[0] = w[2] = 0.0
+            x = x + v * dt
+            R = _rodrigues(w, dt) @ R
+            U, _, Vt = np.linalg.svd(R)
+            R = U @ Vt
+            P = points @ R.T + x
+            d, n = _all_sdf(P, colliders, floor)
+            pen = d < 0
+            if not pen.any():
+                continue
+            Iinv = R @ I0inv @ R.T
+            idx = np.where(pen)[0]
+            wt = -d[idx] + 1e-4                      # one aggregated contact: depth-weighted point and normal
+            cp = (P[idx] * wt[:, None]).sum(0) / wt.sum()
+            cn = (n[idx] * wt[:, None]).sum(0)
+            cn /= max(np.linalg.norm(cn), 1e-9)
+            worst = 0.0
+            r = cp - x
+            vr = v + np.cross(w, r)
+            vn = vr @ cn
+            if vn < 0:
+                e = restitution if vn < -0.6 else 0.0
+                rn = np.cross(r, cn)
+                k = 1.0 + cn @ np.cross(Iinv @ rn, r)
+                j = -(1 + e) * vn / k
+                worst = vn
+                v = v + j * cn
+                w = w + Iinv @ (rn * j)
+                vr = v + np.cross(w, r)
+                vt = vr - (vr @ cn) * cn             # Coulomb friction (clamped)
+                tl = np.linalg.norm(vt)
+                if tl > 1e-6:
+                    tdir = vt / tl
+                    rt = np.cross(r, tdir)
+                    kt = 1.0 + tdir @ np.cross(Iinv @ rt, r)
+                    jt = -min(tl / kt, friction * j)
+                    v = v + jt * tdir
+                    w = w + Iinv @ (rt * jt)
+            x = x + n[idx[np.argmin(d[idx])]] * (-d[idx].min()) * 0.8   # push out of the deepest overlap
+            if worst < -1.5 and t - last_hit_t > 0.12:
+                events.append((round(t, 3), [float(u) for u in P[idx].mean(0)], round(-worst, 2)))
+                last_hit_t = t
+        poses.append((R.copy(), x.copy()))
+    return poses, events

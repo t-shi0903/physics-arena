@@ -61,13 +61,16 @@ def body_params(spec, k):
     """Body + world settings of step k for each experiment (everything else stays the same in all 5 steps)."""
     exp, val = spec["exp"], spec["values"][k]
     base_soft = spec.get("softness", 0.6)            # body softness when softness is not the variable
-    p = {"soft": base_soft, "restitution": 0.0, "gravity": 1.0, "v0": 0.0}
+    p = {"soft": base_soft, "restitution": 0.0, "gravity": 1.0, "v0": 0.0, "vx": 0.0, "decay": 0.45}
     if exp == "softness":
         p["soft"] = val / 100
         p["restitution"] = max(0.0, 0.75 - 2.0 * p["soft"])
     elif exp == "bounce":
-        p["soft"] = spec.get("softness", 0.25)
-        p["restitution"] = 0.95 * val / 100
+        p["rigid"] = True                               # a hard ball: real impulses, restitution = bounciness
+        p["restitution"] = 0.97 * (val / 100) ** 0.5     # spread the visible difference over the 5 steps
+        p["spin"] = (0.0, 1.5, 0.0)
+    if spec["obstacle"] == "stairs":
+        p["vx"] = 0.55 if exp == "bounce" else 1.1      # a little push so it goes down the stairs
     elif exp == "gravity":
         p["gravity"] = val / 100
         # same fall time on screen: start faster in weak gravity, so every step hits at ~0.7 s
@@ -92,11 +95,11 @@ def obstacle(kind, rng):
     if kind == "spikes":
         s = 0.8
         return [{"type": "cone", "pos": (i * s, j * s, 0), "r": 0.3, "h": 1.5} for i in range(-2, 3) for j in range(-2, 3)]
-    if kind == "stairs":
-        return [{"type": "box", "pos": (0, 1.2 - i * 0.9, 0.35 * (4 - i) / 2), "size": (4.0, 0.9, 0.35 * (4 - i))}
-                for i in range(4)]
+    if kind == "stairs":   # a staircase going down to the right (+x), seen from the side
+        return [{"type": "box", "pos": (-1.2 + i * 1.0, 0, 0.42 * (4 - i) / 2), "size": (1.0, 3.0, 0.42 * (4 - i))}
+                for i in range(4)] + [{"type": "box", "pos": (3.55, 0, 1.0), "size": (0.3, 3.0, 2.0)}]   # end wall
     if kind == "pole":
-        return [{"type": "cyl", "pos": (0, 0, 0), "r": 0.32, "h": 2.0}]
+        return [{"type": "cyl", "pos": (0, 0, 0), "r": 0.4, "h": 2.0}]
     if kind == "pins":
         s = 0.55
         return [{"type": "cyl", "pos": (i * s, j * s, 0), "r": 0.07, "h": 1.2} for i in range(-3, 4) for j in range(-3, 4)]
@@ -119,6 +122,11 @@ def prepare(spec):
     spec.setdefault("drop", round(float(rng.uniform(4.2, 4.8)), 2))
     spec.setdefault("tilt", [round(float(v), 2) for v in rng.uniform(-0.3, 0.3, 3)])
     spec.setdefault("cam_yaw", round(float(rng.uniform(-0.35, 0.35)), 2))
+    if spec["obstacle"] == "stairs":          # wider shot: the object travels down to the right
+        spec.setdefault("cam_r", 9.8)
+        spec.setdefault("lens", 26)
+        spec.setdefault("cam_tz", 2.0)
+        spec["cam_yaw"] = max(-0.15, min(0.15, spec["cam_yaw"]))
     spec["cold_open"] = False   # the experiment starts with the object already falling; no 2D teaser
     return spec
 
@@ -129,16 +137,31 @@ def segment_physics(spec, k):
     rng = np.random.default_rng(spec.get("seed", 1) * 31 + k)
     cols = obstacle(spec["obstacle"], rng)
     tilt = np.array(spec["tilt"]) + rng.uniform(-0.05, 0.05, 3)
-    body = P.Body(spec["shape"], 2.0, 8, pos=(0.08, 0.04, spec["drop"]), rot=tuple(tilt), vel=(0, 0, bp["v0"]),
+    if bp.get("rigid") and spec["obstacle"] == "stairs":
+        tilt = np.array([0.0, tilt[1], 0.0])         # planar motion: only a tilt about the y axis
+    x0 = -1.3 if spec["obstacle"] == "stairs" else 0.08
+    size = 1.4 if spec["obstacle"] == "stairs" else 2.0
+    body = P.Body(spec["shape"], size, 8, pos=(x0, 0.04, spec["drop"]), rot=tuple(tilt), vel=(bp["vx"], 0, bp["v0"]),
                   stiffness=stiffness_of(v), beta=0.85 * v, damping=0.3, friction=0.6,
                   restitution=bp["restitution"])
+    body.bounce_decay = bp["decay"]
     seconds = seg_frames(spec, k) / FPS
-    frames, events = P.simulate(body, cols, seconds, fps=FPS, gravity=bp["gravity"])
     if spec["shape"] == "sphere":
-        V, F = P.sphere_mesh(2.0, 22)
+        V, F = P.sphere_mesh(size, 22)
     else:
-        V, F = P.rounded_box_mesh(2.0, 22, 0.16)
+        V, F = P.rounded_box_mesh(size, 22, 0.16)
+    if bp.get("rigid"):     # hard object: rigid-body impulses (real bounces), the mesh just moves and turns
+        I = np.eye(3) * (0.1 * size ** 2 if spec["shape"] == "sphere" else size ** 2 / 6)
+        pts = V[:: max(1, len(V) // 400)]
+        poses, events = P.rigid_simulate(pts, I, (x0, 0.04, spec["drop"]), tuple(tilt), (bp["vx"], 0, bp["v0"]),
+                                         bp.get("spin", (0, 0, 0)), cols, seconds, fps=FPS,
+                                         restitution=bp["restitution"], friction=0.5, gravity=bp["gravity"],
+                                         planar=spec["obstacle"] == "stairs")
+        verts = np.array([V @ R.T + x for R, x in poses])
+        frames = np.array([pts @ R.T + x for R, x in poses])
+        return {"frames": frames, "events": events, "verts": verts, "faces": np.array(F), "colliders": cols}
     idx, w = P.lattice_weights(body, V)
+    frames, events = P.simulate(body, cols, seconds, fps=FPS, gravity=bp["gravity"])
     verts = P.skin(frames, idx, w)
     return {"frames": frames, "events": events, "verts": verts, "faces": np.array(F), "colliders": cols}
 
