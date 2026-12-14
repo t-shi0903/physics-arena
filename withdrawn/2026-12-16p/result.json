@@ -1,7 +1,7 @@
 {
  "id": "2026-12-16p",
  "posted_at": "2026-12-15T17:47:00+00:00",
- "uploaded_at": "2026-12-13T02:53:56.004563+00:00",
+ "uploaded_at": "2026-12-13T15:08:14.714406+00:00",
  "render": {
   "duration": 18.88,
   "winner": "RED",
@@ -55,13 +55,14 @@
    "seconds": 1.2,
    "from": 10.65,
    "headline": "SWORDS GROW ON HIT!",
-   "source": "format"
+   "source": "format",
+   "twist_shown": null
   },
-  "render_rules": "starts-pace-likesub-2026-12-12"
+  "render_rules": "sword-end-coldband-2026-12-13"
  },
  "scheduled": true,
  "youtube": {
-  "video_id": "8cc09Wzjbpw",
+  "video_id": "vUJS80B24v4",
   "status": {
    "uploadStatus": "uploaded",
    "privacyStatus": "private",
@@ -100,9 +101,8 @@
   "playlist",
   "social"
  ],
- "related_video": "7Lp7DhtCKNg",
  "withdrawn": {
-  "at": "2026-12-13T11:16:13.856957+00:00",
+  "at": "2026-12-14T08:29:42.348251+00:00",
   "status": {
    "uploadStatus": "processed",
    "privacyStatus": "private",
