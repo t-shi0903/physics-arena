@@ -440,6 +440,11 @@ def main():
         print("early samples:", early.snapshot(now))
     except Exception as e:  # noqa: BLE001
         print("early snapshot failed:", e)
+    try:   # detect stalls/drops -> start ON/OFF fix tests -> keep winners (pipeline/autopilot.py; no API units)
+        import autopilot
+        print("\n".join(autopilot.step(now)))
+    except Exception as e:  # noqa: BLE001
+        print("autopilot step failed:", e)
     try:   # long-form supply: Tue + Sat items queued 14 days ahead, each one different (pipeline/longgen.py)
         import longgen
         if LAB:   # 3D channel: keep >= 6 experiments queued (render3d renders them ahead)
@@ -560,71 +565,11 @@ def pick_start(item, spec):
     item.setdefault("labels", {})["start"] = spec["start"]
 
 
-def cold_open_ab(item, spec):
-    """Owner chose 2026-12-14 (thread アリーナの再生と登録が伸びない原因を調べる): since the 12-12 render batch
-    (cold open + start styles + LIKE/SUB buttons) 4 of 5 Shorts stalled vs 19/21 normal before. Alternate the cold
-    open ON/OFF by render order (labels.cold_open_ab = arm) so review.py / early.py can compare the arms; judge at
-    >= 3 public Shorts per arm. Remove this function (or pin an arm) once decided."""
-    if item.get("format") == "long" or item.get("sim") == "lab3d" or "cold_open" in spec:
-        return
-    try:   # decided by the early curves -> every Short uses the winner from now on (no human in the loop)
-        import early
-        win = early.ab_decision("cold_open_ab")
-    except Exception as e:  # noqa: BLE001
-        print("cold open A/B decision skipped:", e)
-        win = None
-    if win:
-        if win == "off":
-            spec["cold_open"] = False
-        item.setdefault("labels", {})["cold_open_decided"] = win
-        return
-    last = None
-    vdir = os.path.join(ROOT, "videos")
-    for vid in sorted(os.listdir(vdir)) if os.path.isdir(vdir) else []:
-        try:
-            arm = json.load(open(os.path.join(vdir, vid, "item.json"))).get("labels", {}).get("cold_open_ab")
-        except (OSError, ValueError):
-            continue
-        if arm:
-            last = arm
-    arm = "on" if last == "off" else "off"   # the first A/B item is OFF (every scheduled Short through 12-17 is ON)
-    if arm == "off":
-        spec["cold_open"] = False
-    spec["cold_open_ab"] = arm               # kept in the cached render's spec too
-    item.setdefault("labels", {})["cold_open_ab"] = arm
+# cold_open_ab (owner 2026-12-14) moved into pipeline/autopilot.py as lever "cold_open" (same label, same order).
 
 
-def outro_ab(item, spec):
-    """Outro length A/B (2026-12-14, thread 1,000回で止まる壁を破る). Retention curves of 20 Shorts fall hardest right
-    after the winner is known (median ~-35 % of the remaining viewers in the last 15 %), and the only two that looped
-    (avp 108 / 129 %) kept viewers to the end. Arm "short" = same ending (WINS!, LIKE/SUBSCRIBE, league table) ~1 s
-    shorter (engine.outro, league.CARD_SECONDS_SHORT), so the replay starts before the swipe. Arms go in PAIRS
-    (long, long, short, short, ...) so they cross the cold_open_ab alternation instead of copying it.
-    Decided by early.ab_decision("outro_ab") like the cold open; then every Short uses the winner."""
-    if item.get("format") == "long" or item.get("sim") == "lab3d" or "outro" in spec:
-        return
-    try:
-        import early
-        win = early.ab_decision("outro_ab")
-    except Exception as e:  # noqa: BLE001
-        print("outro A/B decision skipped:", e)
-        win = None
-    if win:
-        spec["outro"] = win
-        item.setdefault("labels", {})["outro_decided"] = win
-        return
-    n = 0
-    vdir = os.path.join(ROOT, "videos")
-    for vid in sorted(os.listdir(vdir)) if os.path.isdir(vdir) else []:
-        try:
-            if json.load(open(os.path.join(vdir, vid, "item.json"))).get("labels", {}).get("outro_ab"):
-                n += 1
-        except (OSError, ValueError):
-            continue
-    arm = "short" if (n // 2) % 2 else "long"
-    spec["outro"] = arm
-    spec["outro_ab"] = arm
-    item.setdefault("labels", {})["outro_ab"] = arm
+# outro_ab (2026-12-14, thread 1,000回で止まる壁を破る) moved into pipeline/autopilot.py as lever "outro" (same label,
+# same pair order long, long, short, short, crossing cold_open_ab).
 
 
 def not_before_matchday(md):
@@ -680,6 +625,11 @@ def post_one(item_id, publish_at=None):
                 item["labels"]["cold_open_ab"] = info["spec"]["cold_open_ab"]
             if info["spec"].get("outro_ab"):
                 item["labels"]["outro_ab"] = info["spec"]["outro_ab"]
+        try:
+            import autopilot
+            autopilot.restore_labels(item, info["spec"])
+        except Exception as e:  # noqa: BLE001
+            print("autopilot.restore_labels skipped:", e)
         print("reusing cached render", mp4)
     else:
         if item.get("format") == "long":
@@ -715,9 +665,14 @@ def post_one(item_id, publish_at=None):
             if spec.get("league"):
                 import league
                 spec, md = league.prepare_spec(item, spec)
+            try:   # self-running fix tests (pipeline/autopilot.py, owner 2026-12-14): arms of running A/Bs + winners
+                import autopilot
+                item, spec = autopilot.assign(item, spec)
+            except Exception as e:  # noqa: BLE001
+                print("autopilot.assign skipped:", e)
             pick_start(item, spec)   # rotating opening style (owner 2026-12-12)
-            cold_open_ab(item, spec)   # cold open ON/OFF A/B (owner 2026-12-14)
-            outro_ab(item, spec)       # outro length A/B (2026-12-14): crosses the cold open arms
+            import engine as _E
+            _E.CTA_ON = spec.get("end_cta", True) is not False
             if hasattr(mod, "prepare"):
                 spec = mod.prepare(spec)
             info = mod.render(spec, mp4)
@@ -754,6 +709,11 @@ def post_one(item_id, publish_at=None):
 
     import metadata
     meta = dict(item["meta"])
+    try:   # title levers of running/decided autopilot tests (e.g. lab title pattern)
+        import autopilot
+        meta = autopilot.apply_meta(item, meta)
+    except Exception as e:  # noqa: BLE001
+        print("autopilot.apply_meta skipped:", e)
     if md:
         meta["title"] = meta["title"].replace("{md}", str(md))
         item["meta"] = dict(item["meta"], title=meta["title"])

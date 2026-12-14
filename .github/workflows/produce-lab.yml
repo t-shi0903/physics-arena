@@ -50,6 +50,22 @@ jobs:
           python pipeline/reach.py || echo "lab reach failed"
           cd ../.. && git add -A channels/lab && git -c user.name=physics-arena-bot -c user.email=physics-arena-bot@users.noreply.github.com commit -q -m "collect-lab: stats" || exit 0
           for i in 1 2 3; do git pull --rebase -q -X theirs origin main && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep 5; done
+      - name: Early view samples + autopilot when no slot is open (pipeline/early.py, autopilot.py)
+        if: steps.slot.outputs.post != 'true' && env.HAS_TOKEN == 'true'
+        working-directory: channels/lab
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_LAB_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_LAB_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_LAB_REFRESH_TOKEN }}
+        run: |
+          ls videos 2>/dev/null | grep -q . || { echo "no lab videos yet"; exit 0; }
+          python3 -c "import requests" 2>/dev/null || pip install -q requests
+          python3 pipeline/early.py snapshot || exit 0
+          python3 pipeline/autopilot.py step || echo "autopilot step failed"
+          cd ../.. && git add channels/lab/results 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git -c user.name=physics-arena-bot -c user.email=physics-arena-bot@users.noreply.github.com commit -q -m "early-lab: view samples"
+          for i in 1 2 3; do git pull --rebase -q -X theirs origin main && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep 5; done
       - name: Install system packages
         if: steps.slot.outputs.post == 'true'
         run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fonts-inter

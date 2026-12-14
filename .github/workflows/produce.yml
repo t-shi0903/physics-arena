@@ -76,7 +76,8 @@ jobs:
         run: |
           python3 -c "import requests" 2>/dev/null || pip install -q requests
           python3 pipeline/early.py snapshot || exit 0
-          git add results/early.json 2>/dev/null || exit 0
+          python3 pipeline/autopilot.py step || echo "autopilot step failed"
+          git add results/early.json results/autopilot.json 2>/dev/null || exit 0
           git diff --cached --quiet && exit 0
           git config user.name "physics-arena-bot"
           git config user.email "physics-arena-bot@users.noreply.github.com"
@@ -138,10 +139,25 @@ jobs:
         run: |
           git config user.name "physics-arena-bot"
           git config user.email "physics-arena-bot@users.noreply.github.com"
-          for d in queue videos queue_rejected league withdrawn thumbs results/translations.json results/localized.json results/early.json; do if [ -e "$d" ]; then git add -A "$d"; fi; done
+          for d in queue videos queue_rejected league withdrawn thumbs results/translations.json results/localized.json results/early.json results/autopilot.json; do if [ -e "$d" ]; then git add -A "$d"; fi; done
           git add -u
           git commit -m "produce: post next video" || exit 0
           # on a conflict with engage (both touch videos/*/result.json) keep this run's version instead of losing
           # the whole commit (2026-12-09 18:04: lost commit -> the next run re-posted every first comment)
           for i in 1 2 3 4; do git pull --rebase -q -X theirs origin main && git push && exit 0; git rebase --abort 2>/dev/null; sleep 7; done
           echo "::error::could not push the result"; exit 1
+      - name: Autopilot re-renders (scheduled Shorts made with a losing A/B arm; pipeline/autopilot.py)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull -q --rebase origin main || true
+          ids=$(python3 pipeline/autopilot.py withdraw | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}[a-z0-9]*$' || true)
+          [ -n "$ids" ] || { echo "nothing to withdraw"; exit 0; }
+          { echo "# autopilot $(date -u +%FT%H:%MZ): scheduled Shorts rendered with a losing A/B arm"; echo "$ids"; } > triggers/withdraw.txt
+          git config user.name "physics-arena-bot"
+          git config user.email "physics-arena-bot@users.noreply.github.com"
+          git add triggers/withdraw.txt results/autopilot.json
+          git commit -q -m "autopilot: re-render scheduled Shorts with the losing arm"
+          for i in 1 2 3; do git pull --rebase -q -X theirs origin main && git push -q && break; git rebase --abort 2>/dev/null; sleep 5; done
+          gh workflow run ops-withdraw.yml --ref main || echo "withdraw dispatch failed"

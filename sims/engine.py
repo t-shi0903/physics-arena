@@ -1231,6 +1231,7 @@ def thumbs_up(ctx, x, y, s, rgb=(1, 1, 1)):
 
 CTA_Y = H * 0.45      # owner 2026-12-14: the buttons go in the middle of the picture
 CTA_SIZE = 60
+CTA_ON = True         # autopilot lever end_cta (spec.end_cta = false -> no end screen); set by produce per render
 BLUR_PX = 9           # owner 2026-12-14 (2nd): not a mosaic, a light blur; the scene stays recognisable underneath
 
 
@@ -1256,7 +1257,7 @@ def cta(ctx, s, y=None, size=None):
     has nowhere else to go; league videos show the standings card after it.
     Sims call this every frame of the ending (any y/size they pass is ignored); VideoWriter.write() draws it last,
     on top of everything that frame, so no HUD text ends up over the buttons. `s` only switches it on ("" = off)."""
-    if not s:
+    if not s or not CTA_ON:
         return
     _CTA["pending"] = s
 

@@ -199,6 +199,8 @@ def main():
         import early
         print()
         print(early.report())
+        import autopilot
+        print("\n".join(autopilot.report_lines()))
     except Exception as e:  # noqa: BLE001
         print("early report failed:", e)
     longform()

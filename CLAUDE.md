@@ -120,6 +120,11 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   "⚠ 描画版 X で不調" (review.py 初動チェック) plus a diagnosis candidate per stalled video, and lists every running
   A/B (`labels.<name>_ab`). Also running: `produce.outro_ab` (2026-12-14; ~1.1-1.7 s shorter ending after the win, arms in pairs so they cross the cold-open arms; same automatic decision). Running: `produce.cold_open_ab` alternates the cold open OFF/ON by render order (first
   OFF; decided automatically by `early.ab_decision` from the view curve ~3 h after publish: each arm 2 and one all stalled -> winner, or 3 each with a 0.3 ratio gap; produce then uses the winner for every Short, `labels.cold_open_decided`). Owner 2026-12-14: revenue first and fast — run PDCA at the speed of the early curve, not the 2-day API lag; withdraw/re-render scheduled Shorts when a batch looks bad (5 withdrawn 12-14).
+  **Autopilot (owner 2026-12-14: "その都度分析して対策するのも自動化", `pipeline/autopilot.py`, AUTOPILOT.md)**: every produce
+  run (both channels) detects stalls (bad render version / 2 of last 3 / 6-video drop / no breakout), starts an ON/OFF
+  test of the most likely registered lever (`autopilot.LEVERS`, max 2 crossed tests), pins the winner and re-renders
+  scheduled Shorts made with a clearly losing arm (≤2/day). When no lever is left it writes `todo`; the Claude
+  autopilot task (every 12 h, exits at once when todo is empty) analyses and adds a NEW lever. `cold_open_ab` now lives there.
   **Rule for every new on-screen change: put it behind an `_ab` label (half the renders) instead of switching all
   Shorts at once**, so a bad change costs half and is identified by itself. "Stayed to watch" comes from the API
   (`engagedViews`/views = `rates.stayed_pct`, ~2 days late); early.py's view curve is the same-day signal; Studio
