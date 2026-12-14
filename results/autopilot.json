@@ -1,0 +1,52 @@
+{
+ "incidents": {
+  "batch:starts-pace-likesub-2026-12-12": {
+   "key": "batch:starts-pace-likesub-2026-12-12",
+   "kind": "batch",
+   "rr": "starts-pace-likesub-2026-12-12",
+   "evidence": "描画版 starts-pace-likesub-2026-12-12 で不調 4/5（それ以前は 2/23）→ この版で入った変更を疑う（git log -S 'starts-pace-likesub-2026-12-12' で中身を確認し、1要素ずつ ON/OFF の A/B で確かめる）",
+   "state": "open",
+   "first_seen": "2026-12-14T09:42:22.418021+00:00",
+   "tests": []
+  },
+  "drop": {
+   "key": "drop",
+   "kind": "drop",
+   "rr": "starts-pace-likesub-2026-12-12",
+   "evidence": "直近6本の比の中央値 0.42（普段=1.0）",
+   "state": "open",
+   "first_seen": "2026-12-14T09:42:22.418021+00:00",
+   "tests": []
+  },
+  "plateau": {
+   "key": "plateau",
+   "kind": "plateau",
+   "rr": null,
+   "evidence": "直近20本で普段の1.5倍を超えた動画なし（最大 1.37）",
+   "state": "open",
+   "first_seen": "2026-12-14T09:42:22.418021+00:00",
+   "tests": []
+  }
+ },
+ "tests": {
+  "cold_open": {
+   "state": "running",
+   "started": "2026-12-14T09:00:00+00:00",
+   "slot": 0,
+   "incident": "batch:starts-pace-likesub-2026-12-12"
+  },
+  "outro": {
+   "state": "running",
+   "started": "2026-12-14T09:40:00+00:00",
+   "slot": 1,
+   "incident": "plateau"
+  }
+ },
+ "todo": [],
+ "withdraw": [],
+ "log": [
+  "2026-12-14T09:42+00:00 新しい不調 batch:starts-pace-likesub-2026-12-12: 描画版 starts-pace-likesub-2026-12-12 で不調 4/5（それ以前は 2/23）→ この版で入った変更を疑う（git log -S 'starts-pace-likesub-2026-12-12' で中身を確認し、1要素ずつ ON/OFF の A/B で確かめる）",
+  "2026-12-14T09:42+00:00 新しい不調 drop: 直近6本の比の中央値 0.42（普段=1.0）",
+  "2026-12-14T09:42+00:00 新しい不調 plateau: 直近20本で普段の1.5倍を超えた動画なし（最大 1.37）"
+ ]
+}
