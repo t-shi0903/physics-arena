@@ -202,11 +202,15 @@
    "action",
    "hook"
   ],
-  "current": "hook",
+  "current": "action",
   "log": [
    [
     "2026-12-13T08:07+00:00",
     "hook"
+   ],
+   [
+    "2026-12-14T08:07+00:00",
+    "action"
    ]
   ],
   "hook": {

@@ -216,8 +216,13 @@
    "action",
    "hook"
   ],
-  "current": "action",
-  "log": [],
+  "current": "hook",
+  "log": [
+   [
+    "2026-12-14T08:07+00:00",
+    "hook"
+   ]
+  ],
   "hook": {
    "headline": "WHO GETS KNOCKED OUT?",
    "kicker": "MATCHDAY 8",
