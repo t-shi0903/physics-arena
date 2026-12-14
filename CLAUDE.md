@@ -118,7 +118,7 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   (cold open + start styles + LIKE/SUB buttons, render_rules starts-pace-likesub-2026-12-12) stalled 3-4 of its first
   5 Shorts vs 2/23 before, found by hand 2 days later. Now `early.py` groups Shorts by `render_rules` and prints
   "⚠ 描画版 X で不調" (review.py 初動チェック) plus a diagnosis candidate per stalled video, and lists every running
-  A/B (`labels.<name>_ab`). Running: `produce.cold_open_ab` alternates the cold open OFF/ON by render order (first
+  A/B (`labels.<name>_ab`). Also running: `produce.outro_ab` (2026-12-14; ~1.1-1.7 s shorter ending after the win, arms in pairs so they cross the cold-open arms; same automatic decision). Running: `produce.cold_open_ab` alternates the cold open OFF/ON by render order (first
   OFF; decided automatically by `early.ab_decision` from the view curve ~3 h after publish: each arm 2 and one all stalled -> winner, or 3 each with a 0.3 ratio gap; produce then uses the winner for every Short, `labels.cold_open_decided`). Owner 2026-12-14: revenue first and fast — run PDCA at the speed of the early curve, not the 2-day API lag; withdraw/re-render scheduled Shorts when a batch looks bad (5 withdrawn 12-14).
   **Rule for every new on-screen change: put it behind an `_ab` label (half the renders) instead of switching all
   Shorts at once**, so a bad change costs half and is identified by itself. "Stayed to watch" comes from the API

@@ -594,6 +594,39 @@ def cold_open_ab(item, spec):
     item.setdefault("labels", {})["cold_open_ab"] = arm
 
 
+def outro_ab(item, spec):
+    """Outro length A/B (2026-12-14, thread 1,000回で止まる壁を破る). Retention curves of 20 Shorts fall hardest right
+    after the winner is known (median ~-35 % of the remaining viewers in the last 15 %), and the only two that looped
+    (avp 108 / 129 %) kept viewers to the end. Arm "short" = same ending (WINS!, LIKE/SUBSCRIBE, league table) ~1 s
+    shorter (engine.outro, league.CARD_SECONDS_SHORT), so the replay starts before the swipe. Arms go in PAIRS
+    (long, long, short, short, ...) so they cross the cold_open_ab alternation instead of copying it.
+    Decided by early.ab_decision("outro_ab") like the cold open; then every Short uses the winner."""
+    if item.get("format") == "long" or item.get("sim") == "lab3d" or "outro" in spec:
+        return
+    try:
+        import early
+        win = early.ab_decision("outro_ab")
+    except Exception as e:  # noqa: BLE001
+        print("outro A/B decision skipped:", e)
+        win = None
+    if win:
+        spec["outro"] = win
+        item.setdefault("labels", {})["outro_decided"] = win
+        return
+    n = 0
+    vdir = os.path.join(ROOT, "videos")
+    for vid in sorted(os.listdir(vdir)) if os.path.isdir(vdir) else []:
+        try:
+            if json.load(open(os.path.join(vdir, vid, "item.json"))).get("labels", {}).get("outro_ab"):
+                n += 1
+        except (OSError, ValueError):
+            continue
+    arm = "short" if (n // 2) % 2 else "long"
+    spec["outro"] = arm
+    spec["outro_ab"] = arm
+    item.setdefault("labels", {})["outro_ab"] = arm
+
+
 def not_before_matchday(md):
     """Earliest publish time for league Matchday md: 30 min after the latest earlier matchday goes public."""
     import glob
@@ -645,6 +678,8 @@ def post_one(item_id, publish_at=None):
             item.setdefault("labels", {})["cold_open"] = "on" if info.get("cold_open") else "off"
             if info["spec"].get("cold_open_ab"):
                 item["labels"]["cold_open_ab"] = info["spec"]["cold_open_ab"]
+            if info["spec"].get("outro_ab"):
+                item["labels"]["outro_ab"] = info["spec"]["outro_ab"]
         print("reusing cached render", mp4)
     else:
         if item.get("format") == "long":
@@ -682,6 +717,7 @@ def post_one(item_id, publish_at=None):
                 spec, md = league.prepare_spec(item, spec)
             pick_start(item, spec)   # rotating opening style (owner 2026-12-12)
             cold_open_ab(item, spec)   # cold open ON/OFF A/B (owner 2026-12-14)
+            outro_ab(item, spec)       # outro length A/B (2026-12-14): crosses the cold open arms
             if hasattr(mod, "prepare"):
                 spec = mod.prepare(spec)
             info = mod.render(spec, mp4)

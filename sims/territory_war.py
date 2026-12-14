@@ -323,7 +323,7 @@ def render(spec, out_path):
     sub = spec.get("hook_sub", "Least area is OUT every few seconds")
     if md:
         sub = f"Matchday {md} · {sub}"
-    hold = 2.2
+    hold, end_text_at, cta_at = E.outro(spec, 2.2, 0.7, 0.9)
     snaps = [0.2, 1.5, 3.0]
     ev_i = 0
     win_tv = None
@@ -462,9 +462,9 @@ def render(spec, out_path):
         if s.winner is not None:
             nm = s.parts[s.winner]["name"]
             E.text(ctx, f"{nm} WINS!", E.W / 2, 300, 100 if len(nm) <= 9 else 76, s.cols[s.winner])
-            if tv > win_tv + 0.7:
+            if tv > win_tv + end_text_at:
                 E.text(ctx, "Did your pick make it?", E.W / 2, 1620, 50, (0.85, 0.88, 1.0), bold=False)
-            if tv > win_tv + 0.9:
+            if tv > win_tv + cta_at:
                 E.cta(ctx, spec.get("cta_text", "SUBSCRIBE to see who tops the table" if md
                                     else "SUBSCRIBE for a new battle every day"))
         elif tv < 2.2:

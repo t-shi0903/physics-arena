@@ -604,7 +604,7 @@ def simulate(spec, frame_cb=None, max_t=60):
                 leads.append((w.t, top["idx"]))
                 w.events.append((w.t, "lead", top["idx"], 1.0))
         if race.finishers and end_after is None:
-            end_after = w.t + spec.get("end_hold", 2.4)
+            end_after = w.t + E.outro(spec, spec.get("end_hold", 2.4), 0.6, 0.9)[0]
         cam.follow(race, 1 / E.FPS)
         leader = w.balls[rank[0]] if rank and not race.finishers and not w.balls[rank[0]]["done"] else None
         if cam.danger:  # the camera is showing an elimination on purpose; the leader is shown again right after
@@ -1174,9 +1174,9 @@ def render(spec, out_path):
                 E.text(ctx, b["part"]["name"], cam.sx(p.x), cam.sy(p.y) + b["r"] * cam.scale + 30 + 30 * (j % 2), 26)
         if w.tw and not race.finishers and tv >= 2.0:
             _twist_chip(ctx, w, tv)
-        if race.finishers and tv > st["win_v"] + 0.6:
+        if race.finishers and tv > st["win_v"] + E.outro(spec, 2.4, 0.6, 0.9)[1]:
             E.text(ctx, end_text, E.W / 2, 1300, 52, (0.9, 0.92, 1.0), bold=False)
-        if race.finishers and tv > st["win_v"] + 0.9:
+        if race.finishers and tv > st["win_v"] + E.outro(spec, 2.4, 0.6, 0.9)[2]:
             E.cta(ctx, cta_text, y=1400)
         key = None
         marks = [0.2, 1.0, 2.5] + [round(v + 0.15, 2) for v in st["out_v"].values()]

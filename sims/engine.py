@@ -1234,6 +1234,22 @@ CTA_SIZE = 60
 BLUR_PX = 9           # owner 2026-12-14 (2nd): not a mosaic, a light blur; the scene stays recognisable underneath
 
 
+OUTRO_SHORT = {"hold": 1.1, "text_at": 0.2, "cta_at": 0.25}   # outro_ab "short" arm (2026-12-14)
+CTA_TIMES = {"like": 0.55, "sub": 1.15}                          # tap times after the buttons appear
+
+
+def outro(spec, hold, text_at, cta_at):
+    """(hold, text_at, cta_at) after the win. Retention data 2026-12-14 (results/latest.json, 20 Shorts): the curve
+    falls hardest right after the winner is known (e.g. 0.70 -> 0.34 in the last 15 %), and the only two Shorts that
+    looped (avp 108 / 129 %) kept viewers to the end. produce.outro_ab gives half the renders spec["outro"]="short":
+    the same ending (WINS!, LIKE/SUBSCRIBE, league table) but ~1 s shorter, so the loop comes before the swipe."""
+    if spec.get("outro") == "short":   # both taps still happen, just quicker (LIKE 0.2 s, SUBSCRIBE 0.5 s)
+        CTA_TIMES.update(like=0.2, sub=0.5)
+        return OUTRO_SHORT["hold"], OUTRO_SHORT["text_at"], OUTRO_SHORT["cta_at"]
+    CTA_TIMES.update(like=0.55, sub=1.15)
+    return hold, text_at, cta_at
+
+
 def cta(ctx, s, y=None, size=None):
     """End call-to-action. Owner 2026-12-12: only LIKE + SUBSCRIBE, animated. Owner 2026-12-14: once the match is
     over the picture behind turns into a light blur (dimmed; was a mosaic until the owner's 2nd note that day) and the two buttons sit big in the middle, so the eye
@@ -1291,7 +1307,7 @@ def _cta_buttons(ctx, s, y=130, size=48):
     else:
         sc = 1.0 + 0.04 * math.sin(2 * math.pi * 1.6 * (age - 0.3))
     sc = max(sc, 0.05)
-    T_LIKE, T_SUB = 0.55, 1.15
+    T_LIKE, T_SUB = CTA_TIMES["like"], CTA_TIMES["sub"]
     h = size * 1.9
     wl, ws, gap = size * 5.2, size * 9.0, size * 0.5
     total = wl + gap + ws

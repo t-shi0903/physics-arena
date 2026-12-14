@@ -175,7 +175,7 @@ def simulate(spec, render_cb=None, max_t=70, slow_window=None):
         tmap.append((w.t, tv))
         if render_cb:
             render_cb(w, winner, winner_tv, sparks, tv, slow)
-        if (winner is not None and tv > winner_tv + spec.get("end_hold", 2.2)) or tv > max_t:
+        if (winner is not None and tv > winner_tv + E.outro(spec, spec.get("end_hold", 2.2), 0.8, 1.0)[0]) or tv > max_t:
             break
     rep = mon.report(finished=winner is not None)
     return {"world": w, "winner": winner, "winner_t": winner_t, "winner_tv": winner_tv, "report": rep,
@@ -375,9 +375,9 @@ def render(spec, out_path):
         if winner is not None:
             nm = winner["part"]["name"]
             E.text(ctx, f"{nm} WINS!", E.W / 2, 330, 100 if len(nm) <= 9 else 78)
-            if tv > winner_t + 0.8:
+            if tv > winner_t + E.outro(spec, 2.2, 0.8, 1.0)[1]:
                 E.text(ctx, "Did you call it?", E.W / 2, 1610, 50, (0.85, 0.88, 1.0), bold=False)
-            if tv > winner_t + 1.0:
+            if tv > winner_t + E.outro(spec, 2.2, 0.8, 1.0)[2]:
                 E.cta(ctx, spec.get("cta_text", "SUBSCRIBE for a new battle every day"))
         elif tv < 2.2:
             E.text(ctx, hook, E.W / 2, 290, 96)

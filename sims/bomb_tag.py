@@ -374,9 +374,9 @@ def render(spec, out_path):
         if st["winner"] is not None:
             nm = st["winner"]["part"]["name"]
             E.text(ctx, f"{nm} SURVIVES!", E.W / 2, 300, 92 if len(nm) <= 7 else 70)
-            if tv > S["win_tv"] + 0.7:
+            if tv > S["win_tv"] + E.outro(spec, 2.2, 0.7, 0.9)[1]:
                 E.text(ctx, "Did you call it?", E.W / 2, 1660, 50, (0.85, 0.88, 1.0), bold=False)
-            if tv > S["win_tv"] + 0.9:
+            if tv > S["win_tv"] + E.outro(spec, 2.2, 0.7, 0.9)[2]:
                 E.cta(ctx, spec.get("cta_text", "SUBSCRIBE to see who tops the table" if md
                                     else "SUBSCRIBE for a new battle every day"))
         else:
@@ -406,7 +406,7 @@ def render(spec, out_path):
     S["win_tv"] = vw.frames / E.FPS
     S["snaps"] += [S["win_tv"] + 0.6, S["win_tv"] + 1.8]
     win_tv = S["win_tv"]
-    for _ in range(int(2.2 * E.FPS)):
+    for _ in range(int(E.outro(spec, 2.2, 0.7, 0.9)[0] * E.FPS)):
         draw(w, st)
     dur = vw.frames / E.FPS
     # audio (sim time == video time: one physics frame per video frame)

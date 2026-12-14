@@ -23,6 +23,7 @@ POINTS = [10, 6, 4, 2, 1]          # place 1..5; everyone else 0
 SEASON_MATCHDAYS = 20
 NATIVE = {"territory_war", "bomb_tag"}   # sims that draw "MATCHDAY N" themselves
 CARD_SECONDS = 2.2
+CARD_SECONDS_SHORT = 1.6   # outro_ab "short" arm (2026-12-14): rows still move and settle, the table stays ~0.7 s
 
 
 def empty():
@@ -166,7 +167,7 @@ def apply(st, ranking_names, md):
 
 
 # ------------------------------------------------------------------ standings card
-def _card_frames(prev, new, gained, md, path):
+def _card_frames(prev, new, gained, md, path, secs=CARD_SECONDS):
     import cairo
     import engine as E
     from flags import FLAGS, draw_flag
@@ -177,7 +178,7 @@ def _card_frames(prev, new, gained, md, path):
     leader_changed = order(prev["table"])[0] != new_ord[0] and prev["matchday"] > 0
     vw = E.VideoWriter(path)
     ctx = vw.ctx
-    nfr = int(CARD_SECONDS * FPS)
+    nfr = int(secs * FPS)
     top, rh, x0, x1 = 300, 86, 70, 930
     for f in range(nfr):
         t = f / FPS
@@ -228,8 +229,8 @@ def _card_frames(prev, new, gained, md, path):
             E.text(ctx, f"CAN ANYONE CATCH {FLAGS[new_ord[0]]['name']}?", W / 2, top + 12 * rh + 60, 50,
                    (1, 0.85, 0.25), alpha=0.75 + 0.25 * pulse)
         # (owner 2026-12-14: LIKE / SUBSCRIBE now come right after the match, centred on a mosaic; the table follows)
-        vw.write(snapshot_key="card" if f == int(1.6 * FPS) else None)
-    au = E.Audio(CARD_SECONDS + 0.5)
+        vw.write(snapshot_key="card" if f == min(int(1.6 * FPS), nfr - 2) else None)
+    au = E.Audio(secs + 0.5)
     for j in range(12):                                     # quick rising tick while the rows move
         au.add(0.25 + 0.05 * j, E.tone(600 + 60 * j, 0.05, 0.12, 40))
     for j, nn in enumerate([67, 72, 76]):
@@ -243,9 +244,9 @@ def _card_frames(prev, new, gained, md, path):
     return path
 
 
-def append_card(video, prev, new, gained, md):
+def append_card(video, prev, new, gained, md, secs=CARD_SECONDS):
     card = video + ".card.mp4"
-    _card_frames(prev, new, gained, md, card)
+    _card_frames(prev, new, gained, md, card, secs)
     tmp = video + ".league.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-i", card, "-filter_complex",
                     "[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]", "-map", "[v]", "-map", "[a]",
@@ -261,8 +262,9 @@ def finish(item, info, mp4, md):
     st = load()
     ranking = ranking_from_info(info)
     new, gained = apply(st, ranking, md)
-    png = append_card(mp4, st, new, gained, md)
-    info["duration"] = round(info["duration"] + CARD_SECONDS, 2)
+    secs = CARD_SECONDS_SHORT if (info.get("spec") or item.get("spec") or {}).get("outro") == "short" else CARD_SECONDS
+    png = append_card(mp4, st, new, gained, md, secs)
+    info["duration"] = round(info["duration"] + secs, 2)
     info["league"] = {"matchday": md, "gained": gained, "card": png,
                       "table": [[k, new["table"][k]["pts"]] for k in order(new["table"])],
                       "table_before": ([[k, st["table"][k]["pts"]] for k in order(st["table"])]

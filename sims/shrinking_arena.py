@@ -354,7 +354,7 @@ def roster_layout(n):
 def render(spec, out_path):
     s = Sim(spec)
     label_secs = spec.get("label_seconds", 2.0)
-    end_hold = spec.get("end_hold", 2.6)
+    end_hold, end_text_at, cta_at = E.outro(spec, spec.get("end_hold", 2.6), 0.8, 1.0)
     hook = spec.get("hook_text", "PICK YOUR COUNTRY" if s.parts[0]["flag"] else "PICK YOUR COLOR")
     end_text = spec.get("end_text", "Did you guess right?")
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
@@ -497,9 +497,9 @@ def render(spec, out_path):
             name = s.parts[w]["name"]
             size = 104 if len(name) <= 10 else 80
             text(ctx, f"{name} WINS!", W / 2, 330, size, (1, 1, 1) if s.parts[w]["flag"] else s.parts[w]["rgb"])
-            if tv > winner_t + 0.8:
+            if tv > winner_t + end_text_at:
                 text(ctx, end_text, W / 2, 455 + rows * 64 + 30, 50, (0.85, 0.88, 1.0), bold=False)
-            if tv > winner_t + 1.0:
+            if tv > winner_t + cta_at:
                 cta(ctx, spec.get("cta_text", "SUBSCRIBE for a new battle every day"), y=1420)
         elif tv < label_secs and left == s.n0:
             text(ctx, hook, W / 2, 330, 84)
