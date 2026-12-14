@@ -21,8 +21,8 @@ Density of interest (a highlight at least every ~6 s, never dead time), a built-
 part), outcomes that stay uncertain (comeback mechanics, no snowballing), a clear hook and a short, loud ending.
 Owner 2026-12-07 ("fun for dopamine kids"): **speed and stimulation** (no slow rolling/drifting; fast motion, trails,
 sparks, shake, driving beat that speeds up at the end; Shorts ~20–25 s) and **visible comeback devices** (gates that
-reset gaps, boost pads, kickers, a chasing hazard, "getting hit makes you stronger"), each announced on screen
-("BOOST!", "GO!", "OUT!"). See `sims/marble_race.py` (lava race) as the reference. Owner feedback that applies to
+reset gaps, boost pads, kickers, a chasing hazard, "getting hit makes you stronger"), each shown on screen by a mark/effect, not words (owner 2026-12-14; words only
+for outcomes like "OUT!"). See `sims/marble_race.py` (lava race) as the reference. Owner feedback that applies to
 other formats is applied to all of them (FEEDBACK.md → PLAYBOOK).
 Design new formats around these first; the format is only the means. Measure them with engine.pacing/climax.
 
@@ -86,7 +86,11 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   frame 1, then a fast rewind into the normal start — because only 42–49 % of viewers chose to keep watching.
   `labels.cold_open` on/off; `info.cold_open.seconds` shifts every in-video time (review.py drop points, thumbnails).
   The end CTA (`engine.cta`) is two animated buttons, LIKE + SUBSCRIBE only (owner 2026-12-12; a tap ripple presses
-  each; no caption, no bell, no platform logos).
+  each; no caption, no bell, no platform logos), centred over a soft mosaic of the finished scene (owner 2026-12-14);
+  the league standings card follows it. **Teaser = one readable event (2026-12-14)**: sims record highlights with
+  `engine.moment()`; coldopen picks the best (KO > rescue > close call > escape > pass > hit), closes a target ring on
+  it and plays it in slow motion. **Layout audit**: overlapping texts / text off-frame / text over a token reject a
+  Short in produce.gate (PLAYBOOK 28-31).
 - **Early-stall watch (owner 2026-12-13: "こういうのもしっかり分析して改善", `pipeline/early.py`)**: produce samples every
   public Short's views every ~30 min for 72 h (`results/early.json`) and compares them with the usual views at the same
   age -> STALL (<35 %) / WEAK (<65 %), with automatic cause candidates and ruled-out alternatives (review.py "初動チェック").

@@ -277,7 +277,8 @@ def burst_start(n, cx, cy, r, rng, jitter=0.25):
 # (1) everyone starts moving at the same instant, (2) a clean, symmetric picture that (3) breaks into chaos you
 # can't predict. Every style below keeps those three and changes the picture. produce picks the style least used
 # recently (spec["start"], labels.start); sims fall back to one derived from the seed.
-START_STYLES = ("burst", "crash", "pinwheel", "charge", "fountain")
+# Owner 2026-12-14: the openings are liked -> more of them so they never get stale (spiral, counter, slingshot, rain).
+START_STYLES = ("burst", "crash", "pinwheel", "charge", "fountain", "spiral", "counter", "slingshot", "rain")
 RADIAL_STARTS = ("burst", "crash", "pinwheel")   # styles where token k starts in direction off + k*2pi/n
 
 
@@ -328,6 +329,62 @@ def start_layout(style, n, cx, cy, r, rng, R, jitter=0.25, off=None):
         for k in range(n):
             a = math.pi + math.pi * (k + 0.5) / n          # upper half circle, left -> right
             out.append((cx + fr * math.cos(a), fy + fr * math.sin(a), a + float(rng.uniform(-0.1, 0.1))))
+        order = rng.permutation(n)
+        out = [out[i] for i in order]
+    elif style == "spiral":
+        # one spiral arm from the centre outward; everyone launches along the arm's tangent at once: the galaxy
+        # spins apart (inner tokens first, outer ones whip round)
+        sense = 1 if rng.uniform() < 0.5 else -1
+        step = 2.35 * r
+        rr, a = 2.2 * r, off
+        for k in range(n):
+            out.append((cx + rr * math.cos(a), cy + rr * math.sin(a),
+                        a + sense * (math.pi / 2 - 0.25) + float(rng.uniform(-0.08, 0.08))))
+            da = step / max(rr, 1e-6)
+            a += sense * da
+            rr += 2.5 * r / (2 * math.pi) * da * 1.6   # Archimedean arm: turns never touch
+    elif style == "counter":
+        # two rings, the inner one spins one way and the outer one the other: two wheels grinding into a pile-up
+        if n < 4:
+            return burst_start(n, cx, cy, r, rng, jitter)
+        ni = n // 2
+        ri = max(2.6 * r, ni * 2.4 * r / (2 * math.pi))
+        ro = max(ri + 3.0 * r, (n - ni) * 2.4 * r / (2 * math.pi), 0.55 * R)
+        for k in range(n):
+            inner = k < ni
+            m, kk = (ni, k) if inner else (n - ni, k - ni)
+            a = off + 2 * math.pi * kk / m + (0 if inner else math.pi / m)
+            rr = ri if inner else ro
+            out.append((cx + rr * math.cos(a), cy + rr * math.sin(a),
+                        a + (1 if inner else -1) * (math.pi / 2 - 0.2) + float(rng.uniform(-0.08, 0.08))))
+        order = rng.permutation(n)
+        out = [out[i] for i in order]
+    elif style == "slingshot":
+        # everyone packed in a tight hex cluster against one side, fired across the arena in a fan
+        side = float(rng.uniform(0, 2 * math.pi))
+        ux, uy = math.cos(side), math.sin(side)
+        bx, by = cx - ux * 0.55 * R, cy - uy * 0.55 * R
+        pts, ring = [(0.0, 0.0)], 1
+        while len(pts) < n:
+            for k in range(6 * ring):
+                a = 2 * math.pi * k / (6 * ring)
+                pts.append((ring * 2.25 * r * math.cos(a), ring * 2.25 * r * math.sin(a)))
+            ring += 1
+        pts = pts[:n]
+        for (px, py) in pts:
+            spread = math.atan2(py, px) - side
+            fan = math.atan2(math.sin(spread), math.cos(spread)) * 0.35
+            out.append((bx + px, by + py, side + fan + float(rng.uniform(-0.1, 0.1))))
+        order = rng.permutation(n)
+        out = [out[i] for i in order]
+    elif style == "rain":
+        # a straight row across the top of the arena, everyone dives down at once in a staggered V
+        span = min(1.3 * R, n * 2.6 * r)
+        y0 = cy - 0.5 * R
+        for k in range(n):
+            x = cx + (k - (n - 1) / 2) * (span / max(n - 1, 1))
+            tilt = (k - (n - 1) / 2) / max(n - 1, 1) * 0.9
+            out.append((x, y0, math.pi / 2 - tilt + float(rng.uniform(-0.08, 0.08))))
         order = rng.permutation(n)
         out = [out[i] for i in order]
     else:
@@ -657,6 +714,26 @@ def draw_icon(ctx, key, x, y, size, t=0.0, rgb=(0.45, 1.0, 0.95), alpha=1.0, d=1
     elif key == "HEAL":                         # plus
         ctx.new_path(); ctx.rectangle(-0.16 * s, -0.55 * s, 0.32 * s, 1.1 * s); ctx.rectangle(-0.55 * s, -0.16 * s, 1.1 * s, 0.32 * s)
         ctx.fill()
+    elif key == "CLOSING":                      # ring with arrows pointing inward (the arena shrinks)
+        ctx.new_path(); ctx.arc(0, 0, 0.82 * s, 0, 2 * math.pi); ctx.stroke()
+        for a in (0.785, 2.356, 3.927, 5.498):
+            c, n = math.cos(a), math.sin(a)
+            _arrow(ctx, c * 0.7 * s, n * 0.7 * s, c * 0.25 * s, n * 0.25 * s, lw * 0.7, s * 0.17)
+    elif key == "SAVE":                         # shield (rescued / protected for a moment)
+        ctx.new_path(); ctx.move_to(0, -0.62 * s); ctx.line_to(0.5 * s, -0.42 * s); ctx.line_to(0.46 * s, 0.1 * s)
+        ctx.curve_to(0.38 * s, 0.42 * s, 0.15 * s, 0.6 * s, 0, 0.7 * s)
+        ctx.curve_to(-0.15 * s, 0.6 * s, -0.38 * s, 0.42 * s, -0.46 * s, 0.1 * s)
+        ctx.line_to(-0.5 * s, -0.42 * s); ctx.close_path(); ctx.fill()
+        ctx.set_source_rgba(0.02, 0.03, 0.08, alpha)
+        _arrow(ctx, 0, 0.35 * s, 0, -0.3 * s, lw * 0.8, s * 0.2)
+    elif key == "GO":                           # play triangle (the gate opens, everyone goes)
+        ctx.new_path(); ctx.move_to(-0.3 * s, -0.5 * s); ctx.line_to(0.55 * s, 0); ctx.line_to(-0.3 * s, 0.5 * s)
+        ctx.close_path(); ctx.fill()
+    elif key == "DANGER":                       # exclamation in a triangle (close call)
+        ctx.new_path(); ctx.move_to(0, -0.7 * s); ctx.line_to(0.72 * s, 0.55 * s); ctx.line_to(-0.72 * s, 0.55 * s)
+        ctx.close_path(); ctx.stroke()
+        ctx.new_path(); ctx.rectangle(-0.07 * s, -0.3 * s, 0.14 * s, 0.5 * s); ctx.fill()
+        ctx.new_path(); ctx.arc(0, 0.36 * s, 0.08 * s, 0, 2 * math.pi); ctx.fill()
     elif key == "UNJAM":                        # gust from below: up arrows with wavy tails
         for xx in (-0.4, 0.0, 0.4):
             _arrow(ctx, xx * s + w_ * 4, 0.7 * s, xx * s, -0.45 * s, lw * 0.8, s * 0.2)
@@ -1043,10 +1120,79 @@ def text(ctx, s, x, y, size, rgb=(1, 1, 1), bold=True, alpha=1.0, anchor="c"):
     ctx.set_source_rgba(*rgb, alpha)
     ctx.show_text(s)
     ctx.new_path()
+    if alpha >= 0.5 and s.strip():   # layout audit (owner 2026-12-14): texts that collide or run off the frame
+        try:
+            x0, y0 = ctx.user_to_device(xx + e.x_bearing, y + e.y_bearing)
+            x1, y1 = ctx.user_to_device(xx + e.x_bearing + e.width, y + e.y_bearing + e.height)
+            _AUDIT["texts"].append((s, min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)))
+        except Exception:  # noqa: BLE001
+            pass
+
+
+# ------------------------------------------------------------------ highlight moments + layout audit
+# Owner 2026-12-14: the cold open must show a moment anyone reads at a glance (the bomb changing hands, a sword
+# landing, someone getting knocked out). Sims call moment() where such a thing happens; VideoWriter writes them to
+# <out>.moments.json and pipeline/coldopen.py builds the teaser around the best one (slow motion + a target ring).
+MOMENTS = []
+WEIGHTS = {"ko": 3.0, "save": 2.6, "pass": 1.6, "hit": 1.2, "lead": 1.4, "twist": 1.5, "escape": 1.8, "close": 2.0}
+
+
+def moment(kind, x, y, weight=None, ctx=None):
+    """Record a highlight at the frame being drawn. x, y in drawing coordinates (pass ctx when a camera transform
+    is active, so they are converted to screen pixels)."""
+    if ctx is not None:
+        try:
+            x, y = ctx.user_to_device(x, y)
+        except Exception:  # noqa: BLE001
+            pass
+    MOMENTS.append({"t": round(FRAME / FPS, 3), "kind": kind, "x": round(float(x) / W, 3), "y": round(float(y) / H, 3),
+                    "w": round(float(WEIGHTS.get(kind, 1.0) if weight is None else weight), 2)})
+
+
+# Owner 2026-12-14 ("12/13 の青vsオレンジみたいな崩れはそっちでチェックして"): every frame is audited for layout faults a
+# viewer notices at once: two different texts drawn over each other, text running off the picture, text sitting on
+# top of a token for a long time. VideoWriter.finish() stores the summary in LAST_AUDIT; produce.gate() rejects it.
+_AUDIT = {"texts": [], "discs": []}
+AUDIT_LIMITS = {"text_overlap": 0.25, "text_offscreen": 0.25, "text_on_token": 1.0}   # longest run in seconds
+
+
+def _audit_frame(state, fw, fh):
+    texts, discs = _AUDIT["texts"], _AUDIT["discs"]
+    found = {}
+    for i, (s1, a0, b0, a1, b1) in enumerate(texts):
+        if a0 < -4 or a1 > fw + 4 or b0 < -4 or b1 > fh + 4:
+            found.setdefault("text_offscreen", s1)
+        for (s2, c0, d0, c1, d1) in texts[i + 1:]:
+            if s1 == s2:   # drop shadow / outline of the same string
+                continue
+            iw, ih = min(a1, c1) - max(a0, c0), min(b1, d1) - max(b0, d0)
+            if iw > 0 and ih > 0:
+                small = min((a1 - a0) * (b1 - b0), (c1 - c0) * (d1 - d0))
+                if small > 0 and iw * ih > 0.2 * small:
+                    found.setdefault("text_overlap", f"{s1} / {s2}")
+        for (x, y, r) in discs:
+            if r >= 18 and a0 + 0.2 * r <= x <= a1 - 0.2 * r and b0 + 0.2 * r <= y <= b1 - 0.2 * r:
+                found.setdefault("text_on_token", s1)
+    for k in AUDIT_LIMITS:
+        run = state["run"].get(k, 0) + 1 if k in found else 0
+        state["run"][k] = run
+        if run > state["max"].get(k, (0, ""))[0]:
+            state["max"][k] = (run, found[k], round(FRAME / FPS, 2))
+    _AUDIT["texts"], _AUDIT["discs"] = [], []
+
+
+def audit_problems(audit):
+    """Layout faults whose longest run is over the limit -> list of strings (empty = fine)."""
+    out = []
+    for k, lim in AUDIT_LIMITS.items():
+        v = (audit or {}).get(k)
+        if v and v["seconds"] > lim:
+            out.append(f"layout: {k} for {v['seconds']}s at t={v['at']} ({v['what']})")
+    return out
 
 
 FRAME = 0          # index of the frame being drawn (VideoWriter.write advances it); lets overlays animate
-_CTA = {"s": None, "f0": 0, "last": -9}
+_CTA = {"s": None, "f0": 0, "last": -9, "pending": None}
 
 
 def _pill(ctx, x, yc, w, h, grow=0.0):
@@ -1083,13 +1229,54 @@ def thumbs_up(ctx, x, y, s, rgb=(1, 1, 1)):
     ctx.new_path()
 
 
-def cta(ctx, s, y=130, size=48):
-    """End call-to-action in the Shorts-safe top area (not bottom 20% / right 15%).
-    Owner 2026-12-12: the moving button works; aim it ONLY at the two actions that count: LIKE and SUBSCRIBE.
-    So it is two buttons, no caption, no bell: they pop in, a tap ripple presses LIKE (it lights up blue with a
-    thumb pop), then SUBSCRIBE (flash + ring), then both keep pulsing, with a shine sweep on SUBSCRIBE.
-    `s` only switches it on ("" = off, e.g. long-form); the text itself is no longer drawn.
-    Animation is driven by FRAME, so every sim gets it without passing a time."""
+CTA_Y = H * 0.45      # owner 2026-12-14: the buttons go in the middle of the picture
+CTA_SIZE = 60
+MOSAIC_PX = 22        # "緩いモザイク": soft blocks, the scene stays recognisable underneath
+
+
+def cta(ctx, s, y=None, size=None):
+    """End call-to-action. Owner 2026-12-12: only LIKE + SUBSCRIBE, animated. Owner 2026-12-14: once the match is
+    over the picture behind turns into a soft mosaic (dimmed) and the two buttons sit big in the middle, so the eye
+    has nowhere else to go; league videos show the standings card after it.
+    Sims call this every frame of the ending (any y/size they pass is ignored); VideoWriter.write() draws it last,
+    on top of everything that frame, so no HUD text ends up over the buttons. `s` only switches it on ("" = off)."""
+    if not s:
+        return
+    _CTA["pending"] = s
+
+
+def end_screen(ctx, surf):
+    """Mosaic + dim the finished frame, then the two buttons in the centre (called by VideoWriter.write)."""
+    s = _CTA.get("pending")
+    if _CTA["s"] != s or FRAME - _CTA["last"] > 2:
+        _CTA.update(s=s, f0=FRAME)
+    age = (FRAME - _CTA["f0"]) / FPS
+    a = min(1.0, age / 0.22)
+    fw, fh = surf.get_width(), surf.get_height()
+    k = MOSAIC_PX
+    small = cairo.ImageSurface(cairo.FORMAT_RGB24, max(1, fw // k), max(1, fh // k))
+    c2 = cairo.Context(small)
+    c2.scale(1 / k, 1 / k)
+    c2.set_source_surface(surf, 0, 0)
+    c2.get_source().set_filter(cairo.FILTER_GOOD)
+    c2.paint()
+    small.flush()
+    ctx.save()
+    ctx.identity_matrix()
+    ctx.scale(k, k)
+    ctx.set_source_surface(small, 0, 0)
+    ctx.get_source().set_filter(cairo.FILTER_NEAREST)
+    ctx.paint_with_alpha(0.25 + 0.75 * a)
+    ctx.identity_matrix()
+    ctx.set_source_rgba(0.02, 0.03, 0.07, 0.38 * a)
+    ctx.paint()
+    ctx.restore()
+    _cta_buttons(ctx, s, CTA_Y, CTA_SIZE)
+
+
+def _cta_buttons(ctx, s, y=130, size=48):
+    """The two animated buttons: they pop in, a tap ripple presses LIKE (it lights up blue with a thumb pop), then
+    SUBSCRIBE (flash + ring), then both keep pulsing, with a shine sweep on SUBSCRIBE. Driven by FRAME."""
     if not s:
         return
     if _CTA["s"] != s or FRAME - _CTA["last"] > 2:
@@ -1191,6 +1378,13 @@ def cta(ctx, s, y=130, size=48):
 
 
 def disc(ctx, part, x, y, r, alpha=1.0, angle=0.0):
+    if alpha >= 0.9:
+        try:
+            dx, dy = ctx.user_to_device(x, y)
+            dr = ctx.user_to_device_distance(r, 0)[0]
+            _AUDIT["discs"].append((dx, dy, abs(dr)))
+        except Exception:  # noqa: BLE001
+            pass
     ctx.new_path()
     if part["flag"]:
         ctx.save()
@@ -1227,6 +1421,52 @@ def disc(ctx, part, x, y, r, alpha=1.0, angle=0.0):
 
 
 LAST_FRAMING_ERRORS = 0
+LAST_AUDIT = {}
+
+
+def video_begin():
+    """Start of a video (VideoWriter, or a sim with its own ffmpeg writer): reset moments, audit and the end screen."""
+    global FRAME
+    FRAME = 0
+    MOMENTS.clear()
+    _AUDIT["texts"], _AUDIT["discs"] = [], []
+    _CTA["pending"] = None
+    return {"run": {}, "max": {}}
+
+
+def frame_end(ctx, surf, audit):
+    """Last step of every frame: the end screen (if a sim called cta() this frame) and the layout audit."""
+    ctx.identity_matrix()
+    if _CTA.get("pending"):   # end screen: mosaic + centred LIKE / SUBSCRIBE on top of everything
+        surf.flush()
+        end_screen(ctx, surf)
+        ctx.identity_matrix()
+        _CTA["pending"] = None
+        _AUDIT["texts"], _AUDIT["discs"] = [], []   # the scene under the mosaic is not read any more
+    _audit_frame(audit, surf.get_width(), surf.get_height())
+
+
+def video_end(path, audit):
+    """Store the audit summary (LAST_AUDIT, <path>.audit.json) and the highlight moments (<path>.moments.json)."""
+    global LAST_AUDIT
+    LAST_AUDIT = {k: {"seconds": round(v[0] / FPS, 2), "what": v[1], "at": v[2]}
+                  for k, v in audit["max"].items() if v[0] > 0}
+    try:
+        with open(path + ".moments.json", "w") as f:
+            json.dump(MOMENTS, f)
+        with open(path + ".audit.json", "w") as f:
+            json.dump(LAST_AUDIT, f)
+    except OSError:
+        pass
+    return LAST_AUDIT
+
+
+def audit_disc(ctx, x, y, r):
+    try:
+        dx, dy = ctx.user_to_device(x, y)
+        _AUDIT["discs"].append((dx, dy, abs(ctx.user_to_device_distance(r, 0)[0])))
+    except Exception:  # noqa: BLE001
+        pass
 
 
 class VideoWriter:
@@ -1238,6 +1478,7 @@ class VideoWriter:
         self.frames = 0
         self.framing_errors = 0
         self.snapshots = {}
+        self.audit = video_begin()
         self.ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra",
                                     "-s", f"{w}x{h}", "-r", str(fps), "-i", "-", "-c:v", "libx264",
                                     "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", self.tmp],
@@ -1254,6 +1495,7 @@ class VideoWriter:
                 print(f"FRAMING: frame {self.frames} ends with transform {m} (unbalanced save/restore)", file=sys.stderr)
             self.ctx.identity_matrix()
         global FRAME
+        frame_end(self.ctx, self.surf, self.audit)
         self.surf.flush()
         self.ff.stdin.write(bytes(self.surf.get_data()))
         FRAME = self.frames + 1
@@ -1267,6 +1509,7 @@ class VideoWriter:
     def finish(self, audio_wav):
         global LAST_FRAMING_ERRORS
         LAST_FRAMING_ERRORS = self.framing_errors   # produce.gate() rejects a render whose frames leaked a transform
+        video_end(self.path, self.audit)
         self.ff.stdin.close()
         self.ff.wait()
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", self.tmp, "-i", audio_wav,

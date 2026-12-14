@@ -227,7 +227,7 @@ def _card_frames(prev, new, gained, md, path):
         elif u >= 1 and prev["matchday"] > 0:   # open loop for the next episode (series research 2026-12-09)
             E.text(ctx, f"CAN ANYONE CATCH {FLAGS[new_ord[0]]['name']}?", W / 2, top + 12 * rh + 60, 50,
                    (1, 0.85, 0.25), alpha=0.75 + 0.25 * pulse)
-        E.cta(ctx, "SUBSCRIBE to see who tops the table", y=top + 12 * rh + 110)
+        # (owner 2026-12-14: LIKE / SUBSCRIBE now come right after the match, centred on a mosaic; the table follows)
         vw.write(snapshot_key="card" if f == int(1.6 * FPS) else None)
     au = E.Audio(CARD_SECONDS + 0.5)
     for j in range(12):                                     # quick rising tick while the rows move

@@ -285,12 +285,31 @@ def build(spec):
                 off = 0 if row % 2 == 0 else 65
                 peg_row(w, yy, LEFT + 80 + off, RIGHT - 40, 130, 11, r, skip)
         y += heights[k]
-    gap = (RIGHT - LEFT - 120) / max(1, len(parts) - 1)
     order_p = rng.permutation(len(parts))
-    for slot, i in enumerate(order_p):
-        x = LEFT + 60 + slot * gap
-        w.add_ball(parts[i], int(i), (x, START_Y + rng.uniform(-15, 15)), r, elasticity=0.5,
-                   vel=(float(rng.uniform(-120, 120)), float(rng.uniform(250, 450))))
+    if spec.get("start_mix", True):
+        # Owner 2026-12-14: a neat row at the top makes viewers think the start slot decides the race. Everyone
+        # starts packed in one ball at the centre and bursts out at once (random directions, upward bias): they
+        # collide in the air and rain onto the course in an order nobody can read from the start.
+        pts, ring = [(0.0, 0.0)], 1
+        while len(pts) < len(parts):
+            for k in range(6 * ring):
+                a = 2 * math.pi * k / (6 * ring)
+                pts.append((ring * 2.15 * r * math.cos(a), ring * 2.15 * r * math.sin(a)))
+            ring += 1
+        cy0 = START_Y + 10
+        for slot, i in enumerate(order_p):
+            px, py = pts[slot]
+            a = math.atan2(py, px) if slot else float(rng.uniform(0, 2 * math.pi))
+            a += float(rng.uniform(-0.5, 0.5))
+            sp = float(rng.uniform(550, 900))
+            w.add_ball(parts[i], int(i), (540 + px, cy0 + py), r, elasticity=0.5,
+                       vel=(sp * math.cos(a), sp * math.sin(a) - 420))
+    else:
+        gap = (RIGHT - LEFT - 120) / max(1, len(parts) - 1)
+        for slot, i in enumerate(order_p):
+            x = LEFT + 60 + slot * gap
+            w.add_ball(parts[i], int(i), (x, START_Y + rng.uniform(-15, 15)), r, elasticity=0.5,
+                       vel=(float(rng.uniform(-120, 120)), float(rng.uniform(250, 450))))
     w.balls.sort(key=lambda b: b["idx"])
     for b in w.balls:
         b["out"] = False
@@ -817,7 +836,8 @@ def render(spec, out_path):
                 fx.burst(x, y, [GOLD, (1, 1, 1)], n=10, speed=(200, 500), life=(0.2, 0.4), size=(3, 6), gravity=0)
                 if tv - st.get("boost_pop", -9) > 0.5 and tv > 1.3 and tv - max(st["out_v"].values(), default=-9) > 0.9:  # one popup at a time (no text pile-ups)
                     st["boost_pop"] = tv
-                    popup("BOOST!", min(max(x, 200), E.W - 220), y - 60, GOLD, 0.55, 40)
+                    # owner 2026-12-14: effects read from marks, not words -> speed chevrons over the marble
+                    fx.icon("TURBO", min(max(x, 120), E.W - 120), y - 70, size=70, rgb=GOLD, life=0.55)
                 vev.append((tv, "boost", idx, 1))
             elif kind == "warp":
                 pt = race.c.portals[s]
@@ -842,8 +862,9 @@ def render(spec, out_path):
                 fx.burst(x, y, [(1, 0.5, 0.1), (1, 0.85, 0.3), (1, 1, 1)], n=60, speed=(400, 1100), life=(0.3, 0.6))
                 fx.ring(x, y, (1, 0.6, 0.1), r1=280, life=0.5, width=12)
                 fx.shake(12, 0.25)
-                popup(f"LAVA BLAST! {b['part']['name']}: 2ND CHANCE", E.W / 2, min(max(y + 110, VIEW_TOP + 90), 1400),
-                      (1, 0.75, 0.2), 1.0, 44)
+                fx.icon("SAVE", min(max(x, 140), E.W - 140), max(y - 110, VIEW_TOP + 70), size=120,
+                        rgb=(1, 0.75, 0.2), life=1.0)   # shield mark: rescued (no words, owner 2026-12-14)
+                E.moment("save", x, y)
                 vev.append((tv, "save", idx, 1))
             elif kind == "gate_hold":
                 vev.append((tv, "gate_hold", 0, 1))
@@ -851,7 +872,7 @@ def render(spec, out_path):
                 g = next(g for g in race.c.gates if g["open"] == et)
                 gx, gy = cam.sx(g["cx"]), cam.sy(g["y"])
                 fx.ring(gx, gy, (0.3, 1, 0.5), r1=260, life=0.45, width=10)
-                popup("GO!", gx, gy - 90, (0.3, 1, 0.5), 0.7, 70)
+                fx.icon("GO", gx, gy - 100, size=110, rgb=(0.3, 1, 0.5), life=0.7)
                 st["gate_v"] = tv
                 fx.shake(6, 0.15)
                 vev.append((tv, "gate_open", 0, 1))
@@ -863,6 +884,7 @@ def render(spec, out_path):
                       min(max(y + 100, VIEW_TOP + 90), 1400), (1, 0.45, 0.2), 0.9, 54)
                 st["out_v"][idx] = tv
                 vev.append((tv, "out", idx, s))
+                E.moment("ko", x, y)
             elif kind == "twist":
                 E.twist_fx(fx, s)
                 st["twist_v"] = tv
@@ -890,6 +912,7 @@ def render(spec, out_path):
                 p_ = w.balls[lp[1]]["body"].position
                 x, y = cam.sx(p_.x), cam.sy(p_.y)
                 fx.ring(x, y, GOLD, r1=150, life=0.35, width=8)
+                E.moment("lead", x, y)
                 popup("NEW LEADER!", min(max(x, 230), E.W - 230), max(y - 90, VIEW_TOP + 60), GOLD, 0.7, 50)
         fx.update(1 / E.FPS)
         dx, dy = fx.offset()
@@ -1110,7 +1133,11 @@ def render(spec, out_path):
             E.text(ctx, "OUTRUN THE LAVA!", E.W / 2, 305, 88, (1, 0.5, 0.15))
             E.text(ctx, hook, E.W / 2, 380, 54)
             if race.save_at or race.saves:   # the rule, up front, same for every country
-                E.text(ctx, "LAVA BLAST: last place gets a 2nd chance (max 2, once each)", E.W / 2, 438, 36, (1, 0.8, 0.4), bold=False)
+                # owner 2026-12-14: no rule sentences -> one shield mark per rescue left (the same mark pops on the
+                # marble when the lava blasts it back), so "2 rescues in this race" reads without words
+                ns = len(race.save_at) + len(race.saves)
+                for j in range(ns):
+                    E.draw_icon(ctx, "SAVE", E.W / 2 + (j - (ns - 1) / 2) * 70, 432, 48, tv, (1, 0.75, 0.2))
         elif fin_on and n_alive <= FINAL_N:
             E.text(ctx, f"FINAL {n_alive}!", E.W / 2, 320, 100 * (1 + 0.06 * math.sin(tv * 12)), (1, 0.35, 0.3))
         elif fin_on:
@@ -1139,7 +1166,8 @@ def render(spec, out_path):
                 if b["out"]:   # flag respect rule: dimmed + red ring outside the flag, never an X over it
                     ctx.new_path(); ctx.set_source_rgba(1, 0.4, 0.3, 0.95); ctx.set_line_width(4)
                     ctx.arc(x, y, rr + 5, 0, 2 * math.pi); ctx.stroke()
-        elif tv < 1.3:  # hook: names under the marbles, staggered (only while they are still spread out)
+        elif tv < 1.3 and not spec.get("start_mix", True):  # names under the marbles (row start only: the
+            # mixed start packs them together, the roster at the top names them)
             xs = sorted(w.balls, key=lambda q: q["body"].position.x)
             for j, b in enumerate(xs):
                 p = b["body"].position

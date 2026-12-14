@@ -128,6 +128,184 @@ def pick_moment(mp4, info, twists=None):
     return thumbs.best_moments(mp4, lo, hi, k=1)[0], None
 
 
+# ------------------------------------------------------------------ event teaser (owner 2026-12-14)
+# "肝心の見所があんまりわからん。爆弾がわたるとか剣があたるのがしっかりわかる場面に。脱落の瞬間とか。気にならしてみたくさせたい"
+# The sims record what happens where (engine.moment -> <mp4>.moments.json: knockouts, bomb passes, sword hits, rescues,
+# escapes). The teaser is built around ONE such moment: a target ring closes in on the spot, then the impact plays
+# in slow motion with a flash, zoomed toward it, then the rewind. Never the winning moment (sims don't record it).
+LEAD_S = 0.35          # real-time run-up before the moment
+SLOW_REAL = 0.25       # this much of the action around the moment ...
+SLOW_K = 0.45          # ... played at 0.45x
+PRE_IMPACT = 0.05      # the slow motion starts just before the moment itself
+
+
+def load_moments(mp4):
+    f = mp4 + ".moments.json"
+    try:
+        return json.load(open(f)) if os.path.exists(f) else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def pick_event(moments, lo, hi, windows=None):
+    """Best single moment in [lo, hi]: its own weight (KO > rescue > close call > escape > pass > hit) plus a bonus
+    for action around it (busy = more to see), plus a big bonus inside a twist window (the teaser shows the twist)."""
+    cands = [m for m in (moments or []) if lo <= m["t"] <= hi]
+    if not cands:
+        return None
+    def score(m):
+        near = sum(o["w"] for o in moments if o is not m and abs(o["t"] - m["t"]) <= 0.8)
+        tw = 2.5 if windows and any(a <= m["t"] <= b for a, b in windows) else 0.0
+        edge = 0.0 if 0.12 <= m["x"] <= 0.88 and 0.22 <= m["y"] <= 0.85 else -1.0   # hard to see at the edge
+        return m["w"] + 0.25 * min(near, 6.0) + tw + edge
+    return max(cands, key=score)
+
+
+def _draw_event(frames, w, h, ev, headline, kicker):
+    """frames: real frames from (t_ev - LEAD_S - pre) at FPS; the first `pre` frames only feed the rewind."""
+    import cairo
+    import thumbs
+    nl = round(LEAD_S * FPS)
+    ns_real = round(SLOW_REAL * FPS)
+    ns = round(ns_real / SLOW_K)
+    nr = round(REWIND_S * FPS)
+    pre = len(frames) - nl - ns_real
+    lead = frames[pre:pre + nl]
+    slow_src = frames[pre + nl - round(PRE_IMPACT * FPS):pre + nl - round(PRE_IMPACT * FPS) + ns_real]
+    tease_all = frames[:pre + nl + ns_real]
+    back = tease_all[::-1][:: max(1, len(tease_all) // nr)][:nr]
+    ex, ey = ev["x"] * w, ev["y"] * h
+    impact = nl + round(PRE_IMPACT / SLOW_K * FPS)   # output frame index where the moment happens
+    out = []
+    total = nl + ns + nr
+    for i in range(total):
+        rew = i >= nl + ns
+        if rew:
+            src = back[i - nl - ns]
+        elif i < nl:
+            src = lead[min(i, len(lead) - 1)]
+        else:
+            src = slow_src[min(int((i - nl) * SLOW_K), len(slow_src) - 1)]
+        surf = cairo.ImageSurface(cairo.FORMAT_RGB24, w, h)
+        img = cairo.ImageSurface.create_for_data(memoryview(np.ascontiguousarray(src)), cairo.FORMAT_RGB24, w, h)
+        c = cairo.Context(surf)
+        if rew:
+            z = 1.5 - 0.45 * _ease((i - nl - ns) / nr)
+        elif i < nl:
+            z = 1.08 + 0.17 * _ease(i / nl)
+        else:
+            z = 1.25 + 0.25 * _ease((i - nl) / max(ns * 0.5, 1))
+        mx, my = w / (2 * z) + 16, h / (2 * z) + 16
+        cx, cy = min(max(ex, mx), w - mx), min(max(ey, my), h - my)
+        c.translate(w / 2, h / 2)
+        c.scale(z, z)
+        c.translate(-cx, -cy)
+        if i < 4 or impact <= i < impact + 4:   # shake on the boom and on the impact
+            c.translate(12 * (1 if i % 2 == 0 else -1), 0)
+        c.set_source_surface(img, 0, 0)
+        c.paint()
+        # the event spot in screen coordinates
+        sx, sy = c.user_to_device(ex, ey)
+        c.identity_matrix()
+        if rew:
+            c.set_source_rgba(0.25, 0.45, 1.0, 0.22)
+            c.paint()
+            c.set_source_rgba(1, 1, 1, 0.06)
+            for y in range((i * 5) % 12, h, 12):
+                c.rectangle(0, y, w, 3)
+            c.fill()
+            s_, x0, y0 = 70, w / 2 - 70, h * 0.52
+            c.set_source_rgba(1, 1, 1, 0.9)
+            for dx in (0, s_):
+                c.move_to(x0 + dx + s_, y0 - s_ / 2)
+                c.line_to(x0 + dx, y0)
+                c.line_to(x0 + dx + s_, y0 + s_ / 2)
+                c.close_path()
+            c.fill()
+            if i >= total - 5:
+                c.set_source_rgba(1, 1, 1, 0.3 + 0.12 * (i - (total - 5)))
+                c.paint()
+        else:
+            if i >= nl:   # slow motion: darker edges so the eye stays on the spot
+                g = cairo.RadialGradient(sx, sy, 140, sx, sy, max(w, h) * 0.8)
+                g.add_color_stop_rgba(0, 0, 0, 0, 0)
+                g.add_color_stop_rgba(1, 0, 0, 0, 0.55)
+                c.set_source(g)
+                c.paint()
+            if i < impact:   # target ring closing in on the spot: "watch THIS"
+                k = i / max(impact, 1)
+                rr = 300 - 190 * _ease(k)
+                c.set_source_rgba(1, 0.92, 0.3, 0.35 + 0.6 * k)
+                c.set_line_width(10)
+                c.arc(sx, sy, rr, 0, 2 * math.pi)
+                c.stroke()
+                for a in range(4):   # four ticks pointing in
+                    an = a * math.pi / 2 + math.pi / 4
+                    c.move_to(sx + math.cos(an) * (rr + 14), sy + math.sin(an) * (rr + 14))
+                    c.line_to(sx + math.cos(an) * (rr + 60), sy + math.sin(an) * (rr + 60))
+                c.stroke()
+            elif i < impact + 16:   # impact: flash + expanding ring
+                k = (i - impact) / 16
+                c.set_source_rgba(1, 1, 1, 0.75 * (1 - k))
+                c.set_line_width(14 * (1 - k) + 2)
+                c.arc(sx, sy, 110 + 260 * _ease(k), 0, 2 * math.pi)
+                c.stroke()
+                if i < impact + 3:
+                    c.set_source_rgba(1, 1, 1, 0.35 - 0.1 * (i - impact))
+                    c.paint()
+            g = cairo.LinearGradient(0, 0, 0, h * 0.27)   # dark top band: the headline pops, HUD text hides
+            g.add_color_stop_rgba(0, 0, 0, 0, 0.97)
+            g.add_color_stop_rgba(0.75, 0, 0, 0, 0.93)
+            g.add_color_stop_rgba(1, 0, 0, 0, 0)
+            c.set_source(g)
+            c.rectangle(0, 0, w, h * 0.27)
+            c.fill()
+            pop = 1.0 - 0.04 * abs(math.sin(i * 14 / FPS))
+            thumbs._outlined(c, headline, w / 2, h * 0.135, 128 * pop, max_w=w * 0.92 * pop)
+            if kicker:
+                c.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+                c.set_font_size(40)
+                thumbs._pill(c, kicker, w / 2 - (c.text_extents(kicker).width + 40) / 2, h * 0.17, 40)
+            if 1 <= i <= 4:
+                c.set_source_rgba(1, 1, 1, 0.45 - 0.1 * i)
+                c.paint()
+        surf.flush()
+        out.append(bytes(surf.get_data()))
+    return out, impact
+
+
+def _audio_event(mp4, t_ev, n_out_frames, impact_frame, out_wav):
+    """Real sound for the run-up, the moment's sound slowed down (pitch drops = slow motion), boom + impact hit."""
+    n = int(n_out_frames / FPS * SR)
+    t_lead0 = t_ev - LEAD_S
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{max(t_lead0, 0):.3f}", "-t",
+                          f"{LEAD_S + SLOW_REAL:.3f}", "-i", mp4, "-vn", "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"],
+                         capture_output=True, check=True).stdout
+    orig = np.frombuffer(raw, np.int16).astype(np.float64) / 32768
+    mix = np.zeros(n)
+    kl = min(len(orig), int(LEAD_S * SR))
+    mix[:kl] += orig[:kl] * 0.8
+    seg = orig[int((LEAD_S - PRE_IMPACT) * SR):int((LEAD_S - PRE_IMPACT + SLOW_REAL) * SR)]
+    if len(seg) > 10:
+        ls = int(len(seg) / SLOW_K)
+        st = np.interp(np.linspace(0, len(seg) - 1, ls), np.arange(len(seg)), seg)
+        a0 = kl
+        e = min(n, a0 + ls)
+        mix[a0:e] += st[: e - a0] * 0.8
+    tt = np.arange(n) / SR
+    mix += _sfx(n)   # boom on frame 1 + rewind zip at the end
+    ki = int(impact_frame / FPS * SR)
+    if ki < n:   # low impact thump on the moment itself
+        ti = tt[ki:] - tt[ki]
+        mix[ki:] += np.sin(2 * np.pi * (70 - 25 * ti) * ti) * np.exp(-ti * 6) * 0.8
+    mix = np.clip(mix / max(1.0, np.abs(mix).max() / 0.95), -1, 1)
+    with wave.open(out_wav, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(SR)
+        wf.writeframes((mix * 32767).astype(np.int16).tobytes())
+
+
 def _ease(x):
     return 1 - (1 - min(max(x, 0.0), 1.0)) ** 3
 
@@ -197,7 +375,7 @@ def _draw(frames, w, h, focus, headline, kicker):
     return out
 
 
-def _sfx(n_samples):
+def _sfx(n_samples, rewind_at=None):
     t = np.arange(n_samples) / SR
     a = np.zeros(n_samples)
     # boom: low sine sweep + noise click on frame 1
@@ -205,8 +383,8 @@ def _sfx(n_samples):
     b += np.random.default_rng(1).normal(0, 1, n_samples) * np.exp(-t * 45) * 0.35
     a += b
     # rewind zip: rising chirp with tremolo over the rewind part
-    r0 = int(TEASE_S * SR)
-    tr = t[r0:] - TEASE_S
+    r0 = int((n_samples - REWIND_S * SR) if rewind_at is None else rewind_at * SR)
+    tr = t[r0:] - t[r0] if r0 < n_samples else t[:0]
     if len(tr):
         f = 300 + 2400 * (tr / REWIND_S) ** 2
         zip_ = np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 38 * tr)))
@@ -239,13 +417,16 @@ def apply(mp4, info, item, max_seconds=59):
     spec = item.get("spec") or {}
     if item.get("format") == "long" or spec.get("cold_open") is False:
         return None
-    add = TEASE_S + REWIND_S
+    add = max(TEASE_S, LEAD_S + SLOW_REAL / SLOW_K) + REWIND_S
     if float(info["duration"]) + add > max_seconds:
         return None
     twists = [k for k in (spec.get("twists") or []) if k]
-    t, shown = pick_moment(mp4, info, twists)
-    if t is None:
-        return None
+    ev, shown = pick_event_for(mp4, info, twists)
+    t = None
+    if ev is None:
+        t, shown = pick_moment(mp4, info, twists)
+        if t is None:
+            return None
     import thumbs
     headline, kicker, source = thumbs.hook_of(item, info, random.Random(str(item.get("id"))))
     if source == "twist" and shown is False:   # never promise a twist the teaser does not show
@@ -254,6 +435,8 @@ def apply(mp4, info, item, max_seconds=59):
                                                   random.Random(str(item.get("id"))))
     global FPS
     w, h, FPS = _probe(mp4)
+    if ev is not None:
+        return _apply_event(mp4, info, ev, headline, kicker, source, shown)
     t0 = max(0.0, t - TEASE_S / 2)
     pre = min(t0, 0.7)   # the rewind runs back past the teaser's start
     frames = _frames(mp4, t0 - pre, round((TEASE_S + pre) * FPS), w, h)
@@ -282,6 +465,67 @@ def apply(mp4, info, item, max_seconds=59):
     secs = round(len(pics) / FPS, 2)
     info["duration"] = round(float(info["duration"]) + secs, 2)
     return {"seconds": secs, "from": round(t, 2), "headline": headline, "source": source, "twist_shown": shown}
+
+
+def pick_event_for(mp4, info, twists):
+    """(moment, twist_shown) from <mp4>.moments.json, or (None, None) when the sim recorded none in range."""
+    moments = load_moments(mp4)
+    if not moments:
+        return None, None
+    dur = float(info["duration"])
+    san = info.get("sanity") if isinstance(info.get("sanity"), dict) else {}
+    wt = san.get("winner_t") or info.get("winner_t") or dur * 0.65
+    lo, hi = max(2.4, LEAD_S + 0.8), min(float(wt) - 1.2, dur * 0.75)
+    marks = twist_marks(mp4) if twists else None
+    wins = None
+    if twists and marks:
+        if min(marks) < 1.0 and not any(m > lo for m in marks):   # acts all video long (giant, bouncy, tiny...)
+            wins = [(lo, hi)]
+        else:
+            wins = twist_windows(marks, lo, hi, state=bool(set(twists) & STATE_TWISTS))
+    ev = pick_event(moments, lo, hi, wins)
+    if ev is None:
+        return None, None
+    shown = (any(a <= ev["t"] <= b for a, b in wins) if wins is not None else False) if twists and marks else None
+    return ev, shown
+
+
+def _apply_event(mp4, info, ev, headline, kicker, source, shown):
+    t_ev = float(ev["t"])
+    pre = min(max(t_ev - LEAD_S, 0.0), 0.6)   # extra frames before the run-up feed the rewind
+    t0 = t_ev - LEAD_S - pre
+    w, h, _ = _probe(mp4)
+    frames = _frames(mp4, t0, round((pre + LEAD_S + SLOW_REAL) * FPS), w, h)
+    pics, impact = _draw_event(frames, w, h, ev, headline, kicker)
+    base = mp4 + ".co"
+    wav, vid, out = base + ".wav", base + ".v.mp4", base + ".mp4"
+    _audio_event(mp4, t_ev, len(pics), impact, wav)
+    _encode_and_join(mp4, pics, w, h, wav, vid, out)
+    secs = round(len(pics) / FPS, 2)
+    info["duration"] = round(float(info["duration"]) + secs, 2)
+    return {"seconds": secs, "from": round(t_ev, 2), "headline": headline, "source": source, "twist_shown": shown,
+            "moment": ev.get("kind"), "slow_motion": True}
+
+
+def _encode_and_join(mp4, pics, w, h, wav, vid, out):
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s",
+                           f"{w}x{h}", "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "veryfast",
+                           "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "44100",
+                           "-ac", "2", "-shortest", vid], stdin=subprocess.PIPE)
+    for p in pics:
+        ff.stdin.write(p)
+    ff.stdin.close()
+    if ff.wait() != 0:
+        raise RuntimeError("cold open encode failed")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", vid, "-i", mp4, "-filter_complex",
+                    "[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]", "-map", "[v]", "-map", "[a]",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2", "-r", str(FPS), out],
+                   check=True, timeout=900)
+    os.replace(out, mp4)
+    for f in (wav, vid):
+        if os.path.exists(f):
+            os.remove(f)
 
 
 if __name__ == "__main__":   # python pipeline/coldopen.py in.mp4 info.json [item.json] -> in.mp4 changed in place

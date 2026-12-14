@@ -19,7 +19,13 @@ sys.path.insert(0, os.path.dirname(__file__))
 import engine as E  # noqa: E402
 
 CX, CY, R0 = E.W / 2, 1080, 450
-PASS_COOLDOWN = 0.45
+# Owner 2026-12-14: "当たってるのに渡ってなくない？もっとポンポン渡りそう". Measured on 12-12r/12-14q/12-14s: 10-20 touches per
+# video by the carrier did NOT pass the bomb (a 0.45 s cooldown after every pass blocked the quick back-and-forth, and
+# the pymunk begin-callback missed some grazes). Now every NEW touch by the carrier passes it, checked geometrically
+# every substep; only the touch that is still going on from the last pass is ignored (no instant ping-pong inside
+# one collision). A pass is shown by the bomb flying across (no "PASS!" text).
+PASS_COOLDOWN = 0.08
+TOUCH_GAP = 2.0
 
 
 def fuse_for(alive, first):
@@ -76,21 +82,42 @@ def simulate(spec, render_cb=None, max_t=60):
           "last_pass": -9.0, "speed": speed0, "R_goal": R0, "winner": None, "winner_t": None, "ko": []}
     w.events.append((0.0, "bomb", st["holder"], 0))
 
-    def on_ball_ball(arb, world):
-        a, b = (s.pa_idx for s in arb.shapes)
+    touching = set()
+
+    def passes(world):
+        """Geometric contact check after every substep: a new touch by the carrier hands the bomb over."""
         h = st["holder"]
-        if st["winner"] is not None or h not in (a, b) or world.t - st["last_pass"] < PASS_COOLDOWN:
+        H = world.balls[h]
+        if st["winner"] is not None or H["done"]:
+            touching.clear()
             return
-        other = b if h == a else a
-        if world.balls[other]["done"]:
+        hp = H["body"].position
+        now = set()
+        for b in world.balls:
+            if b["done"] or b is H:
+                continue
+            if (b["body"].position - hp).length <= b["r"] + H["r"] + TOUCH_GAP:
+                now.add(b["idx"])
+        new = [k for k in now if (h, k) not in touching and (k, h) not in touching]
+        touching.clear()
+        touching.update((h, k) for k in now)
+        if not new or world.t - st["last_pass"] < PASS_COOLDOWN:
             return
+        other = min(new, key=lambda k: (world.balls[k]["body"].position - hp).length)
         st["holder"] = other
         st["last_pass"] = world.t
+        touching.clear()
+        touching.update((other, k) for k in now | {h} if k != other)
+        tp = world.balls[other]["body"].position
+        # the receiver's current touches (incl. the giver) are not new for it
+        for b in world.balls:
+            if not b["done"] and b["idx"] != other and (b["body"].position - tp).length <= b["r"] + world.balls[other]["r"] + TOUCH_GAP:
+                touching.add((other, b["idx"]))
         world.events.append((world.t, "pass", other, h))
-        if st["fuse_end"] - world.t < 0.8:
+        if st["fuse_end"] - world.t < 0.8 and st.get("close_for") != st["fuse_end"]:   # one warning per fuse
+            st["close_for"] = st["fuse_end"]
             world.events.append((world.t, "close", h, other))
 
-    w.on_contact(1, 1, on_ball_ball)
     mon = E.WorldMonitor(vmax=4000, stuck_secs=5.0)
     dt = 1 / E.FPS
     tv = 0.0
@@ -99,6 +126,7 @@ def simulate(spec, render_cb=None, max_t=60):
         for _ in range(6):
             w.step(dt / 6, substeps=1)
             wall(w, outside)
+            passes(w)
         live = [b for b in w.balls if not b["done"]]
         # fuse runs out -> carrier explodes
         if w.t >= st["fuse_end"]:
@@ -222,7 +250,8 @@ def render(spec, out_path):
     sub = spec.get("hook_sub", "Touch someone to pass it on")
     if md:
         sub = f"Matchday {md} · {sub}"
-    S = {"ev": 0, "win_tv": None, "snaps": [0.2, 1.5, 3.0], "trails": {}, "tv": 0.0}
+    S = {"ev": 0, "win_tv": None, "snaps": [0.2, 1.5, 3.0], "trails": {}, "tv": 0.0, "fly": None}
+    FLY_S = 0.14
 
     def draw(w, st):
         tv = vw.frames / E.FPS
@@ -236,18 +265,24 @@ def render(spec, out_path):
                 p = w.balls[idx]["body"].position
                 E.unjam_fx(fx, p.x, p.y, w.balls[idx]["r"])
                 continue
-            if kind == "close":
+            if kind == "close":   # passed it on just before the blast: a warning mark, no words (owner 12-14)
                 p = w.balls[idx]["body"].position
-                fx.popup("CLOSE CALL!", p.x, p.y - 90, (1, 0.5, 0.3), life=0.9, size=54)
+                fx.icon("DANGER", p.x, p.y - w.balls[idx]["r"] - 70, size=90, rgb=(1, 0.5, 0.3), life=0.8)
                 fx.shake(6, 0.15)
+                E.moment("close", p.x, p.y)
                 continue
             if kind in ("hit", "bomb"):
                 continue
             V = w.balls[idx] if idx >= 0 else None
-            if kind == "pass":
+            if kind == "pass":   # the bomb visibly jumps from the giver to the receiver (no "PASS!" text)
                 p = V["body"].position
-                fx.ring(p.x, p.y, (1, 0.8, 0.3), r0=V["r"], r1=V["r"] + 80, life=0.25, width=7)
-                fx.popup("PASS!", p.x, p.y - V["r"] - 40, (1, 0.85, 0.4), life=0.5, size=40)
+                g = w.balls[lab]["body"].position
+                S["fly"] = (g.x, g.y, lab, idx, tv)
+                fx.ring(p.x, p.y, (1, 0.8, 0.3), r0=V["r"], r1=V["r"] + 70, life=0.22, width=8)
+                fx.burst((p.x + g.x) / 2, (p.y + g.y) / 2, [(1, 0.85, 0.4), (1, 1, 1)], n=10, speed=(200, 520),
+                         life=(0.15, 0.3), size=(3, 6), gravity=0)
+                fx.shake(4, 0.08)
+                E.moment("pass", (p.x + g.x) / 2, (p.y + g.y) / 2)
             elif kind == "boom":
                 p = V["body"].position
                 # the BOMB explodes; the ball is thrown out whole (flag respect rule, engine.FX.knockout)
@@ -261,8 +296,10 @@ def render(spec, out_path):
                 fx.shake(18, 0.35)
                 fx.popup(f"{V['part']['name']} OUT!", E.W / 2, 1720 - 160, (1, 0.45, 0.35), life=1.2, size=60)
                 S["snaps"].append(tv + 0.1)
+                if len([b for b in w.balls if not b["done"]]) > 1:   # the winning blast is not a teaser moment
+                    E.moment("ko", p.x, p.y)
             elif kind == "final":
-                fx.popup("FINAL DUEL!", CX, CY, (1, 0.85, 0.3), life=1.2, size=72)
+                fx.popup("FINAL DUEL!", CX, CY + 330, (1, 0.85, 0.3), life=1.2, size=72)   # below the small ring, not on the balls
             elif kind == "win":
                 p = V["body"].position
                 fx.confetti(p.x, p.y, E.flag_colors(V["part"]) + [(1, 0.84, 0.2)], n=110)
@@ -302,7 +339,19 @@ def render(spec, out_path):
                 ctx.new_path(); ctx.set_source_rgba(1, 0.25, 0.1, 0.25 + 0.35 * pulse)
                 ctx.arc(p.x, p.y, rr + 14 + 8 * pulse, 0, 2 * math.pi); ctx.fill()
             E.disc(ctx, b["part"], p.x, p.y, rr, 1.0, b["body"].angle)
-            if holder:
+            fly = S["fly"]
+            if holder and fly and fly[3] == b["idx"] and tv - fly[4] < FLY_S:   # bomb in the air: giver -> receiver
+                u = (tv - fly[4]) / FLY_S
+                gx, gy = fly[0] + rr * 0.55, fly[1] - rr * 0.55
+                tx, ty = p.x + rr * 0.55, p.y - rr * 0.55
+                bx, by = gx + (tx - gx) * u, gy + (ty - gy) * u - 70 * math.sin(math.pi * u)
+                for q in range(1, 4):   # short motion trail
+                    uq = max(0.0, u - 0.12 * q)
+                    ctx.new_path(); ctx.set_source_rgba(1, 0.7, 0.25, 0.35 - 0.1 * q)
+                    ctx.arc(gx + (tx - gx) * uq, gy + (ty - gy) * uq - 70 * math.sin(math.pi * uq), rr * 0.45, 0, 2 * math.pi)
+                    ctx.fill()
+                draw_bomb(ctx, bx, by, rr * 0.6, frac, tv)
+            elif holder:
                 draw_bomb(ctx, p.x + rr * 0.55, p.y - rr * 0.55, rr * 0.55, frac, tv)
         fx.draw(ctx)
         ctx.restore()

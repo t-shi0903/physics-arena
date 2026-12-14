@@ -349,13 +349,16 @@ def render(spec, out_path):
                 fx.ring(x, y, s.cols[k], r1=300, life=0.5, width=12)
                 fx.shake(14, 0.3)
                 fx.popup(f"{s.parts[k]['name']} OUT!", E.W / 2, 940, (1, 0.4, 0.4), life=1.2, size=66)
+                if sum(1 for a in s.alive if a) > 1:
+                    E.moment("ko", x, y)
                 snaps.append(tv + 0.15)
             elif kind == "escape":
                 x, y = s.pos[k]
                 fx.popup(f"{s.parts[k]['name']} ESCAPES!", E.W / 2, 1060, (1, 1, 1), life=1.1, size=56)
                 fx.ring(x, y, (1, 1, 1), r1=200, life=0.4, width=10)
+                E.moment("escape", x, y)
             elif kind == "final":
-                fx.popup("FINAL! BIGGER BRUSH", E.W / 2, 1180, (1, 0.85, 0.3), life=1.4, size=60)
+                fx.icon("GROW", E.W / 2, 1180, size=170, rgb=(1, 0.85, 0.3), life=1.4)   # bigger brush: a mark, no words
                 fx.shake(8, 0.3)
             elif kind == "lead" and s.final_start is not None:
                 fx.popup("NEW LEADER!", E.W / 2, 1300, (1, 1, 1), life=0.8, size=54)

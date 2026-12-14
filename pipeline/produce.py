@@ -66,6 +66,13 @@ def gate(mod, spec, info, fmt="short"):
             problems.append(f"framing: {engine.LAST_FRAMING_ERRORS} frames leaked a camera transform (picture drifts)")
     except Exception as e:
         print("framing check skipped:", e)
+    try:  # layout audit (owner 2026-12-14, after 12-13s): overlapping texts, text off the picture, text over a token
+        import engine
+        info["layout_audit"] = getattr(engine, "LAST_AUDIT", {})
+        if fmt == "short":   # long-form stitches many sims; audited only in the log for now
+            problems += engine.audit_problems(info["layout_audit"])
+    except Exception as e:
+        print("layout audit skipped:", e)
     if not (MIN_S <= info["duration"] <= MAX_S):
         problems.append(f"duration {info['duration']}s outside {MIN_S}-{MAX_S}s")
     return problems
@@ -488,7 +495,7 @@ def apply_entries(item, spec):
 
 # Bump when on-screen rules change so renders kept in actions/cache are made again (flag respect rule 2026-12-10:
 # flags upright and whole, no flag-coloured debris, no X over a flag).
-RENDER_RULES = "sword-end-coldband-2026-12-13"
+RENDER_RULES = "moments-endmosaic-bombpass-2026-12-14"
 
 
 START_SIMS = {"bomb_tag", "sword_battle", "shrinking_arena", "survival_ring", "territory_war"}

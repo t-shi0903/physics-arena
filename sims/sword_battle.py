@@ -264,7 +264,8 @@ def render(spec, out_path):
             if kind == "sd":
                 fx.ring(CX, CY, (1, 0.3, 0.3), r0=R_ARENA + 120, r1=R_ARENA, life=0.5, width=14)
                 # below the arena, never over the fighters (2026-12-13: it sat on top of the balls)
-                fx.popup("THE ARENA IS CLOSING!", CX, CY + R_ARENA + 110, (1, 0.45, 0.45), life=1.3, size=50)
+                # owner 2026-12-14: effects read from the picture, not words -> inward-arrows mark under the arena
+                fx.icon("CLOSING", CX, CY + R_ARENA + 120, size=130, rgb=(1, 0.45, 0.45), life=1.3)
                 fx.shake(10, 0.3)
                 continue
             if kind == "twist":
@@ -286,7 +287,10 @@ def render(spec, out_path):
                          speed=(220, 650), life=(0.18, 0.4), size=(3, 7), gravity=0)
                 fx.ring(x, y, (1, 1, 1), r0=V["r"], r1=V["r"] + 70, life=0.22, width=6)
                 fx.shake(5, 0.12)
+                E.moment("hit", x, y)
             else:
+                if sum(1 for b in w.balls if not b["done"]) > 1:   # not the winning KO (no spoiler in the teaser)
+                    E.moment("ko", x, y)
                 vv = V["body"].velocity   # flag respect rule: the KO'd ball flies off whole and fades
                 fx.knockout(V["part"], x, y, V["r"], float(vv.x) * 0.5, float(vv.y) * 0.5 - 200,
                             rgb=V["part"]["rgb"], ring=240)

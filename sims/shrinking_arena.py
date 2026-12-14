@@ -291,6 +291,10 @@ def sanity(spec):
 
 # ------------------------------------------------------------------ drawing
 def text(ctx, s, x, y, size, rgb=(1, 1, 1), bold=True, alpha=1.0):
+    return E.text(ctx, s, x, y, size, rgb, bold=bold, alpha=alpha)   # shared: layout audit sees it (2026-12-14)
+
+
+def _text_old(ctx, s, x, y, size, rgb=(1, 1, 1), bold=True, alpha=1.0):
     ctx.select_font_face("Inter", cairo.FONT_SLANT_NORMAL,
                          cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL)
     ctx.set_font_size(size)
@@ -309,6 +313,8 @@ def cta(ctx, s, y=190):
 
 
 def disc(ctx, part, x, y, r, alpha=1.0):
+    if alpha >= 0.9:
+        E.audit_disc(ctx, x, y, r)
     ctx.new_path()
     if part["flag"]:
         ctx.save()
@@ -359,6 +365,7 @@ def render(spec, out_path):
                            "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", tmp],
                           stdin=subprocess.PIPE)
     bg = hex2rgb(spec.get("bg", "#0a0e1a"))
+    audit = E.video_begin()   # highlight moments, layout audit, end screen (engine, 2026-12-14)
     pos, rr, rows = roster_layout(s.n0)
     hist, frame = [], 0
     winner_t = final2_t = None
@@ -386,6 +393,8 @@ def render(spec, out_path):
                 fx.burst(x, y, E.KO_SPARKS, n=34)   # flag respect rule: neutral sparks, the disc falls out whole
                 fx.ring(x, y, s.parts[i]["rgb"], r1=190)
                 fx.shake(9 if s.alive.sum() > 1 else 16)
+                if s.alive.sum() > 1:
+                    E.moment("ko", x, y)
                 fx.popup(f"{s.parts[i]['name']} OUT", min(max(x, 200), W - 200), min(max(y - 40, 520), H - 300),
                          (1, 1, 1) if s.parts[i]["flag"] else s.parts[i]["rgb"], life=0.9, size=40)
             elif kind == "pulse":
@@ -498,12 +507,15 @@ def render(spec, out_path):
             text(ctx, "FINAL 2!", W / 2, 330, 100 * (1 + 0.06 * math.sin((tv - final2_t) * 10)))
         else:
             text(ctx, f"{left} LEFT", W / 2, 330, 96)
+        E.frame_end(ctx, surf, audit)
         surf.flush()
         ff.stdin.write(bytes(surf.get_data()))
         E.FRAME += 1   # drives engine overlay animations (CTA pop/pulse)
         frame += 1
     ff.stdin.close()
     ff.wait()
+    E.LAST_FRAMING_ERRORS = 0
+    E.video_end(out_path, audit)
     dur = frame / FPS
     wav = out_path + ".wav"
     st = np.array([a for a, _ in tmap]); vt = np.array([b for _, b in tmap])
