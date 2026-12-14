@@ -1,0 +1,132 @@
+{
+ "id": "2026-12-16l",
+ "posted_at": "2026-12-15T00:30:00+00:00",
+ "uploaded_at": "2026-12-14T10:13:04.255372+00:00",
+ "render": {
+  "duration": 15.2,
+  "participants": [],
+  "fps": 30,
+  "sim": "lab3d",
+  "exp": "gravity",
+  "values": [
+   10,
+   50,
+   100,
+   300,
+   1000
+  ],
+  "layout_audit": {},
+  "hits": [
+   0.3,
+   0.43,
+   0.57,
+   2.97,
+   3.1,
+   3.23,
+   3.37,
+   5.67,
+   5.8,
+   5.9,
+   6.03,
+   8.07,
+   8.17,
+   8.3,
+   10.53,
+   10.67,
+   10.77,
+   10.9,
+   11.03,
+   11.27,
+   11.43,
+   11.57,
+   11.7,
+   11.83,
+   11.97,
+   12.13,
+   12.63,
+   12.77,
+   12.9,
+   13.03,
+   13.27,
+   13.4,
+   13.53
+  ],
+  "segments": [
+   {
+    "value": 10,
+    "start": 0.0
+   },
+   {
+    "value": 50,
+    "start": 2.6
+   },
+   {
+    "value": 100,
+    "start": 5.2
+   },
+   {
+    "value": 300,
+    "start": 7.8
+   },
+   {
+    "value": 1000,
+    "start": 10.4
+   }
+  ],
+  "sheet": "out/2026-12-16l_sheet.jpg",
+  "spec": {
+   "exp": "gravity",
+   "obstacle": "pins",
+   "shape": "box",
+   "palette": "cyan",
+   "seed": 20449,
+   "render_id": "2026-12-16l",
+   "cold_open": false,
+   "_ab": {},
+   "values": [
+    10,
+    50,
+    100,
+    300,
+    1000
+   ],
+   "drop": 3.57,
+   "tilt": [
+    -0.29,
+    -0.1,
+    -0.08
+   ],
+   "cam_yaw": 0.32
+  },
+  "sanity": {
+   "max_quiet": 2.1,
+   "pacing_ok": true,
+   "climax_ok": true,
+   "climax_ratio": 9.9,
+   "note": "climax = largest value in the last step",
+   "problems": [],
+   "ok": true
+  },
+  "render_rules": "moments-endblur-bombpass-2026-12-14",
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/channels/lab/out/2026-12-16l.mp4.sheet.png"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "nUm-dEyGcuI",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-15T00:30:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "10% vs 1000% Gravity on a Bed of Nails"
+ },
+ "thumbnail_error": "403 Forbidden: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n       ",
+ "pending": [
+  "first_comment",
+  "playlist"
+ ]
+}
