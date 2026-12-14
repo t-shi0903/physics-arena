@@ -4,31 +4,31 @@
    "key": "batch:starts-pace-likesub-2026-12-12",
    "kind": "batch",
    "rr": "starts-pace-likesub-2026-12-12",
-   "evidence": "描画版 starts-pace-likesub-2026-12-12 で不調 4/6（それ以前は 2/23）→ この版で入った変更を疑う（git log -S 'starts-pace-likesub-2026-12-12' で中身を確認し、1要素ずつ ON/OFF の A/B で確かめる）",
+   "evidence": "描画版 starts-pace-likesub-2026-12-12 で不調 3/6（それ以前は 2/23）→ この版で入った変更を疑う（git log -S 'starts-pace-likesub-2026-12-12' で中身を確認し、1要素ずつ ON/OFF の A/B で確かめる）",
    "state": "open",
    "first_seen": "2026-12-14T09:42:22.418021+00:00",
    "tests": [],
-   "last_seen": "2026-12-14T11:12:49.315570+00:00"
+   "last_seen": "2026-12-14T11:42:23.299273+00:00"
   },
   "drop": {
    "key": "drop",
    "kind": "drop",
    "rr": "starts-pace-likesub-2026-12-12",
-   "evidence": "直近6本の比の中央値 0.49（普段=1.0）",
+   "evidence": "直近6本の比の中央値 0.45（普段=1.0）",
    "state": "open",
    "first_seen": "2026-12-14T09:42:22.418021+00:00",
    "tests": [],
-   "last_seen": "2026-12-14T11:12:49.315570+00:00"
+   "last_seen": "2026-12-14T11:42:23.299273+00:00"
   },
   "plateau": {
    "key": "plateau",
    "kind": "plateau",
    "rr": null,
-   "evidence": "直近20本で普段の1.5倍を超えた動画なし（最大 1.33）",
+   "evidence": "直近20本で普段の1.5倍を超えた動画なし（最大 1.32）",
    "state": "open",
    "first_seen": "2026-12-14T09:42:22.418021+00:00",
    "tests": [],
-   "last_seen": "2026-12-14T11:12:49.315570+00:00"
+   "last_seen": "2026-12-14T11:42:23.299273+00:00"
   }
  },
  "tests": {
