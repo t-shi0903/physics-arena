@@ -38,6 +38,10 @@ jobs:
             else
               echo "$(date -u +%H:%M) produce already running"
             fi
+            # genre research (pipeline/niche_scan.py) uses leftover quota in the hour before the 08:00 UTC reset
+            if [ "$(date -u +%H)" = "07" ]; then
+              gh workflow run ops-niche-scan.yml --ref main -R "$REPO" && echo "niche scan dispatched" || true
+            fi
             left=$(( end - $(date +%s) ))
             [ "$left" -gt 0 ] || break
             sleep $(( left < 1800 ? left : 1800 ))

@@ -1,0 +1,43 @@
+name: ops-niche-scan
+# Genre research (owner 2026-12-14): pipeline/niche_scan.py collects real YouTube data on which faceless niches grow
+# for new channels. Uses only the last hour before the daily quota reset (07:00-07:59 UTC), stops at 1,500 units or
+# at quotaExceeded, so uploads are never blocked. Ticker dispatches it in that hour (cron is unreliable here).
+on:
+  schedule:
+    - cron: "12 7 * * *"
+    - cron: "37 7 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["triggers/niche-scan-now.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: physics-arena-repo-writes
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Scan
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python pipeline/niche_scan.py run 1500
+      - name: Commit
+        run: |
+          git config user.name "physics-arena-bot"
+          git config user.email "physics-arena-bot@users.noreply.github.com"
+          git add results/niche_scan.json research/niche_scan_summary.md 2>/dev/null || true
+          git commit -m "niche scan: genre research data" || exit 0
+          for i in 1 2 3; do git pull --rebase -q -X theirs origin main && git push && break; git rebase --abort 2>/dev/null; sleep 5; done
