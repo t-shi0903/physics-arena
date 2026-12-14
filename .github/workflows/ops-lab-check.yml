@@ -1,0 +1,43 @@
+name: ops-lab-check
+# Which channel does YT_LAB_REFRESH_TOKEN belong to? Prints the channel title/id/handle only (public facts), never
+# the token or any API response that could echo it. Must NOT be the Physics Arena channel.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_LAB_REFRESH_TOKEN }}
+          MAIN_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os, requests
+          def who(tok):
+              if not tok:
+                  return "missing"
+              r = requests.post("https://oauth2.googleapis.com/token", data={"client_id": os.environ["YT_CLIENT_ID"],
+                  "client_secret": os.environ["YT_CLIENT_SECRET"], "refresh_token": tok, "grant_type": "refresh_token"})
+              if r.status_code != 200:
+                  return f"token refused ({r.status_code})"
+              at = r.json()["access_token"]
+              c = requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "snippet,statistics", "mine": "true"},
+                               headers={"Authorization": "Bearer " + at}).json().get("items", [])
+              if not c:
+                  return "no channel on this account"
+              s = c[0]["snippet"]
+              return f"{s['title']} | {s.get('customUrl')} | {c[0]['id']} | videos {c[0]['statistics'].get('videoCount')}"
+          lab, main = who(os.environ["YT_REFRESH_TOKEN"]), who(os.environ["MAIN_TOKEN"])
+          print("LAB :", lab)
+          print("MAIN:", main)
+          if lab.split(" | ")[-2:] == main.split(" | ")[-2:]:
+              raise SystemExit("LAB token points at the SAME channel as the main one")
+          PY

@@ -102,7 +102,7 @@ def collide(p, v, colliders, rad, friction, floor=0.0):
 # ------------------------------------------------------------------ soft body (shape matching)
 class Body:
     def __init__(self, shape="box", size=2.0, n=8, pos=(0, 0, 4), rot=(0, 0, 0), vel=(0, 0, 0), spin=(0, 0, 0),
-                 stiffness=1.0, beta=0.0, damping=0.0, friction=0.5, restitution=0.0, plastic=0.0):
+                 stiffness=1.0, beta=0.0, damping=0.0, friction=0.5, restitution=0.0, plastic=0.0, strain=0.8):
         g = np.linspace(-size / 2, size / 2, n)
         X, Y, Z = np.meshgrid(g, g, g, indexing="ij")
         q = np.stack([X.ravel(), Y.ravel(), Z.ravel()], 1)
@@ -118,6 +118,7 @@ class Body:
         self.rad = (g[1] - g[0]) * 0.5
         self.stiffness, self.beta, self.damping = stiffness, beta, damping
         self.friction, self.restitution, self.plastic = friction, restitution, plastic
+        self.strain = strain
         qq = self.q[self.keep]
         self.reach = float(np.linalg.norm(qq, axis=1).max())
         self.Aqq = np.linalg.inv(qq.T @ qq)
@@ -180,7 +181,7 @@ def simulate(body, colliders, seconds, fps=30, sub=12, gravity=1.0, floor=0.0, k
             # strain limit: even 100 % jelly holds together (a puddle, never an endless smear)
             d = p[k] - g[k]
             dl = np.linalg.norm(d, axis=1, keepdims=True)
-            lim = 0.8 * body.reach
+            lim = body.strain * body.reach
             p[k] -= d * np.clip(1 - lim / np.maximum(dl, 1e-9), 0, None)
             hit2 = collide(p, v, colliders, body.rad, body.friction, floor)
             N2 = collide.normals

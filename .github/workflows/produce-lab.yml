@@ -1,0 +1,64 @@
+name: produce-lab
+# Second channel "Physics Lab 3D" (owner 2026-12-14): the same produce.py, run from a copy in channels/lab/
+# (pipeline/lab_root.sh) with PA_CHANNEL=lab and the lab channel's own YouTube token. 3D videos are rendered ahead by
+# render3d.yml; this only uploads them (private + publishAt) and does the after-publish chores.
+# Dispatched by ticker.yml every ~30 min. No-op until the secret YT_LAB_REFRESH_TOKEN exists.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: physics-lab-produce
+  cancel-in-progress: false
+
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PA_CHANNEL: lab
+      HAS_TOKEN: ${{ secrets.YT_LAB_REFRESH_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git pull -q --ff-only origin main || true
+      - name: Prepare the lab channel folder
+        run: bash pipeline/lab_root.sh
+      - name: Is a posting slot open?
+        id: slot
+        working-directory: channels/lab
+        run: |
+          if [ "$HAS_TOKEN" != "true" ]; then echo "no YT_LAB_REFRESH_TOKEN yet"; echo "post=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          python3 -c "
+          import os, sys; sys.path.insert(0, 'pipeline'); import produce
+          ok, why = produce.should_post(); print(why)
+          open(os.environ['GITHUB_OUTPUT'], 'a').write('post=' + str(ok).lower() + chr(10))"
+      - name: Install system packages
+        if: steps.slot.outputs.post == 'true'
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fonts-inter
+      - uses: actions/setup-python@v5
+        if: steps.slot.outputs.post == 'true'
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pycairo requests pymunk anthropic
+        if: steps.slot.outputs.post == 'true'
+      - name: Produce and post
+        if: steps.slot.outputs.post == 'true'
+        working-directory: channels/lab
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_LAB_REFRESH_TOKEN }}
+          PA_MIN_GAP_HOURS: "3"
+        run: timeout 50m python pipeline/produce.py
+      - name: Commit result
+        if: always() && steps.slot.outputs.post == 'true'
+        run: |
+          git config user.name "physics-arena-bot"
+          git config user.email "physics-arena-bot@users.noreply.github.com"
+          git add -A channels/lab
+          git commit -q -m "produce-lab: post next video" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q -X theirs origin main && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep 7; done
+          echo "::error::could not push the result"; exit 1

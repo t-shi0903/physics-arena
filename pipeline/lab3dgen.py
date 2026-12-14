@@ -9,7 +9,7 @@ import json
 import os
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.abspath(os.environ.get("PA_DATA") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "channels", "lab"))   # 3D items live on the lab channel
 
 OBST = {"spikes": "a Bed of Spikes", "stairs": "the Stairs", "pole": "One Pole", "pins": "a Bed of Nails"}
 SHAPE = {"box": "Jelly Cube", "sphere": "Jelly Ball"}

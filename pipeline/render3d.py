@@ -15,7 +15,9 @@ import json
 import os
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# 3D Shorts belong to the second channel (owner 2026-12-14): render3d.yml sets PA_DATA=channels/lab, so the queue
+# read and marked here is that channel's. produce.py (run from the channels/lab copy) passes its own ROOT.
+ROOT = os.path.abspath(os.environ.get("PA_DATA") or os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RELEASE_TAG = "lab3d-renders"
 REPO = os.environ.get("GITHUB_REPOSITORY", "t-shi0903/physics-arena")
 WAIT_HOURS = 10

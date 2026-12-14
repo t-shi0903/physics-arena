@@ -1,6 +1,6 @@
 name: render3d
 # 3D lab Shorts (sims/lab3d.py, pilot 2026-12-14): rendered ahead of their slot, 5 segments in parallel jobs, then
-# composed + checked and kept as an asset of the release "lab3d-renders"; queue/<id>/render3d.json marks it ready
+# composed + checked and kept as an asset of the release "lab3d-renders"; channels/lab/queue/<id>/render3d.json marks it ready
 # for produce.py (pipeline/render3d.py). Dispatched by ticker.yml every ~30 min (a no-op when nothing waits).
 on:
   workflow_dispatch:
@@ -11,6 +11,9 @@ on:
 
 permissions:
   contents: write
+
+env:
+  PA_DATA: channels/lab   # 3D Shorts are the second channel's (owner 2026-12-14); its queue lives there
 
 concurrency:
   group: physics-arena-render3d
@@ -54,7 +57,7 @@ jobs:
           K: ${{ matrix.k }}
         run: |
           export LAB3D_PY=$(which python)
-          python sims/lab3d.py segment "queue/$ID/item.json" "$K" work
+          python sims/lab3d.py segment "channels/lab/queue/$ID/item.json" "$K" work
       - uses: actions/upload-artifact@v4
         with:
           name: seg${{ matrix.k }}
@@ -81,8 +84,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p out
-          python sims/lab3d.py compose "queue/$ID/item.json" work "out/$ID.mp4" > "out/$ID.compose.json"
-          python sims/lab3d.py sanity "queue/$ID/item.json" > "out/$ID.sanity.json"
+          python sims/lab3d.py compose "channels/lab/queue/$ID/item.json" work "out/$ID.mp4" > "out/$ID.compose.json"
+          python sims/lab3d.py sanity "channels/lab/queue/$ID/item.json" > "out/$ID.sanity.json"
           python3 - <<'PY'
           import json, os
           i = os.environ["ID"]
@@ -96,7 +99,7 @@ jobs:
             --notes "Rendered 3D lab Shorts waiting for their slot (pipeline/render3d.py). Not a software release." --prerelease
           gh release upload lab3d-renders "out/$ID.mp4" "out/$ID.mp4.info.json" --clobber
           python3 pipeline/render3d.py mark "$ID" "out/$ID.mp4.info.json"
-          cp "out/${ID}_sheet.jpg" "queue/$ID/sheet.jpg" 2>/dev/null || true
+          cp "out/${ID}_sheet.jpg" "channels/lab/queue/$ID/sheet.jpg" 2>/dev/null || true
       - name: Commit marker
         if: success()
         env:
@@ -104,7 +107,7 @@ jobs:
         run: |
           git config user.name "physics-arena-bot"
           git config user.email "physics-arena-bot@users.noreply.github.com"
-          git add queue || true
+          git add channels/lab/queue || true
           git diff --cached --quiet && exit 0
           git commit -q -m "render3d: $ID ready"
           for i in 1 2 3 4; do git pull --rebase -q -X theirs origin main && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep 5; done
@@ -123,6 +126,6 @@ jobs:
           python3 pipeline/render3d.py fail "$ID" "render3d run $RUN failed"
           git config user.name "physics-arena-bot"
           git config user.email "physics-arena-bot@users.noreply.github.com"
-          git add queue
+          git add channels/lab/queue
           git commit -q -m "render3d: $ID failed" || exit 0
           for i in 1 2 3 4; do git pull --rebase -q -X theirs origin main && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep 5; done

@@ -42,6 +42,10 @@ jobs:
             r3d=$(gh api "repos/$REPO/actions/workflows/render3d.yml/runs?per_page=5" \
                    --jq '[.workflow_runs[] | select(.status != "completed")] | length' || echo 1)
             if [ "${r3d:-1}" = "0" ]; then gh workflow run render3d.yml --ref main -R "$REPO" >/dev/null 2>&1 || true; fi
+            # second channel "Physics Lab 3D" (produce-lab.yml, owner 2026-12-14): same clock
+            lab=$(gh api "repos/$REPO/actions/workflows/produce-lab.yml/runs?per_page=5" \
+                   --jq '[.workflow_runs[] | select(.status != "completed")] | length' || echo 1)
+            if [ "${lab:-1}" = "0" ]; then gh workflow run produce-lab.yml --ref main -R "$REPO" >/dev/null 2>&1 || true; fi
             # genre research (pipeline/niche_scan.py) uses leftover quota in the hour before the 08:00 UTC reset
             if [ "$(date -u +%H)" = "07" ]; then
               gh workflow run ops-niche-scan.yml --ref main -R "$REPO" && echo "niche scan dispatched" || true

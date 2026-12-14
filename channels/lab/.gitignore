@@ -1,0 +1,6 @@
+# code is copied in at run time by pipeline/lab_root.sh; only this channel's data lives here
+/pipeline/
+/sims/
+/scripts/
+/tests/
+/requirements.txt

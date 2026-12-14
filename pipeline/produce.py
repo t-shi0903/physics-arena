@@ -103,7 +103,18 @@ SLOTS_UTC = [(17, 47), (0, 47)]
 EXTRA_SLOTS_UTC = [((10, 47), "2026-12-09")]
 
 
+# Second channel (owner 2026-12-14: 3D lab Shorts on their own channel "Physics Lab 3D", same machine).
+# produce-lab.yml runs this same code from a copy in channels/lab/ (pipeline/lab_root.sh), so ROOT = channels/lab
+# and every data folder (queue, videos, results...) is that channel's own. PA_CHANNEL=lab switches off what only the
+# 2D channel has (4/day trial, long-form supply, league, comment entries, Facebook/Instagram).
+CHANNEL = os.environ.get("PA_CHANNEL", "main")
+LAB = CHANNEL == "lab"
+LAB_SLOTS_UTC = [(16, 30)]   # 1/day for the pilot (17:30 CET / 11:30 ET / 01:30 JST)
+
+
 def slots_on(d):
+    if LAB:
+        return list(LAB_SLOTS_UTC)
     import slot_trial   # 4/day trial slot (owner 2026-12-11, pipeline/slot_trial.py: auto-stops on upload cap / low views)
     return sorted(SLOTS_UTC + [hm for hm, since in EXTRA_SLOTS_UTC if d.isoformat() >= since] + slot_trial.extra_slots(d))
 SLOT_VALID_HOURS = 8      # give up on a slot this long after it started
@@ -414,8 +425,9 @@ def prune_social():
 def main():
     now = dt.datetime.now(dt.timezone.utc)
     try:   # 4/day trial stop rules (pipeline/slot_trial.py)
-        import slot_trial
-        slot_trial.check(now)
+        if not LAB:
+            import slot_trial
+            slot_trial.check(now)
     except Exception as e:  # noqa: BLE001
         print("trial check failed:", e)
     ok, why = should_post(now)
@@ -430,7 +442,7 @@ def main():
         print("early snapshot failed:", e)
     try:   # long-form supply: Tue + Sat items queued 14 days ahead, each one different (pipeline/longgen.py)
         import longgen
-        for it in longgen.top_up(now.date()):
+        for it in ([] if LAB else longgen.top_up(now.date())):
             print("queued long item", it["id"], it["meta"]["title"])
     except Exception as e:  # noqa: BLE001
         print("long top-up failed:", e)
@@ -463,6 +475,9 @@ def fill(kind, publish_at):
         if item_id == "WAIT":
             return "waiting"
         if not item_id and kind == "long":
+            return None
+        if not item_id and LAB:   # the 3D channel never gets 2D fallback items; its queue is filled by lab3dgen
+            print("lab queue empty: nothing to post")
             return None
         if not item_id:
             fid = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dz%H%M") + "abcdefghij"[attempt] + str(

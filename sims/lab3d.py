@@ -67,7 +67,7 @@ def body_params(spec, k):
         if val == 0:   # 0 % = a hard block: rigid-body impulses, it lands ON the spike tips and bounces
             p["rigid"] = True
             p["restitution"] = 0.35
-            p["spin"] = (0.8, -0.6, 0.0)
+            p["spin"] = (0.25, -0.2, 0.0)   # lands nearly flat, like a real block
     elif exp == "bounce":
         p["rigid"] = True                               # a hard ball: real impulses, restitution = bounciness
         p["restitution"] = 0.97 * (val / 100) ** 0.5     # spread the visible difference over the 5 steps
@@ -111,7 +111,7 @@ def obstacle(kind, rng):
 
 def stiffness_of(soft):
     """0 % = rigid block, 100 % = jelly that splats (shape-matching pull per step, log scale)."""
-    return 1.0 if soft <= 0 else 10 ** (-0.35 - 2.1 * soft)
+    return 1.0 if soft <= 0 else 10 ** (-0.35 - 1.8 * soft)
 
 
 def prepare(spec):
@@ -146,6 +146,7 @@ def segment_physics(spec, k):
     size = 1.4 if spec["obstacle"] == "stairs" else 2.0
     body = P.Body(spec["shape"], size, 8, pos=(x0, 0.04, spec["drop"]), rot=tuple(tilt), vel=(bp["vx"], 0, bp["v0"]),
                   stiffness=stiffness_of(v), beta=0.85 * v, damping=0.3, friction=0.6,
+                  strain=0.8 if spec["obstacle"] == "stairs" else 1.1,
                   restitution=bp["restitution"])
     body.bounce_decay = bp["decay"]
     seconds = seg_frames(spec, k) / FPS
@@ -172,7 +173,7 @@ def segment_physics(spec, k):
 def scene_json(spec, k, phys, seg_dir, res=RES, samples=8):
     pal = PALETTES[spec["palette"]]
     yaw = spec["cam_yaw"] + (k - 2) * 0.06          # the camera drifts a little between steps
-    r, h = spec.get("cam_r", 8.6), spec.get("cam_h", 2.4)
+    r, h = spec.get("cam_r", 7.2), spec.get("cam_h", 2.6)
     cam = (r * math.sin(yaw), -r * math.cos(yaw), h)
     np.savez(os.path.join(seg_dir, "mesh.npz"), verts=phys["verts"].astype(np.float32), faces=phys["faces"])
     return {
@@ -181,10 +182,12 @@ def scene_json(spec, k, phys, seg_dir, res=RES, samples=8):
         "colliders": phys["colliders"], "collider_rgb": (0.82, 0.84, 0.9), "collider_metal": 1.0,
         "mesh_npz": os.path.join(seg_dir, "mesh.npz"),
         "body": {"rgb": pal["body"], "rough": 0.12, "coat": 1.0, "sss": 0.0},
-        "camera": {"pos": cam, "target": (0, 0, spec.get("cam_tz", 2.3)), "lens": spec.get("lens", 30)},
-        "lights": [{"pos": (4, -5, 8), "energy": 1300, "size": 5},
-                   {"pos": (-5, 4, 5), "energy": 1000, "rgb": pal["rim"], "size": 4},
-                   {"pos": (5, 3, 3), "energy": 450, "rgb": pal["fill"], "size": 3}],
+        "camera": {"pos": cam, "target": (0, 0, spec.get("cam_tz", 2.0)), "lens": spec.get("lens", 30)},
+        # big soft key from above-front, two coloured rims behind aimed at the object (not at the wall, which
+        # made hard diagonal light bands on the backdrop)
+        "lights": [{"pos": (1.5, -4, 9), "energy": 1600, "size": 8, "target": (0, 0, 1.2)},
+                   {"pos": (-4.5, 3.5, 4), "energy": 700, "rgb": pal["rim"], "size": 3, "target": (0, 0, 1.2)},
+                   {"pos": (4.5, 3.5, 4), "energy": 500, "rgb": pal["fill"], "size": 3, "target": (0, 0, 1.2)}],
         "world_rgb": (0.012, 0.016, 0.028),
         "view": spec.get("view", "Standard"), "look": spec.get("look", "Medium High Contrast"),
     }
