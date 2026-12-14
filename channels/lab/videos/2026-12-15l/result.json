@@ -110,8 +110,10 @@
   "title": "0% vs 100% Bounciness Down the Stairs"
  },
  "thumbnail_error": "403 Forbidden: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n       ",
- "pending": [
-  "first_comment",
-  "playlist"
- ]
+ "pending": [],
+ "first_comment": "UgzIE2zgeNEUayvUBCd4AaABAg",
+ "playlist": {
+  "Physics Lab 3D": "UExRVzRFZFd3eW9HSS4yODlGNEE0NkRGMEEzMEQy"
+ },
+ "chore_tries": 1
 }
