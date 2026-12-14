@@ -103,15 +103,19 @@
  "thumbnail": {
   "ok": true
  },
- "pending": [
-  "social"
- ],
+ "pending": [],
  "related_video": "7Lp7DhtCKNg",
  "first_comment": "Ugwr4JM3Kf4vKoqPY-14AaABAg",
  "playlist": {
   "Sword Battles": "UExIZFMweTJoQm43RS41MzJCQjBCNDIyRkJDN0VD"
  },
- "social": {},
- "social_error": "facebook: POST https://rupload.facebook.com/video-upload/v25.0/1469318988696820 -> 400 {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}; instagram: POST https://rupload.facebook.com/ig-api-upload/v25.0/17885767950543556 -> 400 {'debug_info",
- "chore_tries": 2
+ "social": {
+  "facebook": {
+   "video_id": "1977175553448287"
+  },
+  "instagram": {
+   "media_id": "17898390450437409"
+  }
+ },
+ "chore_tries": 3
 }
