@@ -1,0 +1,123 @@
+{
+ "id": "2026-12-17l",
+ "posted_at": "2026-12-15T13:30:00+00:00",
+ "uploaded_at": "2026-12-14T10:42:33.801981+00:00",
+ "render": {
+  "duration": 15.2,
+  "participants": [],
+  "fps": 30,
+  "sim": "lab3d",
+  "exp": "softness",
+  "values": [
+   0,
+   25,
+   50,
+   75,
+   100
+  ],
+  "layout_audit": {},
+  "hits": [
+   0.37,
+   2.87,
+   3.0,
+   5.47,
+   5.6,
+   5.73,
+   5.87,
+   8.07,
+   8.2,
+   8.33,
+   8.43,
+   8.57,
+   8.7,
+   10.67,
+   10.8,
+   10.93,
+   11.03,
+   11.27,
+   11.4,
+   11.53,
+   11.67,
+   11.83,
+   12.03,
+   12.23
+  ],
+  "segments": [
+   {
+    "value": 0,
+    "start": 0.0
+   },
+   {
+    "value": 25,
+    "start": 2.6
+   },
+   {
+    "value": 50,
+    "start": 5.2
+   },
+   {
+    "value": 75,
+    "start": 7.8
+   },
+   {
+    "value": 100,
+    "start": 10.4
+   }
+  ],
+  "sheet": "out/2026-12-17l_sheet.jpg",
+  "spec": {
+   "exp": "softness",
+   "obstacle": "pole",
+   "shape": "sphere",
+   "palette": "orange",
+   "seed": 60829,
+   "render_id": "2026-12-17l",
+   "cold_open": false,
+   "_ab": {},
+   "values": [
+    0,
+    25,
+    50,
+    75,
+    100
+   ],
+   "drop": 3.63,
+   "tilt": [
+    -0.28,
+    -0.15,
+    0.2
+   ],
+   "cam_yaw": 0.07
+  },
+  "sanity": {
+   "max_quiet": 2.2,
+   "pacing_ok": true,
+   "climax_ok": true,
+   "climax_ratio": 9.9,
+   "note": "climax = largest value in the last step",
+   "problems": [],
+   "ok": true
+  },
+  "render_rules": "moments-endblur-bombpass-2026-12-14",
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/channels/lab/out/2026-12-17l.mp4.sheet.png"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "AwKT6EpMqA0",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-15T13:30:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "0% vs 100% Softness vs One Pole"
+ },
+ "thumbnail_error": "403 Forbidden: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n       ",
+ "pending": [
+  "first_comment",
+  "playlist"
+ ]
+}
