@@ -38,6 +38,10 @@ jobs:
             else
               echo "$(date -u +%H:%M) produce already running"
             fi
+            # 3D lab Shorts are rendered ahead in parallel jobs (render3d.yml, pipeline/render3d.py); no-op when none wait
+            r3d=$(gh api "repos/$REPO/actions/workflows/render3d.yml/runs?per_page=5" \
+                   --jq '[.workflow_runs[] | select(.status != "completed")] | length' || echo 1)
+            if [ "${r3d:-1}" = "0" ]; then gh workflow run render3d.yml --ref main -R "$REPO" >/dev/null 2>&1 || true; fi
             # genre research (pipeline/niche_scan.py) uses leftover quota in the hour before the 08:00 UTC reset
             if [ "$(date -u +%H)" = "07" ]; then
               gh workflow run ops-niche-scan.yml --ref main -R "$REPO" && echo "niche scan dispatched" || true

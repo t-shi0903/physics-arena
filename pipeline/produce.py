@@ -28,19 +28,33 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 LIMITS = {"short": (12, 59), "long": (480, 1500)}  # seconds
 
 
-def next_item(kind="short"):
-    """Oldest queued item of this kind ("short" or "long"). Long items post in their own slot (see LONG_SLOT_UTC)."""
+def next_item(kind="short", slot=None):
+    """Oldest queued item of this kind ("short" or "long"). Long items post in their own slot (see LONG_SLOT_UTC).
+    3D lab Shorts (sims/lab3d.py) are rendered ahead by render3d.yml (pipeline/render3d.py): one whose render is not
+    ready yet returns "WAIT" while its slot is more than render3d.WAIT_HOURS away; closer than that the slot goes to
+    the next item so posting never stops (the 3D item keeps its place for the following slot)."""
     qdir = os.path.join(ROOT, "queue")
     if not os.path.isdir(qdir):
         return None
-    ids = []
+    import render3d
     for d in sorted(os.listdir(qdir)):
         f = os.path.join(qdir, d, "item.json")
         if not os.path.isfile(f) or os.path.exists(os.path.join(qdir, d, "render_error.json")):
             continue
-        if (json.load(open(f)).get("format") == "long") == (kind == "long"):
-            ids.append(d)
-    return ids[0] if ids else None
+        it = json.load(open(f))
+        if (it.get("format") == "long") != (kind == "long"):
+            continue
+        if render3d.is_lab3d(it) and not render3d.ready(d, ROOT):
+            if d not in render3d.pending(ROOT):      # render failed twice: skip it, the planner looks at it
+                continue
+            now = dt.datetime.now(dt.timezone.utc)
+            if slot is None or (slot - now).total_seconds() / 3600 > render3d.WAIT_HOURS:
+                print(f"{d}: 3D render not ready yet (render3d.yml); waiting")
+                return "WAIT"
+            print(f"{d}: 3D render not ready and the slot is close; posting the next item instead")
+            continue
+        return d
+    return None
 
 
 def gate(mod, spec, info, fmt="short"):
@@ -445,7 +459,9 @@ def main():
 
 def fill(kind, publish_at):
     for attempt in range(3 if kind == "short" else 1):
-        item_id = next_item(kind)
+        item_id = next_item(kind, publish_at or dt.datetime.now(dt.timezone.utc))
+        if item_id == "WAIT":
+            return "waiting"
         if not item_id and kind == "long":
             return None
         if not item_id:
@@ -461,8 +477,8 @@ def fill(kind, publish_at):
                 import variants
                 made = variants.fill([fid])
             print("queue empty -> generated fallback item", made)
-            item_id = next_item()
-            if not item_id:
+            item_id = next_item(kind, dt.datetime.now(dt.timezone.utc))
+            if not item_id or item_id == "WAIT":
                 print("no fallback possible")
                 return None
         res = post_one(item_id, publish_at)

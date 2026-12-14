@@ -1,0 +1,128 @@
+name: render3d
+# 3D lab Shorts (sims/lab3d.py, pilot 2026-12-14): rendered ahead of their slot, 5 segments in parallel jobs, then
+# composed + checked and kept as an asset of the release "lab3d-renders"; queue/<id>/render3d.json marks it ready
+# for produce.py (pipeline/render3d.py). Dispatched by ticker.yml every ~30 min (a no-op when nothing waits).
+on:
+  workflow_dispatch:
+    inputs:
+      item:
+        description: "queue item id (empty = next one waiting)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: physics-arena-render3d
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      id: ${{ steps.pick.outputs.id }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pick
+        env:
+          INPUT_ID: ${{ github.event.inputs.item }}   # via env, never inlined into the script (public repo)
+        run: |
+          id="$INPUT_ID"
+          [ -n "$id" ] || id=$(python3 pipeline/render3d.py next)
+          echo "next lab3d item: ${id:-none}"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+  segment:
+    needs: plan
+    if: needs.plan.outputs.id != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: true
+      matrix:
+        k: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q bpy numpy
+      - run: sudo apt-get update -q && sudo apt-get install -y -q libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 || true
+      - name: Render segment
+        env:
+          ID: ${{ needs.plan.outputs.id }}
+          K: ${{ matrix.k }}
+        run: |
+          export LAB3D_PY=$(which python)
+          python sims/lab3d.py segment "queue/$ID/item.json" "$K" work
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seg${{ matrix.k }}
+          path: work/seg${{ matrix.k }}
+          retention-days: 3
+
+  compose:
+    needs: [plan, segment]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fonts-inter
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy pycairo pymunk
+      - uses: actions/download-artifact@v4
+        with:
+          path: work
+      - name: Compose, check, upload
+        env:
+          ID: ${{ needs.plan.outputs.id }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out
+          python sims/lab3d.py compose "queue/$ID/item.json" work "out/$ID.mp4" > "out/$ID.compose.json"
+          python sims/lab3d.py sanity "queue/$ID/item.json" > "out/$ID.sanity.json"
+          python3 - <<'PY'
+          import json, os
+          i = os.environ["ID"]
+          info = json.load(open(f"out/{i}.compose.json"))
+          info["sanity"] = json.load(open(f"out/{i}.sanity.json"))
+          json.dump(info, open(f"out/{i}.mp4.info.json", "w"))
+          if not info["sanity"].get("ok"):
+              raise SystemExit("sanity failed: " + json.dumps(info["sanity"]))
+          PY
+          gh release view lab3d-renders >/dev/null 2>&1 || gh release create lab3d-renders --title "3D lab renders" \
+            --notes "Rendered 3D lab Shorts waiting for their slot (pipeline/render3d.py). Not a software release." --prerelease
+          gh release upload lab3d-renders "out/$ID.mp4" "out/$ID.mp4.info.json" --clobber
+          python3 pipeline/render3d.py mark "$ID" "out/$ID.mp4.info.json"
+          cp "out/${ID}_sheet.jpg" "queue/$ID/sheet.jpg" 2>/dev/null || true
+      - name: Commit marker
+        if: success()
+        env:
+          ID: ${{ needs.plan.outputs.id }}
+        run: |
+          git config user.name "physics-arena-bot"
+          git config user.email "physics-arena-bot@users.noreply.github.com"
+          git add queue || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "render3d: $ID ready"
+          for i in 1 2 3 4; do git pull --rebase -q -X theirs origin main && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
+
+  record-failure:
+    # 2 tries per item, then render3d.py skips it (produce then never waits for it)
+    needs: [plan, segment, compose]
+    if: failure() && needs.plan.outputs.id != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          ID: ${{ needs.plan.outputs.id }}
+          RUN: ${{ github.run_id }}
+        run: |
+          python3 pipeline/render3d.py fail "$ID" "render3d run $RUN failed"
+          git config user.name "physics-arena-bot"
+          git config user.email "physics-arena-bot@users.noreply.github.com"
+          git add queue
+          git commit -q -m "render3d: $ID failed" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q -X theirs origin main && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep 5; done

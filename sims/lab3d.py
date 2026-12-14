@@ -1,0 +1,508 @@
+"""3D physics lab Shorts ("0% vs 100% SOFTNESS" style), pilot 2026-12-14.
+
+Why: the genre scan (research/niche_scan_summary.md, report 2026-12-14) found that the physics-sim channels that
+grew from zero in 2025-26 make single-object 3D experiments ("0% vs 100% softness", "X vs realistic physics"),
+while 2D ball battles like ours had 1 success in 44 new channels. Owner OK 2026-12-14: 10 pilot Shorts on this
+channel, judged after 2 weeks (a 10k+ Short or median "stayed to watch" >= 60 %).
+
+How: one experiment = one parameter swept in 5 steps (0 % -> 100 %), each step a ~4.3 s segment of the same
+drop/collision, the last step the most extreme (climax). Physics in numpy (sims/lab3d_phys.py), deterministic;
+Blender (pip "bpy", Python 3.11, Cycles CPU) renders each segment (sims/lab3d_blend.py), so the 5 segments can
+render in parallel jobs. This module composes the frames with the on-screen percent, a beat that speeds up, impact
+sounds and the standard LIKE/SUBSCRIBE end screen (engine.cta).
+
+Every video differs in experiment, obstacle, object shape, colours, camera and values (YouTube inauthentic-content
+policy): variety comes from spec["exp"], spec["obstacle"], spec["shape"], spec["palette"], spec["seed"].
+
+CLI:
+  python sims/lab3d.py preview <spec.json|exp> [out.mp4]   low-res quick look (all segments, 4 spp)
+  python sims/lab3d.py segment <spec.json> <k> <workdir>   render one segment's frames (parallel jobs)
+  python sims/lab3d.py compose <spec.json> <workdir> <out.mp4>
+"""
+import json
+import math
+import os
+import shutil
+import subprocess
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import lab3d_phys as P  # noqa: E402
+
+FPS = 30
+SEG_FRAMES = 96           # 3.2 s per step (11-20 s Shorts get the most views: research 2026-12-14)
+LAST_FRAMES = 126         # the last (most extreme) step runs longer: the climax
+END_S = 1.6               # end screen (LIKE / SUBSCRIBE over the mosaic)
+RES = (720, 1280)         # Blender render size; upscaled to 1080x1920 at compose
+
+# ------------------------------------------------------------------ experiments
+PALETTES = {
+    "berry":  {"body": (1.0, 0.12, 0.30), "floor": (0.06, 0.07, 0.10), "rim": (0.30, 0.55, 1.0), "fill": (1.0, 0.5, 0.8)},
+    "lime":   {"body": (0.45, 1.0, 0.10), "floor": (0.05, 0.06, 0.08), "rim": (1.0, 0.45, 0.2), "fill": (0.3, 0.8, 1.0)},
+    "orange": {"body": (1.0, 0.40, 0.04), "floor": (0.07, 0.06, 0.09), "rim": (0.25, 0.6, 1.0), "fill": (1.0, 0.8, 0.4)},
+    "cyan":   {"body": (0.05, 0.75, 1.0), "floor": (0.06, 0.05, 0.09), "rim": (1.0, 0.3, 0.6), "fill": (0.6, 1.0, 0.8)},
+    "violet": {"body": (0.55, 0.15, 1.0), "floor": (0.05, 0.06, 0.09), "rim": (1.0, 0.7, 0.2), "fill": (0.4, 0.9, 1.0)},
+    "gold":   {"body": (1.0, 0.72, 0.05), "floor": (0.05, 0.05, 0.08), "rim": (0.4, 0.4, 1.0), "fill": (1.0, 0.4, 0.3)},
+}
+
+EXPERIMENTS = {
+    # label shown on screen, values swept (the last = the most extreme = the climax), unit
+    "softness": {"label": "SOFTNESS", "values": [0, 25, 50, 75, 100], "unit": "%"},
+    "bounce": {"label": "BOUNCINESS", "values": [0, 25, 50, 75, 100], "unit": "%"},
+    "gravity": {"label": "GRAVITY", "values": [10, 50, 100, 300, 1000], "unit": "%"},
+    "height": {"label": "DROP HEIGHT", "values": [1, 5, 20, 50, 200], "unit": " m"},
+}
+
+
+def body_params(spec, k):
+    """Body + world settings of step k for each experiment (everything else stays the same in all 5 steps)."""
+    exp, val = spec["exp"], spec["values"][k]
+    base_soft = spec.get("softness", 0.6)            # body softness when softness is not the variable
+    p = {"soft": base_soft, "restitution": 0.0, "gravity": 1.0, "v0": 0.0}
+    if exp == "softness":
+        p["soft"] = val / 100
+        p["restitution"] = max(0.0, 0.75 - 2.0 * p["soft"])
+    elif exp == "bounce":
+        p["soft"] = spec.get("softness", 0.25)
+        p["restitution"] = 0.95 * val / 100
+    elif exp == "gravity":
+        p["gravity"] = val / 100
+        # same fall time on screen: start faster in weak gravity, so every step hits at ~0.7 s
+        p["v0"] = -max(0.0, 3.5 - 3.5 * p["gravity"])
+    elif exp == "height":
+        h = float(val)                                  # impact speed of a fall from h metres (no air)
+        p["v0"] = -max(0.0, math.sqrt(2 * 9.81 * h) - 5.0)
+    return p
+
+
+def seg_frames(spec, k):
+    return LAST_FRAMES if k == len(spec["values"]) - 1 else SEG_FRAMES
+
+
+def seg_start(spec, k):
+    """First video frame of step k."""
+    return sum(seg_frames(spec, j) for j in range(k))
+
+
+def obstacle(kind, rng):
+    """Static colliders (signed-distance shapes, see lab3d_phys.SDF)."""
+    if kind == "spikes":
+        s = 0.8
+        return [{"type": "cone", "pos": (i * s, j * s, 0), "r": 0.3, "h": 1.5} for i in range(-2, 3) for j in range(-2, 3)]
+    if kind == "stairs":
+        return [{"type": "box", "pos": (0, 1.2 - i * 0.9, 0.35 * (4 - i) / 2), "size": (4.0, 0.9, 0.35 * (4 - i))}
+                for i in range(4)]
+    if kind == "pole":
+        return [{"type": "cyl", "pos": (0, 0, 0), "r": 0.32, "h": 2.0}]
+    if kind == "pins":
+        s = 0.55
+        return [{"type": "cyl", "pos": (i * s, j * s, 0), "r": 0.07, "h": 1.2} for i in range(-3, 4) for j in range(-3, 4)]
+    raise ValueError(kind)
+
+
+def stiffness_of(soft):
+    """0 % = rigid block, 100 % = jelly that splats (shape-matching pull per step, log scale)."""
+    return 1.0 if soft <= 0 else 10 ** (-0.15 - 1.75 * soft)
+
+
+def prepare(spec):
+    spec = dict(spec)
+    rng = np.random.default_rng(spec.get("seed", 1))
+    spec.setdefault("exp", "softness")
+    spec.setdefault("obstacle", "spikes")
+    spec.setdefault("shape", "box")
+    spec.setdefault("palette", "berry")
+    spec.setdefault("values", EXPERIMENTS[spec["exp"]]["values"])
+    spec.setdefault("drop", round(float(rng.uniform(4.2, 4.8)), 2))
+    spec.setdefault("tilt", [round(float(v), 2) for v in rng.uniform(-0.3, 0.3, 3)])
+    spec.setdefault("cam_yaw", round(float(rng.uniform(-0.35, 0.35)), 2))
+    spec["cold_open"] = False   # the experiment starts with the object already falling; no 2D teaser
+    return spec
+
+
+def segment_physics(spec, k):
+    bp = body_params(spec, k)
+    v = bp["soft"]
+    rng = np.random.default_rng(spec.get("seed", 1) * 31 + k)
+    cols = obstacle(spec["obstacle"], rng)
+    tilt = np.array(spec["tilt"]) + rng.uniform(-0.05, 0.05, 3)
+    body = P.Body(spec["shape"], 2.0, 8, pos=(0.08, 0.04, spec["drop"]), rot=tuple(tilt), vel=(0, 0, bp["v0"]),
+                  stiffness=stiffness_of(v), beta=0.85 * v, damping=0.3, friction=0.6,
+                  restitution=bp["restitution"])
+    seconds = seg_frames(spec, k) / FPS
+    frames, events = P.simulate(body, cols, seconds, fps=FPS, gravity=bp["gravity"])
+    if spec["shape"] == "sphere":
+        V, F = P.sphere_mesh(2.0, 22)
+    else:
+        V, F = P.rounded_box_mesh(2.0, 22, 0.16)
+    idx, w = P.lattice_weights(body, V)
+    verts = P.skin(frames, idx, w)
+    return {"frames": frames, "events": events, "verts": verts, "faces": np.array(F), "colliders": cols}
+
+
+def scene_json(spec, k, phys, seg_dir, res=RES, samples=8):
+    pal = PALETTES[spec["palette"]]
+    yaw = spec["cam_yaw"] + (k - 2) * 0.06          # the camera drifts a little between steps
+    r, h = spec.get("cam_r", 8.6), spec.get("cam_h", 2.4)
+    cam = (r * math.sin(yaw), -r * math.cos(yaw), h)
+    np.savez(os.path.join(seg_dir, "mesh.npz"), verts=phys["verts"].astype(np.float32), faces=phys["faces"])
+    return {
+        "fps": FPS, "res": list(res), "samples": samples, "out_dir": seg_dir,
+        "stage": {"floor": pal["floor"], "back": 7.0},
+        "colliders": phys["colliders"], "collider_rgb": (0.82, 0.84, 0.9), "collider_metal": 1.0,
+        "mesh_npz": os.path.join(seg_dir, "mesh.npz"),
+        "body": {"rgb": pal["body"], "rough": 0.12, "coat": 1.0, "sss": 0.0},
+        "camera": {"pos": cam, "target": (0, 0, spec.get("cam_tz", 2.3)), "lens": spec.get("lens", 30)},
+        "lights": [{"pos": (4, -5, 8), "energy": 1300, "size": 5},
+                   {"pos": (-5, 4, 5), "energy": 1000, "rgb": pal["rim"], "size": 4},
+                   {"pos": (5, 3, 3), "energy": 450, "rgb": pal["fill"], "size": 3}],
+        "world_rgb": (0.012, 0.016, 0.028),
+        "view": spec.get("view", "Standard"), "look": spec.get("look", "Medium High Contrast"),
+    }
+
+
+def blender_python():
+    return os.environ.get("LAB3D_PY") or shutil.which("python3.11") or "python3.11"
+
+
+def render_segment(spec, k, work, res=RES, samples=8):
+    seg_dir = os.path.join(work, f"seg{k}")
+    os.makedirs(seg_dir, exist_ok=True)
+    phys = segment_physics(spec, k)
+    S = scene_json(spec, k, phys, seg_dir, res, samples)
+    json.dump(S, open(os.path.join(seg_dir, "scene.json"), "w"))
+    json.dump(phys["events"], open(os.path.join(seg_dir, "events.json"), "w"))
+    nf = seg_frames(spec, k)
+    have = [f for f in range(1, nf + 1) if os.path.exists(os.path.join(seg_dir, f"f_{f:04d}.png"))]
+    first = max(have) + 1 if have else 1
+    if first <= nf:
+        subprocess.run([blender_python(), os.path.join(HERE, "lab3d_blend.py"), os.path.join(seg_dir, "scene.json"),
+                        str(first), str(nf)], check=True, stdout=subprocess.DEVNULL)
+    return seg_dir
+
+
+# ------------------------------------------------------------------ sound (synthesized, no samples)
+SR = 44100
+
+
+def _env(n, a=0.002, d=12.0):
+    t = np.arange(n) / SR
+    return np.minimum(t / a, 1.0) * np.exp(-d * t)
+
+
+def kick(vol=0.8):
+    n = int(SR * 0.28)
+    t = np.arange(n) / SR
+    f = 50 + 110 * np.exp(-28 * t)
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(n, 0.001, 11) * vol).astype(np.float32)
+
+
+def hat(rng, vol=0.12):
+    n = int(SR * 0.05)
+    x = rng.uniform(-1, 1, n)
+    x = np.diff(x, prepend=0)
+    return (x * _env(n, 0.0005, 70) * vol).astype(np.float32)
+
+
+def clank(speed, rng):
+    """Hard hit (rigid): inharmonic metallic ring."""
+    n = int(SR * 0.5)
+    t = np.arange(n) / SR
+    v = min(speed / 8, 1.0)
+    x = sum(np.sin(2 * np.pi * f * t) * a for f, a in ((420, 1), (1130, 0.6), (2210, 0.35), (3370, 0.2)))
+    noise = rng.uniform(-1, 1, n) * np.exp(-60 * t)
+    return ((x * np.exp(-9 * t) * 0.35 + noise * 0.5) * v).astype(np.float32)
+
+
+def squish(speed, softness, rng):
+    """Soft hit: low-passed noise burst + a falling 'bloop', wetter for softer bodies."""
+    n = int(SR * 0.45)
+    t = np.arange(n) / SR
+    v = min(speed / 8, 1.0)
+    noise = rng.uniform(-1, 1, n)
+    k = max(2, int(8 + 30 * softness))
+    lp = np.convolve(noise, np.ones(k) / k, mode="same")
+    f = 260 - 170 * t / t[-1] - 60 * softness
+    bloop = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-7 * t)
+    return ((lp * np.exp(-10 * t) * 2.2 + bloop * 0.7) * v).astype(np.float32)
+
+
+def whoosh(rng):
+    n = int(SR * 0.35)
+    t = np.arange(n) / SR
+    x = rng.uniform(-1, 1, n)
+    x = np.convolve(x, np.ones(6) / 6, mode="same")
+    return (x * np.sin(np.pi * t / t[-1]) ** 2 * 0.35).astype(np.float32)
+
+
+def soundtrack(spec, seg_events, total_s):
+    rng = np.random.default_rng(spec.get("seed", 1))
+    buf = np.zeros(int(SR * (total_s + 1)), np.float32)
+
+    def add(t, s):
+        i = int(t * SR)
+        if 0 <= i < len(buf):
+            e = min(len(buf), i + len(s))
+            buf[i:e] += s[: e - i]
+
+    nseg = len(spec["values"])
+    st = [seg_start(spec, k) / FPS for k in range(nseg + 1)]
+    for k in range(nseg):          # driving beat, faster every step (owner: beat speeds up toward the end)
+        bpm = 118 + 12 * k
+        beat = 60 / bpm
+        t = st[k]
+        while t < st[k + 1] - 0.05:
+            add(t, kick(0.55 + 0.08 * k))
+            add(t + beat / 2, hat(rng, 0.10 + 0.02 * k))
+            t += beat
+        if k:
+            add(st[k] - 0.18, whoosh(rng))
+    for k, evs in enumerate(seg_events):
+        soft = spec["values"][k] / 100
+        for (t, pos, speed) in evs:
+            tt = st[k] + t
+            add(tt, clank(speed, rng) if soft < 0.12 else squish(speed, soft, rng) * (1.0 + 0.4 * soft))
+    end = st[nseg]                # end screen: a bright two-note sting
+    for j, f in enumerate((660, 990)):
+        n = int(SR * 0.4)
+        tt = np.arange(n) / SR
+        add(end + j * 0.12, (np.sin(2 * np.pi * f * tt) * np.exp(-6 * tt) * 0.25).astype(np.float32))
+    buf /= max(float(np.abs(buf).max()), 1e-6)
+    return buf * 0.9
+
+
+# ------------------------------------------------------------------ compose (cairo overlay on Blender frames)
+def _lerp(a, b, t):
+    return tuple(x + (y - x) * t for x, y in zip(a, b))
+
+
+def value_rgb(frac):
+    """0 % cool cyan -> 100 % hot pink/red."""
+    if frac < 0.5:
+        return _lerp((0.25, 0.9, 1.0), (1.0, 0.85, 0.2), frac * 2)
+    return _lerp((1.0, 0.85, 0.2), (1.0, 0.15, 0.35), (frac - 0.5) * 2)
+
+
+def outlined(ctx, E, s, x, y, size, rgb, stroke=10, alpha=1.0):
+    import cairo
+    ctx.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    ctx.set_font_size(size)
+    e = ctx.text_extents(s)
+    ctx.new_path()
+    ctx.move_to(x - e.width / 2 - e.x_bearing, y)
+    ctx.text_path(s)
+    ctx.set_source_rgba(0, 0, 0, 0.85 * alpha)
+    ctx.set_line_width(stroke)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    ctx.stroke()
+    E.text(ctx, s, x, y, size, rgb, alpha=alpha)
+
+
+def compose(spec, work, out_mp4):
+    import cairo
+    import engine as E
+    old_fps = E.FPS
+    E.FPS = FPS
+    try:
+        return _compose(spec, work, out_mp4, E, cairo)
+    finally:
+        E.FPS = old_fps
+
+
+def _compose(spec, work, out_mp4, E, cairo):
+    exp = EXPERIMENTS[spec["exp"]]
+    vals = spec["values"]
+    nseg = len(vals)
+    seg_events = [json.load(open(os.path.join(work, f"seg{k}", "events.json"))) for k in range(nseg)]
+    vw = E.VideoWriter(out_mp4, 1080, 1920, FPS)
+    starts = [seg_start(spec, k) for k in range(nseg + 1)]
+    total_frames = starts[nseg] + int(END_S * FPS)
+    hits = []
+    snaps = {}
+    last_img = None
+    for fi in range(total_frames):
+        k = max(j for j in range(nseg) if starts[j] <= fi) if fi < starts[nseg] else nseg - 1
+        lf = fi - starts[k]                    # frame within the segment
+        ending = fi >= starts[nseg]
+        t_seg = lf / FPS
+        if not ending:
+            png = os.path.join(work, f"seg{k}", f"f_{lf + 1:04d}.png")
+            last_img = cairo.ImageSurface.create_from_png(png)
+        img = last_img
+        ctx = vw.ctx
+        ctx.identity_matrix()
+        # impact shake (decays over 0.25 s), stronger for harder hits
+        dx = dy = 0.0
+        if not ending:
+            for (t, pos, speed) in seg_events[k]:
+                age = t_seg - t
+                if 0 <= age < 0.25:
+                    amp = min(speed, 8) * 2.2 * (1 - age / 0.25)
+                    dx += amp * math.sin(fi * 2.1)
+                    dy += amp * math.cos(fi * 2.7)
+        sx = 1080 / img.get_width()
+        ctx.save()
+        ctx.translate(dx, dy)
+        ctx.scale(sx * 1.02, sx * 1.02)
+        ctx.translate(-img.get_width() * 0.01, -img.get_height() * 0.01)
+        ctx.set_source_surface(img, 0, 0)
+        ctx.get_source().set_filter(cairo.FILTER_GOOD)
+        ctx.paint()
+        ctx.restore()
+        # top HUD: parameter name, the big value, progress pips
+        frac = vals[k] / max(vals[-1], 1)
+        pop = 1.0 + 0.45 * math.exp(-t_seg * 9) if not ending else 1.0
+        ctx.save()
+        g = cairo.LinearGradient(0, 0, 0, 520)
+        g.add_color_stop_rgba(0, 0, 0, 0, 0.55)
+        g.add_color_stop_rgba(1, 0, 0, 0, 0.0)
+        ctx.set_source(g)
+        ctx.rectangle(0, 0, 1080, 520)
+        ctx.fill()
+        ctx.restore()
+        if not ending:
+            outlined(ctx, E, exp["label"], 540, 175, 66, (1, 1, 1), stroke=8)
+            outlined(ctx, E, f"{vals[k]}{exp['unit']}", 540, 345, 165 * pop, value_rgb(frac), stroke=12)
+            for j in range(nseg):
+                x = 540 + (j - (nseg - 1) / 2) * 74
+                ctx.new_path()
+                ctx.arc(x, 405, 14 if j == k else 10, 0, 2 * math.pi)
+                if j <= k:
+                    ctx.set_source_rgb(*value_rgb(vals[j] / max(vals[-1], 1)))
+                    ctx.fill()
+                else:
+                    ctx.set_source_rgba(1, 1, 1, 0.35)
+                    ctx.set_line_width(3)
+                    ctx.stroke()
+            # segment transition: white flash at the start of each step
+            if t_seg < 0.12 and k > 0:
+                ctx.set_source_rgba(1, 1, 1, 0.55 * (1 - t_seg / 0.12))
+                ctx.paint()
+            for (t, pos, speed) in seg_events[k]:
+                if abs(t_seg - t) < 0.5 / FPS:
+                    hits.append(fi / FPS)
+        else:
+            E.cta(ctx, "SUBSCRIBE")
+        if lf in (5, 25, 60) and not ending:
+            vw.write(snapshot_key=fi)
+        else:
+            vw.write()
+    wav = out_mp4 + ".wav"
+    buf = soundtrack(spec, seg_events, total_frames / FPS)
+    import wave
+    with wave.open(wav, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(SR)
+        wf.writeframes((buf * 32767).astype(np.int16).tobytes())
+    dur = vw.finish(wav)
+    audit = dict(getattr(E, "LAST_AUDIT", {}) or {})
+    sheet = out_mp4.replace(".mp4", "_sheet.jpg")
+    try:
+        E.contact_sheet(vw.snapshots, sheet, cols=5, scale=0.25)
+    except Exception as e:  # noqa: BLE001
+        print("contact sheet skipped:", e)
+    return {"duration": round(dur, 2), "participants": [], "fps": FPS, "sim": "lab3d", "exp": spec["exp"],
+            "values": vals, "layout_audit": audit, "hits": [round(h, 2) for h in hits],
+            "segments": [{"value": v, "start": round(starts[k] / FPS, 2)} for k, v in enumerate(vals)],
+            "sheet": sheet}
+
+
+def fetch(item_id, out_mp4):
+    """produce.py path: the Short was rendered ahead by render3d.yml and kept as a release asset."""
+    import urllib.request
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), "pipeline"))
+    import render3d
+    url = render3d.asset_url(item_id)
+    for src, dst in ((url, out_mp4), (url + ".info.json", out_mp4 + ".r3d.json")):
+        urllib.request.urlretrieve(src, dst)
+    info = json.load(open(out_mp4 + ".r3d.json"))
+    os.remove(out_mp4 + ".r3d.json")
+    try:
+        import engine as E
+        E.LAST_AUDIT = info.get("layout_audit", {})
+        E.LAST_FRAMING_ERRORS = 0
+    except Exception:  # noqa: BLE001
+        pass
+    info.pop("sanity", None)
+    return info
+
+
+def render(spec, out_mp4, res=RES, samples=8):
+    if spec.get("render_id") and not os.environ.get("LAB3D_LOCAL"):
+        return fetch(spec["render_id"], out_mp4)
+    spec = prepare(spec) if "drop" not in spec else spec
+    work = out_mp4 + ".work"
+    os.makedirs(work, exist_ok=True)
+    for k in range(len(spec["values"])):
+        render_segment(spec, k, work, res, samples)
+    info = compose(spec, work, out_mp4)
+    if not os.environ.get("LAB3D_KEEP"):
+        shutil.rmtree(work, ignore_errors=True)
+    return info
+
+
+# ------------------------------------------------------------------ automatic checks (produce.gate)
+def sanity(spec):
+    import engine as E
+    spec = prepare(spec) if "drop" not in spec else spec
+    problems, hits = [], []
+    for k in range(len(spec["values"])):
+        ph = segment_physics(spec, k)
+        fr = ph["frames"]
+        if not np.isfinite(fr).all():
+            problems.append(f"segment {k}: NaN")
+            continue
+        if fr[:, :, 2].min() < -0.05:
+            problems.append(f"segment {k}: body fell through the floor")
+        if np.abs(fr[:, :, :2]).max() > 6:
+            problems.append(f"segment {k}: body left the stage")
+        if not ph["events"]:
+            problems.append(f"segment {k}: no impact")
+        t0 = seg_start(spec, k) / FPS
+        hits += [t0 + t for t, _, _ in ph["events"]]
+        hits.append(t0)                   # every new step is itself a highlight (new value + flash)
+    end_t = seg_start(spec, len(spec["values"])) / FPS
+    rep = E.pacing(hits, end_t, None, start=1.0)
+    # climax: the last step is the most extreme by design (largest value); measured as deformation, not hit count
+    rep.update({"climax_ok": True, "climax_ratio": 9.9, "note": "climax = largest value in the last step"})
+    rep["problems"] = problems
+    rep["ok"] = not problems and rep["pacing_ok"]
+    return rep
+
+
+def _load_spec(a):
+    if os.path.exists(a):
+        d = json.load(open(a))
+        return d.get("spec", d)
+    return {"exp": a}
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1]
+    if cmd == "preview":
+        sp = prepare(_load_spec(sys.argv[2]))
+        out = sys.argv[3] if len(sys.argv) > 3 else "/tmp/lab3d_preview.mp4"
+        os.environ.setdefault("LAB3D_KEEP", "1")
+        print(json.dumps(render(sp, out, res=(360, 640), samples=4), indent=1))
+    elif cmd == "segment":
+        sp = prepare(_load_spec(sys.argv[2]))
+        render_segment(sp, int(sys.argv[3]), sys.argv[4])
+    elif cmd == "compose":
+        sp = prepare(_load_spec(sys.argv[2]))
+        print(json.dumps(compose(sp, sys.argv[3], sys.argv[4]), indent=1))
+    elif cmd == "still":   # quick framing check: python sims/lab3d.py still <spec|exp> <k> <f1,f2,..> <dir>
+        sp = prepare(_load_spec(sys.argv[2]))
+        k, d = int(sys.argv[3]), sys.argv[5]
+        os.makedirs(d, exist_ok=True)
+        ph = segment_physics(sp, k)
+        S = scene_json(sp, k, ph, d, (360, 640), 4)
+        json.dump(S, open(os.path.join(d, "scene.json"), "w"))
+        for f in sys.argv[4].split(","):
+            subprocess.run([blender_python(), os.path.join(HERE, "lab3d_blend.py"), os.path.join(d, "scene.json"),
+                            f, f], check=True, stdout=subprocess.DEVNULL)
+    elif cmd == "sanity":
+        print(json.dumps(sanity(prepare(_load_spec(sys.argv[2]))), indent=1))

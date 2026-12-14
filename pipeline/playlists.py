@@ -40,6 +40,8 @@ DESCRIPTIONS = {
                     "Newest first.",
     "Paint the Map": "Paint the map: every ball paints the arena in its own colours, the smallest area is out. "
                      "Newest first.",
+    "Physics Lab 3D": "3D physics experiments: one setting goes from 0% to 100% (softness, gravity, bounce...) and "
+                      "you watch what it does. Real physics, rendered in 3D. Newest first.",
     "Bomb Tag": "Bomb tag in a physics arena: don't hold the bomb when it explodes. Newest first.",
     "Physics Tournaments": "Knockout tournaments between countries, every match freshly simulated. Newest first.",
     "Physics Grand Prix": "Grand prix: every country plays every event, points decide the champion. Newest first.",

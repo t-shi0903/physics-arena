@@ -91,6 +91,18 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   `engine.moment()`; coldopen picks the best (KO > rescue > close call > escape > pass > hit), closes a target ring on
   it and plays it in slow motion. **Layout audit**: overlapping texts / text off-frame / text over a token reject a
   Short in produce.gate (PLAYBOOK 28-31).
+- **3D lab pilot (owner OK 2026-12-14, report "収益化ジャンル調査レポート"; owner reviews the first sample before
+  anything posts)**: `sims/lab3d.py` = single-object 3D experiments swept 0 % -> 100 % ("0% vs 100% SOFTNESS"),
+  the genre that grew new channels in 2025-26 (2D ball battles: 1/44). Physics in numpy (`sims/lab3d_phys.py`,
+  shape-matching soft body, deterministic), Blender renders (`sims/lab3d_blend.py`, pip `bpy` on Python 3.11,
+  Cycles CPU ~6 s/frame at 720x1280). `render3d.yml` (dispatched by ticker) renders the 5 steps in parallel jobs,
+  composes, checks, keeps the mp4 as an asset of release `lab3d-renders` and writes `queue/<id>/render3d.json`;
+  produce posts a lab3d item only when that marker exists (waits while the slot is > 10 h away, else the slot
+  goes to the next item; `pipeline/render3d.py`). Items: `python pipeline/lab3dgen.py <ids>` (10 pilot entries, each
+  a different experiment x obstacle x shape x palette). Same channel (owner chose). **Judge after 2 weeks / 10
+  videos**: a Short with 10k+ views in 7 days, or median "stayed to watch" >= 60 % -> 3D becomes the main line
+  (+ a 3D compilation long-form); neither -> change the form for 10 more, then rethink the genre (owner
+  2026-12-14: "収益のためなら何でもしよう" — cutting 2D further is OK if it earns more).
 - **Early-stall watch (owner 2026-12-13: "こういうのもしっかり分析して改善", `pipeline/early.py`)**: produce samples every
   public Short's views every ~30 min for 72 h (`results/early.json`) and compares them with the usual views at the same
   age -> STALL (<35 %) / WEAK (<65 %), with automatic cause candidates and ruled-out alternatives (review.py "初動チェック").

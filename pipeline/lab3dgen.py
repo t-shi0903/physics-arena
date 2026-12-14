@@ -1,0 +1,100 @@
+"""Queue items for the 3D lab pilot (sims/lab3d.py; owner OK 2026-12-14: 10 Shorts, judged after 2 weeks).
+
+Each item is a different experiment x obstacle x shape x palette, so no two videos repeat (inauthentic-content
+policy). Titles follow the genre's proven pattern ("0% vs 100% <THING>"), the on-screen percent sells the same
+promise in the first frame. `python pipeline/lab3dgen.py <id> [<id> ...]` writes queue/<id>/item.json for the next
+unused pilot entries (ids decide the slot order; produce posts them when render3d.yml has rendered them).
+"""
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+OBST = {"spikes": "a Bed of Spikes", "stairs": "the Stairs", "pole": "One Pole", "pins": "a Bed of Nails"}
+SHAPE = {"box": "Jelly Cube", "sphere": "Jelly Ball"}
+
+PILOT = [
+    # exp, obstacle, shape, palette, title, first comment (one joke, no spoiler)
+    ("softness", "spikes", "box", "berry", "0% vs 100% Softness on a Bed of Spikes",
+     "Somewhere between 50% and 75% the cube stopped being brave."),
+    ("bounce", "stairs", "sphere", "lime", "0% vs 100% Bounciness Down the Stairs",
+     "The stairs did not sign up for the last one."),
+    ("gravity", "pins", "box", "cyan", "10% vs 1000% Gravity on a Bed of Nails",
+     "Moon cube is on vacation. Jupiter cube is at work."),
+    ("softness", "pole", "sphere", "orange", "0% vs 100% Softness vs One Pole",
+     "One pole. Five very different life choices."),
+    ("softness", "stairs", "box", "violet", "Jelly Cube vs Stairs: 0% to 100% Softness",
+     "The 100% one took the stairs personally."),
+    ("gravity", "spikes", "sphere", "gold", "10% vs 1000% Gravity on Spikes",
+     "Low gravity: a gentle landing. High gravity: a life lesson."),
+    ("bounce", "pins", "box", "berry", "0% vs 100% Bounciness on a Bed of Nails",
+     "Bouncing on nails is a strategy. Not a good one."),
+    ("softness", "pins", "sphere", "cyan", "0% vs 100% Softness on a Bed of Nails",
+     "Fakir training, jelly edition."),
+    ("gravity", "stairs", "sphere", "lime", "10% vs 1000% Gravity Down the Stairs",
+     "Same ball, same stairs, very different Monday."),
+    ("bounce", "spikes", "sphere", "orange", "0% vs 100% Bounciness on Spikes",
+     "Bounciness: great on a trampoline. Questionable on spikes."),
+]
+
+
+def used():
+    seen = set()
+    for top in ("queue", "videos", "queue_hold", "queue_rejected"):
+        d = os.path.join(ROOT, top)
+        for x in os.listdir(d) if os.path.isdir(d) else []:
+            f = os.path.join(d, x, "item.json")
+            if os.path.isfile(f):
+                it = json.load(open(f))
+                if it.get("sim") == "lab3d":
+                    s = it["spec"]
+                    seen.add((s["exp"], s["obstacle"], s["shape"]))
+    return seen
+
+
+def make(item_id, entry, n):
+    exp, obst, shape, pal, title, joke = entry
+    import zlib
+    seed = zlib.crc32(f"{exp}{obst}{shape}".encode()) % 100000
+    label = {"softness": "SOFTNESS", "bounce": "BOUNCINESS", "gravity": "GRAVITY"}[exp]
+    lo, hi = ("10%", "1000%") if exp == "gravity" else ("0%", "100%")
+    return {
+        "id": item_id,
+        "sim": "lab3d",
+        "spec": {"exp": exp, "obstacle": obst, "shape": shape, "palette": pal, "seed": seed,
+                 "render_id": item_id, "cold_open": False},
+        "variant_key": f"lab3d:{exp}:{obst}:{shape}",
+        "meta": {
+            "title": title,
+            "thumb_text": f"{lo} VS {hi} {label}",
+            "lead": f"What does {label.lower()} really do? A {SHAPE[shape].lower()} meets {OBST[obst].lower()} "
+                    f"at {lo}, then step by step up to {hi}.",
+            "tags": ["physics", "simulation", "satisfying", "3d", label.lower(), "blender"],
+            "first_comment": joke,
+        },
+        "labels": {"format": "lab3d", "rule": f"lab3d_{exp}", "rule_detail": f"{obst}/{shape}", "participants": "object",
+                   "n": 1, "hook": "percent_sweep", "ending": "climax_max_value", "role": "explore", "pilot": "lab3d",
+                   "pilot_n": n, "render": "blender_cycles", "length_target_s": 18, "cold_open": "off",
+                   "source": "lab3dgen.py", "novelty": "new_format"},
+        "hypothesis": "3D の1物体実験（0%→100%）は2Dの乱戦より『視聴を続けた割合』とヒット率（7日で1万回）が高い"
+                      "（ジャンル調査 2026-12-14）。パイロット10本で判定。",
+    }
+
+
+def fill(ids):
+    seen = used()
+    todo = [e for e in PILOT if (e[0], e[1], e[2]) not in seen]
+    made = []
+    for iid, e in zip(ids, todo):
+        it = make(iid, e, PILOT.index(e) + 1)
+        d = os.path.join(ROOT, "queue", iid)
+        os.makedirs(d, exist_ok=True)
+        json.dump(it, open(os.path.join(d, "item.json"), "w"), indent=1, ensure_ascii=False)
+        made.append(iid)
+        print(iid, it["meta"]["title"])
+    return made
+
+
+if __name__ == "__main__":
+    fill(sys.argv[1:])

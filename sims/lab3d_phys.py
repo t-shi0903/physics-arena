@@ -1,0 +1,279 @@
+"""Numpy physics for the 3D lab Shorts (sims/lab3d.py). Blender only renders; the motion is computed here, so it is
+deterministic, fast (well under a minute per experiment) and fully under our control.
+
+Soft bodies: a lattice of particles held together by shape matching (Mueller et al. 2005, "Meshless deformations
+based on shape matching"): every substep the particles are pulled toward the best rigid (+ a little linear) fit of
+their rest shape. stiffness 1 = a rigid block, small stiffness = jelly that splats and slowly pulls itself back.
+The rendered surface (a rounded box or a sphere) follows the lattice by trilinear interpolation.
+
+Colliders are signed-distance shapes: floor, cones (spikes), boxes (steps, walls), cylinders (posts), spheres.
+Contacts are logged as events (time, position, impact speed) for the sound and the "something happens" pacing.
+"""
+import numpy as np
+
+G = np.array([0.0, 0.0, -9.81])
+
+
+# ------------------------------------------------------------------ colliders (signed distance + normal)
+def _cone(p, c):
+    """Upright cone: base centre c["pos"] (z = base), radius c["r"], height c["h"]."""
+    x = p - np.asarray(c["pos"], float)
+    q = np.stack([np.hypot(x[:, 0], x[:, 1]), x[:, 2]], 1)          # 2D (radial, height)
+    r, h = c["r"], c["h"]
+    # cone side line from (r,0) to (0,h); distance in 2D
+    a = np.array([r, 0.0]); b = np.array([0.0, h])
+    ab = b - a
+    t = np.clip(((q - a) @ ab) / (ab @ ab), 0, 1)
+    proj = a + t[:, None] * ab
+    d_side = np.linalg.norm(q - proj, axis=1)
+    inside = (q[:, 1] > 0) & (q[:, 1] < h) & (q[:, 0] < r * (1 - q[:, 1] / h))
+    d_base = np.where(q[:, 0] < r, -q[:, 1], np.hypot(q[:, 0] - r, q[:, 1]))
+    d = np.where(inside, -np.minimum(d_side, q[:, 1]), np.minimum(d_side, np.where(q[:, 1] < 0, np.abs(d_base), 1e9)))
+    # normal: outward side normal (2D) mapped back to 3D
+    n2 = np.array([h, r]) / np.hypot(h, r)
+    rad = x[:, :2] / np.maximum(np.linalg.norm(x[:, :2], axis=1, keepdims=True), 1e-9)
+    n = np.concatenate([rad * n2[0], np.full((len(p), 1), n2[1])], 1)
+    tip = q[:, 1] >= h - 1e-6
+    if tip.any():
+        v = x[tip] - np.array([0, 0, h]); n[tip] = v / np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1e-9)
+    return d, n
+
+
+def _box(p, c):
+    x = p - np.asarray(c["pos"], float)
+    hs = np.asarray(c["size"], float) / 2
+    q = np.abs(x) - hs
+    out = np.linalg.norm(np.maximum(q, 0), axis=1)
+    ins = np.minimum(q.max(1), 0)
+    d = out + ins
+    # normal: gradient of the box distance
+    n = np.where(q > 0, np.maximum(q, 0) * np.sign(x), 0.0)
+    ln = np.linalg.norm(n, axis=1)
+    k = np.argmax(q, 1)
+    inner = ln < 1e-9
+    n2 = np.zeros_like(x)
+    n2[np.arange(len(x)), k] = np.sign(x[np.arange(len(x)), k])
+    n = np.where(inner[:, None], n2, n / np.maximum(ln, 1e-9)[:, None])
+    return d, n
+
+
+def _cyl(p, c):
+    """Upright cylinder: base centre pos, radius r, height h."""
+    x = p - np.asarray(c["pos"], float)
+    rad = np.hypot(x[:, 0], x[:, 1])
+    dr = rad - c["r"]
+    dz = np.maximum(-x[:, 2], x[:, 2] - c["h"])
+    d = np.where((dr > 0) | (dz > 0), np.hypot(np.maximum(dr, 0), np.maximum(dz, 0)), np.maximum(dr, dz))
+    radial = np.concatenate([x[:, :2] / np.maximum(rad, 1e-9)[:, None], np.zeros((len(p), 1))], 1)
+    up = np.zeros_like(x); up[:, 2] = np.where(x[:, 2] > c["h"] / 2, 1, -1)
+    n = np.where((dz > dr)[:, None], up, radial)
+    return d, n
+
+
+def _sphere(p, c):
+    x = p - np.asarray(c["pos"], float)
+    l = np.linalg.norm(x, axis=1)
+    return l - c["r"], x / np.maximum(l, 1e-9)[:, None]
+
+
+SDF = {"cone": _cone, "box": _box, "cyl": _cyl, "sphere": _sphere}
+
+
+def collide(p, v, colliders, rad, friction, floor=0.0):
+    """Push particles out of every collider; returns indices + normals of contacts (for events)."""
+    hit = np.zeros(len(p), bool)
+    under = p[:, 2] < floor + rad
+    if under.any():
+        p[under, 2] = floor + rad
+        hit |= under
+        p[under, :2] -= friction * (p[under, :2] - (p[under, :2] - v[under, :2] * 0))  # tangential handled in vel
+    for c in colliders:
+        d, n = SDF[c["type"]](p, c)
+        m = d < rad
+        if m.any():
+            p[m] += (rad - d[m])[:, None] * n[m]
+            hit |= m
+    return hit
+
+
+# ------------------------------------------------------------------ soft body (shape matching)
+class Body:
+    def __init__(self, shape="box", size=2.0, n=8, pos=(0, 0, 4), rot=(0, 0, 0), vel=(0, 0, 0), spin=(0, 0, 0),
+                 stiffness=1.0, beta=0.0, damping=0.0, friction=0.5, restitution=0.0, plastic=0.0):
+        g = np.linspace(-size / 2, size / 2, n)
+        X, Y, Z = np.meshgrid(g, g, g, indexing="ij")
+        q = np.stack([X.ravel(), Y.ravel(), Z.ravel()], 1)
+        self.n, self.size, self.shape = n, size, shape
+        self.keep = np.ones(len(q), bool)
+        if shape == "sphere":
+            self.keep = np.linalg.norm(q, axis=1) <= size / 2 * 1.0001 + (g[1] - g[0]) * 0.75
+        R = rot_matrix(rot)
+        self.q = q - q[self.keep].mean(0)
+        self.x = self.q @ R.T + np.asarray(pos, float)
+        w = np.asarray(spin, float)
+        self.v = np.asarray(vel, float) + np.cross(w, self.x - np.asarray(pos, float))
+        self.rad = (g[1] - g[0]) * 0.5
+        self.stiffness, self.beta, self.damping = stiffness, beta, damping
+        self.friction, self.restitution, self.plastic = friction, restitution, plastic
+        qq = self.q[self.keep]
+        self.Aqq = np.linalg.inv(qq.T @ qq)
+
+    def goal(self, p):
+        k = self.keep
+        c = p[k].mean(0)
+        P = p[k] - c
+        qq = self.q[k]
+        A = P.T @ qq
+        U, S, Vt = np.linalg.svd(A)
+        Rm = U @ Vt
+        if np.linalg.det(Rm) < 0:
+            U[:, -1] *= -1
+            Rm = U @ Vt
+        T = Rm
+        if self.beta > 0:
+            L = A @ self.Aqq
+            det = np.linalg.det(L)
+            if det > 1e-6:
+                L = L / det ** (1 / 3)
+                T = self.beta * L + (1 - self.beta) * Rm
+        return self.q @ T.T + c, Rm, c
+
+
+def rot_matrix(rot):
+    a, b, c = rot
+    Rx = np.array([[1, 0, 0], [0, np.cos(a), -np.sin(a)], [0, np.sin(a), np.cos(a)]])
+    Ry = np.array([[np.cos(b), 0, np.sin(b)], [0, 1, 0], [-np.sin(b), 0, np.cos(b)]])
+    Rz = np.array([[np.cos(c), -np.sin(c), 0], [np.sin(c), np.cos(c), 0], [0, 0, 1]])
+    return Rz @ Ry @ Rx
+
+
+def simulate(body, colliders, seconds, fps=30, sub=12, gravity=1.0, floor=0.0, kick=None):
+    """Returns frames (F, N, 3) of particle positions + contact events [(t, (x,y,z), speed)]."""
+    dt = 1.0 / fps / sub
+    a = 1 - (1 - min(body.stiffness, 0.999999)) ** (1.0 / sub) if body.stiffness < 1 else 1.0
+    frames, events = [], []
+    x, v = body.x.copy(), body.v.copy()
+    k = body.keep
+    last_hit_t = -1.0
+    was = np.zeros(len(x), bool)
+    impact, e_left = 0.0, 1.0
+    spin_kick = np.random.default_rng(int(abs(x.sum()) * 1000) % 2**31).uniform(-1.6, 1.6, 3) * np.array([1, 1, 0.3])
+    for f in range(int(seconds * fps)):
+        for s in range(sub):
+            t = (f * sub + s) * dt
+            if kick:
+                for kt, dv in kick:
+                    if abs(t - kt) < dt / 2:
+                        v[k] += np.asarray(dv, float)
+            v[k] += G * gravity * dt
+            v[k] *= (1 - body.damping * dt)
+            p = x + v * dt
+            vin = v.copy()
+            hit = collide(p, v, colliders, body.rad, body.friction, floor)
+            g, Rm, c = body.goal(p)
+            p[k] += a * (g[k] - p[k])
+            hit2 = collide(p, v, colliders, body.rad, body.friction, floor)
+            hit |= hit2
+            nv = (p - x) / dt
+            if hit.any():   # friction: damp the tangential motion of touching particles
+                nv[hit, :2] *= (1 - body.friction * 0.25)
+            new = hit & ~was
+            if new[k].sum() >= 3:
+                speed = float(np.linalg.norm(vin[new].mean(0)))
+                if speed > 1.2 and t - last_hit_t > 0.12:
+                    events.append((round(t, 3), [float(u) for u in p[new].mean(0)], round(speed, 2)))
+                    last_hit_t = t
+            # energy guard: position projections must never add energy (no spurious bounce off a spike tip)
+            e0 = 0.5 * (v[k] ** 2).sum() - (G[2] * gravity) * x[k, 2].sum()
+            e1 = 0.5 * (nv[k] ** 2).sum() - (G[2] * gravity) * p[k, 2].sum()
+            if e1 > e0 and (nv[k] ** 2).sum() > 1e-9:
+                ke = 0.5 * (nv[k] ** 2).sum()
+                nv *= np.sqrt(max(ke - (e1 - e0), 0.0) / ke)
+            if body.restitution > 0:   # bounce of the whole body: remember the impact speed, give part back
+                vc_in = vin[k, 2].mean()
+                if hit[k].any() and vc_in < -2.0:
+                    impact = min(impact, vc_in)
+                if impact < 0 and nv[k, 2].mean() > -0.3:
+                    c0 = p[k].mean(0)
+                    nv[k, 2] += -body.restitution * e_left * impact
+                    nv[k] += np.cross(spin_kick * e_left, p[k] - c0)
+                    e_left *= 0.45
+                    impact = 0.0
+            was = hit
+            v = nv
+            x = p
+        frames.append(x[k].copy())
+    return np.array(frames), events
+
+
+# ------------------------------------------------------------------ surface mesh following the lattice
+def rounded_box_mesh(size, res=20, round_r=0.18):
+    """Vertices/faces of a rounded box with side `size`, centred at 0 (welded)."""
+    h = size / 2
+    verts, faces, index = [], [], {}
+    g = np.linspace(-h, h, res + 1)
+
+    def vid(p):
+        key = tuple(np.round(p, 6))
+        if key not in index:
+            index[key] = len(verts)
+            verts.append(p)
+        return index[key]
+
+    for axis in range(3):
+        for sign in (-1, 1):
+            for i in range(res):
+                for j in range(res):
+                    quad = []
+                    for di, dj in ((0, 0), (1, 0), (1, 1), (0, 1)):
+                        p = np.zeros(3)
+                        a1, a2 = [ax for ax in range(3) if ax != axis]
+                        p[axis] = sign * h
+                        p[a1] = g[i + di]
+                        p[a2] = g[j + dj]
+                        quad.append(vid(p))
+                    if (sign > 0) == (axis == 1):
+                        quad = quad[::-1]
+                    faces.append(quad)
+    V = np.array(verts)
+    inner = h - round_r * size
+    cl = np.clip(V, -inner, inner)
+    dv = V - cl
+    V = cl + dv / np.maximum(np.linalg.norm(dv, axis=1, keepdims=True), 1e-9) * round_r * size
+    return V, faces
+
+
+def sphere_mesh(size, res=20):
+    V, F = rounded_box_mesh(size, res, 0.0)
+    V = V / np.linalg.norm(V, axis=1, keepdims=True) * size / 2
+    return V, F
+
+
+def lattice_weights(body, V):
+    """Trilinear weights of rest-shape vertices V in the body's particle lattice (indices into body.x[keep])."""
+    n, size = body.n, body.size
+    full_index = -np.ones(n ** 3, int)
+    full_index[np.where(body.keep)[0]] = np.arange(body.keep.sum())
+    centre = body.q[body.keep].mean(0) if False else np.zeros(3)
+    off = (body.q.reshape(n, n, n, 3)[0, 0, 0])  # lattice min corner in rest coords
+    u = (V - off) / (size / (n - 1))
+    u = np.clip(u, 0, n - 1 - 1e-6)
+    i0 = np.floor(u).astype(int)
+    fr = u - i0
+    idx, wts = [], []
+    for dx in (0, 1):
+        for dy in (0, 1):
+            for dz in (0, 1):
+                ii = (i0[:, 0] + dx) * n * n + (i0[:, 1] + dy) * n + (i0[:, 2] + dz)
+                w = (fr[:, 0] if dx else 1 - fr[:, 0]) * (fr[:, 1] if dy else 1 - fr[:, 1]) * (fr[:, 2] if dz else 1 - fr[:, 2])
+                idx.append(full_index[ii]); wts.append(w)
+    idx, wts = np.stack(idx, 1), np.stack(wts, 1)
+    bad = idx < 0                     # corner outside a sphere lattice: renormalise over the kept corners
+    wts[bad] = 0
+    wts /= np.maximum(wts.sum(1, keepdims=True), 1e-9)
+    idx[bad] = 0
+    return idx, wts
+
+
+def skin(frames, idx, wts):
+    return np.einsum("fvkc,vk->fvc", frames[:, idx], wts)

@@ -49,6 +49,12 @@ FORMAT["grand_prix_long"] = {
     "series": "Physics Grand Prix",
 }
 FORMAT["survival_ring"] = FORMAT["shrinking_arena"]
+FORMAT["lab3d"] = {   # 3D physics lab pilot (owner OK 2026-12-14): one parameter swept 0 % -> 100 %
+    "phrase": "3D physics experiment",
+    "rule": "One thing changes from 0% to 100% and everything else stays the same, so you see exactly what it does.",
+    "tags": ["#physics", "#simulation", "#satisfying", "#3d", "#shorts"],
+    "series": "Physics Lab 3D",
+}
 DEFAULT = {"phrase": "physics battle", "rule": "A real physics simulation.",
            "tags": ["#physics", "#simulation", "#satisfying", "#shorts"], "series": "Physics Battles"}
 DESC_VERSION = "v2"  # labels.desc: v1 = generic pick line; v2 = names in line 1, flag line, request line
@@ -145,6 +151,8 @@ def description(item, render=None):
     if item["meta"].get("description_locked"):
         return item["meta"]["description"]
     f = info(item)
+    if item.get("sim") == "lab3d":
+        return lab_description(item, f)
     who, noun, flag_line = _who(item, render)
     long_form = item.get("format") == "long"
     lines = [
@@ -178,6 +186,21 @@ def description(item, render=None):
     if prev:   # series: previous episode first, so it shows without expanding (owner 2026-12-10)
         out = "\n".join(prev + [x for x in out.split("\n") if not x.startswith("⏮")])
     return out
+
+
+def lab_description(item, f):
+    m = item["meta"]
+    lines = [
+        m.get("lead") or f"{m['title']}: what changes between 0% and 100%? Watch until the last one.",
+        f"{f['rule']} Every frame is computed by real physics code and rendered in 3D. Nothing is keyframed.",
+        "",
+        "🔔 Subscribe for a new physics experiment every day.",
+        "🧪 What should we test next? Comment an object, a setting or a crazy value. Good ideas get simulated.",
+        f"▶️ More experiments: the {f['series']} playlist on the channel.",
+        "",
+        " ".join(f["tags"][:5]),
+    ]
+    return with_promo("\n".join(lines), latest_long())
 
 
 FALLBACK_COMMENTS = [   # short + witty (owner 2026-12-08); planner's meta.first_comment usually replaces these
