@@ -2,18 +2,38 @@
  "long": {
   "champion": "question",
   "challengers": [
-   "versus",
    "action",
-   "big_number"
+   "big_number",
+   "versus"
   ],
-  "trial": "versus",
-  "history": []
+  "trial": null,
+  "history": [
+   {
+    "at": "2026-12-14T10:59+00:00",
+    "champion": "question",
+    "challenger": "versus",
+    "verdict": "no_data",
+    "videos": 4,
+    "pooled": {
+     "question": {
+      "impr": 232,
+      "ctr": 0.0474,
+      "avd_s": 6.0
+     },
+     "versus": {
+      "impr": 36,
+      "ctr": 0.0278,
+      "avd_s": 35.0
+     }
+    }
+   }
+  ]
  },
  "short": {
   "champion": "hook",
   "challengers": [
-   "action",
-   "closeup"
+   "closeup",
+   "action"
   ],
   "trial": null,
   "history": [
@@ -32,6 +52,25 @@
     "verdict": "no_data",
     "videos": 8,
     "pooled": {}
+   },
+   {
+    "at": "2026-12-14T10:59+00:00",
+    "champion": "hook",
+    "challenger": "action",
+    "verdict": "no_data",
+    "videos": 12,
+    "pooled": {
+     "action": {
+      "impr": 40,
+      "ctr": 0.0,
+      "avd_s": 17.0
+     },
+     "hook": {
+      "impr": 61,
+      "ctr": 0.0,
+      "avd_s": null
+     }
+    }
    }
   ],
   "paused_until": null
