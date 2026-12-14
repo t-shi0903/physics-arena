@@ -1231,12 +1231,12 @@ def thumbs_up(ctx, x, y, s, rgb=(1, 1, 1)):
 
 CTA_Y = H * 0.45      # owner 2026-12-14: the buttons go in the middle of the picture
 CTA_SIZE = 60
-MOSAIC_PX = 22        # "緩いモザイク": soft blocks, the scene stays recognisable underneath
+BLUR_PX = 9           # owner 2026-12-14 (2nd): not a mosaic, a light blur; the scene stays recognisable underneath
 
 
 def cta(ctx, s, y=None, size=None):
     """End call-to-action. Owner 2026-12-12: only LIKE + SUBSCRIBE, animated. Owner 2026-12-14: once the match is
-    over the picture behind turns into a soft mosaic (dimmed) and the two buttons sit big in the middle, so the eye
+    over the picture behind turns into a light blur (dimmed; was a mosaic until the owner's 2nd note that day) and the two buttons sit big in the middle, so the eye
     has nowhere else to go; league videos show the standings card after it.
     Sims call this every frame of the ending (any y/size they pass is ignored); VideoWriter.write() draws it last,
     on top of everything that frame, so no HUD text ends up over the buttons. `s` only switches it on ("" = off)."""
@@ -1246,14 +1246,15 @@ def cta(ctx, s, y=None, size=None):
 
 
 def end_screen(ctx, surf):
-    """Mosaic + dim the finished frame, then the two buttons in the centre (called by VideoWriter.write)."""
+    """Blur + dim the finished frame, then the two buttons in the centre (called by VideoWriter.write).
+    Blur = downscale with a good filter, then upscale bilinear (smooth, no blocks)."""
     s = _CTA.get("pending")
     if _CTA["s"] != s or FRAME - _CTA["last"] > 2:
         _CTA.update(s=s, f0=FRAME)
     age = (FRAME - _CTA["f0"]) / FPS
     a = min(1.0, age / 0.22)
     fw, fh = surf.get_width(), surf.get_height()
-    k = MOSAIC_PX
+    k = BLUR_PX
     small = cairo.ImageSurface(cairo.FORMAT_RGB24, max(1, fw // k), max(1, fh // k))
     c2 = cairo.Context(small)
     c2.scale(1 / k, 1 / k)
@@ -1263,9 +1264,10 @@ def end_screen(ctx, surf):
     small.flush()
     ctx.save()
     ctx.identity_matrix()
-    ctx.scale(k, k)
+    ctx.scale(fw / small.get_width(), fh / small.get_height())
     ctx.set_source_surface(small, 0, 0)
-    ctx.get_source().set_filter(cairo.FILTER_NEAREST)
+    ctx.get_source().set_filter(cairo.FILTER_BILINEAR)
+    ctx.get_source().set_extend(cairo.EXTEND_PAD)
     ctx.paint_with_alpha(0.25 + 0.75 * a)
     ctx.identity_matrix()
     ctx.set_source_rgba(0.02, 0.03, 0.07, 0.38 * a)
@@ -1437,12 +1439,12 @@ def video_begin():
 def frame_end(ctx, surf, audit):
     """Last step of every frame: the end screen (if a sim called cta() this frame) and the layout audit."""
     ctx.identity_matrix()
-    if _CTA.get("pending"):   # end screen: mosaic + centred LIKE / SUBSCRIBE on top of everything
+    if _CTA.get("pending"):   # end screen: blur + centred LIKE / SUBSCRIBE on top of everything
         surf.flush()
         end_screen(ctx, surf)
         ctx.identity_matrix()
         _CTA["pending"] = None
-        _AUDIT["texts"], _AUDIT["discs"] = [], []   # the scene under the mosaic is not read any more
+        _AUDIT["texts"], _AUDIT["discs"] = [], []   # the scene under the blur is not read any more
     _audit_frame(audit, surf.get_width(), surf.get_height())
 
 
