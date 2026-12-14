@@ -112,6 +112,6 @@
   "Sword Battles": "UExIZFMweTJoQm43RS41MzJCQjBCNDIyRkJDN0VD"
  },
  "social": {},
- "social_error": "facebook: POST https://rupload.facebook.com/video-upload/v25.0/1160920563410034 -> 400 {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}; instagram: POST https://rupload.facebook.com/ig-api-upload/v25.0/17885767707543556 -> 400 {'debug_info",
- "chore_tries": 1
+ "social_error": "facebook: POST https://rupload.facebook.com/video-upload/v25.0/1469318988696820 -> 400 {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}; instagram: POST https://rupload.facebook.com/ig-api-upload/v25.0/17885767950543556 -> 400 {'debug_info",
+ "chore_tries": 2
 }
