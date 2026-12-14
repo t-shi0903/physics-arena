@@ -34,6 +34,22 @@ jobs:
           import os, sys; sys.path.insert(0, 'pipeline'); import produce
           ok, why = produce.should_post(); print(why)
           open(os.environ['GITHUB_OUTPUT'], 'a').write('post=' + str(ok).lower() + chr(10))"
+      - name: Stats of the lab channel (collect.py + reach.py from the copy), at most every ~11 h
+        if: env.HAS_TOKEN == 'true'
+        working-directory: channels/lab
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_LAB_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_LAB_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_LAB_REFRESH_TOKEN }}
+        run: |
+          age=$(python3 -c "import json,datetime as d;t=json.load(open('results/latest.json'))['collected_at'];print(int((d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(t.replace('Z','+00:00'))).total_seconds()))" 2>/dev/null || echo 999999)
+          if [ "$age" -lt 39600 ]; then echo "lab stats are fresh (${age}s)"; exit 0; fi
+          ls videos 2>/dev/null | grep -q . || { echo "no lab videos yet"; exit 0; }
+          pip install -q requests
+          python pipeline/collect.py || echo "lab collect failed"
+          python pipeline/reach.py || echo "lab reach failed"
+          cd ../.. && git add -A channels/lab && git -c user.name=physics-arena-bot -c user.email=physics-arena-bot@users.noreply.github.com commit -q -m "collect-lab: stats" || exit 0
+          for i in 1 2 3; do git pull --rebase -q -X theirs origin main && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep 5; done
       - name: Install system packages
         if: steps.slot.outputs.post == 'true'
         run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fonts-inter

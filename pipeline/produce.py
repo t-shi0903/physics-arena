@@ -109,7 +109,7 @@ EXTRA_SLOTS_UTC = [((10, 47), "2026-12-09")]
 # 2D channel has (4/day trial, long-form supply, league, comment entries, Facebook/Instagram).
 CHANNEL = os.environ.get("PA_CHANNEL", "main")
 LAB = CHANNEL == "lab"
-LAB_SLOTS_UTC = [(16, 30)]   # 1/day for the pilot (17:30 CET / 11:30 ET / 01:30 JST)
+LAB_SLOTS_UTC = [(0, 30), (13, 30), (18, 30)]   # 3/day (owner 12-14: earn fast -> learn fast): US evening, EU afternoon, EU evening/US midday
 
 
 def slots_on(d):
@@ -442,6 +442,9 @@ def main():
         print("early snapshot failed:", e)
     try:   # long-form supply: Tue + Sat items queued 14 days ahead, each one different (pipeline/longgen.py)
         import longgen
+        if LAB:   # 3D channel: keep >= 6 experiments queued (render3d renders them ahead)
+            import lab3dgen
+            print("lab top-up:", lab3dgen.top_up(6, now.date()))
         for it in ([] if LAB else longgen.top_up(now.date())):
             print("queued long item", it["id"], it["meta"]["title"])
     except Exception as e:  # noqa: BLE001

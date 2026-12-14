@@ -82,6 +82,68 @@ def make(item_id, entry, n):
     }
 
 
+# ---- Claude-free supply after the pilot (owner 2026-12-14: earn fast -> keep the channel fed, 3/day) ----
+EXPS = ("softness", "bounce", "gravity")
+PALS = ("berry", "lime", "cyan", "orange", "violet", "gold")
+# combos that failed sanity locally 2026-12-14 (body leaves the stage) or looked wrong (jelly smearing up the stairs)
+BAD = {("softness", "stairs", "sphere"), ("bounce", "spikes", "sphere"), ("bounce", "pole", "sphere"),
+       ("bounce", "pins", "box"), ("softness", "stairs", "box")}
+JOKES = [
+    "Place your bets: which percent breaks first?",
+    "Pause at every step and guess the next one. I dare you.",
+    "Physics was not consulted. Physics was simply obeyed.",
+    "The last step is why we can't have nice things.",
+    "Same object, same drop, five very different moods.",
+    "Somewhere in the middle it stopped being a fair fight.",
+    "Rate each step out of 10. The last one gets 11.",
+    "No objects were harmed. Several were deeply inconvenienced.",
+]
+
+
+def auto_entry(k, seen):
+    """The k-th never-used experiment x obstacle x shape combo, with a templated title/joke (None when none left)."""
+    import itertools
+    combos = [c for c in itertools.product(EXPS, OBST, SHAPE) if c not in seen and c not in BAD]
+    if not combos:
+        return None
+    exp, obst, shape = combos[0]
+    pal = PALS[(len(seen) + k) % len(PALS)]
+    lo, hi = ("10%", "1000%") if exp == "gravity" else ("0%", "100%")
+    word = {"softness": "Softness", "bounce": "Bounciness", "gravity": "Gravity"}[exp]
+    thing = {"box": "Cube", "sphere": "Ball"}[shape]
+    titles = [f"{lo} vs {hi} {word}: a {thing} vs {OBST[obst]}",
+              f"{SHAPE[shape]} vs {OBST[obst]}: {lo} to {hi} {word}",
+              f"What {hi} {word} Does to a {thing} on {OBST[obst]}"]
+    return (exp, obst, shape, pal, titles[len(seen) % 3], JOKES[len(seen) % len(JOKES)])
+
+
+def top_up(min_queued=6, today=None):
+    """Keep >= min_queued lab3d items in the lab queue (produce-lab, Claude-free). Returns new ids."""
+    import datetime as dt
+    qd = os.path.join(ROOT, "queue")
+    have = [d for d in os.listdir(qd) if os.path.isfile(os.path.join(qd, d, "item.json"))] if os.path.isdir(qd) else []
+    made = []
+    seen = used()
+    day = today or dt.datetime.now(dt.timezone.utc).date()
+    k = 0
+    while len(have) + len(made) < min_queued:
+        e = auto_entry(k, seen)
+        if not e:
+            break
+        last = max(have + made) if (have + made) else day.isoformat() + "l"
+        iid = last[:10] + "l" + str(int(last[11:] or 0) + 1).zfill(2) if last[:10] >= day.isoformat() else day.isoformat() + "l"
+        it = make(iid, e, len(seen) + 1)
+        it["labels"]["source"] = "lab3dgen.top_up"
+        it["labels"]["role"] = "exploit"
+        d = os.path.join(qd, iid)
+        os.makedirs(d, exist_ok=True)
+        json.dump(it, open(os.path.join(d, "item.json"), "w"), indent=1, ensure_ascii=False)
+        made.append(iid)
+        seen.add((e[0], e[1], e[2]))
+        k += 1
+    return made
+
+
 def fill(ids):
     seen = used()
     todo = [e for e in PILOT if (e[0], e[1], e[2]) not in seen]

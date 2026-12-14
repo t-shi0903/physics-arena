@@ -97,7 +97,7 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   battles: 1/44). Physics in numpy (`sims/lab3d_phys.py`), Blender renders (`sims/lab3d_blend.py`, pip `bpy` on
   Python 3.11, Cycles CPU ~6 s/frame at 720x1280). **Data lives in `channels/lab/`** (queue, videos, results...):
   `produce-lab.yml` (ticker-dispatched) copies the code in (`pipeline/lab_root.sh`, code folders git-ignored) and runs
-  `produce.py` with `PA_CHANNEL=lab` (1 slot/day 16:30 UTC `LAB_SLOTS_UTC`, no 4/day trial, no long-form supply, never
+  `produce.py` with `PA_CHANNEL=lab` (3 slots/day 00:30, 13:30, 18:30 UTC `LAB_SLOTS_UTC`, no 4/day trial, no long-form supply, never
   a 2D fallback item) and the lab channel's own OAuth client/token (secrets `YT_LAB_CLIENT_ID/SECRET/REFRESH_TOKEN`;
   `ops-lab-check.yml` shows which channel the token is). `render3d.yml` (PA_DATA=channels/lab) renders the 5 steps in
   parallel jobs, keeps the mp4 as an asset of release `lab3d-renders` and writes `channels/lab/queue/<id>/render3d.json`;
