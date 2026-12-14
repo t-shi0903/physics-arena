@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 60
     env:
       PA_CHANNEL: lab
-      HAS_TOKEN: ${{ secrets.YT_LAB_REFRESH_TOKEN != '' }}
+      HAS_TOKEN: ${{ secrets.YT_LAB_REFRESH_TOKEN != '' && secrets.YT_LAB_CLIENT_SECRET != '' }}
     steps:
       - uses: actions/checkout@v4
       - run: git pull -q --ff-only origin main || true
@@ -48,8 +48,8 @@ jobs:
         working-directory: channels/lab
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CLIENT_ID: ${{ secrets.YT_LAB_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_LAB_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_LAB_REFRESH_TOKEN }}
           PA_MIN_GAP_HOURS: "3"
         run: timeout 50m python pipeline/produce.py

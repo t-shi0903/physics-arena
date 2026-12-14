@@ -14,18 +14,20 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install -q requests
       - env:
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_LAB_REFRESH_TOKEN }}
+          LAB_ID: ${{ secrets.YT_LAB_CLIENT_ID }}
+          LAB_SECRET: ${{ secrets.YT_LAB_CLIENT_SECRET }}
+          LAB_TOKEN: ${{ secrets.YT_LAB_REFRESH_TOKEN }}
+          MAIN_ID: ${{ secrets.YT_CLIENT_ID }}
+          MAIN_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           MAIN_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
           python3 - <<'PY'
           import os, requests
-          def who(tok):
-              if not tok:
-                  return "missing"
-              r = requests.post("https://oauth2.googleapis.com/token", data={"client_id": os.environ["YT_CLIENT_ID"],
-                  "client_secret": os.environ["YT_CLIENT_SECRET"], "refresh_token": tok, "grant_type": "refresh_token"})
+          def who(cid, sec, tok):
+              if not (cid and sec and tok):
+                  return "missing " + ",".join(n for n, v in (("client id", cid), ("secret", sec), ("token", tok)) if not v)
+              r = requests.post("https://oauth2.googleapis.com/token", data={"client_id": cid,
+                  "client_secret": sec, "refresh_token": tok, "grant_type": "refresh_token"})
               if r.status_code != 200:
                   return f"token refused ({r.status_code})"
               at = r.json()["access_token"]
@@ -35,7 +37,9 @@ jobs:
                   return "no channel on this account"
               s = c[0]["snippet"]
               return f"{s['title']} | {s.get('customUrl')} | {c[0]['id']} | videos {c[0]['statistics'].get('videoCount')}"
-          lab, main = who(os.environ["YT_REFRESH_TOKEN"]), who(os.environ["MAIN_TOKEN"])
+          E = os.environ
+          lab = who(E["LAB_ID"], E["LAB_SECRET"], E["LAB_TOKEN"])
+          main = who(E["MAIN_ID"], E["MAIN_SECRET"], E["MAIN_TOKEN"])
           print("LAB :", lab)
           print("MAIN:", main)
           if lab.split(" | ")[-2:] == main.split(" | ")[-2:]:
