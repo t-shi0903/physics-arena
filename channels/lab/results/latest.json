@@ -1,14 +1,14 @@
 {
- "collected_at": "2026-12-14T13:42:18.331172+00:00",
+ "collected_at": "2026-12-15T00:42:56.426314+00:00",
  "channel": [
   {
    "id": "UCVChmUI1LfpPJa4BojY2TPA",
    "title": "Physics Lab 3D",
    "stats": {
     "viewCount": "0",
-    "subscriberCount": "0",
+    "subscriberCount": "2",
     "hiddenSubscriberCount": false,
-    "videoCount": "1"
+    "videoCount": "3"
    }
   }
  ],
@@ -36,17 +36,17 @@
    },
    "title": "0% vs 100% Softness on a Bed of Spikes",
    "duration": 15.2,
-   "age_hours": 0.2,
+   "age_hours": 11.2,
    "stats": {
-    "viewCount": "127",
-    "likeCount": "2",
+    "viewCount": "1337",
+    "likeCount": "6",
     "dislikeCount": "0",
     "favoriteCount": "0",
-    "commentCount": "0"
+    "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 15.75,
-    "comments_per_1k": 0.0,
+    "likes_per_1k": 4.49,
+    "comments_per_1k": 0.75,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
@@ -54,6 +54,94 @@
    "analytics": {},
    "quality": {
     "max_quiet": 1.94,
+    "climax_ratio": 9.9
+   }
+  },
+  {
+   "id": "2026-12-15l",
+   "video_id": "CzRYpUQwF4U",
+   "posted_at": "2026-12-14T18:30:00+00:00",
+   "labels": {
+    "format": "lab3d",
+    "rule": "lab3d_bounce",
+    "rule_detail": "stairs/sphere",
+    "participants": "object",
+    "n": 1,
+    "hook": "percent_sweep",
+    "ending": "climax_max_value",
+    "role": "explore",
+    "pilot": "lab3d",
+    "pilot_n": 2,
+    "render": "blender_cycles",
+    "length_target_s": 18,
+    "cold_open": "off",
+    "source": "lab3dgen.py",
+    "novelty": "new_format"
+   },
+   "title": "0% vs 100% Bounciness Down the Stairs",
+   "duration": 15.2,
+   "age_hours": 6.2,
+   "stats": {
+    "viewCount": "854",
+    "likeCount": "11",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 12.88,
+    "comments_per_1k": 1.17,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {},
+   "quality": {
+    "max_quiet": 1.7,
+    "climax_ratio": 9.9
+   }
+  },
+  {
+   "id": "2026-12-16l",
+   "video_id": "nUm-dEyGcuI",
+   "posted_at": "2026-12-15T00:30:00+00:00",
+   "labels": {
+    "format": "lab3d",
+    "rule": "lab3d_gravity",
+    "rule_detail": "pins/box",
+    "participants": "object",
+    "n": 1,
+    "hook": "percent_sweep",
+    "ending": "climax_max_value",
+    "role": "explore",
+    "pilot": "lab3d",
+    "pilot_n": 3,
+    "render": "blender_cycles",
+    "length_target_s": 18,
+    "cold_open": "off",
+    "source": "lab3dgen.py",
+    "novelty": "new_format"
+   },
+   "title": "10% vs 1000% Gravity on a Bed of Nails",
+   "duration": 15.2,
+   "age_hours": 0.2,
+   "stats": {
+    "viewCount": "54",
+    "likeCount": "0",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   },
+   "rates": {
+    "likes_per_1k": 0.0,
+    "comments_per_1k": 0.0,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {},
+   "quality": {
+    "max_quiet": 2.1,
     "climax_ratio": 9.9
    }
   }
