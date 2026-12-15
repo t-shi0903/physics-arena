@@ -97,7 +97,8 @@
    }
   ],
   "render_id": "2026-12-16L",
-  "cold_open": false
+  "cold_open": false,
+  "_ab": {}
  },
  "variant_key": "lab3d_long:13:softness/pole/box,gravity/spikes/box,softness/spikes/sphere,gravity/pins/box,bounce/pole/box,softness/pins/box,gravity/pole/sphere,softness/spikes/box,gravity/spikes/sphere,softness/pins/sphere,gravity/pole/box,softness/pole/sphere,gravity/pins/sphere",
  "meta": {
