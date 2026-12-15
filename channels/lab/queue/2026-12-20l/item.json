@@ -5,7 +5,7 @@
   "exp": "softness",
   "obstacle": "spikes",
   "shape": "sphere",
-  "palette": "gold",
+  "palette": "cyan",
   "seed": 92045,
   "render_id": "2026-12-20l",
   "cold_open": false,
