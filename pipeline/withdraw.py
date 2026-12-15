@@ -58,6 +58,10 @@ def withdraw(item_id):
     os.makedirs(qdir, exist_ok=True)
     json.dump(item, open(os.path.join(qdir, "item.json"), "w"), indent=1, ensure_ascii=False)
     wdir = os.path.join(ROOT, "withdrawn", item_id)
+    k = 2
+    while os.path.exists(wdir):   # withdrawn twice (2026-12-15: 16p) -> withdrawn/<id>-2, -3 ...
+        wdir = os.path.join(ROOT, "withdrawn", f"{item_id}-{k}")
+        k += 1
     os.makedirs(os.path.dirname(wdir), exist_ok=True)
     shutil.move(vdir, wdir)
     json.dump(r, open(os.path.join(wdir, "result.json"), "w"), indent=1, ensure_ascii=False)
