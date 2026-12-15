@@ -43,6 +43,10 @@ TERRITORY = [("PAINT RUSH", {}), ("FAST CUTS", {"cut_every": 3.0})]   # no war/c
 SWORD = [("GIANT SWORDS", ["giant"]), ("SWORDS + SHOCKWAVES", ["shockwave"]), ("SWORDS + ITEMS", ["items"]),
          ("LASER SWORDS", ["laser"])]
 
+BREAKOUT = [("BREAKOUT", {}), ("FAST BREAKOUT", {"speed": 760.0}), ("HARD BRICKS", {"hp": [4, 5, 5]})]
+# ring_escape (2026-12-15) handles 4-6 balls: grand final only. Owner 12-15: long videos felt like the same match
+# repeated -> the grand final now always has a game the main phases never show.
+
 TARGET = ["US", "GB", "CA", "AU", "DE", "FR", "NL", "SE", "NO", "DK", "FI", "IE", "BE", "AT", "CH", "IS", "IT",
           "ES", "PL"]
 CORE = ["US", "GB", "CA", "AU"]   # highest-RPM English markets: in every long roster
@@ -116,6 +120,9 @@ def events(rng):
         elif game == "territory_war":
             st, opts = pick(TERRITORY)
             e = {"game": game, "stage": st, **({"opts": dict(opts)} if opts else {})}
+        elif game == "ring_escape":
+            st, opts = pick(BREAKOUT)
+            e = {"game": game, "stage": st, **({"opts": dict(opts)} if opts else {})}
         else:
             st, tw = pick(SWORD)
             e = {"game": game, "stage": st, "twists": list(tw)}
@@ -140,8 +147,13 @@ def events(rng):
     for g in mid:
         out.append(ev(g, 3))
     out[-1]["cut_to"] = 4
-    final = ["sword_battle"] + [g for g in ["territory_war", "bomb_tag", "shrinking_arena"] if g != mid[-1]][:2]
-    if final[0] == mid[-1]:
+    # grand final (4 countries): sword + BREAKOUT + one more, in a random order; the last one is worth double
+    third = [g for g in ["territory_war", "bomb_tag", "shrinking_arena"] if g != mid[-1]]
+    final = ["sword_battle", "ring_escape", third[rng.integers(len(third))]]
+    final = [final[i] for i in rng.permutation(3)]
+    for _ in range(6):
+        if final[0] != mid[-1]:
+            break
         final = final[1:] + final[:1]
     for g in final:
         out.append(dict(ev(g), final=True))
@@ -196,7 +208,8 @@ def make(item_id, rng, existing):
         },
         "labels": {
             "format": "long", "role": "long", "participants": "countries", "n": 16, "auto_long": True,
-            "rule": "grand prix (all countries every event, cuts 16->12->8->4, x2/x3, final four reset); stages: "
+            "rule": "grand prix v2 (big arena layout, bottom-3 x2 underdog boost, NEW LEADER banner, final four reset, "
+                    "last final event x2, BREAKOUT in the final); stages: "
                     + ", ".join(stages),
             "hook": "16 flags pop in + COUNTRIES. EVENTS. 1 CHAMPION", "ending": "grand final + champion card",
             "length_target_s": 480, "chapters": True, "vs_previous": "new event mix + roster (pipeline/longgen.py)",

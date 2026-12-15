@@ -36,12 +36,27 @@ GOLD, RED, GREEN = T.GOLD, (1.0, 0.33, 0.3), (0.35, 1.0, 0.55)
 POOL = T.POOL
 NAME2KEY = T.NAME2KEY
 part = T.part
-CROP = (0, 220, 1080, 1420)       # vertical clip region: headline ("N LEFT" / "X WINS!") + arena
-PANEL_W = (LW - round(CROP[2] * LH / CROP[3] / 2) * 2) // 2
+# Layout (owner 2026-12-15: "the fight, the most important part, was hard to see -> make it bigger, push the table to
+# the edge"). Before: the whole vertical clip (headline + arena, crop y 220-1420) was scaled into the middle, so the
+# arena was only ~850 px tall and its bottom ~130 px (balls leaving the ring) were cut off. Now the arena alone is
+# cropped (every arena sim: centre ~(540, 1080), radius <= 470; territory grid y 550-1525) and fills the full
+# 1080 px height; the clip's own headline ("N LEFT", "NEXT CUT", "X WINS!") is cut out separately and shown small in
+# the left strip; the live table sits in a narrow strip on the right edge.
+ARENA_CROP = (35, 556, 1010, 1010)   # x, y, w, h in the 1080x1920 clip -> scaled to ARENA_PX x ARENA_PX
+HEAD_CROP = (0, 215, 1080, 170)      # the clip's headline text
+ARENA_PX = LH
+LEFT_W = 380                         # event info strip
+RIGHT_W = LW - LEFT_W - ARENA_PX     # live table strip (460)
+HEAD_Y = 300                         # where the clip headline sits in the left strip
+CROP = ARENA_CROP                    # kept for older callers
+PANEL_W = LEFT_W
+ORANGE = (1.0, 0.6, 0.15)
+UNDERDOG_N = 3                       # comeback rule: the bottom 3 of the table score DOUBLE in the next event
 GAME_NAME = {"shrinking_arena": "ESCAPE RING", "bomb_tag": "BOMB TAG", "territory_war": "PAINT THE MAP",
-             "sword_battle": "SWORD ROYALE"}
+             "sword_battle": "SWORD ROYALE", "ring_escape": "BREAKOUT"}
 GAME_RULE = {"shrinking_arena": "Last one inside the ring wins", "bomb_tag": "Don't hold the bomb",
-             "territory_war": "Least paint is out", "sword_battle": "Every hit grows your sword"}
+             "territory_war": "Least paint is out", "sword_battle": "Every hit grows your sword",
+             "ring_escape": "First ball through 3 rings wins"}
 MULT_NAME = {2: "DOUBLE POINTS", 3: "TRIPLE POINTS"}
 
 # phases: 16 play 4 events -> top 12 (8+ min total: mid-roll ads need 8 min); x2 points -> top 8; x3 points -> top 4; final four reset to 0
@@ -95,7 +110,29 @@ def table_pos(i, n, x0, x1, y0):
     return x0 + c * cw, y0 + r * rh, cw, rh
 
 
-def draw_row(ctx, k, rank, pts, x, y, cw, rh, alpha=1.0, gain=None, danger=False, hl=False):
+def crown(ctx, x, y, size, alpha=1.0):
+    """Small gold crown = the current table leader (the one everybody is chasing)."""
+    w, h = size, size * 0.7
+    ctx.new_path(); ctx.set_source_rgba(*GOLD, alpha)
+    ctx.move_to(x - w / 2, y + h / 2); ctx.line_to(x - w / 2, y - h / 4); ctx.line_to(x - w / 4, y + h / 8)
+    ctx.line_to(x, y - h / 2); ctx.line_to(x + w / 4, y + h / 8); ctx.line_to(x + w / 2, y - h / 4)
+    ctx.line_to(x + w / 2, y + h / 2); ctx.close_path(); ctx.fill()
+
+
+def boost_pill(ctx, x, y, h, alpha=1.0, t=0.0):
+    """Orange 'x2' pill with a double chevron = this country scores double (underdog boost). Pulses a little."""
+    pul = 1 + 0.06 * math.sin(t * 9)
+    w = h * 1.9 * pul
+    ctx.new_path(); ctx.set_source_rgba(*ORANGE, 0.95 * alpha)
+    r = h * pul / 2
+    ctx.arc(x - w / 2 + r, y, r, math.pi / 2, 3 * math.pi / 2); ctx.arc(x + w / 2 - r, y, r, -math.pi / 2, math.pi / 2)
+    ctx.close_path(); ctx.fill()
+    E.draw_icon(ctx, "TURBO", x - w / 2 + r, y, h * 0.8, rgb=(0.05, 0.05, 0.1), alpha=alpha, plate=False)
+    E.text(ctx, "x2", x + w * 0.12, y + h * 0.3, h * 0.78, (0.05, 0.05, 0.1), alpha=alpha)
+
+
+def draw_row(ctx, k, rank, pts, x, y, cw, rh, alpha=1.0, gain=None, danger=False, hl=False, boost=False,
+             lead=False, t=0.0):
     rr = rh * 0.36
     if hl:
         ctx.set_source_rgba(*GOLD, 0.18 * alpha)
@@ -103,21 +140,36 @@ def draw_row(ctx, k, rank, pts, x, y, cw, rh, alpha=1.0, gain=None, danger=False
     if danger:
         ctx.set_source_rgba(*RED, 0.16 * alpha)
         ctx.rectangle(x + 4, y - rh / 2 + 4, cw - 8, rh - 8); ctx.fill()
+    if boost:
+        ctx.set_source_rgba(*ORANGE, 0.14 * alpha)
+        ctx.rectangle(x + 4, y - rh / 2 + 4, cw - 8, rh - 8); ctx.fill()
     fs = rh * 0.40
-    E.text(ctx, f"{rank}", x + 34, y + fs * 0.36, fs, GOLD if rank == 1 else (0.75, 0.8, 0.95), alpha=alpha)
-    E.disc(ctx, part(k), x + 70 + rr, y, rr, alpha=alpha)
-    E.text(ctx, FLAGS[k]["name"], x + 84 + 2 * rr, y + fs * 0.36, fs, alpha=alpha, anchor="l")
-    E.text(ctx, f"{pts}", x + cw - 60, y + fs * 0.36, fs * 1.05, GOLD, alpha=alpha)
+    small = cw < 600
+    E.text(ctx, f"{rank}", x + fs * 0.9, y + fs * 0.36, fs, GOLD if rank == 1 else (0.75, 0.8, 0.95), alpha=alpha)
+    fx0 = x + fs * 1.9
+    E.disc(ctx, part(k), fx0 + rr, y, rr, alpha=alpha)
+    if lead:
+        crown(ctx, fx0 + rr, y - rr * 1.15, rr * 1.1, alpha)
+    name = FLAGS[k]["name"]
+    if small and len(name) > 11:
+        name = name[:10] + "."
+    E.text(ctx, name, fx0 + 2 * rr + 12, y + fs * 0.36, fs * (0.85 if small else 1), alpha=alpha, anchor="l")
+    E.text(ctx, f"{pts}", x + cw - fs * 1.3, y + fs * 0.36, fs * 1.05, GOLD, alpha=alpha)
+    if boost:
+        boost_pill(ctx, x + cw - fs * (6.4 if gain else 4.0), y, rh * 0.5, alpha, t)
     if gain:
-        E.text(ctx, f"+{gain}", x + cw - 140, y + fs * 0.36, fs * 0.8, GREEN, alpha=alpha)
+        E.text(ctx, f"+{gain}", x + cw - fs * 3.6, y + fs * 0.36, fs * 0.8, ORANGE if boost else GREEN, alpha=alpha)
 
 
-def standings_card(path, order0, order1, pts0, pts1, title, sub, cut_to, winner, seed):
+def standings_card(path, order0, order1, pts0, pts1, title, sub, cut_to, winner, seed, boosted=(), new_leader=None):
     """Animated table: rows slide from the old to the new rank while the points count up; the cut line shows
     who is in danger. order0/order1 = keys sorted before/after this event."""
     n = len(order1)
-    c = T.Card(path, 3.4)
+    c = T.Card(path, 3.4 + (0.6 if new_leader else 0))
     c.au.add(0.0, T.noise(0.3, 0.2, 10, seed))
+    if new_leader:   # lead change = the comeback moment: fanfare + banner
+        for j, m in enumerate((67, 71, 74, 79)):
+            c.au.add(1.5 + 0.09 * j, E.tone(E.midi(m), 0.25, 0.35, 10))
     c.au.add(0.05, E.tone(E.midi(72), 0.3, 0.3, 8))
     for j in range(6):   # count-up ticks
         c.au.add(0.55 + 0.12 * j, E.tone(E.midi(84 + (j % 3) * 2), 0.06, 0.18, 30))
@@ -140,7 +192,20 @@ def standings_card(path, order0, order1, pts0, pts1, title, sub, cut_to, winner,
             p = round(pts0[k] + (pts1[k] - pts0[k]) * u)
             gain = pts1[k] - pts0[k] if t > 0.45 else None
             draw_row(ctx, k, i1 + 1 if u > 0.5 else i0 + 1, p, x, y + rh / 2, cw, rh, gain=gain,
-                     danger=cut_to is not None and u > 0.5 and i1 >= cut_to, hl=k == winner)
+                     danger=cut_to is not None and u > 0.5 and i1 >= cut_to, hl=k == winner,
+                     boost=k in boosted, lead=(i1 == 0) if u > 0.5 else (i0 == 0), t=t)
+        if new_leader and t > 1.5:   # banner over the table: the crown changes hands
+            a = min(1, (t - 1.5) / 0.15)
+            pop = 1 + 0.35 * max(0, 1 - (t - 1.5) / 0.25)
+            ctx.save(); ctx.translate(LW / 2, LH / 2); ctx.scale(pop, pop)
+            ctx.new_path(); ctx.set_source_rgba(0.03, 0.04, 0.1, 0.88 * a)
+            ctx.rectangle(-560, -120, 1120, 240); ctx.fill()
+            ctx.set_source_rgba(*GOLD, a); ctx.set_line_width(6); ctx.rectangle(-560, -120, 1120, 240); ctx.stroke()
+            crown(ctx, -380, -10, 110, a)
+            E.disc(ctx, part(new_leader), -380, 40, 62, alpha=a)
+            E.text(ctx, "NEW LEADER!", 90, 0, 96, GOLD, alpha=a)
+            E.text(ctx, FLAGS[new_leader]["name"].upper(), 90, 80, 54, alpha=a)
+            ctx.restore()
         if cut_to is not None and cut_to < n and t > 1.4:   # cut line under the last safe row
             cols, per, rh = table_layout(n)
             a = min(1, (t - 1.4) / 0.2)
@@ -204,7 +269,7 @@ def final_card(path, keys, seed):
                 E.disc(ctx, part(k), x, LH / 2, 130)
                 E.text(ctx, FLAGS[k]["name"], x, LH / 2 + 200, 46)
         if t > 1.5:
-            E.text(ctx, "POINTS RESET TO 0  ·  3 EVENTS DECIDE THE CHAMPION", LW / 2, LH - 90, 50, RED,
+            E.text(ctx, "POINTS RESET TO 0  ·  LAST EVENT = DOUBLE POINTS", LW / 2, LH - 90, 50, RED,
                    alpha=min(1, (t - 1.5) / 0.2))
         c.push(t if abs(t - 2.0) < 1e-6 else None)
     return c.finish()
@@ -228,52 +293,79 @@ def intro_card(path, spec, keys, n_events):
                 E.disc(ctx, part(k), x, y, 85 * (0.5 + 0.5 * s))
                 E.text(ctx, FLAGS[k]["name"], x, y + 135, 30, alpha=s)
         if t > 2.0:
-            E.text(ctx, "Everyone plays every event. Bottom 4 are cut. Pick yours!", LW / 2, LH - 45, 50,
-                   alpha=min(1, (t - 2.0) / 0.2))
+            a = min(1, (t - 2.0) / 0.2)
+            E.text(ctx, "Everyone plays every event. Bottom 4 are cut. Pick yours!", LW / 2, LH - 95, 46, alpha=a)
+            boost_pill(ctx, LW / 2 - 330, LH - 40, 44, a, t)
+            E.text(ctx, "Bottom 3 of the table score double", LW / 2 + 60, LH - 28, 36, ORANGE, alpha=a)
         c.push(t if abs(t - 2.6) < 1e-6 else None)
     return c.finish()
 
 
-def side_panel(png, ev_i, n_ev, ev, alive, pts, order, cut_to, out):
+def side_panel(png, ev_i, n_ev, ev, alive, pts, order, cut_to, out, boosted=(), mult=None):
+    """Background for one event: narrow info strip on the left, the arena (overlaid by composite()) in the middle,
+    the live table on the right edge."""
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, LW, LH)
     ctx = cairo.Context(surf)
     ctx.set_source_rgb(*E.BG)   # flat: blends with the game clip's own background
     ctx.paint()
-    cx = PANEL_W / 2
-    mult = ev.get("mult", 1)
-    E.text(ctx, "GRAND FINAL" if ev.get("final") else f"EVENT {ev_i}/{n_ev}", cx, 110, 50, GOLD)
-    E.text(ctx, GAME_NAME.get(ev["game"], ev["game"].upper()), cx, 210, 58)
-    E.text(ctx, ev.get("stage", ""), cx, 275, 38, (0.45, 1.0, 0.95))
-    E.text(ctx, GAME_RULE.get(ev["game"], ""), cx, 335, 28, (0.85, 0.88, 1.0), bold=False)
+    for xx in (LEFT_W, LEFT_W + ARENA_PX):   # thin separators so the arena reads as the stage
+        ctx.set_source_rgba(1, 1, 1, 0.08); ctx.rectangle(xx - 1, 0, 2, LH); ctx.fill()
+    cx = LEFT_W / 2
+    mult = mult or ev.get("mult", 1)
+    E.text(ctx, "GRAND FINAL" if ev.get("final") else f"EVENT {ev_i}/{n_ev}", cx, 64, 38, GOLD)
+    E.text(ctx, GAME_NAME.get(ev["game"], ev["game"].upper()), cx, 130, 44)
+    E.text(ctx, ev.get("stage", ""), cx, 180, 30, (0.45, 1.0, 0.95))
+    E.text(ctx, GAME_RULE.get(ev["game"], ""), cx, 222, 22, (0.85, 0.88, 1.0), bold=False)
+    # HEAD_Y +- 30: the clip's own live headline is overlaid here by composite()
     m = len(alive)
-    y = 470
+    y = 440
     if mult > 1:
-        E.text(ctx, MULT_NAME.get(mult, f"x{mult} POINTS"), cx, y, 46, RED); y += 70
-    E.text(ctx, f"WIN = {m * mult} PTS", cx, y, 44, GOLD); y += 60
-    E.text(ctx, f"Outlast 1 = +{mult}", cx, y, 32, alpha=0.8); y += 110
+        E.text(ctx, MULT_NAME.get(mult, f"x{mult} POINTS"), cx, y, 38, RED); y += 58
+    E.text(ctx, f"WIN = {m * mult} PTS", cx, y, 38, GOLD); y += 70
+    if boosted:
+        boost_pill(ctx, cx, y, 44); y += 48
+        E.text(ctx, "BOTTOM 3 SCORE DOUBLE", cx, y, 22, ORANGE); y += 70
     if cut_to:
-        E.text(ctx, "AFTER THIS EVENT", cx, y, 30, alpha=0.7); y += 55
-        E.text(ctx, f"BOTTOM {m - cut_to} ARE OUT", cx, y, 42, RED)
+        E.text(ctx, "AFTER THIS EVENT", cx, y, 24, alpha=0.7); y += 46
+        E.text(ctx, f"BOTTOM {m - cut_to} ARE OUT", cx, y, 34, RED)
     elif ev.get("final"):
-        E.text(ctx, "MOST POINTS AFTER", cx, y, 34, alpha=0.8); y += 50
-        E.text(ctx, "3 FINAL EVENTS WINS", cx, y, 34, alpha=0.8)
-    E.text(ctx, "Comment your country!", cx, LH - 50, 30, alpha=0.7)
-    # right: live table
-    x0 = LW - PANEL_W
-    E.text(ctx, "FINAL TABLE" if ev.get("final") else "TABLE", x0 + PANEL_W / 2, 110, 46, GOLD)
-    rh = min(54, 840 / max(len(order), 1))
+        E.text(ctx, "MOST POINTS AFTER", cx, y, 28, alpha=0.8); y += 42
+        E.text(ctx, "THE GRAND FINAL WINS", cx, y, 28, alpha=0.8)
+    if out:
+        E.text(ctx, "OUT", cx, LH - 150, 22, RED)
+        per = 8
+        for j, k in enumerate(out[:12]):
+            r_, c_ = divmod(j, per)
+            E.disc(ctx, part(k), cx + (c_ - (min(per, len(out)) - 1) / 2) * 40, LH - 110 + r_ * 40, 15, alpha=0.35)
+    E.text(ctx, "Comment your country!", cx, LH - 30, 22, alpha=0.6)
+    # right edge: live table
+    x0 = LEFT_W + ARENA_PX
+    E.text(ctx, "FINAL TABLE" if ev.get("final") else "TABLE", x0 + RIGHT_W / 2, 60, 38, GOLD)
+    rh = min(70, 960 / max(len(order), 1))
     for i, k in enumerate(order):
-        yy = 165 + i * rh + rh / 2
+        yy = 100 + i * rh + rh / 2
         danger = cut_to is not None and i >= cut_to
-        draw_row(ctx, k, i + 1, pts[k], x0 + 10, yy, PANEL_W - 30, rh, danger=danger)
+        draw_row(ctx, k, i + 1, pts[k], x0 + 6, yy, RIGHT_W - 14, rh, danger=danger, boost=k in boosted,
+                 lead=i == 0 and pts[k] > 0)
         if cut_to is not None and i == cut_to:
             ctx.set_source_rgba(*RED, 0.9); ctx.set_line_width(4)
-            ctx.move_to(x0 + 20, yy - rh / 2); ctx.line_to(LW - 20, yy - rh / 2); ctx.stroke()
-    if out:
-        E.text(ctx, "OUT", x0 + 50, LH - 55, 24, RED, anchor="l")
-        for j, k in enumerate(out[:12]):
-            E.disc(ctx, part(k), x0 + 135 + j * 32, LH - 63, 13, alpha=0.35)
+            ctx.move_to(x0 + 12, yy - rh / 2); ctx.line_to(LW - 8, yy - rh / 2); ctx.stroke()
     surf.write_to_png(png)
+
+
+def composite(clip, panel, dst, speed=1.0):
+    """Arena crop fills the full height between the two strips; the clip's headline goes small into the left strip."""
+    ax, ay, aw, ah = ARENA_CROP
+    hx, hy, hw, hh = HEAD_CROP
+    hw2 = LEFT_W - 20
+    hh2 = round(hh * hw2 / hw / 2) * 2
+    vf = (f"[1:v]setpts=PTS/{speed},split=2[a][b];"
+          f"[a]crop={aw}:{ah}:{ax}:{ay},scale={ARENA_PX}:{ARENA_PX},setsar=1[c];"
+          f"[b]crop={hw}:{hh}:{hx}:{hy},scale={hw2}:{hh2},setsar=1[h];"
+          f"[0:v][c]overlay={LEFT_W}:0:shortest=1[t];"
+          f"[t][h]overlay=10:{HEAD_Y - hh2 // 2}:shortest=1,format=yuv420p[v];[1:a]atempo={speed}[a2]")
+    T.ff(["-loop", "1", "-framerate", str(FPS), "-i", panel, "-i", clip, "-filter_complex", vf,
+          "-map", "[v]", "-map", "[a2]"] + T.ENC + [dst])
 
 
 # ------------------------------------------------------------------ events
@@ -360,6 +452,7 @@ def render(spec, out_path):
     alive, out = list(keys), []
     pts = {k: 0 for k in keys}
     last_rank = list(keys)
+    lead_changes = []
     n_main = sum(1 for e in events if not e.get("final"))
     for gi, ev in enumerate(events, 1):
         if ev.get("reset"):
@@ -367,12 +460,19 @@ def render(spec, out_path):
             last_rank = sort_table(alive, {k: 0 for k in alive}, last_rank)
             add(card(final_card, "final", last_rank, spec["seed"]), "Grand final", alive)
         mult = ev.get("mult", 1)
+        if ev.get("final") and ev is events[-1]:
+            mult = max(mult, 2)   # last event of the grand final = double points: the end stays open (MC: lead flips 36 % -> 56 %)
         order = sort_table(alive, pts, last_rank)
+        # comeback rule (owner 2026-12-15 "逆転が起こるように"): one fair rule for everybody, shown as an orange x2 mark
+        # on the table rows: the bottom 3 of the table score double points in the next event (not in the final)
+        boosted = set(order[-UNDERDOG_N:]) if (not ev.get("final") and any(pts.values())
+                                                and len(order) > UNDERDOG_N + 1) else set()
+        leader0 = order[0] if pts[order[0]] > 0 else None
         panel = os.path.join(tmp, f"p{gi:02d}.png")
-        side_panel(panel, gi, n_main, ev, alive, pts, order, ev.get("cut_to"), out)
+        side_panel(panel, gi, n_main, ev, alive, pts, order, ev.get("cut_to"), out, boosted, mult)
         rk, clip, used = play_event(ev, alive, spec["seed"] * 1000 + gi * 7, tmp, gi, log)
         dst = os.path.join(tmp, f"seg{gi:02d}.mp4")
-        T.composite(clip, panel, CROP, dst, ev.get("speed", 1.0))
+        composite(clip, panel, dst, ev.get("speed", 1.0))
         os.remove(clip)
         snaps[round(elapsed[0] + 1.0, 1)] = cairo.ImageSurface.create_from_png(panel)
         title = "Final" if ev.get("final") else f"Event {gi}"
@@ -382,14 +482,17 @@ def render(spec, out_path):
         pts0 = dict(pts)
         m = len(rk)
         for place, k in enumerate(rk):
-            pts[k] += (m - place) * mult
+            pts[k] += (m - place) * mult * (2 if k in boosted else 1)
         new = sort_table(alive, pts, rk)
+        new_leader = new[0] if leader0 is not None and new[0] != leader0 else None
+        if new_leader:
+            lead_changes.append({"event": gi, "from": leader0, "to": new_leader})
         cut_to = ev.get("cut_to")
         head = f"{FLAGS[rk[0]]['name'].upper()} WINS {GAME_NAME.get(used, used)}"
         sub = ("FINAL TABLE" if ev is events[-1] else "GRAND FINAL TABLE") if ev.get("final") else \
             (f"After event {gi}" + (f"  ·  bottom {len(alive) - cut_to} are out" if cut_to else ""))
         add(card(standings_card, f"t{gi:02d}", order, new, pts0, pts, head, sub, cut_to, rk[0],
-                 spec["seed"] + gi), None, alive)
+                 spec["seed"] + gi, boosted, new_leader), None, alive)
         last_rank = rk
         if cut_to and cut_to < len(alive):
             gone = new[cut_to:]
@@ -415,7 +518,7 @@ def render(spec, out_path):
     return {"duration": round(dur, 2), "winner": FLAGS[champ]["name"],
             "participants": [FLAGS[k]["name"] for k in keys], "ranking": [FLAGS[k]["name"] for k in final_order],
             "games": log, "chapters": chapters, "thumbnail": thumb, "contact_sheet": sheet,
-            "screen_share": share, "screen_share_median": sorted(share.values())[len(share) // 2]}
+            "screen_share": share, "lead_changes": lead_changes, "screen_share_median": sorted(share.values())[len(share) // 2]}
 
 
 def sanity(spec):
