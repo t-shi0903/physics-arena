@@ -41,6 +41,20 @@
 "tr": "%0 vs %100 Yumuşaklık vs Tek Direk",
 "vi": "0% vs 100% Độ mềm vs Một cột trụ"
 },
+"0% vs 100% softness: the same object from rock-hard to jelly, dropped on spikes, poles and stairs. Real physics, rendered in 3D. Newest first.": {
+"ar": "0% مقابل 100% نعومة: الجسم نفسه ينتقل من صلب كالصخر إلى هلامي كالجيلي، ويُسقط على أشواك وأعمدة ودرجات. فيزياء حقيقية، معروضة بثلاثة أبعاد. الأحدث أولاً.",
+"de": "0% vs 100% Weichheit: Dasselbe Objekt wird von felsenhart zu Pudding, fällt auf Spitzen, Stangen und Treppen. Echte Physik, in 3D gerendert. Neueste zuerst.",
+"es": "0% vs 100% de suavidad: el mismo objeto pasa de duro como roca a gelatina, y se deja caer sobre pinchos, postes y escaleras. Física real, renderizada en 3D. Lo más nuevo primero.",
+"fr": "0% vs 100% de souplesse : le même objet passe de dur comme la roche à gélatineux, lâché sur des pointes, des poteaux et des escaliers. De la vraie physique, rendue en 3D. Les plus récents en premier.",
+"hi": "0% vs 100% नरमी: वही वस्तु पत्थर जैसी सख्त से जेली जैसी नरम तक, काँटों, खंभों और सीढ़ियों पर गिराई गई। असली फिज़िक्स, 3D में रेंडर। सबसे नई पहले।",
+"id": "0% vs 100% kelembutan: benda yang sama dari keras seperti batu sampai kenyal seperti jeli, dijatuhkan ke duri, tiang, dan tangga. Fisika sungguhan, dirender dalam 3D. Terbaru dulu.",
+"it": "0% vs 100% di morbidezza: lo stesso oggetto passa da duro come roccia a gelatinoso, lasciato cadere su punte, pali e scale. Vera fisica, renderizzata in 3D. Prima i più recenti.",
+"ja": "0% vs 100%のやわらかさ：同じ物体がカチカチの岩からプルプルのゼリーへ。トゲ、ポール、階段の上に落としてみた。リアルな物理演算を3Dで再現。新しい順。",
+"ko": "0% vs 100% 부드러움: 같은 물체가 바위처럼 단단한 상태에서 젤리처럼 말랑한 상태로 바뀌어, 가시, 기둥, 계단 위에 떨어집니다. 실제 물리를 3D로 구현. 최신순.",
+"pt": "0% vs 100% de maciez: o mesmo objeto vai de duro como pedra a gelatina, caindo sobre espinhos, postes e escadas. Física real, renderizada em 3D. Mais recentes primeiro.",
+"tr": "0% vs 100% yumuşaklık: aynı nesne kaya kadar sert halden jöle kıvamına geçiyor, dikenlere, direklere ve merdivenlere düşürülüyor. Gerçek fizik, 3D olarak işlendi. En yeniler önce.",
+"vi": "0% vs 100% độ mềm: cùng một vật thể từ cứng như đá đến mềm như thạch, thả xuống gai nhọn, cột và cầu thang. Vật lý thật, dựng hình 3D. Mới nhất lên trước."
+},
 "10% vs 1000% Gravity on Spikes": {
 "ar": "جاذبية 10% ضد 1000% على الأشواك",
 "de": "10% vs 1000% Schwerkraft auf Spitzen",
@@ -124,6 +138,20 @@
 "pt": "Laboratório de Física 3D",
 "tr": "3D Fizik Laboratuvarı",
 "vi": "Phòng Thí Nghiệm Vật Lý 3D"
+},
+"Softness Experiments": {
+"ar": "تجارب النعومة",
+"de": "Weichheits-Experimente",
+"es": "Experimentos de Suavidad",
+"fr": "Expériences de Souplesse",
+"hi": "नरमी के प्रयोग",
+"id": "Eksperimen Kelembutan",
+"it": "Esperimenti di Morbidezza",
+"ja": "やわらかさ実験",
+"ko": "부드러움 실험",
+"pt": "Experimentos de Maciez",
+"tr": "Yumuşaklık Deneyleri",
+"vi": "Thí Nghiệm Độ Mềm"
 },
 "What does bounciness really do? A jelly ball meets the stairs at 0%, then step by step up to 100%.": {
 "ar": "ماذا يفعل الارتداد حقًا؟ كرة الجيلي تواجه الدرج بنسبة 0%، ثم خطوة بخطوة حتى 100%!",
