@@ -166,6 +166,103 @@ def theme_of(spec):
 
 
 STAGE_POOL = ["pins", "ramps", "spinners", "belts", "portals", "springs"]
+# Course families (owner 2026-12-15: "マーブルレースはコースを変えたら全然別のものになる ... ちゃんとやっていくべき").
+# A layout changes the whole SHAPE of the course (what the race looks like from the first second), not only the
+# order of the same stages: each family has its own opener and stage pool, and spec.layout is a condition in
+# pipeline/distinct.py, so two races in a row never share one. "classic" = the course every race had until 12-15.
+LAYOUTS = {
+    "classic":  {"opener": ("ramps", "belts"), "pool": STAGE_POOL},
+    "pinball":  {"opener": ("funnels",), "pool": ["pins", "springs", "portals", "mill", "funnels"]},
+    "factory":  {"opener": ("stairs",), "pool": ["belts", "stairs", "mill", "lanes", "spinners"]},
+    "chutes":   {"opener": ("lanes",), "pool": ["lanes", "funnels", "ramps", "mill", "stairs"]},
+    "windmill": {"opener": ("mill",), "pool": ["mill", "spinners", "funnels", "springs", "pins"]},
+}
+LAYOUT_KEYS = sorted(LAYOUTS)
+
+
+def layout_of(spec):
+    k = spec.get("layout")
+    if k in LAYOUTS:
+        return k
+    return "classic" if spec.get("stages") else LAYOUT_KEYS[(int(spec.get("seed", 0)) * 5 + 1) % len(LAYOUT_KEYS)]
+
+
+def add_funnel(w, c, y, r, rng):
+    """V-funnel: two steep walls meeting at an off-centre throat (4.6 marble radii, no two-marble arch), a spinning
+    bar right under the throat scatters whoever comes out first."""
+    gap = 4.6 * r
+    cx = float(rng.uniform(400, 680))
+    hy = y + 380
+    a1, a2 = (LEFT, y + 40), (RIGHT, y + 40)
+    w.add_segment(a1, (cx - gap / 2, hy), 8)
+    w.add_segment(a2, (cx + gap / 2, hy), 8)
+    w.add_spinner((cx, hy + 200), 2 * gap + 60, (1 if rng.integers(2) else -1) * float(rng.uniform(4.0, 5.2)), 9)
+    add_bumper(w, c, (float(rng.uniform(200, 330)), hy + 330), 40)
+    add_bumper(w, c, (float(rng.uniform(750, 880)), hy + 330), 40)
+
+
+def add_mill(w, c, y, rng):
+    """Windmills: two big crosses (two crossing spinning bars each) turning in opposite directions."""
+    xs = [(370, 710), (710, 370)][int(rng.integers(2))]
+    for j, x in enumerate(xs):
+        om = (1 if j % 2 else -1) * float(rng.uniform(2.6, 3.4))
+        ln = float(rng.uniform(360, 400))     # tips stay > 2 marbles from the walls (no pinch -> no slingshot)
+        cy = y + 260 + j * 420
+        b1 = w.add_spinner((x, cy), ln, om, 10)
+        b2 = w.add_spinner((x, cy), ln, om, 10)
+        b2.angle = math.pi / 2
+        add_bumper(w, c, (1080 - x, cy + 40), 44)
+
+
+def add_stairs(w, c, y, r, rng):
+    """Staircase: three wide steps tilted ~15 deg, each one dropping onto the next (marbles hop down, the faster ones
+    skip steps), first one way then back. The drop under each tip (75 px) is wider than a marble, so nothing wedges
+    between a tip and the step below; tips stay 3 marbles from the walls."""
+    flip = bool(rng.integers(2))
+    step_w, drop, tilt = 250, 150, 75   # last tip 3.5 marbles from the wall (12-15: 2.3 -> pile-ups)
+    for half in range(2):
+        right = (half == 0) != flip
+        y0 = y + 70 + half * 620
+        for k in range(3):
+            if right:
+                x0 = LEFT + k * (step_w + 15)
+                a, b = (x0, y0 + k * drop), (x0 + step_w, y0 + k * drop + tilt)
+            else:
+                x0 = RIGHT - k * (step_w + 15)
+                a, b = (x0, y0 + k * drop), (x0 - step_w, y0 + k * drop + tilt)
+            if k == 0:
+                corner_fillet(w, a, b)
+            w.add_segment(a, b, 8)
+        add_bumper(w, c, ((RIGHT - 170) if right else (LEFT + 170), y0 + 2 * drop + 230), 36)
+
+
+def add_lanes(w, c, y, r, rng):
+    """Three parallel chutes: a pin splitter decides who drops into which lane; the lanes differ (open + boost
+    pad / dense pins / spinning bar), so the field splits up and meets again at the bottom."""
+    peg_row(w, y + 60, LEFT + 145, RIGHT - 40, 260, 11, r)
+    x1, x2 = LEFT + (RIGHT - LEFT) / 3, LEFT + 2 * (RIGHT - LEFT) / 3
+    top, bot = y + 150, y + 830
+    for x in (x1, x2):
+        w.add_segment((x, top), (x, bot), 7)
+        w.add_segment((x - 40, top - 50), (x, top), 6)    # caps: nothing balances on a wall top
+        w.add_segment((x + 40, top - 50), (x, top), 6)
+    lanes = [(LEFT, x1), (x1, x2), (x2, RIGHT)]
+    kinds = ["open", "pins", "spin"]
+    kinds = [kinds[int(i)] for i in rng.permutation(3)]
+    for (a, b), kind in zip(lanes, kinds):
+        mid = (a + b) / 2
+        if kind == "open":
+            add_pad(w, c, (mid + 60, top + 250), (mid - 60, top + 300), r)
+            w.add_segment((a + 10, top + 330), (mid + 40, top + 400), 6)
+        elif kind == "pins":
+            for row in range(4):
+                xx = mid + (-55 if row % 2 else 55)
+                w.add_peg((xx, top + 130 + row * 140), 11)
+        else:
+            w.add_spinner((mid, top + 360), (b - a) - 4 * r - 50, float(rng.choice([-1, 1])) * 4.4, 8)   # no pinch at the walls
+    # merge: shallow V back to the middle so the lanes meet
+    w.add_segment((LEFT, bot - 20), (440, bot + 120), 8)
+    w.add_segment((RIGHT, bot - 20), (640, bot + 120), 8)
 
 
 def build(spec):
@@ -175,21 +272,26 @@ def build(spec):
     n_mid = max(1, spec["sections"] - 3)
     # every race draws its own stage list (owner 2026-12-10: "ステージ毎回違う、新しいシステム"): the new systems
     # (belts, portals, springs) come first in the draw so each race shows at least one of them
-    pool = list(spec.get("stages") or STAGE_POOL)
-    new_sys = [k for k in ("belts", "portals", "springs") if k in pool]
+    lay = LAYOUTS[layout_of(spec)]
+    pool = list(spec.get("stages") or lay["pool"])
+    new_sys = [k for k in ("belts", "portals", "springs", "funnels", "mill", "stairs", "lanes") if k in pool]
     first = [new_sys[int(rng.integers(len(new_sys)))]] if new_sys else []
     rest = [pool[int(i)] for i in rng.permutation(len(pool)) if pool[int(i)] not in first]
     mid = (first + rest)[:n_mid]
     mid = [mid[int(i)] for i in rng.permutation(len(mid))]
     while len(mid) < n_mid:
         mid.append(pool[int(rng.integers(len(pool)))])
-    opener = "belts" if spec.get("stages") is None and rng.random() < 0.4 else "ramps"
+    if layout_of(spec) == "classic":
+        opener = "belts" if spec.get("stages") is None and rng.random() < 0.4 else "ramps"
+    else:
+        opener = lay["opener"][int(rng.integers(len(lay["opener"])))]
     order = [opener] + mid[: n_mid // 2] + ["gate"] + mid[n_mid // 2:] + ["gate", "final"]
     for i in range(1, len(order)):  # no two identical stages in a row
         if order[i] == order[i - 1] and order[i] not in ("gate", "final"):
             order[i] = next(k for k in pool + ["pins", "spinners"] if k not in (order[i - 1], order[min(i + 1, len(order) - 1)]))
     heights = {"ramps": 1000, "pins": 900, "gate": 760, "spinners": 900, "final": 1150,
-               "belts": 1000, "portals": 1000, "springs": 1000}
+               "belts": 1000, "portals": 1000, "springs": 1000,
+               "funnels": 1000, "mill": 1050, "stairs": 1300, "lanes": 1000}
     finish_y = START_Y + 260 + sum(heights[k] for k in order)
     w = E.World(gravity=(0, GRAV), bounds=(LEFT - 20, -3000, RIGHT + 20, finish_y + 700))
     E.apply_twists(w, spec)
@@ -263,6 +365,14 @@ def build(spec):
                     add_spring(w, c, (LEFT, yy - 60), (LEFT + 240, yy), (1200.0, -300.0))
                 else:
                     add_spring(w, c, (RIGHT, yy - 60), (RIGHT - 240, yy), (-1200.0, -300.0))
+        elif k == "funnels":
+            add_funnel(w, c, y, r, rng)
+        elif k == "mill":
+            add_mill(w, c, y, rng)
+        elif k == "stairs":
+            add_stairs(w, c, y, r, rng)
+        elif k == "lanes":
+            add_lanes(w, c, y, r, rng)
         elif k == "gate":
             gap = 4.6 * r   # > 2 marble widths: two marbles can no longer arch across the throat (12-10)
             cx = float(rng.uniform(440, 640))
@@ -767,7 +877,10 @@ def _twist_chip(ctx, w, tv):
     keys = w.tw["keys"]
     sz, gap = 76, 96
     x0 = E.W / 2 - gap * (len(keys) - 1) / 2
+    soon = {E.LABEL_KEY.get(ev[2]): f for ev, f in E.upcoming(w)}   # telegraph (12-15): countdown ring on the chip
     for j, k in enumerate(keys):
+        if k in soon:
+            E.countdown_ring(ctx, x0 + j * gap, 520, sz * 0.62, soon[k], width=7)
         on = (k == "wind" and wind) or (k == "low_gravity" and g < 0.9) or (k == "heavy_end" and g > 1.2) or \
             k in ("bouncy", "tiny") or (k == "rocket" and any(b.get("rkt_until", -1) > w.t for b in w.balls))
         pulse = 1 + 0.12 * math.sin(tv * 12) if on and k not in ("bouncy", "tiny") else 1.0
@@ -1052,6 +1165,12 @@ def render(spec, out_path):
                 ctx.set_source_rgb(*((1, 1, 1) if (i + row) % 2 else (0.08, 0.08, 0.08)))
                 ctx.rectangle(x, race.finish_y + row * sq, sq, sq); ctx.fill()
         lead_idx = race.finishers[0] if race.finishers else (rank[0] if rank else None)
+        rocket_next = {}
+        for ev, f in E.upcoming(w):   # same pick as engine._twist_tick: the marbles nearest the lava
+            if ev[1] == "rocket":
+                al_ = sorted(E._live(w), key=lambda b: b["body"].position.y)
+                for b in al_[:min(int(ev[3] or 1), max(0, len(al_) - 1))]:
+                    rocket_next[b["idx"]] = f
         for b in w.balls:  # motion trails
             if b["out"]:
                 continue
@@ -1075,6 +1194,8 @@ def render(spec, out_path):
                 ctx.new_path(); ctx.set_source_rgba(1, 0.55, 0.1, a_); ctx.arc(p.x, p.y, b["r"] * 1.7, 0, 2 * math.pi); ctx.fill()
                 ctx.new_path(); ctx.set_source_rgba(1, 0.9, 0.4, 0.9); ctx.set_line_width(4)
                 ctx.arc(p.x, p.y, b["r"] * 1.7, 0, 2 * math.pi); ctx.stroke()
+            if rocket_next.get(b["idx"]) is not None:   # telegraph (12-15): who gets the next rocket, countdown
+                E.countdown_ring(ctx, p.x, p.y, b["r"] + 18, rocket_next[b["idx"]], (1.0, 0.55, 0.15), 7)
             if b.get("rkt_until", -1) > w.t:   # LAST-PLACE ROCKET: flame jet behind the marble along its path
                 v = b["body"].velocity
                 vl = max(v.length, 1.0)
@@ -1273,6 +1394,7 @@ def render(spec, out_path):
             "out_order": [names[i] for (_, i, _) in race.outs],
             "saved": [names[i] for (_, i) in race.saves],
             "participants": names, "sections": race.order, "theme": theme_of(spec),
+            "layout": layout_of(spec),
             "world_check": res["report"], "pacing": evaluate(res), "contact_sheet": sheet}
 
 

@@ -1,0 +1,47 @@
+{
+ "id": "2026-12-20q",
+ "sim": "bomb_tag",
+ "spec": {
+  "seed": 73392,
+  "twists": [
+   "items"
+  ],
+  "n": 6,
+  "participants": "countries",
+  "league": true,
+  "hook_sub": "Touch to pass it | Twist: Mystery Items"
+ },
+ "variant_key": "variety:bomb_tag:items:league:6",
+ "meta": {
+  "title": "Bomb tag but mystery items drop in · Matchday {md}",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "hot potato",
+   "bomb",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "Free item in the middle. What could go wrong?"
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "league",
+  "n": 6,
+  "rule": "bomb_tag",
+  "format": "bomb_tag",
+  "twist": "items",
+  "rule_detail": "MYSTERY ITEMS",
+  "league": true,
+  "title_style": "twist+matchday_suffix",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "variety.py",
+  "novelty": "twist",
+  "role": "series",
+  "cta": "league_table",
+  "rerolled": "distinct: R2 same conditions as 2026-12-17q (territory_war[plain]) within the last 12"
+ },
+ "hypothesis": "シリーズ枠（ワールドリーグ第N節、形式は毎回ローテーション）。単発と比べて subs_per_1k と完走率が上がるか（labels.league / role=series）"
+}

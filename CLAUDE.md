@@ -183,6 +183,11 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   audit every run; when a format runs out of conditions (territory_war, clone_clash, ring_escape have none yet;
   lab has ~18 experiment x stage pairs) add real rule/stage knobs or experiments instead of relaxing the rule.
   Exception only by hand: `labels.distinct_ok` = reason.
+  **Owner 2026-12-15 ("何が起こってるかわからない", "また来た")**: R3 = the same format is not in the 3 videos before
+  (so never the same slot two days running; planners also keep it to 2 per 9 = `format_ok`), R4 = one twist per
+  video (stacked pairs are off, CHAOS KICKS retired: `variety.RETIRED`). Every timed twist is telegraphed 0.9 s
+  before it fires (icon + closing ring, targets marked; lever `telegraph`). Marble races rotate 5 course families
+  (`marble_race.LAYOUTS` / `variety.MARBLE_LAYOUTS`, spec.layout counts as a condition). League slot formats: 6.
 - **New formats on a cadence (owner 2026-12-15: "形式は定期的に増やしてや")**: a Claude scheduled task builds one new
   format every 3 days, alternating 2D / 3D lab (`NEW_FORMATS.md`: procedure + log). New 2D formats are registered in
   `variety.NEW_SIMS` and get the explore slot first until each has 3 Shorts. 2026-12-15: clone_clash, ring_escape.

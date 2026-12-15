@@ -1,0 +1,48 @@
+{
+ "id": "2026-12-20p",
+ "sim": "marble_race",
+ "spec": {
+  "seed": 2020,
+  "n": 8,
+  "participants": "countries",
+  "countries": [
+   "US",
+   "GB",
+   "CA",
+   "AU",
+   "DE",
+   "FR",
+   "NL",
+   "SE"
+  ],
+  "target_seconds": 20,
+  "cta_text": "SUBSCRIBE + COMMENT YOUR COUNTRY TO ENTER"
+ },
+ "variant_key": "exploit:marble_race:Eight flags, one lava flow",
+ "meta": {
+  "title": "The lava is faster than you think. Pick a flag",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "marble race",
+   "lava",
+   "race"
+  ],
+  "first_comment": "The lava has never lost a race. Allegedly."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "anglo",
+  "n": 8,
+  "rule": "marble_race",
+  "format": "marble_race",
+  "role": "exploit",
+  "novelty": "exploit",
+  "league": false,
+  "cta": "daily",
+  "title_style": "question",
+  "source": "planner-2026-12-13"
+ },
+ "hypothesis": "実績枠：溶岩レース（ツイストなし）の作り直し。v24h が同形式の 12s(1,042)と同じ帯か、ツイスト回より上かを見る"
+}

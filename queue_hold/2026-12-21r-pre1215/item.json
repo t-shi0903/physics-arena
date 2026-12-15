@@ -1,0 +1,54 @@
+{
+ "id": "2026-12-21r",
+ "sim": "bomb_tag",
+ "spec": {
+  "seed": 52817,
+  "twists": [
+   "magnet"
+  ],
+  "n": 7,
+  "participants": "countries",
+  "countries": [
+   "US",
+   "GB",
+   "DE",
+   "CA",
+   "NL",
+   "SE",
+   "AU"
+  ],
+  "hook_sub": "Touch to pass it | Twist: Magnet core"
+ },
+ "variant_key": "variety:bomb_tag:magnet:anglo:7",
+ "meta": {
+  "title": "Bomb tag but the center is a magnet",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "hot potato",
+   "bomb",
+   "magnet",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "The magnet pulls everyone in. The bomb thinks that is hilarious."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "anglo",
+  "n": 7,
+  "rule": "bomb_tag",
+  "format": "bomb_tag",
+  "twist": "magnet",
+  "rule_detail": "MAGNET CORE",
+  "league": false,
+  "title_style": "twist_suffix",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "planner (variety.py swapped: sword fatigued, sword+shockwave weak)",
+  "novelty": "twist",
+  "role": "explore"
+ },
+ "hypothesis": "探索枠：爆弾タグで未投稿の仕掛け「中心が磁石」（逃げ場が減る＝パスが増える＝密度）。剣（飽き）を避けて、爆弾の新条件が普段並みに伸びるか"
+}

@@ -1,41 +1,52 @@
 {
  "id": "2026-12-19r",
- "sim": "clone_clash",
+ "sim": "bomb_tag",
  "spec": {
-  "seed": 80824,
-  "n": 2,
-  "participants": "colors",
-  "colors": [
-   "CYAN",
-   "RED"
-  ]
+  "seed": 70492,
+  "twists": [
+   "giant"
+  ],
+  "n": 6,
+  "participants": "countries",
+  "countries": [
+   "NO",
+   "NL",
+   "SE",
+   "FI",
+   "DE",
+   "DK"
+  ],
+  "hook_sub": "Touch to pass it | Twist: Giant Mode"
  },
- "variant_key": "explore:clone_clash:CYAN vs RED: every bounce makes a clone",
+ "variant_key": "variety:bomb_tag:giant:nordic:6",
  "meta": {
-  "title": "CYAN vs RED: every bounce makes a clone",
+  "title": "Bomb tag but everyone is GIANT",
   "tags": [
    "physics",
    "simulation",
    "satisfying",
-   "clone",
-   "versus",
-   "1v1"
+   "hot potato",
+   "bomb",
+   "countries",
+   "flags"
   ],
-  "first_comment": "Every bounce is a new employee. No interviews."
+  "first_comment": "Same arena. Way less room."
  },
  "labels": {
-  "participants": "colors",
-  "group": "colors",
-  "n": 2,
-  "rule": "clone_clash",
+  "participants": "countries",
+  "group": "nordic",
+  "n": 6,
+  "rule": "bomb_tag",
+  "format": "bomb_tag",
+  "twist": "giant",
+  "rule_detail": "GIANT MODE",
   "league": false,
-  "role": "explore",
-  "format": "clone_clash",
-  "source": "variety.py",
-  "novelty": "new_format",
-  "hook": "number_hook+question",
+  "title_style": "twist_suffix",
+  "hook": "twist_banner",
   "ending": "winner+question",
-  "replaced": "bomb_tag (Bomb tag but the center is a magnet) -> queue_hold, owner 2026-12-15 wants new formats"
+  "source": "variety.py",
+  "novelty": "twist",
+  "role": "explore"
  },
- "hypothesis": "新形式 clone_clash（2026-12-15）: 1つの問い＋衝突ごとに動く数字（research 2026-12-14）。初動カーブと stayed を既存形式の中央値と比べ、勝てば実績枠へ"
+ "hypothesis": "ツイスト『GIANT MODE』（bomb_tag）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
 }

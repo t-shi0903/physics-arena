@@ -1,0 +1,33 @@
+{
+ "id": "2026-12-19p",
+ "sim": "bomb_tag",
+ "spec": {
+  "seed": 64499,
+  "n": 6,
+  "participants": "colors"
+ },
+ "variant_key": "exploit:bomb_tag:Don't hold the bomb: 6 colors, 1 survivor",
+ "meta": {
+  "title": "Don't hold the bomb: 6 colors, 1 survivor",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "hot potato",
+   "bomb"
+  ],
+  "first_comment": "Hot potato, but the potato is a bomb."
+ },
+ "labels": {
+  "participants": "colors",
+  "group": "colors",
+  "n": 6,
+  "rule": "bomb_tag",
+  "role": "exploit",
+  "format": "bomb_tag",
+  "source": "variety.py",
+  "novelty": "exploit",
+  "rerolled": "distinct: R2 same conditions as 2026-12-17q (territory_war[plain]) within the last 12"
+ },
+ "hypothesis": "実績枠：これまで再生が良かった bomb_tag の作り直し（参加者・問いを変える）。冒険枠との差を labels.role で比較"
+}

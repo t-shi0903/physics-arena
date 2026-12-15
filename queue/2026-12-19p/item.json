@@ -1,33 +1,41 @@
 {
  "id": "2026-12-19p",
- "sim": "bomb_tag",
+ "sim": "shrinking_arena",
  "spec": {
-  "seed": 64499,
-  "n": 6,
-  "participants": "colors"
+  "seed": 62099,
+  "participants": "colors",
+  "exits": 1,
+  "gravity": 1100,
+  "spin_deg_per_s": 70,
+  "target_seconds": 22
  },
- "variant_key": "exploit:bomb_tag:Don't hold the bomb: 6 colors, 1 survivor",
+ "variant_key": "colors:heavy",
  "meta": {
-  "title": "Don't hold the bomb: 6 colors, 1 survivor",
+  "title": "Heavy gravity battle: 8 colors",
+  "description": "Pick your color before it starts! A real physics simulation: the ring shrinks, the exits spin, the last one inside wins.\nComment your pick and who you want to see next.\n#physics #simulation #satisfying #shorts",
   "tags": [
    "physics",
    "simulation",
    "satisfying",
-   "hot potato",
-   "bomb"
+   "battle royale",
+   "bouncing balls",
+   "colors"
   ],
-  "first_comment": "Hot potato, but the potato is a bomb."
+  "first_comment": "One exit, zero manners."
  },
  "labels": {
   "participants": "colors",
-  "group": "colors",
-  "n": 6,
-  "rule": "bomb_tag",
-  "role": "exploit",
-  "format": "bomb_tag",
+  "group": null,
+  "n": 8,
+  "rule": "survival_ring",
+  "rule_detail": "heavy gravity",
+  "hook": "burst_start+pick_text",
+  "ending": "winner+question",
+  "length_target_s": 22,
   "source": "variety.py",
-  "novelty": "exploit",
-  "rerolled": "distinct: R2 same conditions as 2026-12-17q (territory_war[plain]) within the last 12"
+  "role": "exploit",
+  "format": "shrinking_arena",
+  "novelty": "exploit"
  },
- "hypothesis": "実績枠：これまで再生が良かった bomb_tag の作り直し（参加者・問いを変える）。冒険枠との差を labels.role で比較"
+ "hypothesis": "実績枠：これまで再生が良かった shrinking_arena の作り直し（参加者・問いを変える）。冒険枠との差を labels.role で比較"
 }

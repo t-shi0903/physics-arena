@@ -1,0 +1,45 @@
+{
+ "id": "2026-12-16p",
+ "sim": "shrinking_arena",
+ "spec": {
+  "seed": 89689,
+  "participants": "countries",
+  "exits": 1,
+  "gravity": 1100,
+  "spin_deg_per_s": 70,
+  "target_seconds": 26,
+  "n": 12
+ },
+ "variant_key": "random12:heavy",
+ "meta": {
+  "title": "Heavy gravity battle: 12 countries",
+  "description": "Pick your country before it starts! A real physics simulation: the ring shrinks, the exits spin, the last one inside wins.\nComment your pick and who you want to see next.\n#physics #simulation #satisfying #shorts",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "battle royale",
+   "bouncing balls",
+   "countries",
+   "flags",
+   "country battle"
+  ],
+  "first_comment": "One exit, zero manners."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "random12",
+  "n": 12,
+  "rule": "survival_ring",
+  "rule_detail": "heavy gravity",
+  "hook": "burst_start+pick_text",
+  "ending": "winner+question",
+  "length_target_s": 26,
+  "source": "variety.py",
+  "role": "exploit",
+  "format": "shrinking_arena",
+  "novelty": "exploit",
+  "rerolled": "distinct: R2 same conditions as 2026-12-13s (sword_battle[duel, grow:base, no_damage]) within the last 12"
+ },
+ "hypothesis": "実績枠：これまで再生が良かった shrinking_arena の作り直し（参加者・問いを変える）。冒険枠との差を labels.role で比較"
+}

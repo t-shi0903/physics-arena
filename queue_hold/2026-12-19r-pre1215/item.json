@@ -1,0 +1,41 @@
+{
+ "id": "2026-12-19r",
+ "sim": "clone_clash",
+ "spec": {
+  "seed": 80824,
+  "n": 2,
+  "participants": "colors",
+  "colors": [
+   "CYAN",
+   "RED"
+  ]
+ },
+ "variant_key": "explore:clone_clash:CYAN vs RED: every bounce makes a clone",
+ "meta": {
+  "title": "CYAN vs RED: every bounce makes a clone",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "clone",
+   "versus",
+   "1v1"
+  ],
+  "first_comment": "Every bounce is a new employee. No interviews."
+ },
+ "labels": {
+  "participants": "colors",
+  "group": "colors",
+  "n": 2,
+  "rule": "clone_clash",
+  "league": false,
+  "role": "explore",
+  "format": "clone_clash",
+  "source": "variety.py",
+  "novelty": "new_format",
+  "hook": "number_hook+question",
+  "ending": "winner+question",
+  "replaced": "bomb_tag (Bomb tag but the center is a magnet) -> queue_hold, owner 2026-12-15 wants new formats"
+ },
+ "hypothesis": "新形式 clone_clash（2026-12-15）: 1つの問い＋衝突ごとに動く数字（research 2026-12-14）。初動カーブと stayed を既存形式の中央値と比べ、勝てば実績枠へ"
+}

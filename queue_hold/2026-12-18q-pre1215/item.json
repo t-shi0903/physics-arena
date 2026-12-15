@@ -1,0 +1,46 @@
+{
+ "id": "2026-12-18q",
+ "sim": "bomb_tag",
+ "spec": {
+  "seed": 44785,
+  "twists": [
+   "giant",
+   "vortex"
+  ],
+  "n": 6,
+  "participants": "countries",
+  "league": true,
+  "hook_sub": "Touch to pass it | Twist: Giant Mode + Vortex"
+ },
+ "variant_key": "variety:bomb_tag:giant+vortex:league:6",
+ "meta": {
+  "title": "Bomb tag: GIANT MODE + VORTEX · Matchday {md}",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "hot potato",
+   "bomb",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "Bigger bombs, a spinning floor, same old excuses."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "league",
+  "n": 6,
+  "rule": "bomb_tag",
+  "format": "bomb_tag",
+  "twist": "giant+vortex",
+  "rule_detail": "GIANT MODE + VORTEX",
+  "league": true,
+  "title_style": "twist+matchday_suffix",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "planner-2026-12-13",
+  "novelty": "twist",
+  "role": "series"
+ },
+ "hypothesis": "シリーズ枠（ワールドリーグ第N節、形式は毎回ローテーション）。単発と比べて subs_per_1k と完走率が上がるか（labels.league / role=series）"
+}

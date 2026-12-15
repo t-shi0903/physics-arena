@@ -1,0 +1,45 @@
+{
+ "id": "2026-12-18r",
+ "sim": "ring_escape",
+ "spec": {
+  "seed": 15255,
+  "n": 6,
+  "participants": "countries",
+  "countries": [
+   "US",
+   "GB",
+   "FR",
+   "IT",
+   "NL",
+   "BE"
+  ]
+ },
+ "variant_key": "explore:ring_escape:6 flags, 3 rings. First one out wins",
+ "meta": {
+  "title": "6 flags, 3 rings. First one out wins",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "escape",
+   "ring escape",
+   "race"
+  ],
+  "first_comment": "Bricks have feelings. Numbered ones."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "west",
+  "n": 6,
+  "rule": "ring_escape",
+  "league": false,
+  "role": "explore",
+  "format": "ring_escape",
+  "source": "variety.py",
+  "novelty": "new_format",
+  "hook": "number_hook+question",
+  "ending": "winner+question",
+  "replaced": "marble_race (Lava race but last place gets a rocket) -> queue_hold, owner 2026-12-15 wants new formats"
+ },
+ "hypothesis": "新形式 ring_escape（2026-12-15）: 1つの問い＋衝突ごとに動く数字（research 2026-12-14）。初動カーブと stayed を既存形式の中央値と比べ、勝てば実績枠へ"
+}

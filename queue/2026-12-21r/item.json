@@ -1,54 +1,57 @@
 {
  "id": "2026-12-21r",
- "sim": "bomb_tag",
+ "sim": "marble_race",
  "spec": {
-  "seed": 52817,
+  "seed": 34012,
   "twists": [
-   "magnet"
+   "heavy_end"
   ],
-  "n": 7,
+  "n": 8,
   "participants": "countries",
   "countries": [
-   "US",
-   "GB",
    "DE",
-   "CA",
+   "DK",
+   "GB",
+   "IS",
    "NL",
+   "NO",
    "SE",
-   "AU"
+   "FI"
   ],
-  "hook_sub": "Touch to pass it | Twist: Magnet core"
+  "target_seconds": 20,
+  "layout": "windmill"
  },
- "variant_key": "variety:bomb_tag:magnet:anglo:7",
+ "variant_key": "variety:marble_race:heavy_end:nordic:8",
  "meta": {
-  "title": "Bomb tag but the center is a magnet",
+  "title": "Lava race and gravity doubles at the end (8 flags)",
   "tags": [
    "physics",
    "simulation",
    "satisfying",
-   "hot potato",
-   "bomb",
-   "magnet",
+   "marble race",
+   "lava",
+   "race",
    "countries",
    "flags"
   ],
-  "first_comment": "The magnet pulls everyone in. The bomb thinks that is hilarious."
+  "first_comment": "The final drop hits different."
  },
  "labels": {
   "participants": "countries",
-  "group": "anglo",
-  "n": 7,
-  "rule": "bomb_tag",
-  "format": "bomb_tag",
-  "twist": "magnet",
-  "rule_detail": "MAGNET CORE",
+  "group": "nordic",
+  "n": 8,
+  "rule": "marble_race",
+  "format": "marble_race",
+  "twist": "heavy_end",
+  "rule_detail": "HEAVY FINISH",
   "league": false,
   "title_style": "twist_suffix",
   "hook": "twist_banner",
   "ending": "winner+question",
-  "source": "planner (variety.py swapped: sword fatigued, sword+shockwave weak)",
+  "source": "variety.py",
   "novelty": "twist",
-  "role": "explore"
+  "role": "explore",
+  "layout": "windmill"
  },
- "hypothesis": "探索枠：爆弾タグで未投稿の仕掛け「中心が磁石」（逃げ場が減る＝パスが増える＝密度）。剣（飽き）を避けて、爆弾の新条件が普段並みに伸びるか"
+ "hypothesis": "ツイスト『HEAVY FINISH』（marble_race）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
 }

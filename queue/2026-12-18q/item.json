@@ -1,46 +1,38 @@
 {
  "id": "2026-12-18q",
- "sim": "bomb_tag",
+ "sim": "ring_escape",
  "spec": {
-  "seed": 44785,
-  "twists": [
-   "giant",
-   "vortex"
-  ],
+  "seed": 21457,
   "n": 6,
   "participants": "countries",
-  "league": true,
-  "hook_sub": "Touch to pass it | Twist: Giant Mode + Vortex"
+  "league": true
  },
- "variant_key": "variety:bomb_tag:giant+vortex:league:6",
+ "variant_key": "league:exploit:ring_escape:Break out of 3 rings: 5 flags race",
  "meta": {
-  "title": "Bomb tag: GIANT MODE + VORTEX · Matchday {md}",
+  "title": "Break out of 3 rings: 6 flags race · Matchday {md}",
   "tags": [
    "physics",
    "simulation",
    "satisfying",
-   "hot potato",
-   "bomb",
-   "countries",
-   "flags"
+   "escape",
+   "ring escape",
+   "race"
   ],
-  "first_comment": "Bigger bombs, a spinning floor, same old excuses."
+  "first_comment": "The gap moves. Your pick panics."
  },
  "labels": {
   "participants": "countries",
-  "group": "league",
+  "group": "league_roster",
   "n": 6,
-  "rule": "bomb_tag",
-  "format": "bomb_tag",
-  "twist": "giant+vortex",
-  "rule_detail": "GIANT MODE + VORTEX",
+  "rule": "ring_escape",
   "league": true,
-  "title_style": "twist+matchday_suffix",
-  "hook": "twist_banner",
+  "role": "series",
+  "format": "ring_escape",
+  "source": "variety.py",
+  "novelty": "exploit",
+  "hook": "number_hook+question",
   "ending": "winner+question",
-  "source": "planner-2026-12-13",
-  "novelty": "twist",
-  "role": "series"
+  "cta": "league_table"
  },
- "hypothesis": "シリーズ枠（ワールドリーグ第N節、形式は毎回ローテーション）。単発と比べて subs_per_1k と完走率が上がるか（labels.league / role=series）"
+ "hypothesis": "シリーズ枠（リーグ第N節）。形式を広げて『また来た』を減らす（2026-12-15）"
 }

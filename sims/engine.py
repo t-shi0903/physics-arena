@@ -404,7 +404,8 @@ def apply_twists(w, spec, arena=None, T=None):
         return
     T = float(T or spec.get("target_seconds") or 22)
     tw = {"keys": keys, "radius_mul": 1.0, "sched": [], "pull": None, "swirl": None, "arena": arena,
-          "g0": tuple(w.space.gravity), "pegs": [], "items": [], "item_sched": []}
+          "g0": tuple(w.space.gravity), "pegs": [], "items": [], "item_sched": [],
+          "telegraph": spec.get("telegraph", True)}   # autopilot lever "telegraph" (2026-12-15)
     for k in keys:
         d = TWISTS[k]
         tw["radius_mul"] *= d.get("radius_mul", 1.0)
@@ -793,11 +794,77 @@ def twist_sound(au, t):
     au.add(t + 0.12, tone(midi(84), 0.25, 0.22, 10, True))
 
 
+# Telegraph (owner 2026-12-15: "新しい要素 ... 何が起こってるかわからない"): a twist event that just HAPPENS is noise.
+# For TELEGRAPH_S before every timed event, the screen shows what is coming and to whom: its pictogram in the middle
+# with a closing countdown ring, plus the targets (the two balls that will SWAP linked by a dashed line, the ball
+# that gets the ROCKET glowing, the shockwave charging in the centre). Then the event, then its result
+# (twist_fx). Anticipation -> payoff reads on one watch and needs no words.
+TELEGRAPH_S = 0.9
+
+
+def upcoming(w, lead=TELEGRAPH_S):
+    """[(event, f)] for timed twist events due within `lead` s; f = 1 -> 0 as the event approaches."""
+    tw = getattr(w, "tw", None)
+    if not tw or not tw.get("telegraph", True):
+        return []
+    return [(ev, (ev[0] - w.t) / lead) for ev in tw["sched"]
+            if not ev[4] and 0 < ev[0] - w.t <= lead and ev[0] > 1.2 and len(_live(w)) > 1]
+
+
+def countdown_ring(ctx, x, y, rad, f, rgb=(1.0, 0.85, 0.2), width=9):
+    """A ring that closes as f goes 1 -> 0 (the event fires when it is complete)."""
+    ctx.new_path(); ctx.set_source_rgba(*rgb, 0.25); ctx.set_line_width(width)
+    ctx.arc(x, y, rad, 0, 2 * math.pi); ctx.stroke()
+    ctx.new_path(); ctx.set_source_rgba(*rgb, 0.95); ctx.set_line_width(width)
+    ctx.arc(x, y, rad, -math.pi / 2, -math.pi / 2 + 2 * math.pi * (1 - f)); ctx.stroke()
+
+
+def swap_targets(w, n=1):
+    tw = w.tw
+    cx, cy, _ = tw["arena"]
+    order = sorted(_live(w), key=lambda b: (b["body"].position - (cx, cy)).length)
+    return [(order[-1 - k], order[k]) for k in range(min(int(n or 1), len(order) // 2))]
+
+
+def _draw_telegraph(ctx, w, tw, t):
+    if not tw["arena"]:
+        return
+    cx, cy, R = tw["arena"]
+    R = getattr(w, "R", R)
+    for ev, f in upcoming(w):
+        kind, label = ev[1], ev[2]
+        key = LABEL_KEY.get(label)
+        blink = 0.6 + 0.4 * math.sin(t * 28)
+        if kind == "shock":       # energy gathering in the centre: rings falling inward
+            for k in range(3):
+                rr = R * ((f + k / 3) % 1.0)
+                ctx.new_path(); ctx.set_source_rgba(0.45, 1.0, 0.95, 0.15 + 0.35 * (1 - rr / R)); ctx.set_line_width(8)
+                ctx.arc(cx, cy, max(10, rr), 0, 2 * math.pi); ctx.stroke()
+        elif kind == "swap":      # who trades places with whom, before it happens
+            for a, b in swap_targets(w, ev[3]):
+                pa, pb = a["body"].position, b["body"].position
+                ctx.save(); ctx.set_dash([18, 14], -t * 120)
+                ctx.new_path(); ctx.set_source_rgba(0.75, 0.45, 1.0, 0.85 * blink); ctx.set_line_width(6)
+                ctx.move_to(pa.x, pa.y); ctx.line_to(pb.x, pb.y); ctx.stroke(); ctx.restore()
+                for q in (a, b):
+                    p = q["body"].position
+                    countdown_ring(ctx, p.x, p.y, q["r"] + 16, f, (0.75, 0.45, 1.0), 7)
+        elif kind == "kick":
+            for b in _live(w):
+                p = b["body"].position
+                ctx.new_path(); ctx.set_source_rgba(1.0, 0.85, 0.2, 0.7 * blink); ctx.set_line_width(5)
+                ctx.arc(p.x, p.y, b["r"] + 10 + 14 * f, 0, 2 * math.pi); ctx.stroke()
+        if key:                   # the pictogram of what is coming, with its countdown, in the middle
+            draw_icon(ctx, key, cx, cy, 120, t, alpha=0.55 + 0.3 * (1 - f))
+            countdown_ring(ctx, cx, cy, 78, f)
+
+
 def draw_twists(ctx, w, t=0.0):
     """Draw twist geometry (bumpers) and a small badge naming the active twists. Arena sims (screen = world)."""
     tw = getattr(w, "tw", None)
     if not tw:
         return
+    _draw_telegraph(ctx, w, tw, t)
     _draw_items(ctx, tw, w.t)
     _draw_laser(ctx, w, tw, t)
     _draw_swaps(ctx, tw, w.t)

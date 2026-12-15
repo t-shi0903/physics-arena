@@ -25,6 +25,7 @@ import itertools
 import json
 import os
 import random
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -61,12 +62,17 @@ FORMATS = {
     "marble_race": (["bouncy", "low_gravity", "heavy_end", "wind", "tiny", "rocket"], [8, 10],
                     "Lava race", "Lava race · Matchday {md}", ["marble race", "lava", "race"]),
 }
-# compatible twist pairs (a second twist doubles the number of distinct videos)
-PAIRS = {
+# compatible twist pairs. OFF since 2026-12-15 (owner: "何が起こってるかわからない ... 単純な追加のルールに"): stacked
+# gimmicks did not read on one watch; one simple rule per video (distinct.py R4). Kept for reference only.
+PAIRS_OFF = {
     "bomb_tag": [("bumpers", "magnet"), ("giant", "vortex"), ("shockwave", "bumpers"), ("chaos", "giant")],
     "sword_battle": [("vortex", "shockwave"), ("bumpers", "chaos")],   # magnet: swords cluster, 6.5 s quiet (2026-12-08 test)
     "marble_race": [("bouncy", "wind"), ("tiny", "low_gravity"), ("bouncy", "heavy_end"), ("wind", "heavy_end")],
 }
+PAIRS = {}
+# twists that do not read on one watch (2026-12-15): CHAOS KICKS = random invisible pushes, nobody can tell what
+# happened or why. Still rendered for already-queued items, never planned again.
+RETIRED = {"chaos"}
 # participants: target-market groups (CLAUDE.md), colours, or the league (produce.py picks league countries)
 GROUPS = {
     "league": None,
@@ -138,7 +144,7 @@ def _blocked(sim, tw):
 
 def candidates():
     for sim, (tws, ns, *_rest) in FORMATS.items():
-        combos = [(t,) for t in tws] + list(PAIRS.get(sim, []))
+        combos = [(t,) for t in tws if t not in RETIRED]
         combos = [c for c in combos if not _blocked(sim, c)]
         for tw, grp, n in itertools.product(combos, GROUPS, ns):
             if sim == "sword_battle" and n == 2 and grp == "league":
@@ -192,7 +198,7 @@ def make_item(item_id, sim, tw, grp, n, rng, comments_used):
     }
 
 
-def plan(ids, seed=None, last_sim=None, prefer_new=None, state=None, league=True):
+def plan(ids, seed=None, last_sim=None, prefer_new=None, state=None, league=True, before=None):
     rng = random.Random(seed if seed is not None else dt.date.today().toordinal())
     keys, titles, comments = state or used()
     pool = [c for c in candidates() if key_of(*c) not in keys and (league or c[2] != "league")]
@@ -206,6 +212,10 @@ def plan(ids, seed=None, last_sim=None, prefer_new=None, state=None, league=True
         if prefer_new:   # explore: twists viewers have never seen first
             never = [c for c in pool if "+".join(c[1]) not in prefer_new]
             pool = never + [c for c in pool if c not in never]
+        if before is not None:   # formats that keep the spacing rule (distinct R1/R3) first
+            import distinct
+            okf = {f for f in FORMATS if distinct.format_ok(f, before + out)}
+            pool = [c for c in pool if c[0] in okf] + [c for c in pool if c[0] not in okf]
         # different format from the previous item; avoid repeating a twist used in the last 4 items
         pick = next((c for c in pool if c[0] != last_sim and not set(c[1]) & set(recent_tw[-4:])), None) or \
             next((c for c in pool if c[0] != last_sim), None)
@@ -225,7 +235,7 @@ def plan(ids, seed=None, last_sim=None, prefer_new=None, state=None, league=True
 
 # ------------------------------------------------------------------ explore / exploit
 ROLE_BY_SLOT = {"p": "exploit", "q": "series", "r": "explore", "s": "exploit"}
-SERIES_SIMS = ("marble_race", "bomb_tag", "sword_battle")   # league-capable sims this file can build (territory_war:
+SERIES_SIMS = ("marble_race", "bomb_tag", "sword_battle", "territory_war", "shrinking_arena", "ring_escape")   # league-capable sims this file can build (territory_war:
 # the planner queues it by hand); n >= 6 so most of the 12-country roster plays each matchday
 EXPLOIT_SIMS = ("sword_battle", "shrinking_arena", "bomb_tag", "marble_race", "territory_war",
                 "clone_clash", "ring_escape")   # sims this file can re-make
@@ -463,7 +473,31 @@ def _tired():
         return set()
 
 
-def make_series(iid, rng, last_sim, state, recent):
+LEAGUE_EXTRA = ("territory_war", "shrinking_arena", "ring_escape")   # league via _leagueify (2026-12-15: more
+# formats in the series slot, so the matchday is not always bomb/marble -> "また来た")
+
+
+def _leagueify(it):
+    """A stand-alone exploit/new item -> a league matchday (produce picks the countries + matchday number)."""
+    sp = it["spec"]
+    sp["league"] = True
+    sp["participants"] = "countries"
+    sp.pop("countries", None), sp.pop("colors", None)
+    n0 = int(sp.get("n") or 8)
+    sp["n"] = max(6, n0)
+    t = it["meta"]["title"].split(" · Matchday")[0]
+    if n0 != sp["n"]:
+        t = re.sub(rf"\b{n0} (flags|colors|countries)\b", rf"{sp['n']} \1", t)
+    for a, b in (("colors", "flags"), ("Colors", "Flags")):
+        t = t.replace(a, b)
+    it["meta"]["title"] = t + " · Matchday {md}"
+    it["variant_key"] = "league:" + it.get("variant_key", t)
+    it["labels"].update({"league": True, "participants": "countries", "group": "league_roster", "n": sp["n"],
+                         "cta": "league_table"})
+    return it
+
+
+def make_series(iid, rng, last_sim, state, recent, before=None):
     """One league matchday: the league format used longest ago (never the previous item's or the previous
     matchday's format), with a fresh twist when one is left."""
     keys, titles, comments = state
@@ -473,13 +507,26 @@ def make_series(iid, rng, last_sim, state, recent):
     order = [s_ for s_ in order if s_ not in _tired()] or order   # formats resting after stalls
     tries = [s_ for s_ in order if s_ not in (last_sim, last_league)] + \
         [s_ for s_ in order if s_ != last_sim and s_ == last_league]   # relax "not the previous matchday's" last
+    if before is not None:   # formats that keep the spacing rule (distinct R1/R3) first
+        import distinct
+        tries = sorted(tries, key=lambda s_: not distinct.format_ok(s_, before))
     for sim in tries:
+        if sim in LEAGUE_EXTRA:
+            it = make_exploit(iid, sim, rng, titles, comments, keys)
+            if it is None or it["meta"]["title"].split(" · ")[0] + " · Matchday {md}" in titles:
+                continue
+            it = _leagueify(it)
+            if before is not None and distinct.problems({**it, "id": iid}, before):
+                continue
+            it["labels"]["role"] = "series"
+            it["hypothesis"] = "シリーズ枠（リーグ第N節）。形式を広げて『また来た』を減らす（2026-12-15）"
+            return it
         pool = [c for c in candidates() if c[0] == sim and c[2] == "league" and c[3] >= 6 and key_of(*c) not in keys]
         rng.shuffle(pool)
         it = None
         for c in pool:
             it = make_item(iid, *c, rng, set(comments))
-            if it["meta"]["title"] not in titles:
+            if it["meta"]["title"] not in titles and (before is None or not distinct.problems(it, before)):
                 break
             it = None
         if it is None:
@@ -507,6 +554,23 @@ def _exploit_twist(iid, sim, rng, titles, comments, keys):
     return it
 
 
+# Marble race course families (sims/marble_race.py LAYOUTS; owner 2026-12-15 "コースを変えたら全然別のもの"). Read as
+# text-free constants here (no pymunk in light jobs); keep in sync with LAYOUT_KEYS.
+MARBLE_LAYOUTS = ["chutes", "classic", "factory", "pinball", "windmill"]
+
+
+def add_layout(it, before, rng):
+    """Every marble race gets the course family used longest ago (never the last marble race's)."""
+    if it.get("sim") != "marble_race" or (it.get("spec") or {}).get("layout"):
+        return it
+    seen = [((b.get("spec") or {}).get("layout") or "classic") for b in before if b.get("sim") == "marble_race"]
+    last = {k: max([i for i, x in enumerate(seen) if x == k], default=-1) for k in MARBLE_LAYOUTS}
+    lay = min(MARBLE_LAYOUTS, key=lambda k: (last[k], rng.random()))
+    it["spec"]["layout"] = lay
+    it.setdefault("labels", {})["layout"] = lay
+    return it
+
+
 def plan_days(ids, seed=None, last_sim=None, check=True):
     """ids lettered by slot: p = exploit (best proven format), q = series (league matchday), r = explore,
     s = exploit (4/day trial, pipeline/slot_trial.py). check: every item must pass pipeline/distinct.py (R1 other
@@ -517,19 +581,28 @@ def plan_days(ids, seed=None, last_sim=None, check=True):
     tired = _tired()
     best = [s_ for s_ in exploit_sims() if s_ not in tired] or exploit_sims()
     recent = league_sims_recent()
-    hist = []
+    hist, tl_ = [], None
     if check and ids:
         import distinct
-        hist = [it for it in distinct.history_before(ids[0])]
+        tl_ = distinct.timeline()
+
+    def before(iid):   # what a viewer sees before this slot: posted + scheduled + what we planned so far
+        return distinct.before_slot(iid, out, tl=tl_) if check else []
 
     def one(iid, role, attempt, titles, comments):
         it = None
         if role == "series":
-            it = make_series(iid, rng, last_sim, (keys, titles, comments), recent)
+            it = make_series(iid, rng, last_sim, (keys, titles, comments), recent, before(iid) if check else None)
         if role == "exploit":
             # alternate between the top proven formats, never the same format twice in a row; from the 3rd
             # attempt on, the proven format gets a condition it has not had recently
-            for sim in sorted(best[:3], key=lambda s: (s == last_sim, rng.random())):
+            pool_ = best[:3] if attempt < 2 else \
+                best + [s_ for s_ in EXPLOIT_SIMS if s_ not in best and s_ not in tired]   # spacing rule blocks the top 3
+            if check:
+                import distinct
+                ok_ = [s_ for s_ in pool_ if distinct.format_ok(s_, before(iid))]   # incl. the soft spread rule
+                pool_ = ok_ or pool_
+            for sim in sorted(pool_, key=lambda s: (s == last_sim, rng.random())):
                 if sim != last_sim:
                     it = (make_exploit(iid, sim, rng, titles, comments, keys) if attempt < 3 else
                           _exploit_twist(iid, sim, rng, titles, comments, keys))
@@ -539,8 +612,11 @@ def plan_days(ids, seed=None, last_sim=None, check=True):
             cnt = new_counts()
             for x in out:
                 cnt[x["sim"]] = cnt.get(x["sim"], 0) + (x["sim"] in NEW_SIMS)
+            if check:
+                import distinct
             for sim in sorted((s_ for s_ in NEW_SIMS if cnt.get(s_, 0) < NEW_TRIES and s_ != last_sim
-                               and s_ not in tired), key=lambda s_: (cnt.get(s_, 0), rng.random())):
+                               and s_ not in tired and (not check or distinct.format_ok(s_, before(iid)))),
+                              key=lambda s_: (cnt.get(s_, 0), rng.random())):
                 it = make_new(iid, sim, rng, titles, comments)
                 if it:
                     break
@@ -548,7 +624,8 @@ def plan_days(ids, seed=None, last_sim=None, check=True):
             new_tw = posted_or_queued_twists()
             new_tw |= {x["labels"].get("twist") for x in out}
             got = plan([iid], seed=rng.randint(0, 10**6), last_sim=last_sim, prefer_new=new_tw,
-                       state=(keys, titles, comments), league=False)   # matchdays come only from the series slot
+                       state=(keys, titles, comments), league=False,   # matchdays come only from the series slot
+                       before=before(iid) if check else None)
             it = got[0] if got else None
             if it:
                 it["labels"]["role"] = "explore"
@@ -562,10 +639,11 @@ def plan_days(ids, seed=None, last_sim=None, check=True):
             cand = one(iid, role, attempt, t_, c_)
             if cand is None:
                 continue
+            add_layout(cand, before(iid) if check else out, rng)
             if check:
                 import distinct
                 cand.setdefault("id", iid)
-                if distinct.problems(cand, hist + out):
+                if distinct.problems(cand, before(iid)):
                     continue
             it = cand
             comments |= c_

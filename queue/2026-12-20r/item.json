@@ -1,42 +1,40 @@
 {
  "id": "2026-12-20r",
- "sim": "sword_battle",
+ "sim": "clone_clash",
  "spec": {
-  "seed": 2020,
-  "twists": [
-   "bumpers",
-   "chaos"
-  ],
-  "n": 4,
-  "participants": "colors"
+  "seed": 80275,
+  "n": 2,
+  "participants": "colors",
+  "colors": [
+   "RED",
+   "GREEN"
+  ]
  },
- "variant_key": "variety:sword_battle:bumpers+chaos:colors:4",
+ "variant_key": "explore:clone_clash:Clone war: RED vs GREEN",
  "meta": {
-  "title": "Sword battle: BUMPER ARENA + CHAOS KICKS",
+  "title": "Clone war: RED vs GREEN",
   "tags": [
    "physics",
    "simulation",
    "satisfying",
-   "sword battle",
-   "battle",
-   "colors"
+   "clone",
+   "versus",
+   "1v1"
   ],
-  "first_comment": "Bumpers bounce you, chaos kicks you, swords do the rest."
+  "first_comment": "Every bounce is a new employee. No interviews."
  },
  "labels": {
   "participants": "colors",
   "group": "colors",
-  "n": 4,
-  "rule": "sword_battle",
-  "format": "sword_battle",
-  "twist": "bumpers+chaos",
-  "role": "explore",
+  "n": 2,
+  "rule": "clone_clash",
   "league": false,
-  "novelty": "new_twist_pair",
-  "title_style": "twist_suffix",
-  "hook": "twist_banner",
-  "ending": "winner+question",
-  "source": "planner-2026-12-13"
+  "role": "explore",
+  "format": "clone_clash",
+  "source": "variety.py",
+  "novelty": "new_format",
+  "hook": "number_hook+question",
+  "ending": "winner+question"
  },
- "hypothesis": "冒険枠：剣で未投稿の組み合わせ（バンパー＋カオスキック）。冒頭1秒にツイストが映るか（cold_open.twist_shown）と v24h を、ツイストなしの剣と比べる"
+ "hypothesis": "新形式 clone_clash（2026-12-15）: 1つの問い＋衝突ごとに動く数字（research 2026-12-14）。初動カーブと stayed を既存形式の中央値と比べ、勝てば実績枠へ"
 }

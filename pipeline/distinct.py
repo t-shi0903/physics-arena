@@ -7,6 +7,8 @@ start style, title or palette. Two checks, over the channel's posting order (pub
   R1  the previous video has a different format.                (lab: a different experiment, e.g. softness->gravity)
   R2  no video of the same format in the last WINDOW Shorts had the same conditions
       (cond(): twists, ring rule, duel vs free-for-all, lab stage).  A plain re-make of a recent video fails.
+  R3  (2D, owner 2026-12-15 "また来た") spacing: the format is not in the 2 videos before the previous one either
+      (>= 3 other videos in between) and appears at most SPREAD_MAX times in the last SPREAD_N Shorts (~3 days).
 
 Used by variety.plan_days (2D queue fill), lab3dgen.top_up (lab queue fill), produce.py (gate before rendering:
 an offending 2D Short is re-planned in the same slot) and the planner:
@@ -26,6 +28,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.environ.get("PA_DATA") or os.path.dirname(HERE))
 WINDOW = {"2d": 12, "lab": 18}     # ~4 days at 3/day (2D: 7 formats); lab: 6 days (~18 experiment x stage pairs)
 FAMILY = {"survival_ring": "shrinking_arena"}
+GAP = 3                  # R3: the format must not be in the last 3 videos (R1 covers the previous one)
+SPREAD_N, SPREAD_MAX = 9, 2   # R3: at most 2 of the last 9 Shorts + this one -> never 3 of one format in ~3 days
 SLOT_H = {"p": -6.2167, "q": 0.7833, "s": 5.7833, "r": 10.7833}   # 2D id letter -> UTC hours from the id date
 
 
@@ -67,10 +71,17 @@ def cond(item):
             if s.get(k) is not None and base:
                 t.add(f"{k}:" + _bucket(s[k], base))
     elif sim == "marble_race":
-        for k in ("theme", "stages", "sections"):
+        t.add("layout:" + str(s.get("layout") or "classic"))   # course family (2026-12-15); colour theme alone doesn't count
+        for k in ("stages", "sections"):
             if s.get(k):
                 t.add(f"{k}:" + json.dumps(s[k], sort_keys=True)[:60])
     return frozenset(t)
+
+
+def format_ok(sim, before):
+    """True when a video of format `sim` placed after `before` passes R1 + R3 (planners try these formats first)."""
+    probe = {"sim": sim, "spec": {}}
+    return not any(p.startswith(("R1", "R3")) for p in problems(probe, before, soft=True))
 
 
 def same(a, b):
@@ -135,8 +146,10 @@ def timeline(root=None):
     return [(iid, item, where) for _, iid, item, where in out]
 
 
-def problems(item, before, window=None):
-    """Reasons this item breaks R1/R2 given the Shorts before it (oldest first). [] = OK."""
+def problems(item, before, window=None, soft=False):
+    """Reasons this item breaks R1/R2/R3/R4 given the Shorts before it (oldest first). [] = OK.
+    soft=True adds the R3 spread check (planners prefer it; the produce gate does not block on it: with 7 formats,
+    two of them resting after stalls, it is not always possible)."""
     if not before:
         return []
     w = window or WINDOW["lab" if fmt(item).startswith("lab3d") else "2d"]
@@ -144,6 +157,17 @@ def problems(item, before, window=None):
     prev = before[-1]
     if fmt(prev) == fmt(item):
         out.append(f"R1 same format as the previous video {prev.get('id')} ({fmt(item)})")
+    if not fmt(item).startswith("lab3d"):
+        tws = (item.get("spec") or {}).get("twists") or []
+        if len(tws) > 1:   # owner 2026-12-15: stacked gimmicks were unreadable -> one simple add-on rule per video
+            out.append(f"R4 {len(tws)} twists stacked ({'+'.join(tws)}): one simple rule per video")
+        for k, b in enumerate(reversed(before[-GAP:-1]), 2):
+            if fmt(b) == fmt(item):
+                out.append(f"R3 same format {k} videos ago ({b.get('id')}, {fmt(item)}): 'また来た'")
+                break
+        cnt = sum(fmt(b) == fmt(item) for b in before[-SPREAD_N:])
+        if cnt >= SPREAD_MAX and soft:
+            out.append(f"R3 {fmt(item)} already {cnt}x in the last {SPREAD_N} Shorts")
     c = cond(item)
     for b in reversed(before[-w:]):
         if FAMILY.get(b.get("sim"), b.get("sim")) == FAMILY.get(item.get("sim"), item.get("sim")) and same(cond(b), c) \
@@ -163,6 +187,20 @@ def history_before(iid, root=None, tl=None):
     return [x[1] for x in tl if x[0] != iid and (st is None or x[2] != "queued" or (_slot_time(x[0]) or st) < st)]
 
 
+def before_slot(iid, extra=(), root=None, tl=None):
+    """Planner view: posted + scheduled Shorts and the `extra` items being planned (dicts with "id"), in slot order,
+    that come before iid's slot. (history_before() misses scheduled uploads that sit between two queued ids.)"""
+    tl = tl if tl is not None else timeline(root)
+    st = _slot_time(iid)
+    rows = [(_slot_time(i) or st, i, it) for i, it, where in tl if where != "queued"]
+    rows += [(_slot_time(it["id"]) or st, it["id"], it) for it in extra]
+    rows = [r for r in rows if st is None or r[0] < st]
+    rows.sort(key=lambda r: (r[0], r[1]))
+    for _, i, it in rows:
+        it.setdefault("id", i)
+    return [it for _, _, it in rows]
+
+
 def next_after(iid, root=None, tl=None):
     tl = tl if tl is not None else timeline(root)
     ids = [x[0] for x in tl]
@@ -179,7 +217,9 @@ def audit(root=None):
         before = [x[1] for x in tl[:k]]
         for b, (bid, _, _) in zip(before, tl[:k]):
             b.setdefault("id", bid)
-        rows.append((iid, where, describe(item), problems(item, before)))
+        hard = problems(item, before)
+        rows.append((iid, where, describe(item), hard + [w + " (soft)" for w in problems(item, before, soft=True)
+                                                         if w not in hard]))
     return rows
 
 
@@ -196,8 +236,9 @@ def recondition(item, before, nxt=None):
     import random
     sys.path.insert(0, HERE)
     sim = FAMILY.get(item.get("sim"), item.get("sim"))
-    if before and fmt(before[-1]) == fmt(item) or nxt and fmt(nxt) == fmt(item):
-        return None                       # R1 needs another format anyway
+    if before and fmt(before[-1]) == fmt(item) or nxt and fmt(nxt) == fmt(item) \
+            or any(p.startswith("R3") for p in problems(item, before)):
+        return None                       # R1/R3 need another format anyway
     rng = random.Random(zlib.crc32(item["id"].encode()))
     lab = item.get("labels") or {}
     league = bool(item.get("spec", {}).get("league"))
@@ -273,7 +314,8 @@ def replan(item, root=None, tries=20):
             continue
         new = got[0]
         new.setdefault("id", iid)
-        if problems(new, before) or (nxt and fmt(nxt) == fmt(new)) or FAMILY.get(new.get("sim")) in tired \
+        if problems(new, before) or (nxt and fmt(nxt) == fmt(new)) or \
+                any(p.startswith("R3") for p in problems(nxt, before + [new]) if nxt) or FAMILY.get(new.get("sim")) in tired \
                 or new.get("sim") in tired:
             continue
         if bool(new.get("spec", {}).get("league")) != bool(item.get("spec", {}).get("league")):
@@ -323,11 +365,11 @@ if __name__ == "__main__":
     bad = 0
     for iid, where, desc, why in audit():
         print(f"{'NG' if why else 'ok'}  {iid:13s} {where:9s} {desc}" + ("".join("\n      - " + w for w in why)))
-        if why and fix and where == "queued" and not desc.startswith("lab3d"):
+        if any("(soft)" not in w for w in why) and fix and where == "queued" and not desc.startswith("lab3d"):
             f = os.path.join(ROOT, "queue", iid, "item.json")
             item = json.load(open(f))
             item["id"] = iid
             new, note = enforce(item, f)
             print("      FIX:", note)
-        bad += bool(why)
+        bad += any("(soft)" not in w for w in why)
     print(f"{bad} item(s) break the 'clearly different' rule")

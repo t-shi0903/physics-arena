@@ -2,23 +2,13 @@
  "id": "2026-12-22p",
  "sim": "territory_war",
  "spec": {
-  "seed": 55066,
+  "seed": 89562,
   "n": 8,
-  "participants": "countries",
-  "countries": [
-   "IT",
-   "AT",
-   "GB",
-   "CH",
-   "NL",
-   "FR",
-   "DE",
-   "US"
-  ]
+  "participants": "colors"
  },
- "variant_key": "exploit:territory_war:8 flags, one map. Least land is OUT",
+ "variant_key": "exploit:territory_war:8 colors. The map shrinks every round",
  "meta": {
-  "title": "8 flags, one map. Least land is OUT",
+  "title": "8 colors. The map shrinks every round",
   "tags": [
    "physics",
    "simulation",
@@ -26,11 +16,11 @@
    "paint the map",
    "map"
   ],
-  "first_comment": "Interior design, but competitive."
+  "first_comment": "Somebody always paints themselves into a corner."
  },
  "labels": {
-  "participants": "countries",
-  "group": "west",
+  "participants": "colors",
+  "group": "colors",
   "n": 8,
   "rule": "territory_war",
   "league": false,
