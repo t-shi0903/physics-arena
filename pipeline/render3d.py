@@ -32,8 +32,18 @@ def marker(item_id, root=ROOT):
     return os.path.join(root, "queue", item_id, "render3d.json")
 
 
+SIMS = (SIM, "lab3d_long")   # lab3d_long = the 16:9 compilation long-form (one parallel job per experiment)
+
+
 def is_lab3d(item):
-    return item.get("sim") == SIM
+    return item.get("sim") in SIMS
+
+
+def jobs(item):
+    """Parallel render jobs: 5 segments for a Short, one per experiment for the long-form."""
+    if item.get("sim") == "lab3d_long":
+        return list(range(len(item["spec"]["experiments"])))
+    return list(range(len(item.get("spec", {}).get("values") or [0] * 5)))
 
 
 def ready(item_id, root=ROOT):
@@ -72,6 +82,10 @@ if __name__ == "__main__":
     if sys.argv[1] == "next":
         p = pending()
         print(p[0] if p else "")
+    elif sys.argv[1] == "plan":   # render3d.yml: id, sim and job matrix of an item -> GITHUB_OUTPUT lines
+        it = json.load(open(os.path.join(ROOT, "queue", sys.argv[2], "item.json")))
+        print(f"sim={it['sim']}")
+        print(f"jobs={json.dumps(jobs(it))}")
     elif sys.argv[1] == "mark":
         mark(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == "fail":

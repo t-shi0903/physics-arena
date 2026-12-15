@@ -24,6 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       id: ${{ steps.pick.outputs.id }}
+      sim: ${{ steps.pick.outputs.sim }}
+      jobs: ${{ steps.pick.outputs.jobs }}
     steps:
       - uses: actions/checkout@v4
       - id: pick
@@ -34,16 +36,18 @@ jobs:
           [ -n "$id" ] || id=$(python3 pipeline/render3d.py next)
           echo "next lab3d item: ${id:-none}"
           echo "id=$id" >> "$GITHUB_OUTPUT"
+          # Shorts: 5 segments; lab3d_long (16:9 compilation): one job per experiment (pipeline/render3d.py jobs)
+          [ -n "$id" ] && python3 pipeline/render3d.py plan "$id" | tee -a "$GITHUB_OUTPUT" || true
 
   segment:
     needs: plan
     if: needs.plan.outputs.id != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 240   # a long-form experiment = 11 segments (~90-120 min); a Short segment ~10 min
     strategy:
-      fail-fast: true
+      fail-fast: ${{ needs.plan.outputs.sim != 'lab3d_long' }}   # long-form: a failed experiment is just left out
       matrix:
-        k: [0, 1, 2, 3, 4]
+        k: ${{ fromJSON(needs.plan.outputs.jobs || '[0, 1, 2, 3, 4]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -51,13 +55,19 @@ jobs:
           python-version: "3.11"
       - run: pip install -q bpy numpy
       - run: sudo apt-get update -q && sudo apt-get install -y -q libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 || true
+      - name: Long-form chunk tools (cairo + ffmpeg, each job composes its experiment chunk)
+        if: needs.plan.outputs.sim == 'lab3d_long'
+        run: |
+          sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fonts-inter
+          pip install -q pycairo pymunk
       - name: Render segment
         env:
           ID: ${{ needs.plan.outputs.id }}
           K: ${{ matrix.k }}
+          SIM: ${{ needs.plan.outputs.sim || 'lab3d' }}
         run: |
           export LAB3D_PY=$(which python)
-          python sims/lab3d.py segment "channels/lab/queue/$ID/item.json" "$K" work
+          python "sims/$SIM.py" segment "channels/lab/queue/$ID/item.json" "$K" work
       - uses: actions/upload-artifact@v4
         with:
           name: seg${{ matrix.k }}
@@ -66,8 +76,9 @@ jobs:
 
   compose:
     needs: [plan, segment]
+    if: always() && needs.plan.outputs.id != '' && (needs.segment.result == 'success' || needs.plan.outputs.sim == 'lab3d_long')
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fonts-inter
@@ -81,11 +92,13 @@ jobs:
       - name: Compose, check, upload
         env:
           ID: ${{ needs.plan.outputs.id }}
+          SIM: ${{ needs.plan.outputs.sim || 'lab3d' }}
+          LAB3D_LONG_WORK: work   # lab3d_long.sanity reads the per-experiment checks of the chunks
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p out
-          python sims/lab3d.py compose "channels/lab/queue/$ID/item.json" work "out/$ID.mp4" > "out/$ID.compose.json"
-          python sims/lab3d.py sanity "channels/lab/queue/$ID/item.json" > "out/$ID.sanity.json"
+          python "sims/$SIM.py" compose "channels/lab/queue/$ID/item.json" work "out/$ID.mp4" > "out/$ID.compose.json"
+          python "sims/$SIM.py" sanity "channels/lab/queue/$ID/item.json" > "out/$ID.sanity.json"
           python3 - <<'PY'
           import json, os
           i = os.environ["ID"]

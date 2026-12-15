@@ -24,6 +24,8 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Physics Lab 3D (2nd channel): PA_DATA=channels/lab python pipeline/related.py  (its Shorts -> its long-form)
+DATA = os.path.abspath(os.environ.get("PA_DATA") or ROOT)
 
 
 def _load(path):
@@ -35,7 +37,7 @@ def _load(path):
 
 def videos():
     out = []
-    for f in sorted(glob.glob(os.path.join(ROOT, "videos", "*", "result.json"))):
+    for f in sorted(glob.glob(os.path.join(DATA, "videos", "*", "result.json"))):
         d = os.path.dirname(f)
         r, it = _load(f), _load(os.path.join(d, "item.json")) or {}
         yt = (r or {}).get("youtube") or {}
@@ -67,6 +69,8 @@ def long_games(v):
             block = src.split("DEFAULT_EVENTS = [", 1)[1].split("\n]\n", 1)[0]
             return set(re.findall(r'"game": "(\w+)"', block))
         return {e.get("game") for e in evs if isinstance(e, dict)}
+    if v["sim"] == "lab3d_long":
+        return {"lab3d"}
     if v["sim"] == "tournament_long":
         return set(spec.get("games") or ["sword_battle", "marble_race"])
     return set(spec.get("games") or [])

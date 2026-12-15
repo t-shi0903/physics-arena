@@ -67,6 +67,8 @@ FORMAT["lab3d"] = {   # 3D physics lab pilot (owner OK 2026-12-14): one paramete
     "tags": ["#physics", "#simulation", "#satisfying", "#3d", "#shorts"],
     "series": "Physics Lab 3D",
 }
+FORMAT["lab3d_long"] = dict(FORMAT["lab3d"], tags=["#physics", "#simulation", "#satisfying", "#3d", "#blender"],
+                            series="Full-Length 3D Experiments")
 DEFAULT = {"phrase": "physics battle", "rule": "A real physics simulation.",
            "tags": ["#physics", "#simulation", "#satisfying", "#shorts"], "series": "Physics Battles"}
 DESC_VERSION = "v2"  # labels.desc: v1 = generic pick line; v2 = names in line 1, flag line, request line
@@ -163,8 +165,8 @@ def description(item, render=None):
     if item["meta"].get("description_locked"):
         return item["meta"]["description"]
     f = info(item)
-    if item.get("sim") == "lab3d":
-        return lab_description(item, f)
+    if item.get("sim") in ("lab3d", "lab3d_long"):
+        return lab_description(item, f, render)
     who, noun, flag_line = _who(item, render)
     long_form = item.get("format") == "long"
     lines = [
@@ -206,8 +208,19 @@ SISTER = {"lab": "⚔️ Physics battles between countries: @PhysicsArenaShorts"
           "main": "🧪 3D physics experiments (0% vs 100%): @physicslab3dshorts"}
 
 
-def lab_description(item, f):
+def lab_description(item, f, render=None):
     m = item["meta"]
+    if item.get("format") == "long":   # 16:9 compilation (sims/lab3d_long.py): chapters = one per experiment
+        ch = (render or {}).get("chapters") or []
+        lines = [m.get("lead") or f"{m['title']}.",
+                 "Every experiment is freshly simulated with real physics code and rendered in 3D. Nothing is keyframed.",
+                 ""]
+        if len(ch) >= 3 and ch[0][0] == 0:
+            lines += [f"{fmt_ts(t)} {c}" for t, c in ch] + [""]
+        lines += ["🔔 Subscribe: a new 3D physics experiment every day.",
+                  "🧪 Which one was the most satisfying? Comment it, and what we should test next.",
+                  SISTER["lab"], "", " ".join(f["tags"][:5])]
+        return "\n".join(lines)
     lines = [
         m.get("lead") or f"{m['title']}: what changes between 0% and 100%? Watch until the last one.",
         f"{f['rule']} Every frame is computed by real physics code and rendered in 3D. Nothing is keyframed.",

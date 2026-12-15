@@ -122,6 +122,10 @@ def reply(convo, facts):
 
 def facts_for(result, item=None):
     """One line of video facts for the prompt: title, rule, final placings."""
+    if (item or {}).get("sim") == "lab3d_long":
+        return (f"title: {item.get('meta', {}).get('title', '')}; a long 3D compilation: "
+                + "; ".join(f"{e['exp']} on a {e['shape']} hitting {e['obstacle']}" for e in item["spec"]["experiments"])
+                + "; each swept 0-100% in 10% steps; no winner")
     if (item or {}).get("sim") == "lab3d":   # 3D lab: what was swept and over which values
         sp = item.get("spec", {})
         return (f"title: {item.get('meta', {}).get('title', '')}; experiment: {sp.get('exp')} swept over "
