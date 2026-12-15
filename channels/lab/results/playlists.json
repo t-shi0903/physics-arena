@@ -1,0 +1,27 @@
+{
+ "at": "2026-12-15T12:13:44+00:00",
+ "playlists": {
+  "Bounciness Experiments": {
+   "id": "PLMyVbHtbAdh0",
+   "videos": 1,
+   "changed": 1
+  },
+  "Gravity Experiments": {
+   "id": "PLS_uPIkNSosM",
+   "videos": 1,
+   "changed": 1
+  },
+  "Physics Lab 3D": {
+   "id": "PLQW4EdWwyoGI",
+   "videos": 3,
+   "changed": 0
+  },
+  "Softness Experiments": {
+   "id": "PLCkdWRfSqc0A",
+   "videos": 1,
+   "changed": 0
+  }
+ },
+ "errors": [],
+ "units_left": 45
+}

@@ -1,12 +1,12 @@
 {
- "collected_at": "2026-12-15T00:42:56.426314+00:00",
+ "collected_at": "2026-12-15T12:12:44.614545+00:00",
  "channel": [
   {
    "id": "UCVChmUI1LfpPJa4BojY2TPA",
    "title": "Physics Lab 3D",
    "stats": {
     "viewCount": "0",
-    "subscriberCount": "2",
+    "subscriberCount": "5",
     "hiddenSubscriberCount": false,
     "videoCount": "3"
    }
@@ -36,17 +36,17 @@
    },
    "title": "0% vs 100% Softness on a Bed of Spikes",
    "duration": 15.2,
-   "age_hours": 11.2,
+   "age_hours": 22.7,
    "stats": {
-    "viewCount": "1337",
-    "likeCount": "6",
+    "viewCount": "1683",
+    "likeCount": "7",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 4.49,
-    "comments_per_1k": 0.75,
+    "likes_per_1k": 4.16,
+    "comments_per_1k": 0.59,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
@@ -80,17 +80,17 @@
    },
    "title": "0% vs 100% Bounciness Down the Stairs",
    "duration": 15.2,
-   "age_hours": 6.2,
+   "age_hours": 17.7,
    "stats": {
-    "viewCount": "854",
+    "viewCount": "1375",
     "likeCount": "11",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 12.88,
-    "comments_per_1k": 1.17,
+    "likes_per_1k": 8.0,
+    "comments_per_1k": 0.73,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
@@ -124,17 +124,17 @@
    },
    "title": "10% vs 1000% Gravity on a Bed of Nails",
    "duration": 15.2,
-   "age_hours": 0.2,
+   "age_hours": 11.7,
    "stats": {
-    "viewCount": "54",
-    "likeCount": "0",
+    "viewCount": "1093",
+    "likeCount": "4",
     "dislikeCount": "0",
     "favoriteCount": "0",
-    "commentCount": "0"
+    "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 0.0,
-    "comments_per_1k": 0.0,
+    "likes_per_1k": 3.66,
+    "comments_per_1k": 0.91,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
