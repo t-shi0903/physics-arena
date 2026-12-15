@@ -3,7 +3,5 @@
 # 2026-12-15: 19l gravity 10/50/100 % looked identical -> re-render with tuned values (done)
 # 2026-12-15: 18l = softness/pole again right after 17l (only cube vs ball differs) -> owner "ちょっと違う動画はいらん"
 # 2026-12-15 (MuJoCo switch): 19l/20l/21l were rendered with the legacy solver (spikes/pins through the ball, a box sliding off) -> dropped; re-made as 20l01 (gravity/steel balls), 21l01 (softness/pins, MuJoCo), 22l01 (gravity/blade)
---drop
-2026-12-19l
-2026-12-20l
-2026-12-21l
+# 2026-12-15: 16L long: opener zoomed the HUD/strip off the edges, outro showed 'SLOW MOTION' through -> re-compose with clean frames
+2026-12-16L

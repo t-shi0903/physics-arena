@@ -423,6 +423,7 @@ def compose_chunk(s, e, n_exp, work, out_mp4):
     mux(tmp, wav, out_mp4)
     os.remove(wav)
     peak = next((st + ev[0][0] for st, ev in zip(reversed(starts[:-1]), reversed(seg_events)) if ev), starts[-2])
+    clean = next(((k, ev[0][0]) for k, ev in reversed(list(enumerate(seg_events))) if ev), (len(seg_events) - 1, 0.5))
     try:
         checks = json.load(open(os.path.join(work, "checks.json")))
     except (OSError, ValueError):
@@ -430,14 +431,20 @@ def compose_chunk(s, e, n_exp, work, out_mp4):
     info = {"problems": checks.get("problems", []), "contrast": checks.get("contrast"),
             "seconds": round(total_f / FPS, 2), "exp": s["exp"], "obstacle": s["obstacle"], "shape": s["shape"],
             "values": vals, "hits": sorted(round(h, 2) for h in hits), "peak": round(peak, 2),
+            "clean_step": clean[0], "clean_t": round(float(clean[1]), 3),
             "title": f"{word.title()}: {OBJ.get(s['shape'], '').title()} vs {OBST.get(s['obstacle'], '').title()}"}
     json.dump(info, open(out_mp4 + ".json", "w"))
     return info
 
 
 def grab(mp4, t, path):
+    if os.path.exists(path):
+        os.remove(path)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{max(0.0, t):.3f}", "-i", mp4, "-frames:v", "1", path],
                    check=True)
+    if not os.path.exists(path):    # t past the end: take the last frame
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-sseof", "-0.1", "-i", mp4, "-frames:v", "1", path],
+                       check=True)
 
 
 # ------------------------------------------------------------------ opener, outro, concat (compose job)
@@ -448,7 +455,11 @@ def opener(spec, chunks, out_mp4):
     picks = []
     for c in chunks[:8]:
         p = c["mp4"] + ".peak.png"
-        grab(c["mp4"], min(c["info"]["peak"] + 0.12, c["info"]["seconds"] - INTRO_S / 2), p)
+        raw = c.get("steps", {}).get(c["info"].get("clean_step"))
+        if raw:     # the raw render of that step: no HUD/strip to be cut by the zoom
+            grab(raw[0], c["info"]["clean_t"] + 0.12, p)
+        else:
+            grab(c["mp4"], min(c["info"]["peak"] + 0.12, c["info"]["seconds"] - INTRO_S / 2), p)
         picks.append(cairo.ImageSurface.create_from_png(p))
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
     ctx = cairo.Context(surf)
@@ -490,7 +501,12 @@ def outro(spec, chunks, out_mp4):
     import cairo
     import engine as E
     p = chunks[-1]["mp4"] + ".last.png"
-    grab(chunks[-1]["mp4"], max(0.0, chunks[-1]["info"]["seconds"] - RECAP_S - 0.4), p)   # end of the slow motion, not the grid
+    steps = chunks[-1].get("steps") or {}
+    if steps:   # last frame of the raw 100 % render: no "SLOW MOTION" label showing through
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-sseof", "-0.3", "-i", steps[max(steps)][0],
+                        "-frames:v", "1", p], check=True)
+    else:
+        grab(chunks[-1]["mp4"], max(0.0, chunks[-1]["info"]["seconds"] - RECAP_S - 0.4), p)   # end of the slow motion
     img = cairo.ImageSurface.create_from_png(p)
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
     ctx = cairo.Context(surf)
@@ -561,7 +577,7 @@ def compose(spec, work, out_mp4):
         elif not all(steps.values()):
             print(f"experiment {e}: steps {[k for k, v in steps.items() if not v]} missing; left out", file=sys.stderr)
         if os.path.exists(mp4) and os.path.exists(mp4 + ".json"):
-            chunks.append({"mp4": mp4, "info": json.load(open(mp4 + ".json"))})
+            chunks.append({"mp4": mp4, "info": json.load(open(mp4 + ".json")), "steps": steps})
         else:
             print(f"experiment {e}: no chunk (render failed?); left out", file=sys.stderr)
     if not chunks:
