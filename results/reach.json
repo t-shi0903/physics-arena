@@ -41,8 +41,8 @@
   "20923230458",
   "9908702235"
  ],
- "status": "1 new reach reports; daily views for 14 tested videos",
- "updated": "2026-12-14T10:59+00:00",
+ "status": "0 new reach reports; daily views for 15 tested videos",
+ "updated": "2026-12-15T00:13+00:00",
  "videos": {
   "0QkL0nQespM": {
    "2026-12-12": {
@@ -58,8 +58,10 @@
     "views": 581
    },
    "2026-12-12": {
+    "avd": 16.0,
     "ctr": 0.0,
-    "impr": 25
+    "impr": 25,
+    "views": 479
    }
   },
   "2j7A2A0nfPQ": {
@@ -116,14 +118,18 @@
   },
   "3HXuPhwP1lU": {
    "2026-12-12": {
+    "avd": 22.0,
     "ctr": 0.0,
-    "impr": 28
+    "impr": 28,
+    "views": 1413
    }
   },
   "7Lp7DhtCKNg": {
    "2026-12-12": {
+    "avd": 0.0,
     "ctr": 0.0,
-    "impr": 13
+    "impr": 13,
+    "views": 0
    }
   },
   "AyDHTACoydI": {
@@ -248,8 +254,10 @@
   },
   "MrAu9oviR2Y": {
    "2026-12-12": {
+    "avd": 14.0,
     "ctr": 0.0,
-    "impr": 1
+    "impr": 1,
+    "views": 275
    }
   },
   "Oxba27xv4Ug": {
@@ -266,8 +274,10 @@
     "views": 22
    },
    "2026-12-12": {
+    "avd": 17.0,
     "ctr": 0.0,
-    "impr": 6
+    "impr": 6,
+    "views": 4
    }
   },
   "RRFaD4QTlEE": {
@@ -286,8 +296,10 @@
   },
   "T-Bhzac2m2k": {
    "2026-12-12": {
+    "avd": 14.0,
     "ctr": 0.07143,
-    "impr": 14
+    "impr": 14,
+    "views": 285
    }
   },
   "V0Li_iCbM4w": {
@@ -400,8 +412,10 @@
     "views": 236
    },
    "2026-12-12": {
+    "avd": 15.0,
     "ctr": 0.0,
-    "impr": 11
+    "impr": 11,
+    "views": 4
    }
   },
   "gS1hKlRNzyo": {
@@ -430,8 +444,10 @@
     "views": 1
    },
    "2026-12-12": {
+    "avd": 82.0,
     "ctr": 0.06164,
-    "impr": 146
+    "impr": 146,
+    "views": 11
    }
   },
   "nlAg_Yf5XJY": {
@@ -470,8 +486,10 @@
     "views": 1108
    },
    "2026-12-12": {
+    "avd": 10.0,
     "ctr": 0.0,
-    "impr": 19
+    "impr": 19,
+    "views": 12
    }
   },
   "vsmGoPETpl0": {
