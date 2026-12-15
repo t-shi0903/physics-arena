@@ -927,7 +927,7 @@
    "question",
    "versus"
   ],
-  "current": "question",
+  "current": "versus",
   "log": [
    [
     "2026-12-10T02:30+00:00",
@@ -952,6 +952,10 @@
    [
     "2026-12-14T08:07+00:00",
     "question"
+   ],
+   [
+    "2026-12-15T08:12+00:00",
+    "versus"
    ]
   ],
   "files": {

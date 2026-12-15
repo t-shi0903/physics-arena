@@ -101,8 +101,13 @@
    "closeup",
    "hook"
   ],
-  "current": "closeup",
-  "log": [],
+  "current": "hook",
+  "log": [
+   [
+    "2026-12-15T08:12+00:00",
+    "hook"
+   ]
+  ],
   "hook": {
    "headline": "WHO GETS KNOCKED OUT?",
    "kicker": null,
