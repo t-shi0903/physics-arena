@@ -73,6 +73,31 @@ def breakdown(tok, dim, start, metrics="views,estimatedMinutesWatched", top=15):
     return [dict(zip(cols, row)) for row in js.get("rows", [])]
 
 
+def related_in(tok, posted, start):
+    """Which Shorts sent viewers to which video through the Shorts "related video" link (pipeline/related.py A/B):
+    target video_id -> [{"source": Short video_id, "views", "minutes"}]. Targets = long-form + league matchdays."""
+    out = {}
+    for p in posted:
+        if not (p.get("long") or (p.get("labels") or {}).get("league")):
+            continue
+        params = {"ids": "channel==MINE", "startDate": start, "endDate": dt.date.today().isoformat(),
+                  "dimensions": "insightTrafficSourceDetail", "metrics": "views,estimatedMinutesWatched",
+                  "filters": f"video=={p['video_id']};insightTrafficSourceType==RELATED_VIDEO",
+                  "sort": "-views", "maxResults": 25}
+        try:
+            r = requests.get(ANALYTICS, params=params, headers={"Authorization": f"Bearer {tok}"}, timeout=60)
+        except Exception:
+            continue
+        if r.status_code >= 400:
+            print("related_in error", p["video_id"], r.status_code, r.text[:200], file=sys.stderr)
+            continue
+        rows = r.json().get("rows") or []
+        if rows:
+            out[p["video_id"]] = [{"source": x[0], "views": int(x[1]), "minutes": round(float(x[2]), 1)}
+                                  for x in rows]
+    return out
+
+
 def main():
     posted = []
     for f in sorted(glob.glob(os.path.join(ROOT, "videos", "*", "result.json"))):
@@ -81,7 +106,7 @@ def main():
         if "youtube" in r and dt.datetime.fromisoformat(r["posted_at"]) <= dt.datetime.now(dt.timezone.utc):
             posted.append({"id": r["id"], "video_id": r["youtube"]["video_id"], "posted_at": r["posted_at"],
                            "labels": item.get("labels", {}), "title": item["meta"]["title"],
-                           "duration": r["render"]["duration"]})
+                           "duration": r["render"]["duration"], "long": item.get("format") == "long"})
     if not posted:
         print("nothing posted yet")
         return
@@ -116,7 +141,8 @@ def main():
     since = (now - dt.timedelta(days=28)).date().isoformat()
     snap = {"collected_at": now.isoformat(), "channel": chan, "videos": rows,
             "by_country_28d": breakdown(tok, "country", since),
-            "by_traffic_source_28d": breakdown(tok, "insightTrafficSourceType", since)}
+            "by_traffic_source_28d": breakdown(tok, "insightTrafficSourceType", since),
+            "related_in": related_in(tok, posted, start)}
     os.makedirs(os.path.join(ROOT, "results", "daily"), exist_ok=True)
     json.dump(snap, open(os.path.join(ROOT, "results", "latest.json"), "w"), indent=1, ensure_ascii=False)
     json.dump(snap, open(os.path.join(ROOT, "results", "daily", now.date().isoformat() + ".json"), "w"),
