@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 60
     env:
       PA_CHANNEL: lab
+      # 7 (main: 6): withdrawn re-renders count too; 2026-12-15 the 16L re-compose would otherwise push the long past its slot
+      PA_MAX_UPLOADS_24H: "7"
       HAS_TOKEN: ${{ secrets.YT_LAB_REFRESH_TOKEN != '' && secrets.YT_LAB_CLIENT_SECRET != '' }}
     steps:
       - uses: actions/checkout@v4
