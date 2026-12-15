@@ -13,6 +13,20 @@
 "tr": "Merdivenden inerken 0% vs 100% zıplama",
 "vi": "0% vs 100% độ nảy xuống cầu thang"
 },
+"0% vs 100% Softness on a Bed of Nails": {
+"ar": "0% مقابل 100% من الليونة على سرير من المسامير",
+"de": "0 % vs 100 % Weichheit auf einem Nagelbett",
+"es": "0% vs 100% de suavidad sobre una cama de clavos",
+"fr": "0 % vs 100 % de douceur sur un lit de clous",
+"hi": "कीलों के बिस्तर पर 0% बनाम 100% कोमलता",
+"id": "0% vs 100% Kelembutan di Atas Tempat Tidur Paku",
+"it": "0% vs 100% di morbidezza su un letto di chiodi",
+"ja": "釘のベッドで0% vs 100%のやわらかさ",
+"ko": "못 침대에서 0% vs 100% 부드러움",
+"pt": "0% vs 100% de maciez em uma cama de pregos",
+"tr": "Çivi yatağında %0 vs %100 yumuşaklık",
+"vi": "0% vs 100% độ mềm trên giường đinh"
+},
 "0% vs 100% Softness on a Bed of Spikes": {
 "ar": "نعومة 0% مقابل 100% على سرير من المسامير",
 "de": "0% vs 100% Weichheit auf einem Nagelbett",
@@ -222,6 +236,20 @@
 "pt": "O que a gravidade realmente faz? Um cubo de gelatina encara uma cama de pregos com 10% de gravidade e, depois, vai subindo passo a passo até 1000%.",
 "tr": "Yerçekimi gerçekte ne yapar? Bir jöle küp %10 yerçekimiyle çivi yatağıyla karşılaşır, sonra adım adım %1000'e kadar çıkar.",
 "vi": "Trọng lực thực sự làm gì? Một khối thạch rung gặp giường đinh ở mức 10%, rồi tăng dần từng bước lên 1000%."
+},
+"What does softness really do? A jelly ball meets a bed of nails at 0%, then step by step up to 100%.": {
+"ar": "ماذا تفعل الليونة حقًا؟ كرة من الهلام تواجه سريرًا من المسامير عند 0%، ثم خطوة بخطوة حتى 100%.",
+"de": "Was bewirkt Weichheit wirklich? Ein Gummiball trifft auf ein Nagelbett bei 0 %, dann Schritt für Schritt bis 100 %.",
+"es": "¿Qué hace realmente la suavidad? Una bola de gelatina se enfrenta a una cama de clavos con 0%, y luego, paso a paso, hasta 100%.",
+"fr": "À quoi sert vraiment la douceur ? Une boule de gelée affronte un lit de clous à 0 %, puis, pas à pas, jusqu'à 100 %.",
+"hi": "कोमलता असल में क्या करती है? 0% पर एक जेली गेंद कीलों के बिस्तर से टकराती है, फिर धीरे-धीरे 100% तक।",
+"id": "Apa sebenarnya efek kelembutan? Bola jeli bertemu tempat tidur paku di 0%, lalu naik selangkah demi selangkah hingga 100%.",
+"it": "Cosa fa davvero la morbidezza? Una palla di gelatina incontra un letto di chiodi allo 0%, poi, passo dopo passo, fino al 100%.",
+"ja": "やわらかさは本当に何をするの？0%のゼリーボールが釘のベッドに挑み、そこから100%まで一歩ずつ上げていきます。",
+"ko": "부드러움은 정말 무슨 효과가 있을까? 0% 젤리 공이 못 침대와 맞붙고, 한 단계씩 100%까지 올라갑니다.",
+"pt": "O que a maciez realmente faz? Uma bola de gelatina encara uma cama de pregos com 0%, depois, passo a passo, até 100%.",
+"tr": "Yumuşaklık gerçekte ne yapıyor? %0'da bir jöle top çivi yatağıyla karşılaşıyor, sonra adım adım %100'e kadar.",
+"vi": "Độ mềm thực sự có tác dụng gì? Một quả cầu thạch đối đầu với giường đinh ở mức 0%, rồi tăng dần từng bước đến 100%."
 },
 "What does softness really do? A jelly ball meets one pole at 0%, then step by step up to 100%.": {
 "ar": "ماذا تفعل النعومة فعلاً؟ كرة من الجيلي تواجه عموداً واحداً عند 0%، ثم نرفع النسبة خطوة بخطوة حتى 100%.",
