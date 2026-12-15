@@ -34,11 +34,11 @@
    "key": "run",
    "kind": "run",
    "rr": "starts-pace-likesub-2026-12-12",
-   "evidence": "直近3本中 不調 2026-12-15p WEAK 0.59, 2026-12-15q STALL 0.33, 2026-12-15r STALL 0.03",
+   "evidence": "直近3本中 不調 2026-12-15p WEAK 0.59, 2026-12-15q STALL 0.33",
    "state": "open",
    "first_seen": "2026-12-14T19:13:31.826250+00:00",
    "tests": [],
-   "last_seen": "2026-12-15T12:55:50.968147+00:00"
+   "last_seen": "2026-12-15T13:12:56.298957+00:00"
   }
  },
  "tests": {
