@@ -210,20 +210,19 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
    is genuinely good, then queue. Keep PLAYBOOK principles: hook in the first 3 s, trackable participants, constant escalation, visible ending, fast pace, satisfying sound, nothing meaningless or physically implausible.
 7. Run `python tests/physics_sanity.py` and render-check at least one new item. Then commit and push to `main`.
    (Posting happens automatically via produce.yml; a manual post: push a change to `triggers/produce-now.txt`.)
-7b. **Shorts "related video" = previous matchday (owner chose 2026-12-10; API cannot set it, Studio only)**: with
-   Claude in Chrome (owner's Chrome, signed in to the channel), open YouTube Studio for every league video in
-   `videos/` (public or scheduled) whose result.json has no `related_video`, set its related video to the previous
-   matchday (`league.episode_video(md - 1)`), save, and record `"related_video": "<id>"` in its result.json.
-   **Every other Short too (owner 2026-12-10, rule 2026-12-13)**: related video = the newest PUBLIC long-form that
-   contains the Short's format (else the newest public long); Matchday 1 too. **`python pipeline/related.py` prints
-   the exact to-do list (SET = do now, WAIT = target not public yet); after saving run `related.py mark <id> <target>`.**
-   Every new long-form takes over its formats' Shorts on the day it goes public (Tue/Sat): a long left without these
-   links got 0 views in 16 h (2026-12-13), the first long's views came from RELATED_VIDEO. So whenever a long-form
-   has gone public since the last run, do this step first. Fastest: load one Studio page, define a helper that opens
-   each /video/<id>/edit in a same-origin iframe and runs the steps below, run the whole list in the background. Only public/unlisted videos appear in the picker, so a matchday waits
-   until the previous one is public; scheduled videos themselves can be edited. Fast path in Studio: on
-   /video/<id>/edit run JS: click `#linked-video-editor-link ytcp-dropdown-trigger`, click the `ytcp-entity-card`
-   whose text has the target title, click `ytcp-button#save`, done when it becomes disabled.
+7b. **Shorts "related video" (Studio only; rule v2 owner 2026-12-15, `pipeline/related.py` docstring)**: done by its
+   OWN scheduled Claude task "Physics Arena 関連動画（Studio）" (every 6 h, exits at once when `related.py json` is empty or
+   no Chrome is connected) in its own Chrome tab group, NOT inside planner/owner sessions (owner 2026-12-15: keep it
+   apart from when they use the PC). Planner: only check `python pipeline/related.py` (backlog) and
+   `related.py report` (A/B) and note them in ANALYSIS.md. Rule v2: league MD N -> MD N-1; fresh Shorts (scheduled
+   or < 72 h) -> a long containing their format, A/B "new" (newest) vs "proven" (best-holding long), arm by crc32(id);
+   old Shorts are left alone unless still getting views (a link changed after the feed life is never seen: 2nd long
+   got 6 views from 18 re-pointed old Shorts, 2026-12-13..15). `collect.py` stores RELATED_VIDEO views per source
+   Short (`latest.json related_in`); `related.py mark <id> <target>` records arm + time.
+   Fast path in Studio: load one Studio page, define a helper that opens each /video/<id>/edit in a same-origin iframe;
+   there click `#linked-video-editor-link ytcp-dropdown-trigger`, the `ytcp-entity-card` whose text has the target
+   title, then `ytcp-button#save` (done when it becomes disabled). Only public/unlisted targets appear in the picker
+   (WAIT); scheduled Shorts themselves can be edited.
    **Long-form end screen (owner 2026-12-10)**: every long-form gets the template "1 video + subscribe" (video =
    "best for viewer", last 20 s): `#endscreen-editor-link ytcp-dropdown-trigger` → first template → `ytcp-button#save-button`;
    record `"endscreen": true` in result.json. Shorts have no end screens.
