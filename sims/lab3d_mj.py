@@ -26,6 +26,7 @@ import lab3d_phys as P
 SCALE = 0.1            # metres per scene unit: a 2-unit body = 20 cm
 DENSITY = 1000.0       # kg/m^3 (jelly / rubber ~ water)
 RIGID_K = 1.0e6        # contact stiffness (1/s^2): a 20 cm ball at 5 m/s sinks ~5 mm into the floor, then rebounds
+POISSON = float(__import__("os").environ.get("LAB3D_POISSON", "0.42"))
 PEN_MAX = 0.06         # body sizes (a 20 cm cube: 12 mm) of visible clipping allowed in any frame
 
 
@@ -268,7 +269,7 @@ def simulate(shape, size, pos, rot, vel, spin, cols, seconds, fps=30, soft=0.5, 
  <flexcomp name="b" type="direct" dim="3" radius="{r * s:.5f}" mass="{mass:.4f}" dof="full"
    point="{_f(P0.ravel())}" element="{' '.join(map(str, tets.ravel()))}">
   <edge equality="false"/>
-  <elasticity young="{E:.1f}" poisson="0.42" damping="{damp:.5f}"/>
+  <elasticity young="{E:.1f}" poisson="{POISSON}" damping="{damp:.5f}"/>
   <contact condim="3" friction="{friction}" solref="{tc:.5f} 1" solimp="0.95 0.99 0.0005" selfcollide="none"/>
  </flexcomp></worldbody></mujoco>"""
     model = mujoco.MjModel.from_xml_string(xml)
