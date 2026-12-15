@@ -1,0 +1,55 @@
+{
+ "id": "2026-12-22l",
+ "sim": "lab3d",
+ "spec": {
+  "exp": "height",
+  "obstacle": "blade",
+  "shape": "box",
+  "palette": "gold",
+  "seed": 23510,
+  "render_id": "2026-12-22l",
+  "cold_open": false,
+  "values": [
+   1,
+   5,
+   20,
+   50,
+   200
+  ]
+ },
+ "variant_key": "lab3d:height:blade:box",
+ "meta": {
+  "title": "What 200 m Drop Height Does to a Cube on a Knife Edge",
+  "thumb_text": "1 m VS 200 m DROP HEIGHT",
+  "lead": "What does drop height really do? A jelly cube meets a knife edge at 1 m, then step by step up to 200 m.",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "3d",
+   "drop height",
+   "blender"
+  ],
+  "first_comment": "The last step is why we can't have nice things."
+ },
+ "labels": {
+  "format": "lab3d",
+  "rule": "lab3d_height",
+  "rule_detail": "blade/box",
+  "participants": "object",
+  "n": 1,
+  "hook": "percent_sweep",
+  "ending": "climax_max_value",
+  "role": "explore",
+  "pilot": "lab3d",
+  "pilot_n": 12,
+  "render": "blender_cycles",
+  "length_target_s": 18,
+  "cold_open": "off",
+  "source": "lab3dgen.refit",
+  "novelty": "new_format",
+  "rerolled": "distinct: R1 same experiment as the next video"
+ },
+ "hypothesis": "3D の1物体実験（0%→100%）は2Dの乱戦より『視聴を続けた割合』とヒット率（7日で1万回）が高い（ジャンル調査 2026-12-14）。パイロット10本で判定。",
+ "rejected": "2026-12-15: flat under MuJoCo physics (drop height on a blade: adjacent steps 0.19/0.36 alike)"
+}

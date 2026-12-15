@@ -1,54 +1,55 @@
 {
- "id": "2026-12-22l",
+ "id": "2026-12-22l01",
  "sim": "lab3d",
  "spec": {
-  "exp": "height",
+  "exp": "gravity",
   "obstacle": "blade",
   "shape": "box",
-  "palette": "gold",
-  "seed": 23510,
-  "render_id": "2026-12-22l",
+  "palette": "orange",
+  "seed": 99956,
+  "render_id": "2026-12-22l01",
   "cold_open": false,
   "values": [
-   1,
-   5,
-   20,
-   50,
-   200
+   10,
+   25,
+   100,
+   200,
+   1000
   ]
  },
- "variant_key": "lab3d:height:blade:box",
+ "variant_key": "lab3d:gravity:blade:box",
  "meta": {
-  "title": "What 200 m Drop Height Does to a Cube on a Knife Edge",
-  "thumb_text": "1 m VS 200 m DROP HEIGHT",
-  "lead": "What does drop height really do? A jelly cube meets a knife edge at 1 m, then step by step up to 200 m.",
+  "title": "10% vs 1000% Gravity: a Jelly Cube on a Blade",
+  "thumb_text": "10% VS 1000% GRAVITY",
+  "lead": "What does gravity really do? A jelly cube meets a knife edge at 10%, then step by step up to 1000%.",
   "tags": [
    "physics",
    "simulation",
    "satisfying",
    "3d",
-   "drop height",
+   "gravity",
    "blender"
   ],
-  "first_comment": "The last step is why we can't have nice things."
+  "first_comment": "A blade, a jelly cube and a gravity dial. What could go wrong?"
  },
  "labels": {
   "format": "lab3d",
-  "rule": "lab3d_height",
+  "rule": "lab3d_gravity",
   "rule_detail": "blade/box",
   "participants": "object",
+  "physics": "mujoco",
   "n": 1,
   "hook": "percent_sweep",
   "ending": "climax_max_value",
   "role": "explore",
   "pilot": "lab3d",
-  "pilot_n": 12,
+  "pilot_n": 20,
   "render": "blender_cycles",
   "length_target_s": 18,
   "cold_open": "off",
-  "source": "lab3dgen.refit",
+  "source": "thread 3D physics (MuJoCo)",
   "novelty": "new_format",
-  "rerolled": "distinct: R1 same experiment as the next video"
+  "rerolled": "replaces 22l (flat under MuJoCo physics)"
  },
  "hypothesis": "3D の1物体実験（0%→100%）は2Dの乱戦より『視聴を続けた割合』とヒット率（7日で1万回）が高い（ジャンル調査 2026-12-14）。パイロット10本で判定。"
 }

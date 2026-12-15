@@ -116,6 +116,7 @@ BAD = {("softness", "stairs", "sphere"), ("bounce", "spikes", "sphere"), ("bounc
        ("gravity", "stairs", "sphere"), ("gravity", "stairs", "box"), ("bounce", "spikes", "box")}   # flat too
 # screened 2026-12-15 (sims/lab3d.contrast after tune_values): steps too alike or leaves the stage -> never queued
 BAD |= {
+    ('gravity', 'spikes', 'sphere'), ('gravity', 'spikes', 'box'),   # 2026-12-15 MuJoCo: 5-10 g pierces
     ('bounce', 'balls', 'box'),      # 2026-12-15 MuJoCo: slides off the ball carpet (real rolling)
     ('bounce', 'balls', 'sphere'),
     ('bounce', 'blade', 'box'),

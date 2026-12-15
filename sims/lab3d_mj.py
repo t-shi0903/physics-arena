@@ -164,6 +164,17 @@ def skin_offset(nodes, tets, V, F, r, fr):
     return taubin(out, F)
 
 
+def project_out(X, cols, floor=0.0):
+    """Last centimetre: drawn vertices that ended inside an obstacle (between two vertex balls, under 2-10 g) are
+    moved onto its surface, so the picture never shows a ball or blade inside the jelly (0.10 -> 0 body sizes)."""
+    for f in range(len(X)):
+        d, n = P._all_sdf(X[f], cols, floor)
+        m = d < 0
+        if m.any():
+            X[f, m] -= (d[m] - 1e-3)[:, None] * n[m]
+    return X
+
+
 def taubin(X, F, iters=8, lam=0.6, mu=-0.63):
     """Volume-keeping smoothing of the drawn surface (all frames): the coarse lattice dents a surface around each
     spike tip with folds (285 of 11.6k triangles flipped, seen as dark creases); 8 passes leave ~30, clipping +0.004."""
@@ -315,7 +326,7 @@ def simulate(shape, size, pos, rot, vel, spin, cols, seconds, fps=30, soft=0.5, 
         fr = np.array([(pts @ Rm.T) + x / s for Rm, x in frames])
     else:
         fr = np.array(frames) / s
-        verts = skin_offset(nodes, tets, V, F, r, fr)
+        verts = project_out(skin_offset(nodes, tets, V, F, r, fr), cols)
     return {"frames": fr, "verts": verts, "events": events, "contacts": contacts}
 
 
