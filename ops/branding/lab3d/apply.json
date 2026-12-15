@@ -1,0 +1,6 @@
+{
+ "description": "Same object. Same test. 0% to 100%.\n\nPhysics Lab 3D runs real 3D physics simulations: how soft, bouncy, heavy or sticky an object is, swept from 0% to 100%, dropped onto spikes, stairs, poles and more. Nothing is animated by hand. Every squish and bounce is computed by physics code, then rendered in 3D.\n\nGuess which percentage survives before the end, and tell us in the comments. Want a new experiment? Comment it and we might simulate it next.\n\nSubscribe for new 3D physics experiments every day.",
+ "keywords": "\"3D physics\" \"physics simulation\" \"soft body\" \"0% vs 100%\" satisfying jelly blender simulation experiment",
+ "defaultLanguage": "en",
+ "banner": "ops/branding/lab3d/banner.png"
+}
