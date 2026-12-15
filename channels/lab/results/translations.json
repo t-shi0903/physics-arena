@@ -111,6 +111,20 @@
 "tr": "Jöle Küp vs Tek Direk: %0'dan %100 Yumuşaklığa",
 "vi": "Khối thạch vs Một cột trụ: Độ mềm từ 0% đến 100%"
 },
+"Jelly Cube vs a Carpet of Steel Balls: 0% to 100% Bounciness": {
+"ar": "مكعب الجيلي ضد سجادة من كرات الفولاذ: من 0% إلى 100% من الارتداد",
+"de": "Gelatinewürfel gegen einen Teppich aus Stahlkugeln: 0% bis 100% Sprungkraft",
+"es": "Cubo de gelatina vs una alfombra de bolas de acero: de 0% a 100% de rebote",
+"fr": "Cube en gelée contre un tapis de billes d'acier : de 0 % à 100 % de rebond",
+"hi": "जेली क्यूब बनाम स्टील की गेंदों का कालीन: 0% से 100% बाउंसिंग",
+"id": "Kubus Jelly vs Karpet Bola Baja: Pantulan 0% sampai 100%",
+"it": "Cubo di gelatina contro un tappeto di sfere d'acciaio: dallo 0% al 100% di rimbalzo",
+"ja": "ゼリーキューブ vs スチールボールのじゅうたん：バウンス度0%から100%まで",
+"ko": "젤리 큐브 vs 강철 구슬 카펫: 탄성 0%에서 100%까지",
+"pt": "Cubo de gelatina vs um tapete de bolas de aço: de 0% a 100% de quicado",
+"tr": "Jöle Küp vs Çelik Bilyeler Halısı: %0'dan %100'e Zıplama",
+"vi": "Khối thạch vs thảm bi thép: độ nảy từ 0% đến 100%"
+},
 "One thing changes from 0% to 100% and everything else stays the same, so you see exactly what it does. Every frame is computed by real physics code and rendered in 3D. Nothing is keyframed.": {
 "ar": "يتغير شيء واحد فقط من 0% إلى 100% ويبقى كل شيء آخر كما هو، فترى بالضبط ما الذي تفعله. كل إطار يُحسب بكود فيزيائي حقيقي ويُعرض بتقنية ثلاثية الأبعاد. لا شيء مُحرَّك يدوياً.",
 "de": "Nur eine Sache ändert sich von 0% bis 100%, alles andere bleibt gleich, so siehst du genau, was sie bewirkt. Jedes Bild wird von echtem Physik-Code berechnet und in 3D gerendert. Nichts ist von Hand animiert.",
@@ -166,6 +180,20 @@
 "pt": "O que o quique realmente faz? Uma bola de gelatina encara a escada com 0%, e depois, degrau por degrau, até 100%.",
 "tr": "Zıplama gerçekte ne işe yarar? Jöle top merdivenlerle %0 ile karşılaşıyor, sonra adım adım %100'e kadar!",
 "vi": "Độ nảy thực sự làm gì? Quả bóng thạch đối mặt cầu thang với 0%, rồi từng bậc tăng dần đến 100%!"
+},
+"What does bounciness really do? A jelly cube meets a carpet of steel balls at 0%, then step by step up to 100%.": {
+"ar": "ماذا يفعل الارتداد فعلاً؟ يلتقي مكعب جيلي بسجادة من كرات الفولاذ عند 0%، ثم نرتقي خطوة بخطوة حتى 100%.",
+"de": "Was bewirkt die Sprungkraft eigentlich? Ein Gelatinewürfel trifft bei 0% auf einen Teppich aus Stahlkugeln, dann geht es Schritt für Schritt bis 100%.",
+"es": "¿Qué hace realmente el rebote? Un cubo de gelatina se enfrenta a una alfombra de bolas de acero al 0%, y luego sube paso a paso hasta el 100%.",
+"fr": "À quoi sert vraiment le rebond ? Un cube de gelée affronte un tapis de billes d'acier à 0 %, puis on monte pas à pas jusqu'à 100 %.",
+"hi": "बाउंसिंग असल में क्या करती है? एक जेली क्यूब 0% पर स्टील की गेंदों के कालीन से टकराता है, फिर धीरे-धीरे 100% तक जाता है।",
+"id": "Sebenarnya apa sih efek pantulan? Kubus jelly bertemu karpet bola baja di 0%, lalu naik selangkah demi selangkah sampai 100%.",
+"it": "Cosa fa davvero il rimbalzo? Un cubo di gelatina incontra un tappeto di sfere d'acciaio allo 0%, poi si sale passo dopo passo fino al 100%.",
+"ja": "バウンス度って実際どうなるの？ゼリーキューブが0%でスチールボールのじゅうたんにぶつかり、そこから100%まで一段ずつ上げていきます。",
+"ko": "탄성은 대체 무슨 효과가 있을까? 젤리 큐브가 0%에서 강철 구슬 카펫과 부딪히고, 한 단계씩 100%까지 올라갑니다.",
+"pt": "O que o quicado realmente faz? Um cubo de gelatina encara um tapete de bolas de aço com 0%, e depois sobe passo a passo até 100%.",
+"tr": "Zıplama gerçekte ne işe yarar? Bir jöle küp %0'da çelik bilyelerden oluşan bir halıyla karşılaşır, sonra adım adım %100'e kadar çıkılır.",
+"vi": "Độ nảy thực sự làm được gì? Một khối thạch đối đầu với thảm bi thép ở 0%, rồi tăng dần từng bước đến 100%."
 },
 "What does gravity really do? A jelly ball meets a bed of spikes at 10%, then step by step up to 1000%.": {
 "ar": "ماذا تفعل الجاذبية حقًا؟ كرة هلامية تواجه فراشًا من الأشواك بجاذبية 10%، ثم خطوة بخطوة حتى 1000%!",

@@ -1,0 +1,116 @@
+{
+ "id": "2026-12-20l",
+ "posted_at": "2026-12-16T00:30:00+00:00",
+ "uploaded_at": "2026-12-15T15:13:57.474385+00:00",
+ "render": {
+  "duration": 15.2,
+  "participants": [],
+  "fps": 30,
+  "sim": "lab3d",
+  "exp": "bounce",
+  "values": [
+   0,
+   20,
+   50,
+   70,
+   100
+  ],
+  "layout_audit": {},
+  "hits": [
+   0.6,
+   3.2,
+   5.8,
+   6.73,
+   7.3,
+   8.4,
+   8.97,
+   9.97,
+   11.0
+  ],
+  "segments": [
+   {
+    "value": 0,
+    "start": 0.0
+   },
+   {
+    "value": 20,
+    "start": 2.6
+   },
+   {
+    "value": 50,
+    "start": 5.2
+   },
+   {
+    "value": 70,
+    "start": 7.8
+   },
+   {
+    "value": 100,
+    "start": 10.4
+   }
+  ],
+  "sheet": "out/2026-12-20l_sheet.jpg",
+  "spec": {
+   "exp": "bounce",
+   "obstacle": "balls",
+   "shape": "box",
+   "palette": "violet",
+   "seed": 23466,
+   "render_id": "2026-12-20l",
+   "cold_open": false,
+   "values": [
+    0,
+    20,
+    50,
+    70,
+    100
+   ],
+   "_ab": {},
+   "drop": 3.7,
+   "tilt": [
+    0.11,
+    -0.04,
+    0.03
+   ],
+   "cam_yaw": -0.33
+  },
+  "sanity": {
+   "max_quiet": 2.59,
+   "pacing_ok": true,
+   "climax_ok": true,
+   "climax_ratio": 9.9,
+   "note": "climax = largest value in the last step",
+   "contrast": {
+    "steps": [
+     0.454,
+     0.854,
+     0.228,
+     1.011
+    ],
+    "total": 0.774
+   },
+   "problems": [],
+   "ok": true
+  },
+  "render_rules": "telegraph-layouts-2026-12-15",
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/channels/lab/out/2026-12-20l.mp4.sheet.png"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "dvTaZXmWq8Q",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-16T00:30:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "Jelly Cube vs a Carpet of Steel Balls: 0% to 100% Bounciness"
+ },
+ "pending": [
+  "first_comment",
+  "playlist"
+ ]
+}
