@@ -18,7 +18,12 @@
    "NO"
   ],
   "hook_sub": "Touch to pass it | Twist: Laser Sweep",
-  "start": "pinwheel"
+  "start": "pinwheel",
+  "_ab": {
+   "cold_open_ab": "on",
+   "outro_ab": "short"
+  },
+  "outro": "short"
  },
  "variant_key": "variety:bomb_tag:laser:anglo:7",
  "meta": {
@@ -52,7 +57,9 @@
   "cta": "daily",
   "start": "pinwheel",
   "cold_open": "on",
-  "redo_of": "M2H8uwaH4_I"
+  "redo_of": "M2H8uwaH4_I",
+  "cold_open_ab": "on",
+  "outro_ab": "short"
  },
  "hypothesis": "新ツイスト LASER SWEEP（回る光線に触れると弾かれる＝誰にでも当たる追跡型ハザード、終盤2倍速）。初出のツイストが同形式のツイストなし回・他ツイスト回より v24h／stayed が高いか。seed 101 は試し描画済み（22.9秒、pacing/climax 合格）"
 }

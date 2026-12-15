@@ -19,7 +19,12 @@
   ],
   "hook_sub": "Touch to pass it | Twist: Mystery Items",
   "cta_text": "SUBSCRIBE + COMMENT YOUR COUNTRY TO ENTER",
-  "start": "fountain"
+  "start": "fountain",
+  "_ab": {
+   "cold_open_ab": "on",
+   "outro_ab": "long"
+  },
+  "outro": "long"
  },
  "variant_key": "variety:bomb_tag:items:big5:7",
  "meta": {
@@ -53,7 +58,9 @@
   "cta": "join",
   "start": "fountain",
   "cold_open": "on",
-  "redo_of": "aSGoHu8mKeQ"
+  "redo_of": "aSGoHu8mKeQ",
+  "cold_open_ab": "on",
+  "outro_ab": "long"
  },
  "hypothesis": "ツイスト『MYSTERY ITEMS』（bomb_tag）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
 }
