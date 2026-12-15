@@ -125,8 +125,10 @@
   "title": "10% vs 1000% Gravity on a Bed of Nails"
  },
  "thumbnail_error": "403 Forbidden: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n       ",
- "pending": [
-  "first_comment",
-  "playlist"
- ]
+ "pending": [],
+ "first_comment": "Ugw1jx5-GdNEXugkH514AaABAg",
+ "playlist": {
+  "Physics Lab 3D": "UExRVzRFZFd3eW9HSS4wMTcyMDhGQUE4NTIzM0Y5"
+ },
+ "chore_tries": 1
 }
