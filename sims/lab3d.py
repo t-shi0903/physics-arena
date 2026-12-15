@@ -77,7 +77,7 @@ def body_params(spec, k):
         # a real push so every step travels DOWN the stairs (2026-12-15: at 0.55 the 0-75 % balls stayed on the top
         # step and the video looked the same for 10 s); bounciness then shows as hop height and ricochets
         p["vx"] = 2.5 if exp == "bounce" else 1.1
-    elif exp == "gravity":
+    if exp == "gravity":      # (was an elif of the stairs branch: gravity never changed on the stairs, 2026-12-15)
         p["gravity"] = val / 100
         # same fall time on screen: start faster in weak gravity, so every step hits at ~0.7 s
         # weak gravity: a slow, floaty fall (the "moon" step looks different); strong gravity: a slam. Only a little
@@ -108,6 +108,13 @@ def obstacle(kind, rng):
                 for i in range(4)] + [{"type": "box", "pos": (3.55, 0, 1.0), "size": (0.3, 3.0, 2.0)}]   # end wall
     if kind == "pole":
         return [{"type": "cyl", "pos": (0, 0, 0), "r": 0.4, "h": 2.0}]
+    if kind == "blade":      # one thin steel wall (a "knife edge") under the drop: the soft body drapes over it
+        return [{"type": "box", "pos": (0, 0, 0.8), "size": (0.12, 3.2, 1.6)}]
+    if kind == "gap":        # two blocks with a slot narrower than the body: hard sits on top, jelly squeezes through
+        return [{"type": "box", "pos": (sx * 1.25, 0, 0.75), "size": (1.7, 3.0, 1.5)} for sx in (-1, 1)]
+    if kind == "balls":      # a carpet of steel balls (bumpy bed)
+        s = 0.7
+        return [{"type": "sphere", "pos": (i * s, j * s, 0.3), "r": 0.3} for i in range(-3, 4) for j in range(-2, 3)]
     if kind == "pins":
         s = 0.55
         return [{"type": "cyl", "pos": (i * s, j * s, 0), "r": 0.07, "h": 1.2} for i in range(-3, 4) for j in range(-3, 4)]
@@ -126,7 +133,8 @@ def stiffness_of(soft):
 MIN_STEP = 0.2      # adjacent steps must differ at least this much (0.08-0.15 looked identical on screen)
 MIN_TOTAL = 0.6     # first vs last step (the flat 2nd Short: 0.57 with 0.08-0.19 steps; the best one: 1.34)
 GRID = {"softness": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100], "bounce": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
-        "gravity": [10, 25, 50, 75, 100, 150, 200, 300, 500, 700, 1000]}
+        "gravity": [10, 25, 50, 75, 100, 150, 200, 300, 500, 700, 1000],
+        "height": [1, 2, 5, 10, 20, 30, 50, 75, 100, 150, 200]}
 
 
 def _curves(spec, k):

@@ -11,7 +11,9 @@ import sys
 
 ROOT = os.path.abspath(os.environ.get("PA_DATA") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "channels", "lab"))   # 3D items live on the lab channel
 
-OBST = {"spikes": "a Bed of Spikes", "stairs": "the Stairs", "pole": "One Pole", "pins": "a Bed of Nails"}
+OBST = {"spikes": "a Bed of Spikes", "stairs": "the Stairs", "pole": "One Pole", "pins": "a Bed of Nails",
+        # 2026-12-15 owner: "バリエーションを常に増やしていって" -> new stages; top_up drops any that stay flat
+        "blade": "a Knife Edge", "gap": "a Tiny Gap", "balls": "a Carpet of Steel Balls"}
 SHAPE = {"box": "Jelly Cube", "sphere": "Jelly Ball"}
 
 PILOT = [
@@ -71,8 +73,8 @@ def make(item_id, entry, n, values=None):
     exp, obst, shape, pal, title, joke = entry
     import zlib
     seed = zlib.crc32(f"{exp}{obst}{shape}".encode()) % 100000
-    label = {"softness": "SOFTNESS", "bounce": "BOUNCINESS", "gravity": "GRAVITY"}[exp]
-    lo, hi = ("10%", "1000%") if exp == "gravity" else ("0%", "100%")
+    label = {"softness": "SOFTNESS", "bounce": "BOUNCINESS", "gravity": "GRAVITY", "height": "DROP HEIGHT"}[exp]
+    lo, hi = LOHI.get(exp, ("0%", "100%"))
     return {
         "id": item_id,
         "sim": "lab3d",
@@ -97,7 +99,7 @@ def make(item_id, entry, n, values=None):
 
 
 # ---- Claude-free supply after the pilot (owner 2026-12-14: earn fast -> keep the channel fed, 3/day) ----
-EXPS = ("softness", "bounce", "gravity")
+EXPS = ("softness", "bounce", "gravity", "height")
 PALS = ("berry", "lime", "cyan", "orange", "violet", "gold")
 # combos that failed sanity locally 2026-12-14 (body leaves the stage) or looked wrong (jelly smearing up the stairs)
 BAD = {("softness", "stairs", "sphere"), ("bounce", "spikes", "sphere"), ("bounce", "pole", "sphere"),
@@ -106,6 +108,26 @@ BAD = {("softness", "stairs", "sphere"), ("bounce", "spikes", "sphere"), ("bounc
        # every bounciness (it just hops down); contrast() 0.57-0.65 first-vs-last
        ("bounce", "stairs", "sphere"), ("bounce", "stairs", "box"),
        ("gravity", "stairs", "sphere"), ("gravity", "stairs", "box"), ("bounce", "spikes", "box")}   # flat too
+# screened 2026-12-15 (sims/lab3d.contrast after tune_values): steps too alike or leaves the stage -> never queued
+BAD |= {
+    ('bounce', 'balls', 'sphere'),
+    ('bounce', 'blade', 'box'),
+    ('bounce', 'blade', 'sphere'),
+    ('bounce', 'gap', 'box'),
+    ('bounce', 'gap', 'sphere'),
+    ('gravity', 'gap', 'box'),
+    ('gravity', 'gap', 'sphere'),
+    ('height', 'balls', 'sphere'),
+    ('height', 'blade', 'sphere'),
+    ('height', 'gap', 'box'),
+    ('height', 'gap', 'sphere'),
+    ('height', 'pins', 'box'),
+    ('height', 'pins', 'sphere'),
+    ('height', 'pole', 'sphere'),
+    ('height', 'spikes', 'box'),
+    ('height', 'spikes', 'sphere'),
+}
+
 JOKES = [
     "Place your bets: which percent breaks first?",
     "Pause at every step and guess the next one. I dare you.",
@@ -118,16 +140,36 @@ JOKES = [
 ]
 
 
+LOHI = {"gravity": ("10%", "1000%"), "height": ("1 m", "200 m")}
+NEW_OBST = {"blade", "gap", "balls"}
+
+
+def last_combo():
+    """(exp, obstacle, shape) of the newest queued (else posted) lab3d item."""
+    for top in ("queue", "videos"):
+        d = os.path.join(ROOT, top)
+        for x in sorted(os.listdir(d), reverse=True) if os.path.isdir(d) else []:
+            f = os.path.join(d, x, "item.json")
+            if os.path.isfile(f):
+                s = json.load(open(f)).get("spec", {})
+                if s.get("exp"):
+                    return (s["exp"], s.get("obstacle"), s.get("shape"))
+    return (None, None, None)
+
+
 def auto_entry(k, seen):
     """The k-th never-used experiment x obstacle x shape combo, with a templated title/joke (None when none left)."""
     import itertools
     combos = [c for c in itertools.product(EXPS, OBST, SHAPE) if c not in seen and c not in BAD]
     if not combos:
         return None
+    last = last_combo()
+    # never the same experiment or stage twice in a row (variety), new stages first
+    combos.sort(key=lambda c: (c[0] == last[0], c[1] == last[1], c[1] not in NEW_OBST))
     exp, obst, shape = combos[0]
     pal = PALS[(len(seen) + k) % len(PALS)]
-    lo, hi = ("10%", "1000%") if exp == "gravity" else ("0%", "100%")
-    word = {"softness": "Softness", "bounce": "Bounciness", "gravity": "Gravity"}[exp]
+    lo, hi = LOHI.get(exp, ("0%", "100%"))
+    word = {"softness": "Softness", "bounce": "Bounciness", "gravity": "Gravity", "height": "Drop Height"}[exp]
     thing = {"box": "Cube", "sphere": "Ball"}[shape]
     titles = [f"{lo} vs {hi} {word}: a {thing} vs {OBST[obst]}",
               f"{SHAPE[shape]} vs {OBST[obst]}: {lo} to {hi} {word}",
@@ -181,5 +223,20 @@ def fill(ids):
     return made
 
 
+def screen(exps=None, obsts=None):
+    """Try every untested combo (tune + contrast); prints the ones to add to BAD. Use after adding a stage/experiment:
+    python pipeline/lab3dgen.py screen [exp,...] [obstacle,...]"""
+    import itertools
+    import zlib
+    for c in itertools.product(exps or EXPS, obsts or OBST, SHAPE):
+        if c in BAD:
+            continue
+        vals = tuned(*c, zlib.crc32("".join(c).encode()) % 100000)
+        print("OK  " if vals else "FLAT", c, vals or "")
+
+
 if __name__ == "__main__":
-    fill(sys.argv[1:])
+    if sys.argv[1:2] == ["screen"]:
+        screen(*(a.split(",") for a in sys.argv[2:4]))
+    else:
+        fill(sys.argv[1:])

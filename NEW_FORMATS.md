@@ -32,6 +32,8 @@ whole new formats, on both channels.
 Same idea on the lab channel: a new experiment (parameter swept 0 % -> 100 %), a new obstacle or a new body shape in
 `sims/lab3d_phys.py` / `sims/lab3d_blend.py` / `pipeline/lab3dgen.py` (EXPS / OBST / SHAPE + auto_entry). Render a
 short local test (low spp is fine), look at frames, then let lab3dgen top_up queue it. Log it below.
+Then run `python pipeline/lab3dgen.py screen <exp> <obstacle>` and add every FLAT combo to `BAD` (owner 2026-12-15:
+every step must look clearly different; top_up also skips flat combos, but screening keeps produce-lab fast).
 
 ## Log (newest last)
 | date | channel | format | idea in one line | first queued |
@@ -40,3 +42,4 @@ short local test (low spp is fine), look at frames, then let lab3dgen top_up que
 | 2026-12-14 | 3D | lab3d softness/bounce/gravity | 0 % vs 100 % sweeps | lab queue |
 | 2026-12-15 | 2D | clone_clash | 1v1: every wall bounce clones, enemies pop 1-for-1, underdog clones x2, squeeze | 2026-12-19r |
 | 2026-12-15 | 2D | ring_escape | 4-6 balls break numbered bricks of 3 spinning rings; behind = faster; first out wins | 2026-12-18r |
+| 2026-12-15 | 3D | lab3d stages blade / gap / balls + exp height | knife edge, tiny gap, steel-ball carpet, drop height (14 of 30 new combos pass the contrast screen) | lab queue (top_up, new stages first) |

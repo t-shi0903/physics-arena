@@ -330,6 +330,12 @@ def features(colliders):
         elif c["type"] == "cyl":
             out += [(x + c["r"] * np.cos(a), y + c["r"] * np.sin(a), z + c["h"]) for a in np.linspace(0, 2 * np.pi, 8, endpoint=False)]
             out.append((x, y, z + c["h"]))
+        elif c["type"] == "box":   # top edges (knife edge, gap rims): a hard body must not slip through them
+            hx, hy, hz = (v / 2 for v in c["size"])
+            for ex in np.linspace(-hx, hx, max(2, int(2 * hx / 0.2) + 1)):
+                out += [(x + ex, y - hy, z + hz), (x + ex, y + hy, z + hz)]
+            for ey in np.linspace(-hy, hy, max(2, int(2 * hy / 0.2) + 1)):
+                out += [(x - hx, y + ey, z + hz), (x + hx, y + ey, z + hz)]
     return np.array(out, float).reshape(-1, 3)
 
 
