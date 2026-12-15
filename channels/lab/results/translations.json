@@ -69,6 +69,20 @@
 "tr": "%0 vs %100 Yumuşaklık vs Tek Direk",
 "vi": "0% vs 100% Độ mềm vs Một cột trụ"
 },
+"0% vs 100% Softness: a Jelly Ball on a Bed of Nails": {
+"ar": "0% مقابل 100% ليونة: كرة جيلاتينية على سرير من المسامير",
+"de": "0% vs 100% Weichheit: ein Wackelball auf einem Nagelbett",
+"es": "0% vs 100% Suavidad: una pelota de gelatina sobre una cama de clavos",
+"fr": "0% vs 100% de moelleux : une balle en gelée sur un lit de clous",
+"hi": "0% बनाम 100% कोमलता: कीलों के बिस्तर पर एक जेली बॉल",
+"id": "0% vs 100% Kelembutan: Bola Jelly di Atas Ranjang Paku",
+"it": "0% vs 100% di morbidezza: una palla di gelatina su un letto di chiodi",
+"ja": "0% vs 100% のやわらかさ：釘のベッドの上のゼリーボール",
+"ko": "0% vs 100% 부드러움: 못 침대 위의 젤리 공",
+"pt": "0% vs 100% Maciez: uma bola de gelatina numa cama de pregos",
+"tr": "%0 vs %100 Yumuşaklık: Çivi Yatağının Üstünde Bir Jöle Top",
+"vi": "0% vs 100% Độ mềm: Quả bóng thạch trên giường đinh"
+},
 "0% vs 100% softness: the same object from rock-hard to jelly, dropped on spikes, poles and stairs. Real physics, rendered in 3D. Newest first.": {
 "ar": "0% مقابل 100% نعومة: الجسم نفسه ينتقل من صلب كالصخر إلى هلامي كالجيلي، ويُسقط على أشواك وأعمدة ودرجات. فيزياء حقيقية، معروضة بثلاثة أبعاد. الأحدث أولاً.",
 "de": "0% vs 100% Weichheit: Dasselbe Objekt wird von felsenhart zu Pudding, fällt auf Spitzen, Stangen und Treppen. Echte Physik, in 3D gerendert. Neueste zuerst.",
@@ -125,6 +139,20 @@
 "tr": "Yerçekimi %10 vs %1000: çelik toplar üzerinde jöle top",
 "vi": "Trọng lực 10% vs 1000%: quả bóng thạch trên những quả bi thép"
 },
+"10% vs 1000% gravity: the same drop on the Moon, on Earth and far beyond. Real physics, rendered in 3D. Newest first.": {
+"ar": "جاذبية 10% ضد 1000%: السقوط نفسه على القمر، وعلى الأرض، وأبعد من ذلك بكثير. فيزياء حقيقية، بتقنية ثلاثية الأبعاد. الأحدث أولاً!",
+"de": "10 % vs. 1000 % Schwerkraft: derselbe Fall auf dem Mond, auf der Erde und weit darüber hinaus. Echte Physik, in 3D. Das Neueste zuerst.",
+"es": "10% vs 1000% de gravedad: la misma caída en la Luna, en la Tierra y mucho más allá. Física real, en 3D. Lo más nuevo primero.",
+"fr": "10 % vs 1000 % de gravité : la même chute sur la Lune, sur Terre et bien au-delà. De la vraie physique, en 3D. Les plus récents en premier.",
+"hi": "10% बनाम 1000% गुरुत्वाकर्षण: चाँद पर, धरती पर और उससे भी आगे, एक ही गिरावट। असली भौतिकी, 3D में। सबसे नया पहले!",
+"id": "Gravitasi 10% vs 1000%: jatuh yang sama di Bulan, di Bumi, dan jauh di luar sana. Fisika sungguhan, dalam 3D. Terbaru duluan!",
+"it": "10% vs 1000% di gravità: la stessa caduta sulla Luna, sulla Terra e ben oltre. Vera fisica, in 3D. Prima i più recenti.",
+"ja": "重力10％ vs 1000％：月、地球、そしてその先でも同じ落下を比較。本物の物理を3Dで再現。新しい順に公開！",
+"ko": "중력 10% vs 1000%: 달, 지구, 그리고 그 너머에서 똑같이 떨어뜨려 봤어요. 실제 물리를 3D로 구현. 최신 영상부터!",
+"pt": "10% vs 1000% de gravidade: a mesma queda na Lua, na Terra e muito além. Física de verdade, em 3D. Os mais recentes primeiro.",
+"tr": "%10 vs %1000 yerçekimi: Ay'da, Dünya'da ve çok daha ötesinde aynı düşüş. Gerçek fizik, 3D'de. En yeniler önce!",
+"vi": "Trọng lực 10% vs 1000%: cùng một cú rơi trên Mặt Trăng, trên Trái Đất và xa hơn nữa. Vật lý thật, dựng 3D. Mới nhất lên đầu!"
+},
 "13 experiments, one object each: softness, gravity and bounciness go from 0% to the max in 11 steps (gravity: 10% to 1000%), so you see exactly where everything changes. Then the most extreme one in slow motion.": {
 "ar": "13 تجربة، كل واحدة بجسم واحد: تتدرج النعومة والجاذبية والارتداد من 0% إلى الحد الأقصى في 11 خطوة (الجاذبية: من 10% إلى 1000%)، لترى بالضبط أين يتغير كل شيء. ثم الأكثر تطرفًا بالحركة البطيئة.",
 "de": "13 Experimente, jeweils ein Objekt: Weichheit, Schwerkraft und Sprungkraft steigen in 11 Schritten von 0% auf das Maximum (Schwerkraft: 10% bis 1000%), damit du genau siehst, wo sich alles ändert. Danach das extremste in Zeitlupe.",
@@ -180,6 +208,20 @@
 "pt": "Cada experimento é simulado do zero com código de física real e renderizado em 3D. Nada é animado quadro a quadro.",
 "tr": "Her deney gerçek fizik koduyla sıfırdan simüle edilir ve 3D olarak render edilir. Hiçbir şey kare kare elle animasyonlanmadı.",
 "vi": "Mỗi thí nghiệm đều được mô phỏng lại từ đầu bằng mã vật lý thực và dựng hình 3D. Không có gì được tạo chuyển động thủ công."
+},
+"Gravity Experiments": {
+"ar": "تجارب الجاذبية",
+"de": "Gravitationsexperimente",
+"es": "Experimentos de gravedad",
+"fr": "Expériences de gravité",
+"hi": "गुरुत्वाकर्षण प्रयोग",
+"id": "Eksperimen Gravitasi",
+"it": "Esperimenti di gravità",
+"ja": "重力実験",
+"ko": "중력 실험",
+"pt": "Experimentos de gravidade",
+"tr": "Yerçekimi Deneyleri",
+"vi": "Thí nghiệm trọng lực"
 },
 "Gravity: Jelly Ball vs Bed Of Nails": {
 "ar": "الجاذبية: كرة جيلي ضد سرير من المسامير",

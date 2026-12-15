@@ -1,0 +1,138 @@
+{
+ "id": "2026-12-21l01",
+ "posted_at": "2026-12-16T00:30:00+00:00",
+ "uploaded_at": "2026-12-15T18:46:19.130097+00:00",
+ "render": {
+  "duration": 15.2,
+  "participants": [],
+  "fps": 30,
+  "sim": "lab3d",
+  "exp": "softness",
+  "values": [
+   0,
+   10,
+   20,
+   40,
+   100
+  ],
+  "layout_audit": {},
+  "hits": [
+   0.27,
+   2.87,
+   3.13,
+   5.47,
+   5.77,
+   8.07,
+   10.67
+  ],
+  "segments": [
+   {
+    "value": 0,
+    "start": 0.0
+   },
+   {
+    "value": 10,
+    "start": 2.6
+   },
+   {
+    "value": 20,
+    "start": 5.2
+   },
+   {
+    "value": 40,
+    "start": 7.8
+   },
+   {
+    "value": 100,
+    "start": 10.4
+   }
+  ],
+  "sheet": "out/2026-12-21l01_sheet.jpg",
+  "spec": {
+   "exp": "softness",
+   "obstacle": "pins",
+   "shape": "sphere",
+   "palette": "cyan",
+   "seed": 29534,
+   "render_id": "2026-12-21l01",
+   "cold_open": false,
+   "values": [
+    0,
+    10,
+    20,
+    40,
+    100
+   ],
+   "_ab": {},
+   "engine": "mj",
+   "drop": 5.89,
+   "tilt": [
+    -0.15,
+    0.21,
+    0.15
+   ],
+   "cam_yaw": 0.21
+  },
+  "sanity": {
+   "max_quiet": 2.92,
+   "pacing_ok": true,
+   "climax_ok": true,
+   "climax_ratio": 9.9,
+   "note": "climax = largest value in the last step",
+   "contrast": {
+    "steps": [
+     0.421,
+     0.251,
+     0.528,
+     0.322
+    ],
+    "total": 1.084
+   },
+   "clipping": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.014
+    ],
+    [
+     0.0,
+     0.0208
+    ],
+    [
+     0.0,
+     0.0307
+    ],
+    [
+     0.0,
+     0.0152
+    ]
+   ],
+   "engine": "mj",
+   "problems": [],
+   "ok": true
+  },
+  "render_rules": "telegraph-layouts-2026-12-15",
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/channels/lab/out/2026-12-21l01.mp4.sheet.png"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "ktoGOE857-Q",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-16T00:30:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "0% vs 100% Softness: a Jelly Ball on a Bed of Nails"
+ },
+ "pending": [
+  "first_comment",
+  "playlist"
+ ]
+}
