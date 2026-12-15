@@ -108,9 +108,18 @@
  "thumbnail": {
   "ok": true
  },
- "pending": [
-  "first_comment",
-  "playlist",
-  "social"
- ]
+ "pending": [],
+ "first_comment": "UgwpT8wdlVysbnMxwYZ4AaABAg",
+ "playlist": {
+  "Clone War": "UExEWVJlV0Iwd201WS41NkI0NEY2RDEwNTU3Q0M2"
+ },
+ "social": {
+  "facebook": {
+   "video_id": "1909685033701182"
+  },
+  "instagram": {
+   "media_id": "18170584024426730"
+  }
+ },
+ "chore_tries": 1
 }

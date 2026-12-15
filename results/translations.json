@@ -1959,6 +1959,34 @@
 "tr": "Şampiyon",
 "vi": "Vô địch"
 },
+"Clone War": {
+"ar": "حرب الاستنساخ",
+"de": "Klon-Krieg",
+"es": "Guerra de Clones",
+"fr": "Guerre des Clones",
+"hi": "क्लोन युद्ध",
+"id": "Perang Klon",
+"it": "Guerra dei Cloni",
+"ja": "クローン戦争",
+"ko": "클론 전쟁",
+"pt": "Guerra de Clones",
+"tr": "Klon Savaşı",
+"vi": "Chiến Tranh Nhân Bản"
+},
+"Clone war: two sides, every bounce makes a clone, touching the other side pops both. Who runs out first? Newest first.": {
+"ar": "حرب الاستنساخ: طرفان، كل ارتداد يصنع نسخة، ولمس الطرف الآخر يفجّر الاثنين. من سينفد أولاً؟ الأحدث أولاً!",
+"de": "Klon-Krieg: zwei Seiten, jeder Abprall erzeugt einen Klon, und wer die andere Seite berührt, lässt beide platzen. Wer geht zuerst die Klone aus? Die neuesten zuerst.",
+"es": "Guerra de clones: dos bandos, cada rebote crea un clon, y si tocas al otro bando explotan los dos. ¿Quién se queda sin clones primero? Lo más nuevo primero.",
+"fr": "Guerre des clones : deux camps, chaque rebond crée un clone, et toucher l'autre camp fait exploser les deux. Qui sera à court en premier ? Les plus récents d'abord.",
+"hi": "क्लोन युद्ध: दो पक्ष, हर उछाल एक क्लोन बनाता है, और दूसरे पक्ष को छूने पर दोनों फूट जाते हैं। कौन पहले क्लोन खत्म करेगा? सबसे नए पहले!",
+"id": "Perang klon: dua kubu, setiap pantulan menciptakan klon, dan menyentuh kubu lawan membuat keduanya meledak. Siapa yang kehabisan duluan? Yang terbaru dulu!",
+"it": "Guerra dei cloni: due schieramenti, ogni rimbalzo crea un clone, e toccare l'altra squadra fa esplodere entrambi. Chi finisce prima i cloni? I più recenti per primi.",
+"ja": "クローン戦争：2つの陣営、跳ね返るたびにクローンが生まれ、相手側に触れると両方はじけ飛ぶ。先に尽きるのはどっち？新しいものが先！",
+"ko": "클론 전쟁: 두 진영, 튕길 때마다 클론이 생기고 상대 진영에 닿으면 둘 다 터진다. 누가 먼저 클론이 떨어질까? 최신순 먼저!",
+"pt": "Guerra de clones: dois lados, cada quicada cria um clone, e encostar no outro lado estoura os dois. Quem fica sem clones primeiro? Os mais novos primeiro.",
+"tr": "Klon savaşı: iki taraf, her sekme bir klon yaratır ve diğer tarafa dokunmak ikisini de patlatır. Kim önce klonsuz kalacak? En yeniler önce!",
+"vi": "Chiến tranh nhân bản: hai phe, mỗi lần nảy lại tạo ra một bản sao, chạm vào phe kia thì cả hai cùng nổ. Ai hết bản sao trước? Cái mới nhất lên đầu!"
+},
 "Comment your pick and who you want to see next.": {
 "ar": "اكتب اختيارك في التعليقات ومن تريد أن تشاهده بعد ذلك.",
 "de": "Schreib deine Wahl in die Kommentare und wen du als Nächstes sehen willst.",
