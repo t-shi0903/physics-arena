@@ -53,6 +53,16 @@ def next_item(kind="short", slot=None):
                 return "WAIT"
             print(f"{d}: 3D render not ready and the slot is close; posting the next item instead")
             continue
+        if render3d.is_lab3d(it) and it.get("format") == "long":
+            # a 3D long-form whose render lost experiments (a failed parallel job) would be rejected for its length:
+            # keep it queued until render3d.yml has re-rendered it complete (re-run of the failed jobs)
+            try:
+                dur = json.load(open(render3d.marker(d, ROOT))).get("duration") or 0
+            except (OSError, ValueError):
+                dur = 0
+            if dur < LIMITS["long"][0]:
+                print(f"{d}: 3D long render is {dur:.0f} s (< {LIMITS['long'][0]} s, an experiment is missing); waiting")
+                continue
         return d
     return None
 
