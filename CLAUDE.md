@@ -48,7 +48,7 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   (09:47 JST, US evening); `SLOTS_UTC` in produce.py — cron hourly (repo public since 2026-12-10, Actions minutes unlimited) plus engage dispatches, because GitHub cron is often late or dropped. It renders
   the next queued item, runs automatic gates (physics sanity, duration, look-alike flags, render crash) and posts it
   publicly. Upload failures keep the item queued (3 tries).
-  **Render-ahead (owner 2026-12-08: "先に作って予定どおり公開")**: each produce run keeps Shorts uploaded 3 days ahead
+  **Render-ahead (owner 2026-12-08: "先に作って予定どおり公開")**: each produce run keeps Shorts uploaded 1.5 days ahead (owner 2026-12-15, was 3)
   and long-form 7 days ahead (`SHORT_AHEAD_DAYS`/`LONG_AHEAD_DAYS`, max 5 uploads/24 h so the stock builds up
   without hitting YouTube's daily cap); every slot in that window is uploaded as private with `publishAt` = slot time, so YouTube publishes
   it on the minute even when GitHub/Claude runs are late. First comment and the long->Shorts funnel wait in

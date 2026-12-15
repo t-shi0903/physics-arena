@@ -185,7 +185,7 @@ def long_due(now):
     return lid
 
 
-SHORT_AHEAD_DAYS = float(os.environ.get("PA_SHORT_AHEAD_DAYS", "3"))   # keep Shorts uploaded+scheduled this far ahead
+SHORT_AHEAD_DAYS = float(os.environ.get("PA_SHORT_AHEAD_DAYS", "1.5"))   # owner 2026-12-15: 3 -> 1.5 so fixes reach viewers sooner
 LONG_AHEAD_DAYS = float(os.environ.get("PA_LONG_AHEAD_DAYS", "7"))     # long-form: a week ahead (weekly, ~1 h render)
 LOOKAHEAD_HOURS = SHORT_AHEAD_DAYS * 24
 LONG_RENDER_TRIES = 2   # runs in which a long render may start without finishing (see post_one)
