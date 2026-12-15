@@ -1,37 +1,33 @@
 {
  "id": "2026-12-19p",
- "sim": "territory_war",
+ "sim": "bomb_tag",
  "spec": {
-  "seed": 1919,
+  "seed": 64499,
   "n": 6,
   "participants": "colors"
  },
- "variant_key": "exploit:territory_war:colors6",
+ "variant_key": "exploit:bomb_tag:Don't hold the bomb: 6 colors, 1 survivor",
  "meta": {
-  "title": "6 colors, one map. Least land is OUT",
+  "title": "Don't hold the bomb: 6 colors, 1 survivor",
   "tags": [
    "physics",
    "simulation",
    "satisfying",
-   "paint the map",
-   "colors",
-   "map"
+   "hot potato",
+   "bomb"
   ],
-  "first_comment": "Grey squares are the only real estate still affordable."
+  "first_comment": "Hot potato, but the potato is a bomb."
  },
  "labels": {
   "participants": "colors",
   "group": "colors",
   "n": 6,
-  "rule": "territory_war",
-  "format": "territory_war",
+  "rule": "bomb_tag",
   "role": "exploit",
+  "format": "bomb_tag",
+  "source": "variety.py",
   "novelty": "exploit",
-  "league": false,
-  "title_style": "count_first",
-  "hook": "burst_start+question",
-  "ending": "winner+question",
-  "source": "planner-2026-12-13"
+  "rerolled": "distinct: R2 same conditions as 2026-12-17q (territory_war[plain]) within the last 12"
  },
- "hypothesis": "実績枠：陣取りは v24h 上位（10q 1,212・13q 1,415、どちらもリーグ・国旗）。単発・色で作り直し＝リーグ/国旗なしでも同じ帯に乗るかを見る（変える要素：リーグ→単発、国→色）"
+ "hypothesis": "実績枠：これまで再生が良かった bomb_tag の作り直し（参加者・問いを変える）。冒険枠との差を labels.role で比較"
 }

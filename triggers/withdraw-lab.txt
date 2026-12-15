@@ -1,3 +1,6 @@
-# one lab (Physics Lab 3D) item id per line; pushing this withdraws the scheduled upload and re-queues it (ops-withdraw-lab.yml)
-# 2026-12-15: 19l gravity 10/50/100 % looked identical -> re-render with tuned values
-2026-12-19l
+# one lab (Physics Lab 3D) item id per line; pushing this withdraws the scheduled upload (ops-withdraw-lab.yml).
+# A line "--drop" = do not re-queue (moved to queue_rejected), e.g. near-duplicates (pipeline/distinct.py).
+# 2026-12-15: 19l gravity 10/50/100 % looked identical -> re-render with tuned values (done)
+# 2026-12-15: 18l = softness/pole again right after 17l (only cube vs ball differs) -> owner "ちょっと違う動画はいらん"
+--drop
+2026-12-18l

@@ -2,40 +2,40 @@
  "id": "2026-12-23l",
  "sim": "lab3d",
  "spec": {
-  "exp": "gravity",
-  "obstacle": "pins",
-  "shape": "sphere",
-  "palette": "violet",
-  "seed": 9677,
+  "exp": "softness",
+  "obstacle": "gap",
+  "shape": "box",
+  "palette": "berry",
+  "seed": 25165,
   "render_id": "2026-12-23l",
   "cold_open": false,
   "values": [
-   10,
-   100,
-   200,
-   500,
-   1000
+   0,
+   60,
+   80,
+   90,
+   100
   ]
  },
- "variant_key": "lab3d:gravity:pins:sphere",
+ "variant_key": "lab3d:softness:gap:box",
  "meta": {
-  "title": "10% vs 1000% Gravity: a Jelly Ball on a Bed of Nails",
-  "thumb_text": "10% VS 1000% GRAVITY",
-  "lead": "What does gravity really do? A jelly ball meets a bed of nails at 10%, then step by step up to 1000%.",
+  "title": "0% vs 100% Softness: a Cube vs a Tiny Gap",
+  "thumb_text": "0% VS 100% SOFTNESS",
+  "lead": "What does softness really do? A jelly cube meets a tiny gap at 0%, then step by step up to 100%.",
   "tags": [
    "physics",
    "simulation",
    "satisfying",
    "3d",
-   "gravity",
+   "softness",
    "blender"
   ],
-  "first_comment": "Moon ball floats. Jupiter ball files a complaint."
+  "first_comment": "Same object, same drop, five very different moods."
  },
  "labels": {
   "format": "lab3d",
-  "rule": "lab3d_gravity",
-  "rule_detail": "pins/sphere",
+  "rule": "lab3d_softness",
+  "rule_detail": "gap/box",
   "participants": "object",
   "n": 1,
   "hook": "percent_sweep",
@@ -46,9 +46,9 @@
   "render": "blender_cycles",
   "length_target_s": 18,
   "cold_open": "off",
-  "source": "claude 2026-12-15 (replaces flat gravity/stairs)",
+  "source": "lab3dgen.refit",
   "novelty": "new_format",
-  "values_tuned": "contrast-2026-12-15"
+  "rerolled": "distinct: R2 same conditions as 2026-12-16l (lab3d:gravity[stage:pins]) within the last 18"
  },
  "hypothesis": "3D の1物体実験（0%→100%）は2Dの乱戦より『視聴を続けた割合』とヒット率（7日で1万回）が高い（ジャンル調査 2026-12-14）。パイロット10本で判定。"
 }

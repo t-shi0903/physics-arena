@@ -19,7 +19,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 
-def withdraw(item_id):
+def withdraw(item_id, drop=False):
+    """drop=True (python pipeline/withdraw.py --drop <id>): the item is not re-queued but moved to queue_rejected/
+    (e.g. a near-duplicate of the video before it, pipeline/distinct.py); the next queued item fills the slot."""
     vdir = os.path.join(ROOT, "videos", item_id)
     r = json.load(open(os.path.join(vdir, "result.json")))
     item = json.load(open(os.path.join(vdir, "item.json")))
@@ -54,8 +56,11 @@ def withdraw(item_id):
             spec.pop(k, None)
     item["spec"] = spec
     item.setdefault("labels", {})["redo_of"] = vid
-    qdir = os.path.join(ROOT, "queue", item_id)
+    qdir = os.path.join(ROOT, "queue_rejected" if drop else "queue", item_id)
     os.makedirs(qdir, exist_ok=True)
+    if drop:
+        json.dump({"problems": ["withdrawn before publishing: not clearly different (pipeline/distinct.py)"]},
+                  open(os.path.join(qdir, "rejected.json"), "w"), indent=1)
     json.dump(item, open(os.path.join(qdir, "item.json"), "w"), indent=1, ensure_ascii=False)
     wdir = os.path.join(ROOT, "withdrawn", item_id)
     k = 2
@@ -65,9 +70,11 @@ def withdraw(item_id):
     os.makedirs(os.path.dirname(wdir), exist_ok=True)
     shutil.move(vdir, wdir)
     json.dump(r, open(os.path.join(wdir, "result.json"), "w"), indent=1, ensure_ascii=False)
-    print(f"{item_id}: {vid} kept private, item re-queued as {item['meta']['title']!r}")
+    print(f"{item_id}: {vid} kept private, item {'dropped' if drop else 're-queued'} as {item['meta']['title']!r}")
 
 
 if __name__ == "__main__":
+    drop = "--drop" in sys.argv
     for i in sys.argv[1:]:
-        withdraw(i)
+        if not i.startswith("--"):
+            withdraw(i, drop=drop)

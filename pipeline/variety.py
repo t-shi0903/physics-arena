@@ -492,30 +492,50 @@ def make_series(iid, rng, last_sim, state, recent):
     return None
 
 
-def plan_days(ids, seed=None, last_sim=None):
+def _exploit_twist(iid, sim, rng, titles, comments, keys):
+    """Proven format + a condition it has not had recently (owner 2026-12-15: no "slightly different" re-makes)."""
+    if sim not in FORMATS:
+        return None
+    pool = [c for c in candidates() if c[0] == sim and c[2] != "league" and key_of(*c) not in keys]
+    if not pool:
+        return None
+    it = make_item(iid, *rng.choice(pool), rng, comments)
+    if it["meta"]["title"] in titles:
+        return None
+    it["labels"].update({"role": "exploit", "novelty": "exploit+new_condition"})
+    it["hypothesis"] = f"実績枠：再生が良かった {sim} に、最近使っていない条件（{it['labels']['twist']}）を付けた作り直し"
+    return it
+
+
+def plan_days(ids, seed=None, last_sim=None, check=True):
     """ids lettered by slot: p = exploit (best proven format), q = series (league matchday), r = explore,
-    s = exploit (4/day trial, pipeline/slot_trial.py)."""
+    s = exploit (4/day trial, pipeline/slot_trial.py). check: every item must pass pipeline/distinct.py (R1 other
+    format than the previous video, R2 conditions not seen in that format recently; owner 2026-12-15)."""
     rng = random.Random(seed if seed is not None else dt.date.today().toordinal())
     keys, titles, comments = used()
     out = []
     tired = _tired()
     best = [s_ for s_ in exploit_sims() if s_ not in tired] or exploit_sims()
     recent = league_sims_recent()
-    for k, iid in enumerate(ids):
-        role = ROLE_BY_SLOT.get(iid[10:], "exploit")
+    hist = []
+    if check and ids:
+        import distinct
+        hist = [it for it in distinct.history_before(ids[0])]
+
+    def one(iid, role, attempt, titles, comments):
         it = None
         if role == "series":
             it = make_series(iid, rng, last_sim, (keys, titles, comments), recent)
-            if it:
-                recent.append(it["sim"])
         if role == "exploit":
-            # alternate between the top two proven formats, never the same format twice in a row
-            for sim in sorted(best[:2], key=lambda s: (s == last_sim, rng.random())):
+            # alternate between the top proven formats, never the same format twice in a row; from the 3rd
+            # attempt on, the proven format gets a condition it has not had recently
+            for sim in sorted(best[:3], key=lambda s: (s == last_sim, rng.random())):
                 if sim != last_sim:
-                    it = make_exploit(iid, sim, rng, titles, comments, keys)
+                    it = (make_exploit(iid, sim, rng, titles, comments, keys) if attempt < 3 else
+                          _exploit_twist(iid, sim, rng, titles, comments, keys))
                     if it:
                         break
-        if it is None and role == "explore":   # brand-new formats first, until each has NEW_TRIES Shorts
+        if it is None and role == "explore" and attempt < 3:   # brand-new formats first, until each has NEW_TRIES Shorts
             cnt = new_counts()
             for x in out:
                 cnt[x["sim"]] = cnt.get(x["sim"], 0) + (x["sim"] in NEW_SIMS)
@@ -532,8 +552,28 @@ def plan_days(ids, seed=None, last_sim=None):
             it = got[0] if got else None
             if it:
                 it["labels"]["role"] = "explore"
+        return it
+
+    for k, iid in enumerate(ids):
+        role = ROLE_BY_SLOT.get(iid[10:], "exploit")
+        it = None
+        for attempt in range(12 if check else 1):
+            t_, c_ = set(titles), set(comments)
+            cand = one(iid, role, attempt, t_, c_)
+            if cand is None:
+                continue
+            if check:
+                import distinct
+                cand.setdefault("id", iid)
+                if distinct.problems(cand, hist + out):
+                    continue
+            it = cand
+            comments |= c_
+            break
         if it is None:
             break
+        if role == "series":
+            recent.append(it["sim"])
         titles.add(it["meta"]["title"])
         keys.add(it["variant_key"])
         out.append(it)

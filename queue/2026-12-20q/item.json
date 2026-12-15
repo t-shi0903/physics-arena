@@ -1,39 +1,47 @@
 {
  "id": "2026-12-20q",
- "sim": "territory_war",
+ "sim": "bomb_tag",
  "spec": {
-  "seed": 2002,
-  "n": 8,
+  "seed": 73392,
+  "twists": [
+   "items"
+  ],
+  "n": 6,
+  "participants": "countries",
   "league": true,
-  "participants": "countries"
+  "hook_sub": "Touch to pass it | Twist: Mystery Items"
  },
- "variant_key": "series:territory_war:league:md_after_19q",
+ "variant_key": "variety:bomb_tag:items:league:6",
  "meta": {
-  "title": "Eight flags paint one map · Matchday {md}",
+  "title": "Bomb tag but mystery items drop in · Matchday {md}",
   "tags": [
    "physics",
    "simulation",
    "satisfying",
-   "paint the map",
-   "colors",
-   "map"
+   "hot potato",
+   "bomb",
+   "countries",
+   "flags"
   ],
-  "first_comment": "Every square counts. Especially the ones you just lost."
+  "first_comment": "Free item in the middle. What could go wrong?"
  },
  "labels": {
   "participants": "countries",
-  "group": "league_roster",
-  "n": 8,
-  "rule": "territory_war",
-  "format": "territory_war",
-  "role": "series",
+  "group": "league",
+  "n": 6,
+  "rule": "bomb_tag",
+  "format": "bomb_tag",
+  "twist": "items",
+  "rule_detail": "MYSTERY ITEMS",
   "league": true,
-  "novelty": "exploit",
-  "title_style": "count_first",
-  "cta": "league_table",
-  "hook": "burst_start+question",
+  "title_style": "twist+matchday_suffix",
+  "hook": "twist_banner",
   "ending": "winner+question",
-  "source": "planner-2026-12-13"
+  "source": "variety.py",
+  "novelty": "twist",
+  "role": "series",
+  "cta": "league_table",
+  "rerolled": "distinct: R2 same conditions as 2026-12-17q (territory_war[plain]) within the last 12"
  },
- "hypothesis": "シリーズ枠。陣取りはリーグで v24h 最上位（10q 1,212・13q 1,415）＝3節ぶりに戻す。n=3 で陣取りが他形式より上か確かめる"
+ "hypothesis": "シリーズ枠（ワールドリーグ第N節、形式は毎回ローテーション）。単発と比べて subs_per_1k と完走率が上がるか（labels.league / role=series）"
 }

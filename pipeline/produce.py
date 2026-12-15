@@ -659,6 +659,16 @@ def post_one(item_id, publish_at=None):
                     spec = item["spec"]
             except Exception as e:  # noqa: BLE001
                 print("early.vet skipped:", e)
+            # owner 2026-12-15 "ちょっと違う動画はいらん": another format than the previous video, and conditions this
+            # format has not had in the last 12 Shorts (pipeline/distinct.py); otherwise re-planned in this slot
+            try:
+                import distinct
+                item, note = distinct.enforce(item, os.path.join(src, "item.json"))
+                if note:
+                    print("distinct:", note)
+                    spec = item["spec"]
+            except Exception as e:  # noqa: BLE001
+                print("distinct skipped:", e)
         try:
             if not spec.get("league"):
                 apply_entries(item, spec)   # CTA A/B + "comment your country to enter" (pipeline/entries.py)

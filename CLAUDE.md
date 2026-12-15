@@ -159,6 +159,20 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
 - GitHub Actions `collect.yml` writes `results/latest.json` and `results/daily/<date>.json` every day.
 - A scheduled Claude session (the planner, you) runs every 2 days (analysis every run). Keep it efficient: the owner also uses Claude daily.
 
+- **Every video clearly different (owner 2026-12-15, BOTH channels: "毎回何かは違うようにしてな。ちょっと違う動画はいらん。
+  違う形式か、条件を変えて結果がおもろくなるか", `pipeline/distinct.py`)**: only what changes the result counts —
+  format, twists, ring rule (exits/gravity/spin/speed), sword duel vs free-for-all / growth, lab experiment + stage.
+  Colours, countries, n, seed, start style, title, cube vs ball and palette do NOT count. R1: the previous video
+  (public, scheduled or queued) has another format (lab: another experiment). R2: no video of that format in the
+  last 12 Shorts (lab 18) had the same conditions (a twist set inside another, e.g. VORTEX after GIANT+VORTEX, is
+  "the same"). Enforced in `variety.plan_days` + `lab3dgen.top_up` (queue fill), `produce` (gate before rendering:
+  `distinct.enforce` re-plans the 2D Short in its slot — same format with a new condition first, else another
+  format; league stays league) and audited by `python pipeline/distinct.py [--fix]` (lab:
+  `PA_DATA=channels/lab ...`; queued lab items: `python pipeline/lab3dgen.py refit`). A scheduled offender is
+  withdrawn (`triggers/withdraw.txt`; lab `triggers/withdraw-lab.txt`, `--drop` = not re-queued). Planner: run the
+  audit every run; when a format runs out of conditions (territory_war, clone_clash, ring_escape have none yet;
+  lab has ~18 experiment x stage pairs) add real rule/stage knobs or experiments instead of relaxing the rule.
+  Exception only by hand: `labels.distinct_ok` = reason.
 - **New formats on a cadence (owner 2026-12-15: "形式は定期的に増やしてや")**: a Claude scheduled task builds one new
   format every 3 days, alternating 2D / 3D lab (`NEW_FORMATS.md`: procedure + log). New 2D formats are registered in
   `variety.NEW_SIMS` and get the explore slot first until each has 3 Shorts. 2026-12-15: clone_clash, ring_escape.
@@ -173,7 +187,8 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
 4. Update `ANALYSIS.md` (Japanese, newest entry on top, short: what was posted, numbers, what we learned, what we test next) and the learning log / principles in `PLAYBOOK.md` when the evidence supports it.
 5. Refill `queue/` (cheap path: `python pipeline/variety.py N` = never-used format x twist items; twists = real rule/stage changes in `sims/engine.py` TWISTS, owner 2026-12-08 "毎回違うネタ") to about 14 items (one week at 2/day, owner's choice) so posting never depends on Claude being
    available. **Consecutive videos must be different formats** (e.g. sword battle → ring survival → marble race →
-   ...); grow the number of formats over time (owner: "毎回違うフォーマット"). `pipeline/variants.py` is only a
+   ...); grow the number of formats over time (owner: "毎回違うフォーマット"); every item must pass
+   `python pipeline/distinct.py` (clearly-different rule above). `pipeline/variants.py` is only a
    Claude-free fallback; replace its items with better, new formats when you can. Every item must differ from the others and from recent videos in rule, participants or question (YouTube inauthentic/repetitive-content policy). Give each a `hypothesis`, full `labels` and a hand-written `meta.first_comment` (short and funny — one joke about that video's rule, ≤110 chars, different wording every time, no spoilers; `tests/reply_style.py`). Owner 2026-12-14: change MANY factors per video (more shots at a hit) and record every one in `labels`; when a Short beats ~1,400 views/24 h, queue a few re-makes of it that each remove one factor to find what made it work. New formats stay arena-style (FEEDBACK 2026-12-14). Titles: unique, short, English, curiosity-driven, no clickbait lies.
 4b. **Schedule review every run (owner 2026-12-11: "随時分析、改善")**: `python pipeline/slot_trial.py` + review.py, then judge with our own data (external advice is only a hypothesis): Shorts per day (views per Short vs number per day = cannibalisation; uploadLimitExceeded), posting hour (views/stayed by UTC hour — so far no effect), long-form count and weekday (views and watch hours per long video, Shorts->long funnel), Shorts:long ratio vs YPP progress (8,000 h / 20M Shorts views for new entrants from 2027-02-01). Write one line per factor in ANALYSIS.md (keep/change + confidence); changes that alter the owner's plan (e.g. 5/day, 3 long/week) go to the owner first.
 5b. **Daily mix (owner 2026-12-09, replaces 12-08)**: every day = 1 EXPLOIT (a re-make of what performed best so far, chosen from the analysis) + 1 SERIES (one World League matchday) + 1 EXPLORE (something viewers have never seen: a brand-new format, or a never-posted twist/special rule; never a league item). Queue ids per day are `p` exploit (17:47 UTC), `q` series (00:47 UTC, US evening), `r` explore (10:47 UTC) (`labels.role`); `variety.py` follows this (exploit formats from `performance()`, series format rotates and never repeats the previous matchday's). Items not scheduled yet wait in `queue_hold/` (not posted; move them into `queue/` when their turn comes). Never put several brand-new things on one day ("ネタ切れ" — the owner wants a steady trickle). Each run, judge explore results: a format/twist that beat the channel median becomes exploit; a weak one is dropped or reworked. Tune how often twists/special rules appear from the data (labels.twist vs none) and record it in ANALYSIS.md.

@@ -157,13 +157,27 @@ def last_combo():
     return (None, None, None)
 
 
-def auto_entry(k, seen):
-    """The k-th never-used experiment x obstacle x shape combo, with a templated title/joke (None when none left)."""
+def _distinct_ok(c, before, nxt=None):
+    """pipeline/distinct.py (owner 2026-12-15 "ちょっと違う動画はいらん"): another experiment than the previous (and
+    next) video, and this experiment x stage not in the last distinct.WINDOW["lab"] videos. Shape does not count."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import distinct
+    probe = {"id": "probe", "sim": "lab3d", "spec": {"exp": c[0], "obstacle": c[1], "shape": c[2]}}
+    if nxt is not None and distinct.fmt(nxt) == distinct.fmt(probe):
+        return False
+    return not distinct.problems(probe, before)
+
+
+def auto_entry(k, seen, before=None, nxt=None):
+    """The k-th never-used experiment x obstacle x shape combo that passes the 'clearly different' rule, with a
+    templated title/joke (None when none left -> the planner / new-format task must add experiments or stages)."""
     import itertools
     combos = [c for c in itertools.product(EXPS, OBST, SHAPE) if c not in seen and c not in BAD]
+    if before is not None:
+        combos = [c for c in combos if _distinct_ok(c, before, nxt)]
     if not combos:
         return None
-    last = last_combo()
+    last = last_combo() if before is None else tuple((before[-1].get("spec") or {}).get(x) for x in ("exp", "obstacle", "shape")) if before else (None, None, None)
     # never the same experiment or stage twice in a row (variety), new stages first
     combos.sort(key=lambda c: (c[0] == last[0], c[1] == last[1], c[1] not in NEW_OBST))
     exp, obst, shape = combos[0]
@@ -186,9 +200,14 @@ def top_up(min_queued=6, today=None):
     seen = used()
     day = today or dt.datetime.now(dt.timezone.utc).date()
     k = 0
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import distinct
+    before = [it for _, it, _ in distinct.timeline(ROOT)]
     while len(have) + len(made) < min_queued:
-        e = auto_entry(k, seen)
+        e = auto_entry(k, seen, before)
         if not e:
+            print("lab3dgen: no experiment x stage left that is clearly different from the last "
+                  f"{distinct.WINDOW['lab']} videos -> add experiments/stages (NEW_FORMATS.md)")
             break
         import zlib
         vals = tuned(e[0], e[1], e[2], zlib.crc32(f"{e[0]}{e[1]}{e[2]}".encode()) % 100000)
@@ -205,8 +224,50 @@ def top_up(min_queued=6, today=None):
         json.dump(it, open(os.path.join(d, "item.json"), "w"), indent=1, ensure_ascii=False)
         made.append(iid)
         seen.add((e[0], e[1], e[2]))
+        before.append(it)
         k += 1
     return made
+
+
+def refit(ids):
+    """Re-make queued (not yet rendered) lab items that break the 'clearly different' rule, in queue order, keeping
+    their ids. python pipeline/lab3dgen.py refit [ids...]  (no ids = every offending queued item)."""
+    import zlib
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import distinct
+    seen = used()
+    out = []
+    for iid, item, where in distinct.timeline(ROOT):
+        if where != "queued" or (ids and iid not in ids) or item.get("sim") != "lab3d":
+            continue
+        tl = distinct.timeline(ROOT)
+        before = distinct.history_before(iid, tl=tl)
+        nxt = distinct.next_after(iid, tl=tl)
+        item["id"] = iid
+        why = distinct.problems(item, before)
+        if not why:
+            continue
+        if os.path.exists(os.path.join(ROOT, "queue", iid, "render3d.json")):
+            print(iid, "already rendered; leaving it (withdraw/skip by hand)", why)
+            continue
+        k = 0
+        while True:
+            e = auto_entry(k, seen, before, nxt)
+            if not e:
+                print(iid, "no replacement left", why)
+                break
+            vals = tuned(e[0], e[1], e[2], zlib.crc32(f"{e[0]}{e[1]}{e[2]}".encode()) % 100000)
+            seen.add((e[0], e[1], e[2]))
+            if not vals:
+                continue
+            it = make(iid, e, item.get("labels", {}).get("pilot_n") or len(seen), vals)
+            it["labels"].update(source="lab3dgen.refit", role=item.get("labels", {}).get("role", "explore"),
+                                rerolled="distinct: " + "; ".join(why))
+            json.dump(it, open(os.path.join(ROOT, "queue", iid, "item.json"), "w"), indent=1, ensure_ascii=False)
+            print(iid, distinct.describe(item), "->", distinct.describe(it), it["meta"]["title"])
+            out.append(iid)
+            break
+    return out
 
 
 def fill(ids):
@@ -236,7 +297,9 @@ def screen(exps=None, obsts=None):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["screen"]:
+    if sys.argv[1:2] == ["refit"]:
+        refit(sys.argv[2:])
+    elif sys.argv[1:2] == ["screen"]:
         screen(*(a.split(",") for a in sys.argv[2:4]))
     else:
         fill(sys.argv[1:])
