@@ -225,10 +225,26 @@
  "thumbnail": {
   "ok": true
  },
- "pending": [
-  "first_comment",
-  "playlist",
-  "link_next",
-  "social"
- ]
+ "pending": [],
+ "first_comment": "UgweaKiLsf9juAP_00h4AaABAg",
+ "playlist": {
+  "World League": "UExjR3g3NXZScDMtZy45ODRDNTg0QjA4NkFBNkQy"
+ },
+ "link_next": {
+  "next_on_prev": {
+   "updated": true
+  },
+  "prev_on_this": {
+   "unchanged": true
+  }
+ },
+ "social": {
+  "facebook": {
+   "video_id": "1844589843259502"
+  },
+  "instagram": {
+   "media_id": "18115645637283751"
+  }
+ },
+ "chore_tries": 1
 }
