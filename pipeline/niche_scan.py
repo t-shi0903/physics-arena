@@ -15,6 +15,12 @@ quotaExceeded as "wait for the reset".
 Usage:
   python pipeline/niche_scan.py run [budget_units] [--force]   (ops-niche-scan.yml; --force ignores the time window)
   python pipeline/niche_scan.py report                         -> research/niche_scan_summary.md (no API)
+  python pipeline/niche_scan.py watch [--force]                -> research/competitor_watch.md (weekly)
+
+Competitor watch (owner 2026-12-15: "世の中の情報も調べて参考にして"): once a week, in the same quota window, what is
+breaking out NOW in our two niches (2D ball/arena battles, 3D physics experiments): top videos of the last 14 days
+per query, views/day, length, channel age, and title patterns. ~620 units. The planner, the autopilot Claude task and
+the new-format task read research/competitor_watch.md as outside hypotheses (verified against our own data).
 """
 import datetime as dt
 import json
@@ -214,10 +220,132 @@ def report():
     print("\n".join(lines))
 
 
+WATCH = os.path.join(ROOT, "results", "competitor_watch.json")
+WATCH_MD = os.path.join(ROOT, "research", "competitor_watch.md")
+WATCH_DAYS = 14          # "now" = published in the last 14 days
+WATCH_EVERY = 6          # days between watch runs
+WATCH_QUERIES = {        # niche -> query; main = Physics Arena (2D), lab = Physics Lab 3D
+    "2d_ball_battle": ("main", "ball battle simulation"),
+    "2d_physics_battle": ("main", "physics battle simulation shorts"),
+    "2d_marble_race": ("main", "marble race simulation"),
+    "3d_softbody": ("lab", "soft body simulation"),
+    "3d_pct": ("lab", "0% vs 100% simulation"),
+    "3d_blender": ("lab", "blender physics simulation"),
+}
+
+
+def _patterns(title):
+    import re
+    t = title.lower()
+    return {"vs": " vs" in t or "vs." in t, "pct": "%" in t, "question": "?" in t,
+            "big_number": bool(re.search(r"\b\d{1,3}(,\d{3})+\b|\b\d{3,}\b", t)),
+            "emoji": any(ord(ch) > 0x2600 for ch in title), "caps_word": bool(re.search(r"\b[A-Z]{3,}\b", title))}
+
+
+def watch(force=False):
+    now = dt.datetime.now(dt.timezone.utc)
+    if not force and not (WINDOW_UTC[0] <= now.hour < WINDOW_UTC[1]):
+        print("watch: outside the quota window")
+        return
+    try:
+        w = json.load(open(WATCH))
+    except (OSError, ValueError):
+        w = {"runs": []}
+    if not force and w["runs"]:
+        last = dt.datetime.fromisoformat(w["runs"][-1]["at"])
+        if (now - last).days < WATCH_EVERY:
+            print("watch: ran", w["runs"][-1]["at"], "- not due")
+            return
+    import youtube
+    tok = youtube.access_token()
+    since = (now - dt.timedelta(days=WATCH_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    run_ = {"at": now.isoformat(timespec="seconds"), "queries": {}, "units": 0}
+    try:
+        for key, (ch, q) in WATCH_QUERIES.items():
+            res = get(tok, "search", {"part": "snippet", "q": q, "type": "video", "order": "viewCount",
+                                      "maxResults": 25, "publishedAfter": since, "relevanceLanguage": "en"})
+            run_["units"] += 100
+            run_["queries"][key] = [{"v": it["id"]["videoId"], "c": it["snippet"]["channelId"],
+                                     "t": it["snippet"]["title"][:100], "p": it["snippet"]["publishedAt"]}
+                                    for it in res.get("items", []) if it["id"].get("videoId")]
+        vids = sorted({i["v"] for L in run_["queries"].values() for i in L})
+        chans = sorted({i["c"] for L in run_["queries"].values() for i in L})
+        V, C = {}, {}
+        for k in range(0, len(vids), 50):
+            res = get(tok, "videos", {"part": "contentDetails,statistics", "id": ",".join(vids[k:k + 50])})
+            run_["units"] += 1
+            for v in res.get("items", []):
+                V[v["id"]] = {"sec": iso_seconds(v["contentDetails"].get("duration")),
+                              "views": int(v.get("statistics", {}).get("viewCount", 0))}
+        for k in range(0, len(chans), 50):
+            res = get(tok, "channels", {"part": "snippet,statistics", "id": ",".join(chans[k:k + 50])})
+            run_["units"] += 1
+            for c in res.get("items", []):
+                st = c.get("statistics", {})
+                C[c["id"]] = {"t": c["snippet"]["title"][:50], "created": c["snippet"]["publishedAt"][:10],
+                              "subs": None if st.get("hiddenSubscriberCount") else int(st.get("subscriberCount", 0))}
+        for L in run_["queries"].values():
+            for i in L:
+                i.update(V.get(i["v"], {}))
+                i["ch"] = C.get(i["c"], {})
+    except Quota:
+        run_["stopped"] = "quotaExceeded"
+    w["runs"] = (w["runs"] + [run_])[-12:]
+    os.makedirs(os.path.dirname(WATCH), exist_ok=True)
+    json.dump(w, open(WATCH, "w"), ensure_ascii=False, separators=(",", ":"))
+    watch_report()
+
+
+def watch_report():
+    try:
+        w = json.load(open(WATCH))
+    except (OSError, ValueError):
+        print("no competitor watch data yet")
+        return
+    r = w["runs"][-1]
+    at = dt.datetime.fromisoformat(r["at"])
+    lines = [f"# Competitor watch {r['at'][:10]} (pipeline/niche_scan.py watch; last {WATCH_DAYS} days, top by views)",
+             "", "Outside signal = hypotheses only. Verify against our own data before acting (CLAUDE.md "
+             "'Outside information').", ""]
+    for key, L in r["queries"].items():
+        ch, q = WATCH_QUERIES.get(key, ("?", key))
+        rows = []
+        for i in L:
+            if "views" not in i:
+                continue
+            age = max((at - dt.datetime.fromisoformat(i["p"].replace("Z", "+00:00"))).total_seconds() / 86400, 0.5)
+            rows.append((i["views"] / age, i))
+        rows.sort(key=lambda x: -x[0])
+        pats = {}
+        top = [i for _, i in rows[:10]]
+        for i in top:
+            for k, v in _patterns(i["t"]).items():
+                pats[k] = pats.get(k, 0) + bool(v)
+        shorts = sum(1 for i in top if (i.get("sec") or 999) <= 180)
+        newch = sum(1 for i in top if (i["ch"].get("created") or "0") >= NEW_CHANNEL)
+        lines += [f"## {key} ({ch}) — \"{q}\"",
+                  f"top 10: Shorts {shorts}/10, from channels created ≥{NEW_CHANNEL}: {newch}/10, title patterns: "
+                  + ", ".join(f"{k} {v}" for k, v in pats.items() if v), "",
+                  "| views/day | views | sec | channel (subs, created) | title |", "|---|---|---|---|---|"]
+        for vpd, i in rows[:12]:
+            c = i["ch"]
+            subs = f"{c['subs']:,}" if c.get("subs") is not None else "?"
+            lines.append(f"| {int(vpd):,} | {i['views']:,} | {i.get('sec')} | {c.get('t', '?')} ({subs}, "
+                         f"{c.get('created', '?')}) | {i['t'].replace('|', '/')} |")
+        lines.append("")
+    os.makedirs(os.path.dirname(WATCH_MD), exist_ok=True)
+    open(WATCH_MD, "w").write("\n".join(lines) + "\n")
+    print("\n".join(lines[:40]))
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "report"
     if cmd == "run":
         args = [a for a in sys.argv[2:] if not a.startswith("--")]
         run(int(args[0]) if args else BUDGET, force="--force" in sys.argv)
+    elif cmd == "watch":
+        watch(force="--force" in sys.argv)
+    elif cmd == "watch-report":
+        watch_report()
     else:
         report()

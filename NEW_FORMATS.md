@@ -14,7 +14,10 @@ whole new formats, on both channels.
 
 ## Procedure for one new 2D format (keep it to one session)
 1. Read FEEDBACK.md, PLAYBOOK "動画づくりの本質", research/2026-12-14_shorts_success_patterns.md and the log below
-   (never repeat a mechanic). Prefer: one question answerable in one line, a number/state that visibly moves on every
+   (never repeat a mechanic). **Outside info (owner 2026-12-15)**: read research/EXTERNAL.md and
+   research/competitor_watch.md (what breaks out in our niches in the last 14 days) and do ≤3 web searches for
+   current hits of that channel's genre; build on a proven pull (e.g. 1v1 + escalating number, scale/count, a
+   striking container) with our own original mechanic, never a copy. Add a row to EXTERNAL.md. Prefer: one question answerable in one line, a number/state that visibly moves on every
    collision, 1v1 or a small field, built-in comeback shown by a mark (not words), a final-stage squeeze. Original
    mechanics only (no recreation of an existing game), flag respect rule.
 2. Build `sims/<name>.py` on engine.py (prepare/sanity/render; WorldMonitor + engine.pacing + engine.climax;

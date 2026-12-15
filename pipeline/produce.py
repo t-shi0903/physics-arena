@@ -701,6 +701,14 @@ def post_one(item_id, publish_at=None):
                 except Exception as e:  # noqa: BLE001  (never block a post over the teaser)
                     print("cold open skipped:", e)
                 item.setdefault("labels", {})["cold_open"] = "on" if info.get("cold_open") else "off"
+                if spec.get("loop_end"):   # autopilot lever loop_end (2026-12-15): last 0.35 s fade into the opening
+                    try:
+                        import loopend
+                        lp = loopend.apply(mp4, max_seconds=LIMITS["short"][1])
+                        if lp:
+                            info["loop_end"] = lp
+                    except Exception as e:  # noqa: BLE001
+                        print("loop end skipped:", e)
             if not problems:
                 info["render_rules"] = RENDER_RULES
                 json.dump(info, open(cached, "w"), ensure_ascii=False)

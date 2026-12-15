@@ -20,7 +20,10 @@ Physics Lab 3D）に効く。
    （lab は `bash pipeline/lab_root.sh` 後）を見る。両方 `[]` なら **すぐ終了**（使用量節約）。
 2. todo の不調ごとに：`python pipeline/review.py` の「初動チェック」「自動対策」、不調動画と普通の動画の
    `videos/<id>/sheet.jpg`、Studio の「視聴を続けた」(early.py studio) を見て、原因の仮説を1つ決める
-   （ANALYSIS_METHOD.md：別の説明を潰す）。
+   （ANALYSIS_METHOD.md：別の説明を潰す）。**外部情報も必ず見る**（オーナー 2026-12-15）：`research/EXTERNAL.md` と
+   `research/competitor_watch.md`、加えてその不調に絞った Web 検索を3回まで（YouTube 公式・分析会社・同ジャンルの
+   伸びている競合）。外部の主張は仮説として自分のデータと照合し、EXTERNAL.md に1行足す。EXTERNAL.md に「候補 lever」
+   として残っているものがあれば、それを先に実装してよい。
 3. 仮説を **1つのスイッチ** として実装する：レンダラ側は `spec.<key>` を読む（無ければ今の動作）、タイトル等は
    `META_FN` に関数を足す。`autopilot.LEVERS` に登録（label は `<name>_ab`、arms[0]＝新しい側、default＝今の動作、
    channel、since）。画面の変更なら1本描画して確認、`python tests/flag_respect.py`。

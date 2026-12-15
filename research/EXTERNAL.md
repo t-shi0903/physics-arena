@@ -1,0 +1,23 @@
+# Outside information register (owner 2026-12-15: "自分でするのももちろんやけど世の中の情報も調べて参考にしてな")
+
+Every analysis/diagnosis uses our own data AND outside information (YouTube official statements, creator/analytics
+guides, competitor channels). Outside claims are **hypotheses**: each row says how reliable the source is, whether
+our data agrees, and what we did with it (a lever = an ON/OFF test in `pipeline/autopilot.py LEVERS`, a new format,
+or a note for the owner). Newest round on top. Sources ranked: A = YouTube official / our API data on competitors,
+B = analytics firms with stated data, C = creator blogs (no data shown, often marketing).
+
+Automatic input: `research/competitor_watch.md` (weekly, `niche_scan.py watch`: what breaks out in the last 14 days
+in 2D ball battles and 3D physics experiments). Readers: planner (step 3), autopilot Claude task, new-format task.
+
+## Round 2026-12-15 (thread 分析に世の中の情報も取り入れる)
+
+| # | outside claim | source (rel.) | our data | action |
+|---|---|---|---|---|
+| 1 | Shorts are shown to a seed audience; its response (viewed vs swiped, watch) decides whether reach widens or tapers. No ideal length/time/daily quota. | Todd Sherman, Creator Insider 2023-08 via outlierkit (A) | agrees: every Short gets ~1,000 test views in 4-7 h, then stops unless stayed% is high; posting hour shows no effect | none new (basis of early.py) |
+| 2 | "Viewed" (chose to view) ~70 %+ needed to be pushed; ~55 % caps at 500-1,200 views. | contentmatch.io (C, no source) | consistent: our stayed 42-53 % and ceiling ~1,000-1,400; stalls at 15-26 % | cold_open A/B (running); keep stayed% as the main metric |
+| 3 | Seamless loop (end flows into the start) -> APV > 100 %, the most cited fix for 1-2k stalls. | contentmatch, newmoneymatrix, vidIQ 2026 (C) | agrees: only 7a (108 %) and 9q (129 %) looped and kept 82-89 % to the end; all others drop right after the win | **lever `loop_end`** (pipeline/loopend.py) — starts when a test slot frees |
+| 4 | Fix one variable at a time over ~10 Shorts (hook -> pacing -> topic). | newmoneymatrix (C) | = our autopilot method | none |
+| 5 | Since 2026-10-01 YouTube reduces reach of re-uploads / unoriginal content. | YouTube Help community via outlierkit (A) | long-form must keep new scenes; Shorts are all new renders | keep "new scenes only" for every long/compilation |
+| 6 | Top recent 2D ball-battle hits are 1v1 characters with escalating numbers ("Fibonacci Ball VS EVERYONE", "100 Fibonacci VS Exponential") and short "X VS Y" titles; 1/44 new channels in our multi-flag style grew. | our niche_scan (A) | our multi-flag battles plateau at ~1k; clone_clash (1v1 + growing count) just built | new-format task: 1v1 / 1-vs-many growth mechanics; candidate lever `vs_title` (short "A VS B" titles) |
+| 7 | 3D winners: "0% vs 100% softness" + an interesting container (spiral tube), scale/count ("10,000 Grass", "20,000 Cubes vs 1,000 kg Ball", "0 to 1 Billion"), question titles ("What happens at 100% softness?" 34.9M). Many copycat channels now (Softness Lab, BKS Simulation, oopsilab…). | our niche_scan + search (A) | lab early views 2-3x 2D (n=4) | lab_title (question vs pct) supported; new-format task (3D): a count/scale experiment and new containers; differentiate from copycats |
+| 8 | Shorts:long mix 25-40 % Shorts by upload count does best for long-form growth; >55 % hurts; set Related Video on every Short. | AIR 18k channels (B, correlational, promotional) | we are ~90 % Shorts; related video already set; long views ~0 | owner decision only (posting plan) — noted, not acted |
