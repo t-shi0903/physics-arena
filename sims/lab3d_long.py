@@ -53,7 +53,9 @@ def experiments(spec):
     """Prepared per-experiment specs (all 11 grid values, landscape camera)."""
     out = []
     for i, e in enumerate(spec["experiments"]):
-        s = L.prepare(dict(e, seed=e.get("seed", 1000 + i)))
+        # engine: items queued before the MuJoCo switch (2026-12-15, e.g. 2026-12-16L) keep the legacy solver so a
+        # re-run job never mixes two physics in one video; new long items set spec.engine = "mj"
+        s = L.prepare(dict(e, seed=e.get("seed", 1000 + i), engine=e.get("engine", spec.get("engine", "legacy"))))
         s["values"] = list(L.GRID.get(s["exp"]) or s["values"])
         # 16:9: Blender fits the sensor to the WIDTH, so the portrait lens would crop the drop; a shorter lens keeps
         # the same height in view and shows more of the studio left and right
@@ -676,7 +678,7 @@ def make_item(item_id, combos=FIRST_LONG, title=None):
     n = len(exps)
     return {
         "id": item_id, "sim": "lab3d_long", "format": "long",
-        "spec": {"experiments": exps, "render_id": item_id, "cold_open": False},
+        "spec": {"experiments": exps, "render_id": item_id, "cold_open": False, "engine": "mj"},
         "variant_key": f"lab3d_long:{n}:" + ",".join(f"{e['exp']}/{e['obstacle']}/{e['shape']}" for e in exps),
         "meta": {
             "title": title or f"0% to MAX in 11 Steps: {n} Satisfying 3D Physics Experiments",

@@ -11,9 +11,9 @@
   "cold_open": false,
   "values": [
    0,
-   60,
-   80,
-   90,
+   10,
+   20,
+   50,
    100
   ]
  },
@@ -48,7 +48,8 @@
   "cold_open": "off",
   "source": "lab3dgen.refit",
   "novelty": "new_format",
-  "rerolled": "distinct: R2 same conditions as 2026-12-16l (lab3d:gravity[stage:pins]) within the last 18"
+  "rerolled": "distinct: R2 same conditions as 2026-12-16l (lab3d:gravity[stage:pins]) within the last 18",
+  "physics": "mujoco"
  },
  "hypothesis": "3D の1物体実験（0%→100%）は2Dの乱戦より『視聴を続けた割合』とヒット率（7日で1万回）が高い（ジャンル調査 2026-12-14）。パイロット10本で判定。"
 }

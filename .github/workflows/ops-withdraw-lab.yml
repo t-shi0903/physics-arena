@@ -24,7 +24,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install numpy pycairo requests pymunk anthropic
+      - run: pip install numpy pycairo requests pymunk anthropic mujoco
       - name: Prepare the lab channel folder
         run: bash pipeline/lab_root.sh
       - name: Withdraw (keeps the old upload private)

@@ -58,13 +58,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -q bpy numpy
+      - run: pip install -q bpy numpy mujoco
       - run: sudo apt-get update -q && sudo apt-get install -y -q libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 || true
       - name: Long-form chunk tools (cairo + ffmpeg, each job composes its experiment chunk)
         if: needs.plan.outputs.sim == 'lab3d_long'
         run: |
           sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fonts-inter
-          pip install -q pycairo pymunk
+          pip install -q pycairo pymunk mujoco
       - name: Render segment
         env:
           ID: ${{ needs.plan.outputs.id }}
@@ -90,7 +90,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q numpy pycairo pymunk
+      - run: pip install -q numpy pycairo pymunk mujoco
       - uses: actions/download-artifact@v4
         with:
           path: work

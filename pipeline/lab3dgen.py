@@ -66,6 +66,12 @@ def tuned(exp, obst, shape, seed):
     if total < L.MIN_TOTAL or min(adj) < L.MIN_STEP:
         print(f"lab3dgen: {exp}/{obst}/{shape} stays flat {adj} {total}; skipped")
         return None
+    import numpy as np
+    for k in range(len(spec["values"])):   # real physics: a hard box on a carpet of balls slides off the set
+        fr = L.segment_physics(spec, k)["frames"]
+        if np.abs(fr.mean(1)[:, :2]).max() > 5.0:
+            print(f"lab3dgen: {exp}/{obst}/{shape} leaves the stage at {spec['values'][k]}; skipped")
+            return None
     return spec["values"]
 
 
@@ -89,7 +95,7 @@ def make(item_id, entry, n, values=None):
             "tags": ["physics", "simulation", "satisfying", "3d", label.lower(), "blender"],
             "first_comment": joke,
         },
-        "labels": {"format": "lab3d", "rule": f"lab3d_{exp}", "rule_detail": f"{obst}/{shape}", "participants": "object",
+        "labels": {"format": "lab3d", "rule": f"lab3d_{exp}", "rule_detail": f"{obst}/{shape}", "participants": "object", "physics": "mujoco",
                    "n": 1, "hook": "percent_sweep", "ending": "climax_max_value", "role": "explore", "pilot": "lab3d",
                    "pilot_n": n, "render": "blender_cycles", "length_target_s": 18, "cold_open": "off",
                    "source": "lab3dgen.py", "novelty": "new_format"},
@@ -110,6 +116,7 @@ BAD = {("softness", "stairs", "sphere"), ("bounce", "spikes", "sphere"), ("bounc
        ("gravity", "stairs", "sphere"), ("gravity", "stairs", "box"), ("bounce", "spikes", "box")}   # flat too
 # screened 2026-12-15 (sims/lab3d.contrast after tune_values): steps too alike or leaves the stage -> never queued
 BAD |= {
+    ('bounce', 'balls', 'box'),      # 2026-12-15 MuJoCo: slides off the ball carpet (real rolling)
     ('bounce', 'balls', 'sphere'),
     ('bounce', 'blade', 'box'),
     ('bounce', 'blade', 'sphere'),
@@ -270,6 +277,62 @@ def refit(ids):
     return out
 
 
+def retune(ids=None):
+    """Re-pick the middle values of queued, not yet rendered lab items with the current physics engine (after the
+    MuJoCo switch 2026-12-15 the old values left some steps alike). Flat ones are re-made by refit's rule.
+    python pipeline/lab3dgen.py retune [ids...]"""
+    import zlib
+    flat = []
+    for iid in sorted(os.listdir(os.path.join(ROOT, "queue"))):
+        f = os.path.join(ROOT, "queue", iid, "item.json")
+        if (ids and iid not in ids) or not os.path.isfile(f) \
+                or os.path.exists(os.path.join(ROOT, "queue", iid, "render3d.json")):
+            continue
+        it = json.load(open(f))
+        if it.get("sim") != "lab3d":
+            continue
+        s = it["spec"]
+        vals = tuned(s["exp"], s["obstacle"], s["shape"], s.get("seed") or zlib.crc32(
+            f"{s['exp']}{s['obstacle']}{s['shape']}".encode()) % 100000)
+        if not vals:
+            flat.append(iid)
+            if replace_flat(iid, it):
+                continue
+            continue
+        print(iid, s.get("values"), "->", vals)
+        s["values"] = vals
+        it.setdefault("labels", {})["physics"] = "mujoco"
+        json.dump(it, open(f, "w"), indent=1, ensure_ascii=False)
+    return flat
+
+
+def replace_flat(iid, item):
+    """A queued item whose experiment stays flat under the current physics -> the next untested combo that is not."""
+    import zlib
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import distinct
+    tl = distinct.timeline(ROOT)
+    before = distinct.history_before(iid, tl=tl)
+    nxt = distinct.next_after(iid, tl=tl)
+    seen = used()
+    k = 0
+    while True:
+        e = auto_entry(k, seen, before, nxt)
+        if not e:
+            print(iid, "flat and no replacement left")
+            return False
+        seen.add((e[0], e[1], e[2]))
+        vals = tuned(e[0], e[1], e[2], zlib.crc32(f"{e[0]}{e[1]}{e[2]}".encode()) % 100000)
+        if not vals:
+            continue
+        it = make(iid, e, item.get("labels", {}).get("pilot_n") or len(seen), vals)
+        it["labels"].update(source="lab3dgen.retune", role=item.get("labels", {}).get("role", "explore"),
+                            rerolled="flat under MuJoCo physics")
+        json.dump(it, open(os.path.join(ROOT, "queue", iid, "item.json"), "w"), indent=1, ensure_ascii=False)
+        print(iid, "flat ->", e[:3], vals, it["meta"]["title"])
+        return True
+
+
 def fill(ids):
     seen = used()
     todo = [e for e in PILOT if (e[0], e[1], e[2]) not in seen]
@@ -297,7 +360,9 @@ def screen(exps=None, obsts=None):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["refit"]:
+    if sys.argv[1:2] == ["retune"]:
+        print("flat:", retune(sys.argv[2:]))
+    elif sys.argv[1:2] == ["refit"]:
         refit(sys.argv[2:])
     elif sys.argv[1:2] == ["screen"]:
         screen(*(a.split(",") for a in sys.argv[2:4]))

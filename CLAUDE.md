@@ -104,7 +104,11 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
 - **3D lab = second channel "Physics Lab 3D" (@physicslab3dshorts; owner 2026-12-14: keep 2D here, attack from
   another direction with the same machine; sample v3 OK'd "改良・工夫していけばいい")**: `sims/lab3d.py` = single-object
   3D experiments swept 0 % -> 100 % ("0% vs 100% SOFTNESS"), the genre that grew new channels in 2025-26 (2D ball
-  battles: 1/44). Physics in numpy (`sims/lab3d_phys.py`), Blender renders (`sims/lab3d_blend.py`, pip `bpy` on
+  battles: 1/44). **Physics = MuJoCo since 2026-12-15** (`sims/lab3d_mj.py`, owner: "物理的におかしい、めり込み多い、ふわふわ"):
+  real toy size (1 unit = 10 cm), FEM jelly (Young's modulus from softness) with vertex balls that cannot be pierced,
+  native-shape rigid bodies, restitution from the contact spring; `spec.engine` "mj" (default) / "legacy"
+  (`sims/lab3d_phys.py`, kept for 2026-12-16L); sanity rejects visible clipping > 6 % of the body size
+  (`lab3d_mj.penetration`); `labels.physics` = mujoco to compare views/stayed with the legacy videos (14l-19l). Blender renders (`sims/lab3d_blend.py`, pip `bpy` on
   Python 3.11, Cycles CPU ~6 s/frame at 720x1280). **Data lives in `channels/lab/`** (queue, videos, results...):
   `produce-lab.yml` (ticker-dispatched) copies the code in (`pipeline/lab_root.sh`, code folders git-ignored) and runs
   `produce.py` with `PA_CHANNEL=lab` (3 slots/day 00:30, 13:30, 18:30 UTC `LAB_SLOTS_UTC`, no 4/day trial, no long-form supply, never

@@ -9,6 +9,14 @@ B = analytics firms with stated data, C = creator blogs (no data shown, often ma
 Automatic input: `research/competitor_watch.md` (weekly, `niche_scan.py watch`: what breaks out in the last 14 days
 in 2D ball battles and 3D physics experiments). Readers: planner (step 3), autopilot Claude task, new-format task.
 
+## Round 2026-12-15 (thread 3Dの物理を正確な動きにする)
+
+| # | outside claim | source (rel.) | our data | action |
+|---|---|---|---|---|
+| 1 | CG that falls at real gravity but has no size cue reads as "floaty / slow motion": viewers judge scale from speed; small things must fall fast (Blender physics ignores unit scale, so a 2 m cube in 9.81 m/s^2 looks like a giant). | Blender issue #61313, blenderartists, fxguide "Downsizing" (B) | agrees: our 2-unit cube took 0.85 s to fall 3.5 units; owner: "ふわふわ / 快適すぎる" | lab3d_mj.SCALE = 0.1 m/unit (20 cm toy, falls ~3x faster) |
+| 2 | MuJoCo (DeepMind, free, CPU, pip) has FEM soft bodies (flexcomp, Young's modulus / Poisson) and multi-point rigid contacts; MuJoCo Warp adds GPU. | mujoco.readthedocs changelog 3.x (A) | tested 4.1: soft body OK, BUT flex-vs-geom contacts are per vertex (a spike tip passed through a 3D flex); stiff positive-solref contacts go unstable at e > 0.6 | used MuJoCo with vertex balls of radius ~ spacing (closed skin), restitution from a spring-damper solref; measured clipping 0.44 -> <=0.05 |
+| 3 | Top "0% vs 100%" channels render in Blender/Houdini with real soft-body sims (no visible clipping), compilations 4K. | snapchat topic / pcper mirror of the channel descriptions (C) | our legacy solver clipped 10-44 % of the body size on spikes/pins | sanity now rejects clipping > 6 % of the body size (lab3d.sanity "clipping") |
+
 ## Round 2026-12-15 (thread 分析に世の中の情報も取り入れる)
 
 | # | outside claim | source (rel.) | our data | action |

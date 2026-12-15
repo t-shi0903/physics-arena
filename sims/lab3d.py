@@ -38,6 +38,9 @@ SEG_FRAMES = 78           # 2.6 s per step: impact at ~0.5 s, then the reaction,
 LAST_FRAMES = 96          # the last (most extreme) step runs a little longer: the climax
 END_S = 1.6               # end screen (LIKE / SUBSCRIBE over the blurred last frame)
 RES = (720, 1280)         # Blender render size; upscaled to 1080x1920 at compose
+# physics engine (owner 2026-12-15 "物理的におかしい、めり込み多い"): "mj" = MuJoCo at real toy size (lab3d_mj.py),
+# "legacy" = the hand-written shape-matching solver (lab3d_phys.py), kept for items rendered before the switch
+ENGINE = "mj"
 
 # ------------------------------------------------------------------ experiments
 PALETTES = {
@@ -69,6 +72,10 @@ def body_params(spec, k):
             p["rigid"] = True
             p["restitution"] = 0.35
             p["spin"] = (0.25, -0.2, 0.0)   # lands nearly flat, like a real block
+            if spec.get("engine", ENGINE) == "mj":   # real contacts: a dead-hard block lands with a thud
+                # (e 0.1-0.25 made the multi-corner contact chatter and the block tumbled 25-40 cm off the set)
+                p["restitution"] = 0.0
+                p["spin"] = (0.08, -0.06, 0.0)
     elif exp == "bounce":
         p["rigid"] = True                               # a hard ball: real impulses, restitution = bounciness
         p["restitution"] = 0.97 * (val / 100) ** 0.5     # spread the visible difference over the 5 steps
@@ -86,6 +93,9 @@ def body_params(spec, k):
     elif exp == "height":
         h = float(val)                                  # impact speed of a fall from h metres (no air)
         p["v0"] = -max(0.0, math.sqrt(2 * 9.81 * h) - 5.0)
+        if spec.get("engine", ENGINE) == "mj":          # the shown fall (~0.36 m) is part of the h metres
+            import lab3d_mj as M
+            p["v0"] = -math.sqrt(max(0.0, 2 * 9.81 * (h - 0.36))) / M.SCALE
     return p
 
 
@@ -98,26 +108,31 @@ def seg_start(spec, k):
     return sum(seg_frames(spec, j) for j in range(k))
 
 
-def obstacle(kind, rng):
-    """Static colliders (signed-distance shapes, see lab3d_phys.SDF)."""
+def obstacle(kind, rng, wide=False):
+    """Static colliders (signed-distance shapes, see lab3d_phys.SDF). wide (MuJoCo engine): beds of spikes / pins /
+    balls reach past the frame, so a real bounce or roll does not drop the object off a 40 cm patch."""
+    w = 2 if wide else 0
     if kind == "spikes":
         s = 0.8
-        return [{"type": "cone", "pos": (i * s, j * s, 0), "r": 0.3, "h": 1.5} for i in range(-2, 3) for j in range(-2, 3)]
+        return [{"type": "cone", "pos": (i * s, j * s, 0), "r": 0.3, "h": 1.5} for i in range(-2 - w, 3 + w)
+                for j in range(-2 - w, 3 + min(w, 1))]
     if kind == "stairs":   # a staircase going down to the right (+x), seen from the side
         return [{"type": "box", "pos": (-1.2 + i * 1.0, 0, 0.42 * (4 - i) / 2), "size": (1.0, 3.0, 0.42 * (4 - i))}
                 for i in range(4)] + [{"type": "box", "pos": (3.55, 0, 1.0), "size": (0.3, 3.0, 2.0)}]   # end wall
     if kind == "pole":
         return [{"type": "cyl", "pos": (0, 0, 0), "r": 0.4, "h": 2.0}]
     if kind == "blade":      # one thin steel wall (a "knife edge") under the drop: the soft body drapes over it
-        return [{"type": "box", "pos": (0, 0, 0.8), "size": (0.12, 3.2, 1.6)}]
+        return [{"type": "box", "pos": (0, 0, 0.8), "size": (0.12, 5.0 if wide else 3.2, 1.6)}]
     if kind == "gap":        # two blocks with a slot narrower than the body: hard sits on top, jelly squeezes through
-        return [{"type": "box", "pos": (sx * 1.25, 0, 0.75), "size": (1.7, 3.0, 1.5)} for sx in (-1, 1)]
+        return [{"type": "box", "pos": (sx * 1.25, 0, 0.75), "size": (1.7, 5.0 if wide else 3.0, 1.5)} for sx in (-1, 1)]
     if kind == "balls":      # a carpet of steel balls (bumpy bed)
         s = 0.7
-        return [{"type": "sphere", "pos": (i * s, j * s, 0.3), "r": 0.3} for i in range(-3, 4) for j in range(-2, 3)]
+        return [{"type": "sphere", "pos": (i * s, j * s, 0.3), "r": 0.3} for i in range(-3 - w, 4 + w)
+                for j in range(-2 - w, 3 + min(w, 1))]
     if kind == "pins":
         s = 0.55
-        return [{"type": "cyl", "pos": (i * s, j * s, 0), "r": 0.07, "h": 1.2} for i in range(-3, 4) for j in range(-3, 4)]
+        return [{"type": "cyl", "pos": (i * s, j * s, 0), "r": 0.07, "h": 1.2} for i in range(-3 - w, 4 + w)
+                for j in range(-3 - w, 4 + min(w, 1))]
     raise ValueError(kind)
 
 
@@ -189,6 +204,13 @@ def prepare(spec):
     spec.setdefault("shape", "box")
     spec.setdefault("palette", "berry")
     spec.setdefault("values", EXPERIMENTS[spec["exp"]]["values"])
+    spec.setdefault("engine", ENGINE)
+    if spec["engine"] == "mj":
+        # real toy size (lab3d_mj.SCALE): a 0.27-0.3 s fall from just above the frame onto the obstacle's top
+        top = max([c["pos"][2] + (c["h"] if c["type"] in ("cone", "cyl") else c.get("size", (0, 0, 0))[2] / 2
+                                  if c["type"] == "box" else c.get("r", 0)) for c in obstacle(spec["obstacle"], rng)]
+                  + [0.0])
+        spec.setdefault("drop", round(top + body_size(spec) / 2 + float(rng.uniform(3.4, 3.9)), 2))
     spec.setdefault("drop", round(float(rng.uniform(3.5, 3.8)), 2))
     spec.setdefault("tilt", [round(float(v), 2) for v in rng.uniform(-0.3, 0.3, 3)])
     spec.setdefault("cam_yaw", round(float(rng.uniform(-0.35, 0.35)), 2))
@@ -205,8 +227,10 @@ def segment_physics(spec, k):
     bp = body_params(spec, k)
     v = bp["soft"]
     rng = np.random.default_rng(spec.get("seed", 1) * 31 + k)
-    cols = obstacle(spec["obstacle"], rng)
+    cols = obstacle(spec["obstacle"], rng, wide=spec.get("engine", ENGINE) == "mj")
     tilt = np.array(spec["tilt"]) + rng.uniform(-0.05, 0.05, 3)
+    if bp.get("rigid") and spec["exp"] == "softness" and spec.get("engine", ENGINE) == "mj":
+        tilt = tilt * 0.1      # the 0 % block is dropped flat: a perfectly rigid edge hit (4-17 deg tilt) set it rocking 20-40 cm across the set
     if bp.get("rigid") and spec["obstacle"] == "stairs":
         tilt = np.array([0.0, tilt[1], 0.0])         # planar motion: only a tilt about the y axis
     x0 = -1.3 if spec["obstacle"] == "stairs" else 0.08
@@ -221,6 +245,14 @@ def segment_physics(spec, k):
         V, F = P.sphere_mesh(size, 22)
     else:
         V, F = P.rounded_box_mesh(size, 22, 0.16)
+    if spec.get("engine", ENGINE) == "mj":   # MuJoCo: real-size FEM jelly / multi-contact rigid (lab3d_mj.py)
+        import lab3d_mj as M
+        r = M.simulate(spec["shape"], size, (x0, 0.04, spec["drop"]), tuple(tilt), (bp["vx"], 0, bp["v0"]),
+                       bp.get("spin", (0, 0, 0)), cols, seconds, fps=FPS, soft=v, rigid=bool(bp.get("rigid")),
+                       restitution=bp["restitution"], gravity=bp["gravity"], mesh=(V, F),
+                       planar=spec["obstacle"] == "stairs")
+        return {"frames": r["frames"], "events": r["events"], "verts": r["verts"], "faces": np.array(F),
+                "colliders": cols}
     if bp.get("rigid"):     # hard object: rigid-body impulses (real bounces), the mesh just moves and turns
         I = np.eye(3) * (0.1 * size ** 2 if spec["shape"] == "sphere" else size ** 2 / 6)
         pts = V[:: max(1, len(V) // 400)]
@@ -628,7 +660,7 @@ def render(spec, out_mp4, res=RES, samples=8):
 def sanity(spec):
     import engine as E
     spec = prepare(spec) if "drop" not in spec else spec
-    problems, hits = [], []
+    problems, hits, pens = [], [], []
     for k in range(len(spec["values"])):
         ph = segment_physics(spec, k)
         fr = ph["frames"]
@@ -641,6 +673,13 @@ def sanity(spec):
             problems.append(f"segment {k}: body left the stage")
         if not ph["events"]:
             problems.append(f"segment {k}: no impact")
+        # visible clipping (owner 2026-12-15 "めり込みがまだいっぱい"): surface into an obstacle / a tip or edge into
+        # the surface, in body sizes. Legacy renders measured 0.1-0.44; the MuJoCo engine stays under PEN_MAX.
+        import lab3d_mj as M
+        pin, pout = M.penetration(ph["verts"], ph["faces"], ph["colliders"], body_size(spec), every=3)
+        pens.append([pin, pout])
+        if max(pin, pout) > M.PEN_MAX:
+            problems.append(f"segment {k}: clipping {max(pin, pout):.2f} body sizes (max {M.PEN_MAX})")
         t0 = seg_start(spec, k) / FPS
         hits += [t0 + t for t, _, _ in ph["events"]]
         hits.append(t0)                   # every new step is itself a highlight (new value + flash)
@@ -650,6 +689,8 @@ def sanity(spec):
     rep.update({"climax_ok": True, "climax_ratio": 9.9, "note": "climax = largest value in the last step"})
     adj, total = contrast(spec)
     rep["contrast"] = {"steps": adj, "total": total}
+    rep["clipping"] = pens
+    rep["engine"] = spec.get("engine", "legacy")
     if total < MIN_TOTAL or min(adj) < MIN_STEP:
         problems.append(f"flat: steps look alike (adjacent {adj}, first-vs-last {total}; need >= {MIN_STEP} / {MIN_TOTAL})")
     rep["problems"] = problems
