@@ -2228,5 +2228,17 @@
   "first_comment",
   "funnel",
   "playlist"
- ]
+ ],
+ "withdrawn": {
+  "at": "2026-12-15T18:10:38.217989+00:00",
+  "status": {
+   "uploadStatus": "processed",
+   "privacyStatus": "private",
+   "license": "youtube",
+   "embeddable": false,
+   "publicStatsViewable": false,
+   "madeForKids": false,
+   "selfDeclaredMadeForKids": false
+  }
+ }
 }

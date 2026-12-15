@@ -1,0 +1,136 @@
+{
+ "id": "2026-12-16L",
+ "sim": "lab3d_long",
+ "format": "long",
+ "spec": {
+  "experiments": [
+   {
+    "exp": "softness",
+    "obstacle": "pole",
+    "shape": "box",
+    "palette": "berry",
+    "seed": 52732
+   },
+   {
+    "exp": "gravity",
+    "obstacle": "spikes",
+    "shape": "box",
+    "palette": "lime",
+    "seed": 10478
+   },
+   {
+    "exp": "softness",
+    "obstacle": "spikes",
+    "shape": "sphere",
+    "palette": "orange",
+    "seed": 94011
+   },
+   {
+    "exp": "gravity",
+    "obstacle": "pins",
+    "shape": "box",
+    "palette": "cyan",
+    "seed": 15423
+   },
+   {
+    "exp": "bounce",
+    "obstacle": "pole",
+    "shape": "box",
+    "palette": "violet",
+    "seed": 31345
+   },
+   {
+    "exp": "softness",
+    "obstacle": "pins",
+    "shape": "box",
+    "palette": "gold",
+    "seed": 1218
+   },
+   {
+    "exp": "gravity",
+    "obstacle": "pole",
+    "shape": "sphere",
+    "palette": "berry",
+    "seed": 13534
+   },
+   {
+    "exp": "softness",
+    "obstacle": "spikes",
+    "shape": "box",
+    "palette": "lime",
+    "seed": 37055
+   },
+   {
+    "exp": "gravity",
+    "obstacle": "spikes",
+    "shape": "sphere",
+    "palette": "orange",
+    "seed": 21825
+   },
+   {
+    "exp": "softness",
+    "obstacle": "pins",
+    "shape": "sphere",
+    "palette": "cyan",
+    "seed": 56573
+   },
+   {
+    "exp": "gravity",
+    "obstacle": "pole",
+    "shape": "box",
+    "palette": "violet",
+    "seed": 55041
+   },
+   {
+    "exp": "softness",
+    "obstacle": "pole",
+    "shape": "sphere",
+    "palette": "gold",
+    "seed": 27710
+   },
+   {
+    "exp": "gravity",
+    "obstacle": "pins",
+    "shape": "sphere",
+    "palette": "berry",
+    "seed": 43613
+   }
+  ],
+  "render_id": "2026-12-16L",
+  "cold_open": false,
+  "_ab": {}
+ },
+ "variant_key": "lab3d_long:13:softness/pole/box,gravity/spikes/box,softness/spikes/sphere,gravity/pins/box,bounce/pole/box,softness/pins/box,gravity/pole/sphere,softness/spikes/box,gravity/spikes/sphere,softness/pins/sphere,gravity/pole/box,softness/pole/sphere,gravity/pins/sphere",
+ "meta": {
+  "title": "0% to MAX in 11 Steps: 13 Satisfying 3D Physics Experiments",
+  "lead": "13 experiments, one object each: softness, gravity and bounciness go from 0% to the max in 11 steps (gravity: 10% to 1000%), so you see exactly where everything changes. Then the most extreme one in slow motion.",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "3d",
+   "blender",
+   "0 vs 100",
+   "softness",
+   "gravity"
+  ],
+  "first_comment": "Pause at 50% on every experiment. That is where the jelly starts making life choices."
+ },
+ "labels": {
+  "format": "lab3d_long",
+  "rule": "lab3d_long_sweep",
+  "participants": "object",
+  "n": 13,
+  "hook": "montage_100pct",
+  "ending": "question_most_satisfying",
+  "role": "long",
+  "render": "blender_cycles",
+  "length_target_s": 510,
+  "steps": 11,
+  "slowmo": true,
+  "source": "lab3d_long.make_item",
+  "novelty": "first_lab_long",
+  "redo_of": "7ZjblmTEfEc"
+ },
+ "hypothesis": "3D Shorts の視聴者を長尺（16:9・約8.5分・10%刻み）へ送ると、Shorts だけより総再生時間が伸びる。判定: 公開7日の視聴回数と平均視聴時間、Shorts→長尺の流入（関連動画/説明欄）。"
+}
