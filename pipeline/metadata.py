@@ -188,6 +188,7 @@ def description(item, render=None):
          f"💬 Comment your {noun} and I'll reply with where it finished."),
         "🧪 Want a matchup? Comment it. Viewer requests become future videos.",
         f"▶️ More like this: the {series(item)} playlist on the channel.",
+        SISTER["main"],
         "",
         " ".join([t for t in f["tags"] if not (long_form and t == "#shorts")][:5]),
     ]
@@ -200,6 +201,11 @@ def description(item, render=None):
     return out
 
 
+# Sister channels link each other (2026-12-15): the same machine runs both; a viewer who likes one may like the other.
+SISTER = {"lab": "⚔️ Physics battles between countries: @PhysicsArenaShorts",
+          "main": "🧪 3D physics experiments (0% vs 100%): @physicslab3dshorts"}
+
+
 def lab_description(item, f):
     m = item["meta"]
     lines = [
@@ -209,6 +215,7 @@ def lab_description(item, f):
         "🔔 Subscribe for a new physics experiment every day.",
         "🧪 What should we test next? Comment an object, a setting or a crazy value. Good ideas get simulated.",
         f"▶️ More experiments: the {f['series']} playlist on the channel.",
+        SISTER["lab"],
         "",
         " ".join(f["tags"][:5]),
     ]

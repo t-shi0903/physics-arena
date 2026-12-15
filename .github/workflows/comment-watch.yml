@@ -35,7 +35,11 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          LAB_ID: ${{ secrets.YT_LAB_CLIENT_ID }}
+          LAB_SECRET: ${{ secrets.YT_LAB_CLIENT_SECRET }}
+          LAB_REFRESH: ${{ secrets.YT_LAB_REFRESH_TOKEN }}
         run: |
+          export LAB_CHANNEL=UCVChmUI1LfpPJa4BojY2TPA   # Physics Lab 3D (public id)
           export YT_CHANNEL_ID=$(python3 -c "import sys; sys.path.insert(0, 'scripts'); import youtube; print(youtube.my_channel_id())")
           end=$(( $(date +%s) + 330*60 ))
           while [ "$(date +%s)" -lt "$end" ]; do
@@ -50,6 +54,17 @@ jobs:
               else
                 echo "  engage already running"
               fi
+            fi
+            # second channel "Physics Lab 3D": same 1-unit check with its own token; produce-lab.yml answers
+            if [ -n "$LAB_REFRESH" ] && [ -d channels/lab/videos ]; then
+              lab_out=$(PA_DATA=channels/lab YT_CLIENT_ID="$LAB_ID" YT_CLIENT_SECRET="$LAB_SECRET" YT_REFRESH_TOKEN="$LAB_REFRESH" \
+                        YT_CHANNEL_ID="$LAB_CHANNEL" python pipeline/comment_watch.py) && lrc=0 || lrc=$?
+              if [ "$lrc" = "0" ]; then
+                busy=$(gh api "repos/$REPO/actions/workflows/produce-lab.yml/runs?per_page=5" \
+                       --jq '[.workflow_runs[] | select(.status != "completed")] | length' || echo 1)
+                [ "${busy:-1}" = "0" ] && gh workflow run produce-lab.yml --ref main -R "$REPO" && echo "  lab: produce-lab dispatched for comments" || true
+              fi
+              out="$out $lab_out"
             fi
             case "$out" in *hot*) sleep 120 ;; *) sleep 300 ;; esac
           done

@@ -41,6 +41,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_LAB_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_LAB_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_LAB_REFRESH_TOKEN }}
+          AKEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           age=$(python3 -c "import json,datetime as d;t=json.load(open('results/latest.json'))['collected_at'];print(int((d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(t.replace('Z','+00:00'))).total_seconds()))" 2>/dev/null || echo 999999)
           if [ "$age" -lt 39600 ]; then echo "lab stats are fresh (${age}s)"; exit 0; fi
@@ -48,8 +49,35 @@ jobs:
           pip install -q requests
           python pipeline/collect.py || echo "lab collect failed"
           python pipeline/reach.py || echo "lab reach failed"
+          # per-experiment playlists + the channel hub (pipeline/playlists.py) and the 12-language titles kept current
+          pip install -q anthropic
+          python pipeline/playlists.py sync 300 || echo "lab playlist sync failed"
+          ANTHROPIC_API_KEY="$AKEY" python pipeline/localize.py sync 300 || echo "lab localize sync failed"
           cd ../.. && git add -A channels/lab && git -c user.name=physics-arena-bot -c user.email=physics-arena-bot@users.noreply.github.com commit -q -m "collect-lab: stats" || exit 0
           for i in 1 2 3; do git pull --rebase -q -X theirs origin main && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep 5; done
+      - name: Answer comments on the lab channel (pipeline/comment_watch.py -> engage.py, like the 2D channel)
+        # 1-unit check every run (~30 min, comment-watch.yml dispatches this workflow sooner when a lab comment
+        # arrives); the full engage pass only when something is new, plus a catch-up every ~2 h.
+        if: env.HAS_TOKEN == 'true'
+        working-directory: channels/lab
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_LAB_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_LAB_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_LAB_REFRESH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          ls videos 2>/dev/null | grep -q . || { echo "no lab videos yet"; exit 0; }
+          pip install -q requests anthropic
+          mkdir -p engage
+          [ -f engage/state.json ] || echo '{"seen": {}}' > engage/state.json
+          python3 pipeline/comment_watch.py && rc=0 || rc=$?
+          full=$(( 10#$(date -u +%H) % 2 == 0 && 10#$(date -u +%M) < 30 ))
+          if [ "$rc" != "0" ] && [ "$full" != "1" ]; then echo "no new lab comments"; exit 0; fi
+          python3 pipeline/engage.py || echo "lab engage failed"
+          cd ../.. && git add -A channels/lab/engage channels/lab/results/comments channels/lab/videos 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git -c user.name=physics-arena-bot -c user.email=physics-arena-bot@users.noreply.github.com commit -q -m "engage-lab: comment replies"
+          for i in 1 2 3 4; do git pull --rebase -q -X theirs origin main && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep 5; done
       - name: Early view samples + autopilot when no slot is open (pipeline/early.py, autopilot.py)
         if: steps.slot.outputs.post != 'true' && env.HAS_TOKEN == 'true'
         working-directory: channels/lab

@@ -42,6 +42,16 @@ DESCRIPTIONS = {
                      "Newest first.",
     "Physics Lab 3D": "3D physics experiments: one setting goes from 0% to 100% (softness, gravity, bounce...) and "
                       "you watch what it does. Real physics, rendered in 3D. Newest first.",
+    "Full-Length 3D Experiments": "Long 3D physics experiments: every setting from 0% to 100% in small steps, "
+                                  "many objects in one sitting. Real physics, rendered in 3D. Newest first.",
+    "Softness Experiments": "0% vs 100% softness: the same object from rock-hard to jelly, dropped on spikes, poles "
+                            "and stairs. Real physics, rendered in 3D. Newest first.",
+    "Bounciness Experiments": "0% vs 100% bounciness: the same object from dead thud to super ball. Real physics, "
+                              "rendered in 3D. Newest first.",
+    "Gravity Experiments": "10% vs 1000% gravity: the same drop on the Moon, on Earth and far beyond. Real physics, "
+                           "rendered in 3D. Newest first.",
+    "Drop Height Experiments": "1 m vs 200 m: the same object dropped from higher and higher. Real physics, "
+                               "rendered in 3D. Newest first.",
     "Clone War": "Clone war: two sides, every bounce makes a clone, touching the other side pops both. Who runs "
                  "out first? Newest first.",
     "Ring Escape": "Ring escape races: balls break numbered bricks of three spinning rings. First one out wins. "
@@ -79,8 +89,19 @@ def videos(now=None):
     return out
 
 
+LAB_LONG_HUB = "Full-Length 3D Experiments"
+LAB_EXP = {"softness": "Softness Experiments", "bounce": "Bounciness Experiments", "gravity": "Gravity Experiments",
+           "height": "Drop Height Experiments"}
+
+
 def targets(item):
     import metadata
+    if item.get("sim", "").startswith("lab3d"):   # Physics Lab 3D: one playlist per experiment + the channel hub
+        exp = (item.get("spec") or {}).get("exp")
+        names = ["Physics Lab 3D"] + ([LAB_EXP.get(exp) or f"{str(exp).title()} Experiments"] if exp else [])
+        if item.get("format") == "long":
+            names.append(LAB_LONG_HUB)
+        return names
     names = [metadata.series(item)]
     if item.get("format") == "long":
         names.append(LONG_HUB)

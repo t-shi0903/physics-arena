@@ -30,6 +30,18 @@ tiny), at most 1 emoji. Shorter is funnier.
 - If the message is spam, hateful, political, sexual or about war: output exactly SKIP.
 Output only the reply text."""
 
+# Second channel "Physics Lab 3D" (PA_CHANNEL=lab, owner 2026-12-14): single-object 3D experiments, no battles.
+LAB_STYLE = STYLE.replace(
+    '''"Physics Arena" (short physics-simulation battles: countries or
+colors as balls/swords/marbles; the winner is decided by real physics code, nothing scripted).''',
+    '''"Physics Lab 3D" (short 3D physics experiments: one setting such as
+softness, bounciness or gravity goes from 0% to 100% on the same object; real physics code, rendered in Blender).'''
+).replace("Use the facts below (placings) only", "Use the facts below (experiment, values) only").replace(
+    "Never mock a country or nationality; tease the physics, the luck, or yourself.",
+    "Tease the physics, the object, or yourself. Viewers asking for an experiment: love it, no date promises.")
+if os.environ.get("PA_CHANNEL", "main") == "lab":
+    STYLE = LAB_STYLE
+
 
 def _prompt(convo, facts):
     lines = [f"{'VIEWER' if m['by'] == 'viewer' else 'US (channel)'}: {m['text']}" for m in convo]
@@ -110,6 +122,10 @@ def reply(convo, facts):
 
 def facts_for(result, item=None):
     """One line of video facts for the prompt: title, rule, final placings."""
+    if (item or {}).get("sim") == "lab3d":   # 3D lab: what was swept and over which values
+        sp = item.get("spec", {})
+        return (f"title: {item.get('meta', {}).get('title', '')}; experiment: {sp.get('exp')} swept over "
+                f"{sp.get('values')} on a {sp.get('shape', 'box')} hitting {sp.get('obstacle')}; no winner, it is an experiment")
     r = result.get("render", {})
     order = r.get("finish_order") or list(reversed(r.get("elimination_order") or r.get("ko_order") or []))
     if r.get("winner") and (not order or order[0] != r["winner"]):

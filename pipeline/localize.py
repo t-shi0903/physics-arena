@@ -47,14 +47,14 @@ LANGS = {
 CACHE = os.path.join(ROOT, "results", "translations.json")
 STATE = os.path.join(ROOT, "results", "localized.json")
 MODEL = "claude-haiku-5-5"
-URL = re.compile(r"(https?://\S+.*)$")
+URL = re.compile(r"((?:https?://|@[A-Za-z0-9])\S*.*)$")   # links and @channel handles stay as they are
 TS = re.compile(r"^(\d{1,2}:\d{2}(?::\d{2})?\s+)(.*)$")
 LETTERS = re.compile(r"[A-Za-z]{2,}")
 
 STYLE = ("You translate YouTube titles and description lines for a physics-simulation channel (balls with country "
          "flags fight, race and survive in arenas). Audience: kids and teens who love fast, exciting videos. "
          "Write natural, punchy, native-sounding text (not literal), keep the same meaning and energy, keep every "
-         "emoji, number, arrow and symbol, keep 'Physics Arena' and 'World League' as names (you may add a short "
+         "emoji, number, arrow and symbol, keep 'Physics Arena', 'Physics Lab 3D' and 'World League' as names (you may add a short "
          "translation in brackets only if it reads naturally), translate country names. Never add new claims.")
 
 

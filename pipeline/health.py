@@ -128,6 +128,49 @@ def loop_checks(now, info):
     return out
 
 
+def lab_checks(now, runs=None):
+    """Second channel "Physics Lab 3D" (channels/lab, owner 2026-12-14): posts, 3D render stock, stats, failures."""
+    problems, info = [], []
+    lab = "channels/lab"
+    if not os.path.isdir(os.path.join(lab, "videos")):
+        return problems, info
+    posted, ahead = [], []
+    for f in glob.glob(os.path.join(lab, "videos", "*", "result.json")):
+        try:
+            r = json.load(open(f))
+            if r.get("youtube") and not r.get("withdrawn"):
+                t = dt.datetime.fromisoformat(r["posted_at"])
+                (posted if t <= now else ahead).append(t)
+        except Exception:  # noqa: BLE001
+            continue
+    if posted:
+        gap = (now - max(posted)).total_seconds() / 3600
+        info.append(f"[3D] 最後の公開：{gap:.0f} 時間前、予約済み {len(ahead)} 本")
+        if gap > 14 and not ahead:
+            problems.append(f"[3D] Physics Lab 3D の投稿が {gap:.0f} 時間止まっています（1日3本の予定）。render3d / produce-lab の記録を確認してください。")
+    queue = glob.glob(os.path.join(lab, "queue", "*", "item.json"))
+    ready = [q for q in queue if os.path.exists(os.path.join(os.path.dirname(q), "render3d.json"))]
+    failed = [q for q in queue if os.path.exists(os.path.join(os.path.dirname(q), "render3d_failed.json"))]
+    info.append(f"[3D] 投稿待ち {len(queue)} 本（描画済み {len(ready)} 本、描画失敗あり {len(failed)} 本）")
+    if len(queue) < 3:
+        problems.append(f"[3D] 3Dの投稿待ちが {len(queue)} 本しかありません（lab3dgen.top_up が補充できていない）。")
+    if len(failed) >= 2:
+        problems.append(f"[3D] 3D描画の失敗が {len(failed)} 本あります（channels/lab/queue/*/render3d_failed.json）。")
+    try:
+        age = (now - parse(json.load(open(os.path.join(lab, "results", "latest.json")))["collected_at"])).total_seconds() / 3600
+        info.append(f"[3D] 成績の収集：{age:.0f} 時間前")
+        if age > 36:
+            problems.append(f"[3D] 3Dチャンネルの成績収集が {age:.0f} 時間止まっています（YT_LAB_REFRESH_TOKEN が切れた可能性）。")
+    except Exception as e:  # noqa: BLE001
+        info.append(f"[3D] results/latest.json を読めません：{e}")
+    for name in ("produce-lab", "render3d"):
+        bad = [r for r in (runs or []) if r["name"] == name and r.get("conclusion") == "failure"
+               and (now - parse(r["created_at"])).total_seconds() < 86400]
+        if len(bad) >= 2:
+            problems.append(f"[3D] 直近24時間で {name} が {len(bad)} 回失敗しています：{bad[0]['html_url']}")
+    return problems, info
+
+
 def checks(now):
     problems, info = [], []
     posts = produce.post_times(until=now)   # published ones (scheduled stock is in the future)
@@ -174,7 +217,14 @@ def checks(now):
         if len(recent) >= 2:
             problems.append(f"直近24時間で produce が {len(recent)} 回失敗しています：{recent[0]['html_url']}")
     except Exception as e:  # noqa: BLE001
+        runs = None
         info.append(f"（Actions の記録を読めませんでした：{e}）")
+    try:
+        p2, i2 = lab_checks(now, runs)
+        problems += p2
+        info += i2
+    except Exception as e:  # noqa: BLE001
+        info.append(f"（3Dチャンネルの点検に失敗：{e}）")
     try:  # Facebook/Instagram cross-posts (2026-12-11: token stopped working and nobody noticed; chores give up after 3 tries)
         # only failures after the newest successful cross-post count (2026-12-13: alarm kept firing after the
         # owner had fixed the token, because older failures stayed in the window); order by publish time, not id

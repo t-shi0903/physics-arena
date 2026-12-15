@@ -394,7 +394,7 @@ def main():
                 v["viewer_comments"].append({"thread": th["id"], "text": text[:300], "replies": n_now})
                 state["seen"][th["id"]] = n_now
             entry = None
-            if not already and not spammy(text):
+            if not already and not spammy(text) and os.environ.get("PA_CHANNEL", "main") != "lab":
                 # "comment your country to enter" (pipeline/entries.py): a country that was not in this video
                 try:
                     entry = entries.add_from_comment(normalize(text), th["id"], res["id"], parts,

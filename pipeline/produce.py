@@ -777,9 +777,12 @@ def post_one(item_id, publish_at=None):
         extra = []
         # Thumbnail experiment (pipeline/thumbs.py): every style rendered into videos/<id>/thumbs/, the first arm
         # of this video's switchback test goes up now, rotate() alternates it daily after publishing.
+        # Physics Lab 3D cannot set custom thumbnails yet (no phone-verified "intermediate features", 12-14): skip
+        # the 50-unit call that is refused every time (shared quota). LAB_THUMBS=1 turns it back on once unlocked.
+        no_thumbs = LAB and not os.environ.get("LAB_THUMBS")
         try:
             import thumbs
-            test, first = thumbs.start_test(item, info, mp4, src)
+            test, first = (None, None) if no_thumbs else thumbs.start_test(item, info, mp4, src)
         except Exception as e:  # noqa: BLE001  (never block a post over a thumbnail)
             print("thumbnail test skipped:", e)
             test, first = None, None
@@ -795,6 +798,8 @@ def post_one(item_id, publish_at=None):
             extra.append(("thumbnail", _thumb))
         elif info.get("thumbnail") and os.path.exists(info["thumbnail"]):  # long-form: custom thumbnail
             extra.append(("thumbnail", lambda: youtube.set_thumbnail(vid, info["thumbnail"])))
+        elif no_thumbs:
+            pass
         elif item.get("format") != "long" and shorts_thumbnail(mp4, at=1.0 + float((info.get("cold_open") or {}).get("seconds") or 0)):
             # Shorts: the hook frame (big question + every participant, no spoiler) instead of YouTube's random
             # mid-video frame. Shown on the channel's Shorts tab, home and search (not in the Shorts feed).

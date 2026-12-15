@@ -18,6 +18,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 HOT_H = 3
+# comment-watch.yml also checks the second channel without copying the code: PA_DATA=channels/lab (its engage state)
+DATA = os.path.abspath(os.environ.get("PA_DATA") or ROOT)
 
 
 def snapshot():
@@ -49,7 +51,10 @@ def main():
     except Exception as e:  # noqa: BLE001
         print("watch error:", str(e)[:200])
         return 2
-    st = json.load(open(os.path.join(ROOT, "engage", "state.json")))
+    try:
+        st = json.load(open(os.path.join(DATA, "engage", "state.json")))
+    except OSError:
+        st = {}
     old = st.get("watch_sig")
     hot = bool(newest) and (dt.datetime.now(dt.timezone.utc)
                             - dt.datetime.fromisoformat(newest.replace("Z", "+00:00"))).total_seconds() < HOT_H * 3600
