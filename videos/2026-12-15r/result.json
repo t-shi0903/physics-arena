@@ -134,9 +134,18 @@
  "thumbnail": {
   "ok": true
  },
- "pending": [
-  "first_comment",
-  "playlist",
-  "social"
- ]
+ "pending": [],
+ "first_comment": "UgyJvxzbHHTMlMM5fit4AaABAg",
+ "playlist": {
+  "Bomb Tag": "UExkNDJpVzB1TlZvSS4wMTcyMDhGQUE4NTIzM0Y5"
+ },
+ "social": {
+  "facebook": {
+   "video_id": "1819956522624097"
+  },
+  "instagram": {
+   "media_id": "18121823875797438"
+  }
+ },
+ "chore_tries": 1
 }
