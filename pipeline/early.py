@@ -394,12 +394,124 @@ def _first_twist_t(item):
         return None
 
 
+# ------------------------------------------------------------------ 3b. format fatigue (2026-12-15)
+# The 12-13..15 slump: sword_battle went 6 of 13 Shorts in 4 days and its last 4 all stalled/weak (13q2 0.36,
+# 13s 0.64, 14r 0.15, 15q 0.37) while territory_war (2 posts) was our best (13q 1,599). The feed's test audience
+# swipes a look it has just seen. So a FORMAT (not only a twist) rests when its recent Shorts keep failing.
+FATIGUE_LAST = 3          # look at the format's last 3 judged Shorts
+FATIGUE_REST_DAYS = 3     # rest after the last bad one (then it gets one fresh try)
+SIM_FAMILY = {"survival_ring": "shrinking_arena"}
+
+
+def _fam(sim):
+    return SIM_FAMILY.get(sim, sim)
+
+
+_FAT = None
+
+
+def fatigued(now=None):
+    """{sim: reason} for formats whose last FATIGUE_LAST judged Shorts hold >=1 stall and >=2 stall/weak, within
+    FATIGUE_REST_DAYS of the last stall and with no OK after it. Cached per process."""
+    global _FAT
+    if _FAT is not None:
+        return _FAT
+    _FAT = {}
+    try:
+        now = now or dt.datetime.now(dt.timezone.utc)
+        d = _load()
+        cur = curves(d)
+        P = posted(now)
+        med = _median_stayed(d)
+        by = {}
+        for vid, p in sorted(P.items(), key=lambda kv: kv[1]["at"]):
+            o = outcome(status(vid, cur, d, set(P)), med)
+            if o:
+                by.setdefault(_fam(p["item"].get("sim")), []).append((vid, o, p["at"]))
+        for sim, vs in by.items():
+            last = vs[-FATIGUE_LAST:]
+            bad = [x for x in last if x[1] == "bad"]
+            if not bad or sum(x[1] in ("bad", "weak") for x in last) < 2:
+                continue
+            until = max(x[2] for x in bad) + dt.timedelta(days=FATIGUE_REST_DAYS)
+            if now < until and last[-1][1] != "ok":
+                _FAT[sim] = f"REST until {until.date().isoformat()} (" + ", ".join(f"{v}={o}" for v, o, _ in last) + ")"
+    except Exception as ex:  # noqa: BLE001  (never stop posting over the analysis)
+        print("early.fatigued failed:", ex)
+    return _FAT
+
+
+def _neighbour_sims(item_id):
+    """Formats of the Shorts right before/after this id (posted, scheduled or queued) -> never two in a row."""
+    ids = {}
+    for base in ("videos", "queue"):
+        for f in glob.glob(os.path.join(ROOT, base, "*", "item.json")):
+            i = os.path.basename(os.path.dirname(f))
+            if i.endswith("l") or "-spare" in i:
+                continue
+            try:
+                ids[i] = _fam(json.load(open(f)).get("sim"))
+            except Exception:  # noqa: BLE001
+                pass
+    order = sorted(ids)
+    if item_id not in order:
+        order = sorted(order + [item_id])
+    k = order.index(item_id)
+    return {ids.get(order[j]) for j in (k - 1, k + 1) if 0 <= j < len(order) and order[j] != item_id}
+
+
+def swap_format(item, why, write_path=None):
+    """Re-plan a queued Short in another (not fatigued, not neighbouring) format, same id/slot/role."""
+    import random
+    import variety
+    lab = item.get("labels") or {}
+    rng = random.Random(item["id"] + "fatigue")
+    bad = set(fatigued()) | _neighbour_sims(item["id"]) | {_fam(item.get("sim"))}
+    keys, titles, comments = variety.used()
+    perf = variety.performance()["sim"]
+    new = None
+    if item.get("spec", {}).get("league"):
+        sims = [s_ for s_ in variety.SERIES_SIMS if s_ not in bad]
+        recent = [s_ for s_ in variety.league_sims_recent() if s_]
+        if sims:
+            old = variety.SERIES_SIMS
+            try:
+                variety.SERIES_SIMS = tuple(sims)
+                new = variety.make_series(item["id"], rng, None, (keys, titles, comments), recent)
+            finally:
+                variety.SERIES_SIMS = old
+    else:
+        for sim in sorted((s_ for s_ in variety.EXPLOIT_SIMS if s_ not in bad), key=lambda s_: -perf.get(s_, 1100)):
+            new = variety.make_exploit(item["id"], sim, rng, titles, comments, keys)
+            if new:
+                break
+    if not new:
+        return item, None
+    for k in ("role", "trial", "cta"):
+        if k in lab:
+            new["labels"][k] = lab[k]
+    note = f"format {item.get('sim')} -> {new['sim']}: {why}"
+    new["labels"]["rerolled"] = note
+    new["hypothesis"] = f"[early.py 形式の休み] {new.get('hypothesis', '')}"
+    if write_path:
+        json.dump(new, open(write_path, "w"), indent=1, ensure_ascii=False)
+    return new, note
+
+
 # ------------------------------------------------------------------ 4. queue vetting (produce, before rendering)
 def vet(item, write_path=None):
     """Swap a blocked twist in a queued Short for one that is not blocked (same id, slot, participants group).
     Returns (item, note or None)."""
     if item.get("format") == "long":
         return item, None
+    fz = fatigued().get(_fam(item.get("sim")))
+    if fz and item["id"] not in _load()["allow"]:
+        try:
+            new, note = swap_format(item, f"{_fam(item.get('sim'))} {fz}", write_path)
+            if note:
+                return new, note
+        except Exception as ex:  # noqa: BLE001
+            print("early.swap_format failed:", ex)
     sim, tw = item.get("sim"), list(item.get("spec", {}).get("twists") or [])
     why = blocked(sim, tw)
     if not why:
@@ -621,6 +733,9 @@ def report(now=None, days=3):
         lines += ab_report(P, cur, d)
     except Exception as ex:  # noqa: BLE001  (never stop the report over this block)
         lines.append(f"- 描画版/A/B の集計に失敗: {ex}")
+    fz = fatigued(now)
+    lines.append("- 形式の休み（直近3本で不調が続いた形式。produce が描画前に別形式へ差し替え）: " +
+                 ("; ".join(f"{k} {v}" for k, v in sorted(fz.items())) or "なし"))
     bm = blocked_map(now)
     lines.append("- 自動で避けている要素（variety が選ばない／produce が描画前に差し替え）: " +
                  ("; ".join(f"{k} {v}" for k, v in sorted(bm.items())) or "なし"))
@@ -628,6 +743,8 @@ def report(now=None, days=3):
     for f in sorted(glob.glob(os.path.join(ROOT, "queue", "*", "item.json"))):
         it = json.load(open(f))
         w = blocked(it.get("sim"), it.get("spec", {}).get("twists"))
+        if it.get("format") != "long" and _fam(it.get("sim")) in fz:
+            w = f"format:{_fam(it.get('sim'))} rest"
         if w and it.get("format") != "long":
             hits.append(f"{it['id']}（{w.split(' ')[0]}）")
     if hits:

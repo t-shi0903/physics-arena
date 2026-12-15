@@ -109,7 +109,7 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
 - **Early-stall watch (owner 2026-12-13: "こういうのもしっかり分析して改善", `pipeline/early.py`)**: produce samples every
   public Short's views every ~30 min for 72 h (`results/early.json`) and compares them with the usual views at the same
   age -> STALL (<35 %) / WEAK (<65 %), with automatic cause candidates and ruled-out alternatives (review.py "初動チェック").
-  A twist (or format+twist) with 2 stalls or stall + weak is AVOIDED, one stall rests 10 days: variety.py skips it and
+  **Format fatigue (2026-12-15)**: a format whose last 3 judged Shorts hold a stall + another stall/weak rests 3 days after that stall (`early.fatigued`; sword went 6/13 Shorts and its last 4 all failed) — produce swaps a queued Short of it into another format (`early.swap_format`, never the neighbour's; territory_war is now an exploit format) and variety skips it. A twist (or format+twist) with 2 stalls or stall + weak is AVOIDED, one stall rests 10 days: variety.py skips it and
   `produce` swaps it out of a queued Short before rendering (`labels.rerolled`; exceptions: early.json `allow`). Twist
   Shorts' cold open must show the twist acting (`engine.twist_sound` marks -> `coldopen`, `cold_open.twist_shown`).
   Planner: confirm/reject each automatic diagnosis by looking at the video (ANALYSIS_METHOD 8); type Studio's

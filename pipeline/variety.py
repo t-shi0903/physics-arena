@@ -227,7 +227,7 @@ def plan(ids, seed=None, last_sim=None, prefer_new=None, state=None, league=True
 ROLE_BY_SLOT = {"p": "exploit", "q": "series", "r": "explore", "s": "exploit"}
 SERIES_SIMS = ("marble_race", "bomb_tag", "sword_battle")   # league-capable sims this file can build (territory_war:
 # the planner queues it by hand); n >= 6 so most of the 12-country roster plays each matchday
-EXPLOIT_SIMS = ("sword_battle", "shrinking_arena", "bomb_tag", "marble_race")   # sims this file can re-make
+EXPLOIT_SIMS = ("sword_battle", "shrinking_arena", "bomb_tag", "marble_race", "territory_war")   # sims this file can re-make
 COLOR_PAIRS = [("GREEN", "PURPLE"), ("ORANGE", "CYAN"), ("YELLOW", "PINK"), ("RED", "GREEN"), ("BLUE", "ORANGE"),
                ("PURPLE", "YELLOW"), ("CYAN", "RED"), ("PINK", "LIME")]
 EXPLOIT_JOKES = {
@@ -241,6 +241,9 @@ EXPLOIT_JOKES = {
                  "Tag, you're toast.", "Never hold it longer than a second. Life advice."],
     "marble_race": ["The lava does not do participation trophies.", "Run, marble, run.",
                     "Floor is lava. Literally.", "Slow marbles get toasted."],
+    "territory_war": ["Grey tiles are the only real estate still affordable.", "Paint fast. Ask questions later.",
+                      "Every tile counts. Even the ugly corner ones.", "Interior design, but competitive.",
+                      "Somebody always paints themselves into a corner."],
 }
 
 
@@ -278,7 +281,7 @@ def make_exploit(item_id, sim, rng, titles, comments, keys=None):
         import variants
         keys = keys if keys is not None else used()[0]
         pool = [c for c in variants.candidates() if f"{c[1] or c[0]}:{c[4]['key']}" not in keys
-                and (c[0] == "colors" or c[1] in (None, "western_europe", "nordic_plus") or str(c[1]).startswith("random"))]
+                and (c[0] == "colors" or c[1] is None or str(c[1]).startswith("random"))]   # no region names in titles (entries loop)
         rng.shuffle(pool)
         it = next((variants.make_item(item_id, *c, seed=seed) for c in pool
                    if variants.TITLES[c[4]["key"]].format(who=c[3]) not in titles), None)
@@ -301,6 +304,28 @@ def make_exploit(item_id, sim, rng, titles, comments, keys=None):
               "meta": {"title": title, "tags": ["physics", "simulation", "satisfying", "sword battle", "battle"]},
               "labels": {"participants": spec["participants"], "group": grp, "n": spec["n"], "rule": sim,
                          "rule_detail": "growth x1.12", "hook": "who_wins+sword_rule", "ending": "winner+question"}}
+    elif sim == "territory_war":   # best v24h so far (10q, 13q); 2026-12-15 format-fatigue swaps go here first
+        grp = rng.choice(["colors", "big5", "anglo", "west"])
+        n = rng.choice([6, 8])
+        spec = {"seed": seed, "n": n}
+        if grp == "colors":
+            spec["participants"] = "colors"
+        else:
+            spec["participants"] = "countries"
+            spec["countries"] = pick_flags(rng, GROUPS[grp], n)
+            spec["n"] = n = len(spec["countries"])
+        who = "colors" if grp == "colors" else "flags"
+        opts = [f"{n} {who}, one map. Least land is OUT", f"Paint the map: {n} {who}, 1 winner",
+                f"{n} {who} fight for every tile", f"Steal their tiles: {n} {who}, one map",
+                f"Who paints the most? {n} {who}", f"{n} {who}. The map shrinks every round"]
+        opts = [t for t in opts if t not in titles]
+        if not opts:
+            return None
+        title = rng.choice(opts)
+        it = {"id": item_id, "sim": sim, "spec": spec, "variant_key": f"exploit:{sim}:{title}",
+              "meta": {"title": title, "tags": ["physics", "simulation", "satisfying", "paint the map", "map"]},
+              "labels": {"participants": spec["participants"], "group": grp, "n": n, "rule": sim,
+                         "league": False, "hook": "burst_start+question", "ending": "winner+question"}}
     else:   # bomb_tag / marble_race once they have proven themselves
         grp = rng.choice(["big5", "west", "colors"])
         spec = {"seed": seed, "n": 6 if sim == "bomb_tag" else 8}
@@ -347,6 +372,16 @@ def league_sims_recent():
     return out
 
 
+def _tired():
+    """Formats resting after repeated stalls (early.fatigued, 2026-12-15)."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import early
+        return set(early.fatigued())
+    except Exception:  # noqa: BLE001
+        return set()
+
+
 def make_series(iid, rng, last_sim, state, recent):
     """One league matchday: the league format used longest ago (never the previous item's or the previous
     matchday's format), with a fresh twist when one is left."""
@@ -354,6 +389,7 @@ def make_series(iid, rng, last_sim, state, recent):
     last_league = recent[-1] if recent else None
     order = sorted(SERIES_SIMS, key=lambda s_: (max([i for i, x in enumerate(recent) if x == s_], default=-1),
                                                 rng.random()))
+    order = [s_ for s_ in order if s_ not in _tired()] or order   # formats resting after stalls
     tries = [s_ for s_ in order if s_ not in (last_sim, last_league)] + \
         [s_ for s_ in order if s_ != last_sim and s_ == last_league]   # relax "not the previous matchday's" last
     for sim in tries:
@@ -381,7 +417,8 @@ def plan_days(ids, seed=None, last_sim=None):
     rng = random.Random(seed if seed is not None else dt.date.today().toordinal())
     keys, titles, comments = used()
     out = []
-    best = exploit_sims()
+    tired = _tired()
+    best = [s_ for s_ in exploit_sims() if s_ not in tired] or exploit_sims()
     recent = league_sims_recent()
     for k, iid in enumerate(ids):
         role = ROLE_BY_SLOT.get(iid[10:], "exploit")
