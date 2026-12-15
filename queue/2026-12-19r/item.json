@@ -1,43 +1,41 @@
 {
  "id": "2026-12-19r",
- "sim": "bomb_tag",
+ "sim": "clone_clash",
  "spec": {
-  "seed": 21694,
-  "twists": [
-   "magnet"
-  ],
-  "n": 7,
+  "seed": 80824,
+  "n": 2,
   "participants": "colors",
-  "hook_sub": "Touch to pass it | Twist: Magnet Core"
+  "colors": [
+   "CYAN",
+   "RED"
+  ]
  },
- "variant_key": "variety:bomb_tag:magnet:colors:7",
+ "variant_key": "explore:clone_clash:CYAN vs RED: every bounce makes a clone",
  "meta": {
-  "title": "Bomb tag but the center is a magnet",
+  "title": "CYAN vs RED: every bounce makes a clone",
   "tags": [
    "physics",
    "simulation",
    "satisfying",
-   "hot potato",
-   "bomb",
-   "colors"
+   "clone",
+   "versus",
+   "1v1"
   ],
-  "first_comment": "The magnet has no favorites. It just wants hugs."
+  "first_comment": "Every bounce is a new employee. No interviews."
  },
  "labels": {
   "participants": "colors",
   "group": "colors",
-  "n": 7,
-  "rule": "bomb_tag",
-  "format": "bomb_tag",
-  "twist": "magnet",
-  "rule_detail": "MAGNET CORE",
+  "n": 2,
+  "rule": "clone_clash",
   "league": false,
-  "title_style": "twist_suffix",
-  "hook": "twist_banner",
+  "role": "explore",
+  "format": "clone_clash",
+  "source": "variety.py",
+  "novelty": "new_format",
+  "hook": "number_hook+question",
   "ending": "winner+question",
-  "source": "planner-2026-12-13",
-  "novelty": "twist",
-  "role": "explore"
+  "replaced": "bomb_tag (Bomb tag but the center is a magnet) -> queue_hold, owner 2026-12-15 wants new formats"
  },
- "hypothesis": "ツイスト『MAGNET CORE』（bomb_tag）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
+ "hypothesis": "新形式 clone_clash（2026-12-15）: 1つの問い＋衝突ごとに動く数字（research 2026-12-14）。初動カーブと stayed を既存形式の中央値と比べ、勝てば実績枠へ"
 }

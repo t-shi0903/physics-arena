@@ -227,7 +227,8 @@ def plan(ids, seed=None, last_sim=None, prefer_new=None, state=None, league=True
 ROLE_BY_SLOT = {"p": "exploit", "q": "series", "r": "explore", "s": "exploit"}
 SERIES_SIMS = ("marble_race", "bomb_tag", "sword_battle")   # league-capable sims this file can build (territory_war:
 # the planner queues it by hand); n >= 6 so most of the 12-country roster plays each matchday
-EXPLOIT_SIMS = ("sword_battle", "shrinking_arena", "bomb_tag", "marble_race", "territory_war")   # sims this file can re-make
+EXPLOIT_SIMS = ("sword_battle", "shrinking_arena", "bomb_tag", "marble_race", "territory_war",
+                "clone_clash", "ring_escape")   # sims this file can re-make
 COLOR_PAIRS = [("GREEN", "PURPLE"), ("ORANGE", "CYAN"), ("YELLOW", "PINK"), ("RED", "GREEN"), ("BLUE", "ORANGE"),
                ("PURPLE", "YELLOW"), ("CYAN", "RED"), ("PINK", "LIME")]
 EXPLOIT_JOKES = {
@@ -245,6 +246,81 @@ EXPLOIT_JOKES = {
                       "Every tile counts. Even the ugly corner ones.", "Interior design, but competitive.",
                       "Somebody always paints themselves into a corner."],
 }
+
+
+# ------------------------------------------------------------------ new formats (2026-12-15)
+# Owner 2026-12-15 "最近新しい形式出て無くない？" / "形式は定期的に増やしてや": brand-new arena formats get the explore slot
+# first until each has NEW_TRIES Shorts, then performance() decides whether they become exploit formats.
+NEW_TRIES = 3
+NEW_SIMS = {
+    "clone_clash": {
+        "titles_c": ["{a} vs {b}: every bounce makes a clone", "1 bounce = 1 clone. {a} or {b}?",
+                     "{a} vs {b}: clones pop on contact", "Clone war: {a} vs {b}"],
+        "titles_f": ["Every bounce makes a clone. Which flag wins?", "1 bounce = 1 clone. Pick a side",
+                     "Clone war: two flags, one arena", "Bounce, clone, pop. Who runs out first?"],
+        "jokes": ["Every bounce is a new employee. No interviews.", "Cloning is free. Touching the enemy is not.",
+                  "Two balls walk in. Eighty balls argue.", "Math class, but loud.",
+                  "Being behind means double clones. Plot armour, basically."],
+        "tags": ["clone", "versus", "1v1"],
+    },
+    "ring_escape": {
+        "titles_c": ["{n} colors, 3 rings. First one out wins", "Break out of 3 rings: {n} colors race",
+                     "Who escapes the rings first? {n} colors"],
+        "titles_f": ["{n} flags, 3 rings. First one out wins", "Break out of 3 rings: {n} flags race",
+                     "Who escapes the rings first? {n} flags", "Every hit breaks a brick. Who gets out first?"],
+        "jokes": ["The leader breaks the wall. Everyone else says thanks.", "Bricks have feelings. Numbered ones.",
+                  "Being last makes you faster. Finally, a perk.", "Three rings. Zero doors. Some assembly required.",
+                  "The gap moves. Your pick panics."],
+        "tags": ["escape", "ring escape", "race"],
+    },
+}
+
+
+def new_counts():
+    out = {}
+    for _, it in _items():
+        if it.get("sim") in NEW_SIMS:
+            out[it["sim"]] = out.get(it["sim"], 0) + 1
+    return out
+
+
+def make_new(item_id, sim, rng, titles, comments, role="explore"):
+    """An item of a brand-new format (also used for its exploit re-makes)."""
+    cfg = NEW_SIMS[sim]
+    seed = rng.randint(1, 99999)
+    grp = rng.choice(["colors", "big5", "anglo", "west"]) if sim == "ring_escape" else rng.choice(["colors", "colors", "anglo"])
+    n = 2 if sim == "clone_clash" else rng.choice([4, 5, 6])
+    spec = {"seed": seed, "n": n}
+    if grp == "colors":
+        if sim == "clone_clash":
+            a, b = rng.choice(COLOR_PAIRS)
+            spec.update(participants="colors", colors=[a, b])
+        else:
+            spec["participants"] = "colors"
+            spec["colors"] = rng.sample(["RED", "ORANGE", "YELLOW", "GREEN", "CYAN", "BLUE", "PURPLE", "PINK"], n)
+        pool = cfg["titles_c"]
+    else:
+        spec["participants"] = "countries"
+        spec["countries"] = pick_flags(rng, GROUPS[grp], n)
+        spec["n"] = n = len(spec["countries"])
+        pool = cfg["titles_f"]
+    fmt = {"n": n, "a": (spec.get("colors") or ["", ""])[0], "b": (spec.get("colors") or ["", ""])[-1]}
+    opts = [t.format(**fmt) for t in pool if t.format(**fmt) not in titles]
+    jokes = [j for j in cfg["jokes"] if j not in comments]
+    if not opts or not jokes:
+        return None
+    title = rng.choice(opts)
+    it = {"id": item_id, "sim": sim, "spec": spec, "variant_key": f"{role}:{sim}:{title}",
+          "meta": {"title": title, "tags": ["physics", "simulation", "satisfying"] + cfg["tags"],
+                   "first_comment": rng.choice(jokes)},
+          "labels": {"participants": spec["participants"], "group": grp, "n": n, "rule": sim, "league": False,
+                     "role": role, "format": sim, "source": "variety.py",
+                     "novelty": "new_format" if role == "explore" else "exploit",
+                     "hook": "number_hook+question", "ending": "winner+question"},
+          "hypothesis": (f"新形式 {sim}（2026-12-15）: 1つの問い＋衝突ごとに動く数字（research 2026-12-14）。"
+                         "初動カーブと stayed を既存形式の中央値と比べ、勝てば実績枠へ")}
+    comments.add(it["meta"]["first_comment"])
+    return it
 
 
 def performance():
@@ -276,6 +352,11 @@ def exploit_sims():
 
 def make_exploit(item_id, sim, rng, titles, comments, keys=None):
     """A re-make of a proven format without a twist (new participants/question each time)."""
+    if sim in NEW_SIMS:
+        it = make_new(item_id, sim, rng, titles, comments, role="exploit")
+        if it:
+            it["hypothesis"] = f"実績枠：再生が良かった新形式 {sim} の作り直し"
+        return it
     seed = rng.randint(1, 99999)
     if sim == "shrinking_arena":
         import variants
@@ -434,6 +515,15 @@ def plan_days(ids, seed=None, last_sim=None):
                     it = make_exploit(iid, sim, rng, titles, comments, keys)
                     if it:
                         break
+        if it is None and role == "explore":   # brand-new formats first, until each has NEW_TRIES Shorts
+            cnt = new_counts()
+            for x in out:
+                cnt[x["sim"]] = cnt.get(x["sim"], 0) + (x["sim"] in NEW_SIMS)
+            for sim in sorted((s_ for s_ in NEW_SIMS if cnt.get(s_, 0) < NEW_TRIES and s_ != last_sim
+                               and s_ not in tired), key=lambda s_: (cnt.get(s_, 0), rng.random())):
+                it = make_new(iid, sim, rng, titles, comments)
+                if it:
+                    break
         if it is None:   # explore (or no exploit possible): a twist never posted/queued before, if any is left
             new_tw = posted_or_queued_twists()
             new_tw |= {x["labels"].get("twist") for x in out}

@@ -1,0 +1,42 @@
+# New formats — cadence, procedure, log
+
+Owner 2026-12-15: "最近新しい形式出て無くない？" / "形式は定期的に増やしてや". Twists alone were not enough: the feed's
+test audience swipes a look it has just seen (format fatigue, early.py 2026-12-15). So the machine must keep adding
+whole new formats, on both channels.
+
+## Cadence
+- A Claude scheduled task "Physics Arena 新形式づくり（3日ごと）" builds ONE new format every 3 days and alternates
+  channels: 2D (this channel, `sims/<name>.py`) -> 3D lab (`channels/lab`, a new experiment/obstacle/shape family in
+  `sims/lab3d*.py` + `pipeline/lab3dgen.py`) -> 2D -> ... Look at the last line of the log below to see whose turn it is.
+- The planner run (every 2 days) still owes "1 new format or twist family"; the scheduled task is the floor, not the cap.
+- `pipeline/variety.py` NEW_SIMS gives every new 2D format the explore slot (`r`) first until it has NEW_TRIES (3)
+  Shorts; then `performance()` decides whether it becomes an exploit format. Register a new 2D format there.
+
+## Procedure for one new 2D format (keep it to one session)
+1. Read FEEDBACK.md, PLAYBOOK "動画づくりの本質", research/2026-12-14_shorts_success_patterns.md and the log below
+   (never repeat a mechanic). Prefer: one question answerable in one line, a number/state that visibly moves on every
+   collision, 1v1 or a small field, built-in comeback shown by a mark (not words), a final-stage squeeze. Original
+   mechanics only (no recreation of an existing game), flag respect rule.
+2. Build `sims/<name>.py` on engine.py (prepare/sanity/render; WorldMonitor + engine.pacing + engine.climax;
+   engine.moment() highlights for the cold open; E.cta at the end; `ranking`). Copy the structure of
+   sims/clone_clash.py or sims/ring_escape.py.
+3. Tune with simulate() over ~12 seeds (pacing_ok in most, lead changes >= 2, 12-17 s battle). Render one, look at
+   the contact sheet and 6+ extracted frames (start, middle, end). Fix what looks odd. Run the produce gate + cold
+   open on it (see the 2026-12-15 thread: prepare -> render -> produce.gate -> coldopen.apply).
+4. Register: variety.NEW_SIMS (titles, jokes, tags), metadata.FORMAT (+ playlists.DESCRIPTIONS for its series),
+   thumbs.SIM_HOOK. Queue 1-2 items into explore slots that are not uploaded yet (move the replaced item to
+   queue_hold/<id>-<sim>). Copy the sample to /mnt/project-files/previews/<date>/ when running in the project.
+5. Log it below, commit, pull --rebase, push to main.
+
+## Procedure for one new 3D lab format
+Same idea on the lab channel: a new experiment (parameter swept 0 % -> 100 %), a new obstacle or a new body shape in
+`sims/lab3d_phys.py` / `sims/lab3d_blend.py` / `pipeline/lab3dgen.py` (EXPS / OBST / SHAPE + auto_entry). Render a
+short local test (low spp is fine), look at frames, then let lab3dgen top_up queue it. Log it below.
+
+## Log (newest last)
+| date | channel | format | idea in one line | first queued |
+|---|---|---|---|---|
+| 2026-12-07..10 | 2D | sword_battle, shrinking_arena, marble_race, territory_war, bomb_tag | starting set | - |
+| 2026-12-14 | 3D | lab3d softness/bounce/gravity | 0 % vs 100 % sweeps | lab queue |
+| 2026-12-15 | 2D | clone_clash | 1v1: every wall bounce clones, enemies pop 1-for-1, underdog clones x2, squeeze | 2026-12-19r |
+| 2026-12-15 | 2D | ring_escape | 4-6 balls break numbered bricks of 3 spinning rings; behind = faster; first out wins | 2026-12-18r |

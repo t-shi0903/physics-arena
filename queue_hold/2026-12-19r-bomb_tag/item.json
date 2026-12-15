@@ -1,0 +1,43 @@
+{
+ "id": "2026-12-19r",
+ "sim": "bomb_tag",
+ "spec": {
+  "seed": 21694,
+  "twists": [
+   "magnet"
+  ],
+  "n": 7,
+  "participants": "colors",
+  "hook_sub": "Touch to pass it | Twist: Magnet Core"
+ },
+ "variant_key": "variety:bomb_tag:magnet:colors:7",
+ "meta": {
+  "title": "Bomb tag but the center is a magnet",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "hot potato",
+   "bomb",
+   "colors"
+  ],
+  "first_comment": "The magnet has no favorites. It just wants hugs."
+ },
+ "labels": {
+  "participants": "colors",
+  "group": "colors",
+  "n": 7,
+  "rule": "bomb_tag",
+  "format": "bomb_tag",
+  "twist": "magnet",
+  "rule_detail": "MAGNET CORE",
+  "league": false,
+  "title_style": "twist_suffix",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "planner-2026-12-13",
+  "novelty": "twist",
+  "role": "explore"
+ },
+ "hypothesis": "ツイスト『MAGNET CORE』（bomb_tag）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
+}

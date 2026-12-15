@@ -1,55 +1,45 @@
 {
  "id": "2026-12-18r",
- "sim": "marble_race",
+ "sim": "ring_escape",
  "spec": {
-  "seed": 1959,
-  "twists": [
-   "rocket"
-  ],
-  "n": 8,
+  "seed": 15255,
+  "n": 6,
   "participants": "countries",
   "countries": [
+   "US",
+   "GB",
+   "FR",
    "IT",
    "NL",
-   "FR",
-   "SE",
-   "PL",
-   "GB",
-   "US",
-   "DE"
-  ],
-  "target_seconds": 20
+   "BE"
+  ]
  },
- "variant_key": "variety:marble_race:rocket:big5:8",
+ "variant_key": "explore:ring_escape:6 flags, 3 rings. First one out wins",
  "meta": {
-  "title": "Lava race but last place gets a rocket",
+  "title": "6 flags, 3 rings. First one out wins",
   "tags": [
    "physics",
    "simulation",
    "satisfying",
-   "marble race",
-   "lava",
-   "race",
-   "countries",
-   "flags"
+   "escape",
+   "ring escape",
+   "race"
   ],
-  "first_comment": "Falling behind is now a launch strategy."
+  "first_comment": "Bricks have feelings. Numbered ones."
  },
  "labels": {
   "participants": "countries",
-  "group": "big5",
-  "n": 8,
-  "rule": "marble_race",
-  "format": "marble_race",
-  "twist": "rocket",
-  "rule_detail": "LAST-PLACE ROCKET",
+  "group": "west",
+  "n": 6,
+  "rule": "ring_escape",
   "league": false,
-  "title_style": "twist_suffix",
-  "hook": "twist_banner",
+  "role": "explore",
+  "format": "ring_escape",
+  "source": "variety.py",
+  "novelty": "new_format",
+  "hook": "number_hook+question",
   "ending": "winner+question",
-  "source": "planner-2026-12-13",
-  "novelty": "twist",
-  "role": "explore"
+  "replaced": "marble_race (Lava race but last place gets a rocket) -> queue_hold, owner 2026-12-15 wants new formats"
  },
- "hypothesis": "冒険枠：新ツイスト LAST-PLACE ROCKET（溶岩に一番近い玉が0.9秒の推進＋炎、最後は2個＝見える逆転装置）。seed 303系で WorldMonitor/pacing/climax 合格・描画確認済み。v24h と 3秒維持を溶岩レースのツイストなし回と比べる"
+ "hypothesis": "新形式 ring_escape（2026-12-15）: 1つの問い＋衝突ごとに動く数字（research 2026-12-14）。初動カーブと stayed を既存形式の中央値と比べ、勝てば実績枠へ"
 }

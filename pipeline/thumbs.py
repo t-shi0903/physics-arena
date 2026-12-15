@@ -178,6 +178,8 @@ SIM_HOOK = {
     "territory_war": ["PAINT THE WHOLE MAP!", "WHO PAINTS THE MOST?", "STEAL THEIR TILES!"],
     "shrinking_arena": ["THE ARENA SHRINKS!", "DON'T FALL OUT!", "LAST ONE INSIDE WINS"],
     "survival_ring": ["DON'T FALL OUT!", "LAST BALL INSIDE WINS", "THE GAP IS HUNGRY!"],
+    "clone_clash": ["1 BOUNCE = 1 CLONE", "WHO RUNS OUT FIRST?", "CLONE WAR!"],
+    "ring_escape": ["FIRST ONE OUT WINS!", "BREAK OUT OF 3 RINGS!", "WHO ESCAPES FIRST?"],
     "grand_prix_long": ["15 EVENTS. 1 CHAMPION", "EVERY COUNTRY. EVERY EVENT.", "WHO SURVIVES THE CUTS?"],
     "tournament_long": ["KNOCKOUT TOURNAMENT", "LOSE ONCE = OUT", "WHO TAKES THE CROWN?"],
 }

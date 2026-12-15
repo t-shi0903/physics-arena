@@ -42,6 +42,10 @@ DESCRIPTIONS = {
                      "Newest first.",
     "Physics Lab 3D": "3D physics experiments: one setting goes from 0% to 100% (softness, gravity, bounce...) and "
                       "you watch what it does. Real physics, rendered in 3D. Newest first.",
+    "Clone War": "Clone war: two sides, every bounce makes a clone, touching the other side pops both. Who runs "
+                 "out first? Newest first.",
+    "Ring Escape": "Ring escape races: balls break numbered bricks of three spinning rings. First one out wins. "
+                   "Newest first.",
     "Bomb Tag": "Bomb tag in a physics arena: don't hold the bomb when it explodes. Newest first.",
     "Physics Tournaments": "Knockout tournaments between countries, every match freshly simulated. Newest first.",
     "Physics Grand Prix": "Grand prix: every country plays every event, points decide the champion. Newest first.",

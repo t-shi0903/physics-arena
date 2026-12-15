@@ -36,6 +36,18 @@ FORMAT = {
         "series": "Bomb Tag",
     },
 }
+FORMAT["clone_clash"] = {   # new format 2026-12-15
+    "phrase": "clone war",
+    "rule": "Two sides start with one ball each. Every wall bounce makes a clone; when two different sides touch, both pop. The side that falls behind clones twice as fast. Near the end the cloning fades out and the arena closes in. The side that still has balls wins.",
+    "tags": ["#physics", "#simulation", "#clonewar", "#satisfying", "#shorts"],
+    "series": "Clone War",
+}
+FORMAT["ring_escape"] = {   # new format 2026-12-15
+    "phrase": "ring escape race",
+    "rule": "Balls start inside three spinning rings of numbered bricks. Every hit takes one off a brick; at 0 it breaks and leaves a gap for everyone. The further behind a ball is, the faster it flies. First one out of all three rings wins.",
+    "tags": ["#physics", "#simulation", "#ringescape", "#satisfying", "#shorts"],
+    "series": "Ring Escape",
+}
 FORMAT["tournament_long"] = {
     "phrase": "knockout physics tournament",
     "rule": "Every match is a brand-new physics simulation (sword duels and marble races), best of 3, so any match can turn around.",
