@@ -1791,6 +1791,20 @@
 "tr": "16 ülkenin tamamı her etkinliğe katılır (kaçış halkası, bomba topacı, haritayı boya, sword royale), her biri yeni bir arenada. Puanlar birikir, her aşamanın sonunda tablonun en altı elenir, sonraki etkinlikler iki ve üç kat değerinde olur, son dört ise sıfırdan başlar. Her kare gerçek fizik koduyla hesaplanır. Hiçbir şey senaryolu ya da düzenlenmiş değildir.",
 "vi": "Cả 16 quốc gia tham gia mọi nội dung (vòng thoát hiểm, đánh bom đuổi bắt, tô màu bản đồ, sword royale), mỗi nội dung trên một đấu trường mới. Điểm được cộng dồn, đội đứng cuối bảng bị loại sau mỗi vòng, các nội dung về sau được tính gấp đôi và gấp ba, và bốn đội vào chung kết bắt đầu lại từ số 0. Mọi khung hình đều được tính bằng mã vật lý thật. Không có kịch bản hay chỉnh sửa."
 },
+"BLUE vs ORANGE: every bounce makes a clone": {
+"ar": "الأزرق ضد البرتقالي: كل ارتداد يصنع نسخة",
+"de": "BLAU vs ORANGE: jeder Abpraller erzeugt einen Klon",
+"es": "AZUL vs NARANJA: cada rebote crea un clon",
+"fr": "BLEU vs ORANGE : chaque rebond crée un clone",
+"hi": "नीला vs नारंगी: हर उछाल एक क्लोन बनाता है",
+"id": "BIRU vs ORANYE: setiap pantulan membuat klon",
+"it": "BLU vs ARANCIONE: ogni rimbalzo crea un clone",
+"ja": "青 vs オレンジ：跳ね返るたびにクローンが増える",
+"ko": "파랑 vs 주황: 튕길 때마다 복제가 생긴다",
+"pt": "AZUL vs LARANJA: cada quicada cria um clone",
+"tr": "MAVİ vs TURUNCU: her sekme bir klon yaratır",
+"vi": "XANH vs CAM: mỗi lần nảy lại tạo ra một bản sao"
+},
 "BLUE vs ORANGE: every hit grows the sword": {
 "ar": "الأزرق ضد البرتقالي: كل ضربة تُكبّر السيف!",
 "de": "BLAU vs ORANGE: Jeder Treffer lässt das Schwert wachsen!",
@@ -1818,6 +1832,20 @@
 "pt": "Bolinhas com bandeiras e cores de países lutam para ficar dentro de um anel que encolhe e gira! O último que sobrar lá dentro vence. Mais novos primeiro.",
 "tr": "Ülke bayrakları ve renkleri taşıyan toplar, küçülen ve dönen bir halkanın içinde kalmak için savaşıyor! İçeride en son kalan kazanır. En yeniler önce.",
 "vi": "Những quả bóng mang cờ và màu sắc quốc gia chiến đấu để ở lại trong vòng tròn đang thu nhỏ và xoay! Quả cuối cùng còn ở trong sẽ thắng. Mới nhất lên đầu."
+},
+"Blue vs Orange in a clone war. Which color wins? Pick yours before the start!": {
+"ar": "الأزرق ضد البرتقالي في حرب النسخ. أي لون سيفوز؟ اختر لونك قبل البداية!",
+"de": "Blau vs Orange im Klonkrieg. Welche Farbe gewinnt? Wähle deine vor dem Start!",
+"es": "Azul vs Naranja en una guerra de clones. ¿Qué color gana? ¡Elige el tuyo antes del inicio!",
+"fr": "Bleu vs Orange dans une guerre de clones. Quelle couleur va gagner ? Choisis la tienne avant le départ !",
+"hi": "क्लोन युद्ध में नीला vs नारंगी। कौन सा रंग जीतेगा? शुरू होने से पहले अपना रंग चुनो!",
+"id": "Biru vs Oranye dalam perang klon. Warna mana yang menang? Pilih warnamu sebelum mulai!",
+"it": "Blu vs Arancione in una guerra di cloni. Quale colore vince? Scegli il tuo prima dell'inizio!",
+"ja": "クローン戦争の青 vs オレンジ。勝つのはどっち？スタート前に色を選ぼう！",
+"ko": "클론 전쟁 파랑 vs 주황. 어느 색이 이길까? 시작 전에 색을 골라 봐!",
+"pt": "Azul vs Laranja numa guerra de clones. Qual cor vence? Escolha a sua antes de começar!",
+"tr": "Klon savaşında Mavi vs Turuncu. Hangi renk kazanacak? Başlamadan önce rengini seç!",
+"vi": "Xanh vs Cam trong cuộc chiến nhân bản. Màu nào thắng? Chọn màu của bạn trước khi bắt đầu!"
 },
 "Blue vs Orange in a sword battle. Which color wins? Pick yours before the start!": {
 "ar": "الأزرق ضد البرتقالي في معركة سيوف. أي لون سيفوز؟ اختر لونك قبل أن تبدأ المعركة!",
@@ -3513,6 +3541,20 @@
 "tr": "Halka daralıyor, çıkışlar dönüyor. İçeride en son kalan kazanır. Her kare gerçek fizik koduyla hesaplanıyor. Hiçbir şey senaryolu veya kurgulu değil.",
 "vi": "Vòng tròn thu hẹp và các lối thoát xoay. Quả cuối cùng ở lại trong sẽ thắng. Mỗi khung hình được tính bằng mã vật lý thật. Không có kịch bản hay chỉnh sửa."
 },
+"Two sides start with one ball each. Every wall bounce makes a clone; when two different sides touch, both pop. The side that falls behind clones twice as fast. Near the end the cloning fades out and the arena closes in. The side that still has balls wins. Every frame is computed by real physics code. Nothing is scripted or edited.": {
+"ar": "يبدأ جانبان بكرة واحدة لكل منهما. كل ارتداد عن الجدار يصنع نسخة؛ وعندما يلمس جانبان مختلفان بعضهما، ينفجر الاثنان. الجانب المتأخر يستنسخ بسرعة ضعف. وقرب النهاية يتلاشى الاستنساخ وتضيق الساحة. الجانب الذي ما زال لديه كرات يفوز. كل إطار يُحسب بكود فيزياء حقيقي. لا شيء مُعد مسبقًا أو مُونتاج.",
+"de": "Zwei Seiten starten mit je einer Kugel. Jeder Aufprall an einer Wand erzeugt einen Klon; berühren sich zwei verschiedene Seiten, platzen beide. Die Seite, die zurückliegt, klont doppelt so schnell. Gegen Ende lässt das Klonen nach und die Arena schließt sich. Die Seite, die noch Kugeln hat, gewinnt. Jedes Bild wird von echtem Physikcode berechnet. Nichts ist geskriptet oder geschnitten.",
+"es": "Dos bandos empiezan con una bola cada uno. Cada rebote contra una pared crea un clon; cuando dos bandos distintos se tocan, ambos explotan. El bando que se queda atrás clona el doble de rápido. Cerca del final, la clonación desaparece y la arena se cierra. El bando que aún tiene bolas gana. Cada fotograma se calcula con código de física real. Nada está guionizado ni editado.",
+"fr": "Deux camps commencent avec une balle chacun. Chaque rebond contre un mur crée un clone ; quand deux camps différents se touchent, les deux éclatent. Le camp qui prend du retard se clone deux fois plus vite. Vers la fin, le clonage disparaît et l'arène se referme. Le camp qui a encore des balles gagne. Chaque image est calculée par un vrai code de physique. Rien n'est scénarisé ni monté.",
+"hi": "दोनों पक्ष एक-एक गेंद से शुरू होते हैं। दीवार से हर उछाल एक क्लोन बनाता है; जब दो अलग पक्षों की गेंदें टकराती हैं, तो दोनों फूट जाती हैं। जो पक्ष पीछे रहता है, वह दोगुनी तेज़ी से क्लोन बनाता है। अंत के पास क्लोनिंग खत्म हो जाती है और अखाड़ा सिकुड़ने लगता है। जिस पक्ष के पास अभी भी गेंदें हैं, वह जीतता है। हर फ्रेम असली फिज़िक्स कोड से गणना किया जाता है। कुछ भी स्क्रिप्टेड या एडिटेड नहीं है।",
+"id": "Dua kubu mulai masing-masing dengan satu bola. Setiap pantulan dari dinding membuat klon; ketika dua kubu berbeda saling bersentuhan, keduanya meledak. Kubu yang tertinggal menggandakan klon dua kali lebih cepat. Menjelang akhir, penggandaan memudar dan arena menyempit. Kubu yang masih punya bola akan menang. Setiap bingkai dihitung dengan kode fisika nyata. Tidak ada naskah atau editan.",
+"it": "Due squadre iniziano con una palla ciascuna. Ogni rimbalzo contro un muro crea un clone; quando due squadre diverse si toccano, entrambe scoppiano. La squadra che resta indietro clona il doppio più velocemente. Verso la fine la clonazione svanisce e l'arena si restringe. Vince la squadra che ha ancora palle. Ogni fotogramma è calcolato da codice fisico reale. Niente è scriptato o montato.",
+"ja": "2つのチームがそれぞれ1個のボールから始まる。壁で跳ね返るたびにクローンが生まれ、異なるチームが接触すると両方とも弾ける。遅れているチームはクローンのペースが2倍になる。終盤になるとクローンは消え、アリーナが狭まる。最後までボールが残っていたチームの勝ち。すべてのフレームは本物の物理コードで計算されている。台本も編集もなし。",
+"ko": "두 팀이 각각 공 하나로 시작한다. 벽에 튕길 때마다 클론이 생기고, 서로 다른 팀끼리 닿으면 둘 다 터진다. 뒤처진 팀은 두 배 빠르게 복제한다. 끝으로 갈수록 복제가 사라지고 경기장이 좁아진다. 공이 남아 있는 팀이 승리한다. 모든 프레임은 실제 물리 코드로 계산된다. 대본도 편집도 없다.",
+"pt": "Dois lados começam com uma bola cada. Cada quicada na parede cria um clone; quando dois lados diferentes se tocam, ambos estouram. O lado que fica para trás clona duas vezes mais rápido. Perto do fim, a clonagem some e a arena se fecha. O lado que ainda tiver bolas vence. Cada quadro é calculado por código de física real. Nada é roteirizado ou editado.",
+"tr": "İki taraf birer topla başlar. Her duvar sekmesi bir klon yaratır; iki farklı taraf birbirine değerse ikisi de patlar. Geride kalan taraf iki kat hızlı klonlar. Sonlara doğru klonlama söner ve arena daralır. Hâlâ topu olan taraf kazanır. Her kare gerçek fizik koduyla hesaplanır. Hiçbir şey senaryolu ya da düzenlenmiş değildir.",
+"vi": "Hai phe bắt đầu với mỗi phe một quả bóng. Mỗi lần bóng nảy vào tường sẽ tạo ra một bản sao; khi hai phe khác nhau chạm nhau, cả hai đều nổ. Phe nào bị tụt lại sẽ nhân bản nhanh gấp đôi. Gần cuối, việc nhân bản mờ dần và đấu trường thu hẹp lại. Phe nào còn bóng sẽ thắng. Mọi khung hình đều được tính bằng mã vật lý thật. Không có kịch bản hay chỉnh sửa."
+},
 "Which color survives the shrinking ring?": {
 "ar": "أي لون سينجو في الحلقة المتقلصة؟",
 "de": "Welche Farbe überlebt den schrumpfenden Ring?",
@@ -3834,6 +3876,20 @@
 "pt": "▶️ Mais assim: a playlist de Bomb Tag do canal.",
 "tr": "▶️ Benzerleri: kanaldaki Bomb Tag oynatma listesi.",
 "vi": "▶️ Xem thêm: danh sách phát Bomb Tag trên kênh."
+},
+"▶️ More like this: the Clone War playlist on the channel.": {
+"ar": "▶️ المزيد من هذا النوع: قائمة تشغيل حرب النسخ على القناة.",
+"de": "▶️ Mehr davon: die Klonkrieg-Playlist auf dem Kanal.",
+"es": "▶️ Más como esto: la lista de reproducción Guerra de Clones en el canal.",
+"fr": "▶️ Dans le même genre : la playlist Guerre des clones sur la chaîne.",
+"hi": "▶️ ऐसे और वीडियो: चैनल पर क्लोन युद्ध प्लेलिस्ट।",
+"id": "▶️ Yang serupa: playlist Perang Klon di channel.",
+"it": "▶️ Altri così: la playlist Guerra dei Cloni sul canale.",
+"ja": "▶️ 似た動画：チャンネルのクローン戦争プレイリストへ。",
+"ko": "▶️ 비슷한 영상: 채널의 클론 전쟁 재생목록.",
+"pt": "▶️ Mais assim: a playlist Guerra de Clones no canal.",
+"tr": "▶️ Benzer içerikler: kanaldaki Klon Savaşı oynatma listesi.",
+"vi": "▶️ Video tương tự: danh sách phát Cuộc chiến nhân bản trên kênh."
 },
 "▶️ More like this: the Marble Races playlist on the channel.": {
 "ar": "▶️ المزيد من هذا النوع: قائمة تشغيل Marble Races على القناة.",
@@ -4283,6 +4339,20 @@
 "tr": "🏆 Tam video (11 dk): 16 Ülke, 1 Taç: Fizik Turnuvası",
 "vi": "🏆 Video đầy đủ (11 phút): 16 quốc gia, 1 vương miện: Giải đấu vật lý"
 },
+"🏆 Full video (8 min): 16 Countries Battle Through 15 Physics Events": {
+"ar": "🏆 الفيديو الكامل (8 دقائق): 16 دولة تتقاتل عبر 15 حدثًا فيزيائيًا",
+"de": "🏆 Komplettes Video (8 Min): 16 Länder kämpfen in 15 Physik-Events",
+"es": "🏆 Video completo (8 min): 16 países luchan en 15 eventos de física",
+"fr": "🏆 Vidéo complète (8 min) : 16 pays s'affrontent dans 15 épreuves de physique",
+"hi": "🏆 पूरा वीडियो (8 मिनट): 16 देश 15 फिज़िक्स इवेंट्स में लड़ते हैं",
+"id": "🏆 Video lengkap (8 menit): 16 negara bertarung dalam 15 acara fisika",
+"it": "🏆 Video completo (8 min): 16 paesi combattono in 15 eventi di fisica",
+"ja": "🏆 フル動画（8分）：16の国が15の物理イベントで戦う",
+"ko": "🏆 전체 영상 (8분): 16개국이 15개의 물리 이벤트에서 싸운다",
+"pt": "🏆 Vídeo completo (8 min): 16 países lutam em 15 eventos de física",
+"tr": "🏆 Tam video (8 dk): 16 ülke 15 fizik etkinliğinde savaşıyor",
+"vi": "🏆 Video đầy đủ (8 phút): 16 quốc gia chiến đấu qua 15 sự kiện vật lý"
+},
 "🏆 Full video (9 min): 16 Countries, 15 Physics Events. Only One Wins.": {
 "ar": "🏆 الفيديو الكامل (9 دقائق): 16 دولة، 15 حدثًا فيزيائيًا. فائز واحد فقط.",
 "de": "🏆 Komplettes Video (9 Min): 16 Länder, 15 Physik-Events. Nur einer gewinnt.",
@@ -4562,6 +4632,20 @@
 "pt": "🔔 Inscreva-se para acompanhar a liga: uma nova rodada a cada poucos dias, a tabela atualiza sempre.",
 "tr": "🔔 Ligi takip etmek için abone ol: birkaç günde bir yeni hafta, puan durumu her seferinde güncellenir.",
 "vi": "🔔 Đăng ký để theo dõi giải đấu: cứ vài ngày lại có vòng mới, bảng xếp hạng cập nhật liên tục."
+},
+"🧪 3D physics experiments (0% vs 100%):": {
+"ar": "🧪 تجارب فيزياء ثلاثية الأبعاد (0% ضد 100%):",
+"de": "🧪 3D-Physik-Experimente (0 % vs 100 %):",
+"es": "🧪 Experimentos de física 3D (0% vs 100%):",
+"fr": "🧪 Expériences de physique 3D (0 % vs 100 %) :",
+"hi": "🧪 3D फिज़िक्स प्रयोग (0% vs 100%):",
+"id": "🧪 Eksperimen fisika 3D (0% vs 100%):",
+"it": "🧪 Esperimenti di fisica 3D (0% vs 100%):",
+"ja": "🧪 3D物理実験（0% vs 100%）：",
+"ko": "🧪 3D 물리 실험 (0% vs 100%):",
+"pt": "🧪 Experimentos de física 3D (0% vs 100%):",
+"tr": "🧪 3B fizik deneyleri (%0 vs %100):",
+"vi": "🧪 Thí nghiệm vật lý 3D (0% vs 100%):"
 },
 "🧪 Want a matchup? Comment it. Viewer requests become future videos.": {
 "ar": "🧪 تريد مواجهة معينة؟ اكتبها في التعليقات. طلبات المشاهدين تصبح فيديوهات قادمة.",

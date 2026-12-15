@@ -8,7 +8,12 @@
   "colors": [
    "BLUE",
    "ORANGE"
-  ]
+  ],
+  "_ab": {
+   "cold_open_ab": "on",
+   "outro_ab": "long"
+  },
+  "outro": "long"
  },
  "variant_key": "exploit:clone_clash:BLUE vs ORANGE: every bounce makes a clone",
  "meta": {
@@ -34,7 +39,10 @@
   "source": "variety.py",
   "novelty": "exploit",
   "hook": "number_hook+question",
-  "ending": "winner+question"
+  "ending": "winner+question",
+  "cold_open_ab": "on",
+  "outro_ab": "long",
+  "cold_open": "on"
  },
  "hypothesis": "実績枠：再生が良かった新形式 clone_clash の作り直し"
 }
