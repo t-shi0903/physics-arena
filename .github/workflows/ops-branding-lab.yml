@@ -1,0 +1,24 @@
+name: ops-branding-lab
+# Physics Lab 3D (second channel): apply description / keywords / banner when ops/branding/lab3d/apply.json changes.
+# Same script as ops-branding.yml, with the lab channel's own OAuth token. The icon is set in Studio (no API).
+on:
+  push:
+    branches: [main]
+    paths: ["ops/branding/lab3d/apply.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  brand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - name: Apply branding (lab channel)
+        env:
+          BRANDING_CFG: ops/branding/lab3d/apply.json
+          YT_CLIENT_ID: ${{ secrets.YT_LAB_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_LAB_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_LAB_REFRESH_TOKEN }}
+        run: python3 scripts/branding.py

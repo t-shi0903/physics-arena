@@ -15,7 +15,8 @@ API = "https://www.googleapis.com/youtube/v3"
 
 
 def main():
-    cfg = json.load(open(os.path.join(ROOT, "ops", "branding", "apply.json")))
+    # BRANDING_CFG: another channel's config (Physics Lab 3D: ops/branding/lab3d/apply.json, run with its own token)
+    cfg = json.load(open(os.path.join(ROOT, os.environ.get("BRANDING_CFG") or "ops/branding/apply.json")))
     tok = youtube.access_token()
     h = {"Authorization": f"Bearer {tok}"}
     r = requests.get(f"{API}/channels", params={"part": "brandingSettings", "mine": "true"}, headers=h, timeout=30)
