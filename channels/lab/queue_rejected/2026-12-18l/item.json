@@ -1,0 +1,48 @@
+{
+ "id": "2026-12-18l",
+ "sim": "lab3d",
+ "spec": {
+  "exp": "softness",
+  "obstacle": "pole",
+  "shape": "box",
+  "palette": "violet",
+  "seed": 63517,
+  "render_id": "2026-12-18l",
+  "cold_open": false,
+  "_ab": {}
+ },
+ "variant_key": "lab3d:softness:pole:box",
+ "meta": {
+  "title": "Jelly Cube vs One Pole: 0% to 100% Softness",
+  "thumb_text": "0% VS 100% SOFTNESS",
+  "lead": "What does softness really do? A jelly cube meets one pole at 0%, then step by step up to 100%.",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "3d",
+   "softness",
+   "blender"
+  ],
+  "first_comment": "The 100% cube hugged the pole and refused to let go."
+ },
+ "labels": {
+  "format": "lab3d",
+  "rule": "lab3d_softness",
+  "rule_detail": "pole/box",
+  "participants": "object",
+  "n": 1,
+  "hook": "percent_sweep",
+  "ending": "climax_max_value",
+  "role": "explore",
+  "pilot": "lab3d",
+  "pilot_n": 5,
+  "render": "blender_cycles",
+  "length_target_s": 18,
+  "cold_open": "off",
+  "source": "lab3dgen.py",
+  "novelty": "new_format",
+  "redo_of": "D6bsOBBfFJE"
+ },
+ "hypothesis": "3D の1物体実験（0%→100%）は2Dの乱戦より『視聴を続けた割合』とヒット率（7日で1万回）が高い（ジャンル調査 2026-12-14）。パイロット10本で判定。"
+}
