@@ -43,9 +43,9 @@ jobs:
     needs: plan
     if: needs.plan.outputs.id != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 240   # a long-form experiment = 11 segments (~90-120 min); a Short segment ~10 min
+    timeout-minutes: 300   # long-form: 1/3 of an experiment (3-4 steps, ~1-1.5 h); a Short segment ~10 min
     strategy:
-      fail-fast: ${{ needs.plan.outputs.sim != 'lab3d_long' }}   # long-form: a failed experiment is just left out
+      fail-fast: ${{ needs.plan.outputs.sim != 'lab3d_long' }}
       matrix:
         k: ${{ fromJSON(needs.plan.outputs.jobs || '[0, 1, 2, 3, 4]') }}
     steps:
@@ -78,7 +78,7 @@ jobs:
     needs: [plan, segment]
     if: always() && needs.plan.outputs.id != '' && (needs.segment.result == 'success' || needs.plan.outputs.sim == 'lab3d_long')
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180   # long-form: decodes the step videos and composes 13 chunks
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fonts-inter

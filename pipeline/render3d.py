@@ -42,7 +42,7 @@ def is_lab3d(item):
 def jobs(item):
     """Parallel render jobs: 5 segments for a Short, one per experiment for the long-form."""
     if item.get("sim") == "lab3d_long":
-        return list(range(len(item["spec"]["experiments"])))
+        return list(range(len(item["spec"]["experiments"]) * 3))   # = sims/lab3d_long.PARTS jobs per experiment
     return list(range(len(item.get("spec", {}).get("values") or [0] * 5)))
 
 

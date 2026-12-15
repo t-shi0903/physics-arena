@@ -72,10 +72,18 @@ def chunk_seconds(s):
 
 
 # ------------------------------------------------------------------ render one experiment (one parallel job)
-def render_experiment(s, work, samples=8, res=RES, frames=None):
-    """Render the 11 segments of experiment s into work/seg<k>/f_*.png (frames = limit for local previews)."""
+PARTS = 3   # render jobs per experiment (steps 0-3, 4-7, 8-10): one job for all 11 steps took 2-4+ h (12-15 run)
+
+
+def part_steps(s, p):
+    n = len(s["values"])
+    return [k for k in range(n) if k * PARTS // n == p]
+
+
+def render_experiment(s, work, samples=8, res=RES, frames=None, steps=None):
+    """Render segments of experiment s into work/seg<k>/f_*.png (frames = limit for local previews)."""
     dirs, problems, curves = [], [], []
-    for k in range(len(s["values"])):
+    for k in (steps if steps is not None else range(len(s["values"]))):
         seg_dir = os.path.join(work, f"seg{k}")
         os.makedirs(seg_dir, exist_ok=True)
         phys = L.segment_physics(s, k)
@@ -95,11 +103,33 @@ def render_experiment(s, work, samples=8, res=RES, frames=None):
             subprocess.run([L.blender_python(), os.path.join(HERE, "lab3d_blend.py"), os.path.join(seg_dir, "scene.json"),
                             str(first), str(nf)], check=True, stdout=subprocess.DEVNULL)
         dirs.append(seg_dir)
-    total = L._dist(curves[0], curves[-1], L.body_size(s))
-    if total < L.MIN_TOTAL:
+    total = contrast_of(s) if steps is None else None
+    if total is not None and total < L.MIN_TOTAL:
         problems.append(f"0% and 100% look alike ({total:.2f})")
-    json.dump({"problems": problems, "contrast": round(total, 3)}, open(os.path.join(work, "checks.json"), "w"))
+    old = json.load(open(os.path.join(work, "checks.json"))) if os.path.exists(os.path.join(work, "checks.json")) else {}
+    json.dump({"problems": old.get("problems", []) + problems, "contrast": total if total is not None else old.get("contrast")},
+              open(os.path.join(work, "checks.json"), "w"))
     return dirs
+
+
+def contrast_of(s):
+    c = []
+    for k in (0, len(s["values"]) - 1):
+        fr = L.segment_physics(s, k)["frames"][:L.SEG_FRAMES]
+        c.append((fr.mean(1), fr.max(1) - fr.min(1)))
+    return round(L._dist(c[0], c[1], L.body_size(s)), 3)
+
+
+def encode_step(seg_dir, out_mp4):
+    """Frames of one step -> near-lossless H.264 (artifact size), decoded back to PNG by the compose job."""
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(seg_dir, "f_%04d.png"),
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "10", "-pix_fmt", "yuv444p", out_mp4], check=True)
+
+
+def decode_step(mp4, seg_dir):
+    os.makedirs(seg_dir, exist_ok=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp4, "-pix_fmt", "rgb24", os.path.join(seg_dir, "f_%04d.png")],
+                   check=True)
 
 
 def check_physics(ph, where):
@@ -414,7 +444,7 @@ def opener(spec, chunks, out_mp4):
     picks = []
     for c in chunks[:8]:
         p = c["mp4"] + ".peak.png"
-        grab(c["mp4"], c["info"]["peak"] + 0.12, p)
+        grab(c["mp4"], min(c["info"]["peak"] + 0.12, c["info"]["seconds"] - INTRO_S / 2), p)
         picks.append(cairo.ImageSurface.create_from_png(p))
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
     ctx = cairo.Context(surf)
@@ -456,7 +486,7 @@ def outro(spec, chunks, out_mp4):
     import cairo
     import engine as E
     p = chunks[-1]["mp4"] + ".last.png"
-    grab(chunks[-1]["mp4"], chunks[-1]["info"]["seconds"] - 0.2, p)
+    grab(chunks[-1]["mp4"], max(0.0, chunks[-1]["info"]["seconds"] - RECAP_S - 0.4), p)   # end of the slow motion, not the grid
     img = cairo.ImageSurface.create_from_png(p)
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
     ctx = cairo.Context(surf)
@@ -494,9 +524,33 @@ def outro(spec, chunks, out_mp4):
 
 def compose(spec, work, out_mp4):
     """Concatenate the experiment chunks (artifacts seg<e>/chunk.mp4) with the opener and the outro."""
+    import glob
+    import shutil
     chunks = []
-    for e in range(len(spec["experiments"])):
-        mp4 = os.path.join(work, f"seg{e}", "chunk.mp4")
+    exps = experiments(spec)
+    have = {e: {k: glob.glob(os.path.join(work, "seg*", f"e{e}_step{k}.mp4")) for k in range(len(s["values"]))}
+            for e, s in enumerate(exps)}
+    avail = [e for e in have if all(have[e].values())]     # numbered on screen among the ones that rendered
+    for e, s in enumerate(exps):
+        mp4 = os.path.join(work, f"chunk{e}", "chunk.mp4")
+        steps = have[e]
+        if all(steps.values()) and not os.path.exists(mp4 + ".json"):
+            fr = os.path.join(work, f"chunk{e}", "frames")
+            problems = []
+            for k, (v, *_) in steps.items():
+                decode_step(v, os.path.join(fr, f"seg{k}"))
+                for f in ("events.json", "key.json"):
+                    shutil.copy(v.replace(".mp4", f"_{f}"), os.path.join(fr, f"seg{k}", f))
+            for c in glob.glob(os.path.join(work, "seg*", f"e{e}_part*_checks.json")):
+                problems += json.load(open(c)).get("problems", [])
+            total = contrast_of(s)
+            if total < L.MIN_TOTAL:
+                problems.append(f"0% and 100% look alike ({total:.2f})")
+            json.dump({"problems": problems, "contrast": total}, open(os.path.join(fr, "checks.json"), "w"))
+            compose_chunk(s, avail.index(e), len(avail), fr, mp4)
+            shutil.rmtree(fr, ignore_errors=True)
+        elif not all(steps.values()):
+            print(f"experiment {e}: steps {[k for k, v in steps.items() if not v]} missing; left out", file=sys.stderr)
         if os.path.exists(mp4) and os.path.exists(mp4 + ".json"):
             chunks.append({"mp4": mp4, "info": json.load(open(mp4 + ".json"))})
         else:
@@ -573,7 +627,7 @@ def sanity(spec):
     if work:     # compose job: verdicts of the chunks that were rendered
         n_ok = 0
         for e in range(len(spec["experiments"])):
-            f = os.path.join(work, f"seg{e}", "chunk.mp4.json")
+            f = os.path.join(work, f"chunk{e}", "chunk.mp4.json")
             if not os.path.exists(f):
                 continue
             c = json.load(open(f))
@@ -641,16 +695,25 @@ def _load(a):
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "jobs":
-        print(json.dumps(list(range(len(_load(sys.argv[2])["experiments"])))))
-    elif cmd == "segment":
-        spec, e, work = _load(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
+        print(json.dumps(list(range(len(_load(sys.argv[2])["experiments"]) * PARTS))))
+    elif cmd == "segment":   # job j = experiment j // PARTS, part j % PARTS: render its steps, keep them as mp4s
+        spec, j, work = _load(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
+        e, p = divmod(j, PARTS)
         s = experiments(spec)[e]
-        wd = os.path.join(work, f"seg{e}")
-        render_experiment(s, os.path.join(wd, "frames"))
-        print(json.dumps(compose_chunk(s, e, len(spec["experiments"]), os.path.join(wd, "frames"),
-                                       os.path.join(wd, "chunk.mp4"))))
+        wd = os.path.join(work, f"seg{j}")
+        fr = os.path.join(wd, "frames")
+        steps = part_steps(s, p)
+        quick = int(os.environ.get("PREVIEW_FRAMES", "0"))     # local pipeline test: tiny, few frames
+        render_experiment(s, fr, steps=steps, **({"frames": quick, "res": (320, 180), "samples": 2} if quick else {}))
+        for k in steps:
+            sd = os.path.join(fr, f"seg{k}")
+            encode_step(sd, os.path.join(wd, f"e{e}_step{k}.mp4"))
+            for f in ("events.json", "key.json"):
+                os.replace(os.path.join(sd, f), os.path.join(wd, f"e{e}_step{k}_{f}"))
+        os.replace(os.path.join(fr, "checks.json"), os.path.join(wd, f"e{e}_part{p}_checks.json"))
         import shutil
-        shutil.rmtree(os.path.join(wd, "frames"), ignore_errors=True)   # only the chunk goes to the artifact
+        shutil.rmtree(fr, ignore_errors=True)   # only the step videos go to the artifact
+        print(json.dumps({"experiment": e, "part": p, "steps": steps}))
     elif cmd == "compose":
         print(json.dumps(compose(_load(sys.argv[2]), sys.argv[3], sys.argv[4])))
     elif cmd == "make":      # python sims/lab3d_long.py make <id>  -> $PA_DATA/queue/<id>/item.json
