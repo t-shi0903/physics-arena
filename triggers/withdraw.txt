@@ -16,4 +16,6 @@
 # 2026-12-17p (done)
 # retry: 17p got a stale 'unlisted' read
 # 2026-12-15: sword_battle rests (last 4 swords stalled/weak, early.fatigued); 16p = sword 1v1 -> re-render, early.vet swaps the format
-2026-12-16p
+# done: 2026-12-16p
+# 2026-12-15: long 19l re-rendered with grand prix v2 (big arena, comeback rules, BREAKOUT final; owner 12-15)
+2026-12-19l
