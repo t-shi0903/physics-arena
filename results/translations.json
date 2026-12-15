@@ -1875,6 +1875,20 @@
 "tr": "Bomb tag ama gizemli eşyalar düşmeye başlıyor",
 "vi": "Bom tag nhưng vật phẩm bí ẩn rơi xuống"
 },
+"Bomb tag but the edge swaps with the center": {
+"ar": "لعبة القنبلة لكن الحافة تتبادل مكانها مع المركز",
+"de": "Bomb Tag, aber der Rand tauscht mit der Mitte",
+"es": "Bomb tag pero el borde se intercambia con el centro",
+"fr": "Bomb tag mais le bord échange sa place avec le centre",
+"hi": "बम टैग, लेकिन किनारा और बीच की जगह आपस में बदल जाती है",
+"id": "Bomb tag tapi tepi bertukar tempat dengan tengah",
+"it": "Bomb tag ma il bordo scambia posto con il centro",
+"ja": "ボムタグだけど、端と中央が入れ替わる！",
+"ko": "폭탄 태그인데 가장자리랑 중앙이 바뀐다!",
+"pt": "Bomb tag, mas a borda troca de lugar com o centro",
+"tr": "Bomb tag ama kenar ile merkez yer değiştiriyor",
+"vi": "Bomb tag nhưng mép và tâm đổi chỗ cho nhau"
+},
 "Bomb tag in a physics arena: don't hold the bomb when it explodes. Newest first.": {
 "ar": "Bomb Tag في ساحة الفيزياء: لا تمسك القنبلة عندما تنفجر. الأحدث أولاً.",
 "de": "Bomb Tag in einer Physik-Arena: Halt die Bombe nicht, wenn sie explodiert. Neueste zuerst.",
@@ -4170,6 +4184,20 @@
 "pt": "🌍 Neste: 🇸🇪 Suécia, 🇺🇸 EUA, 🇩🇪 Alemanha, 🇵🇱 Polônia, 🇫🇷 França, 🇬🇧 Reino Unido, 🇮🇹 Itália",
 "tr": "🌍 Bu videoda: 🇸🇪 İsveç, 🇺🇸 ABD, 🇩🇪 Almanya, 🇵🇱 Polonya, 🇫🇷 Fransa, 🇬🇧 İngiltere, 🇮🇹 İtalya",
 "vi": "🌍 Trong video này: 🇸🇪 Thụy Điển, 🇺🇸 Mỹ, 🇩🇪 Đức, 🇵🇱 Ba Lan, 🇫🇷 Pháp, 🇬🇧 Anh, 🇮🇹 Ý"
+},
+"🌍 In this one: 🇺🇸 USA, 🇬🇧 UK, 🇩🇪 Germany, 🇫🇷 France, 🇸🇪 Sweden, 🇨🇦 Canada, 🇳🇱 Netherlands": {
+"ar": "🌍 في هذا الفيديو: 🇺🇸 أمريكا، 🇬🇧 بريطانيا، 🇩🇪 ألمانيا، 🇫🇷 فرنسا، 🇸🇪 السويد، 🇨🇦 كندا، 🇳🇱 هولندا",
+"de": "🌍 Diesmal dabei: 🇺🇸 USA, 🇬🇧 Großbritannien, 🇩🇪 Deutschland, 🇫🇷 Frankreich, 🇸🇪 Schweden, 🇨🇦 Kanada, 🇳🇱 Niederlande",
+"es": "🌍 En este: 🇺🇸 Estados Unidos, 🇬🇧 Reino Unido, 🇩🇪 Alemania, 🇫🇷 Francia, 🇸🇪 Suecia, 🇨🇦 Canadá, 🇳🇱 Países Bajos",
+"fr": "🌍 Dans celui-ci : 🇺🇸 États-Unis, 🇬🇧 Royaume-Uni, 🇩🇪 Allemagne, 🇫🇷 France, 🇸🇪 Suède, 🇨🇦 Canada, 🇳🇱 Pays-Bas",
+"hi": "🌍 इसमें शामिल हैं: 🇺🇸 अमेरिका, 🇬🇧 ब्रिटेन, 🇩🇪 जर्मनी, 🇫🇷 फ्रांस, 🇸🇪 स्वीडन, 🇨🇦 कनाडा, 🇳🇱 नीदरलैंड",
+"id": "🌍 Di sini: 🇺🇸 AS, 🇬🇧 Inggris, 🇩🇪 Jerman, 🇫🇷 Prancis, 🇸🇪 Swedia, 🇨🇦 Kanada, 🇳🇱 Belanda",
+"it": "🌍 In questo: 🇺🇸 USA, 🇬🇧 Regno Unito, 🇩🇪 Germania, 🇫🇷 Francia, 🇸🇪 Svezia, 🇨🇦 Canada, 🇳🇱 Paesi Bassi",
+"ja": "🌍 今回の参加国：🇺🇸 アメリカ、🇬🇧 イギリス、🇩🇪 ドイツ、🇫🇷 フランス、🇸🇪 スウェーデン、🇨🇦 カナダ、🇳🇱 オランダ",
+"ko": "🌍 이번 판 참가국: 🇺🇸 미국, 🇬🇧 영국, 🇩🇪 독일, 🇫🇷 프랑스, 🇸🇪 스웨덴, 🇨🇦 캐나다, 🇳🇱 네덜란드",
+"pt": "🌍 Neste: 🇺🇸 EUA, 🇬🇧 Reino Unido, 🇩🇪 Alemanha, 🇫🇷 França, 🇸🇪 Suécia, 🇨🇦 Canadá, 🇳🇱 Países Baixos",
+"tr": "🌍 Bu videoda: 🇺🇸 ABD, 🇬🇧 İngiltere, 🇩🇪 Almanya, 🇫🇷 Fransa, 🇸🇪 İsveç, 🇨🇦 Kanada, 🇳🇱 Hollanda",
+"vi": "🌍 Trong video này: 🇺🇸 Mỹ, 🇬🇧 Anh, 🇩🇪 Đức, 🇫🇷 Pháp, 🇸🇪 Thụy Điển, 🇨🇦 Canada, 🇳🇱 Hà Lan"
 },
 "🌍 In this one: 🇺🇸 USA, 🇬🇧 UK, 🇩🇪 Germany, 🇫🇷 France, 🇸🇪 Sweden, 🇨🇦 Canada, 🇳🇴 Norway": {
 "ar": "🌍 في هذا الفيديو: 🇺🇸 الولايات المتحدة، 🇬🇧 المملكة المتحدة، 🇩🇪 ألمانيا، 🇫🇷 فرنسا، 🇸🇪 السويد، 🇨🇦 كندا، 🇳🇴 النرويج",

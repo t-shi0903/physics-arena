@@ -17,7 +17,14 @@
    "CA",
    "NL"
   ],
-  "hook_sub": "Touch to pass it | Twist: Edge Swap"
+  "hook_sub": "Touch to pass it | Twist: Edge Swap",
+  "cta_text": "SUBSCRIBE + COMMENT YOUR COUNTRY TO ENTER",
+  "_ab": {
+   "cold_open_ab": "on",
+   "outro_ab": "long"
+  },
+  "outro": "long",
+  "start": "spiral"
  },
  "variant_key": "variety:bomb_tag:swap:anglo:7",
  "meta": {
@@ -47,7 +54,12 @@
   "ending": "winner+question",
   "source": "planner-2026-12-11",
   "novelty": "new_twist",
-  "role": "explore"
+  "role": "explore",
+  "cta": "join",
+  "cold_open_ab": "on",
+  "outro_ab": "long",
+  "start": "spiral",
+  "cold_open": "on"
  },
  "hypothesis": "新ツイスト EDGE SWAP（壁際の玉と中心の玉が入れ替わる公平な救済ルール、終盤は2組）。初出ツイストが同形式のツイストなし回より v24h／stayed が高いか。seed 202 は試し描画済み（20.8秒、pacing/climax 合格、入れ替えの紫の線とアイコンを確認）"
 }

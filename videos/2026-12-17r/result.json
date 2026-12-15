@@ -1,0 +1,142 @@
+{
+ "id": "2026-12-17r",
+ "posted_at": "2026-12-17T10:47:00+00:00",
+ "uploaded_at": "2026-12-15T04:13:49.583623+00:00",
+ "render": {
+  "duration": 20.77,
+  "winner": "FRANCE",
+  "participants": [
+   "USA",
+   "UK",
+   "GERMANY",
+   "FRANCE",
+   "SWEDEN",
+   "CANADA",
+   "NETHERLANDS"
+  ],
+  "ranking": [
+   "FRANCE",
+   "USA",
+   "UK",
+   "CANADA",
+   "SWEDEN",
+   "GERMANY",
+   "NETHERLANDS"
+  ],
+  "ko_order": [
+   "NETHERLANDS",
+   "GERMANY",
+   "SWEDEN",
+   "CANADA",
+   "UK",
+   "USA"
+  ],
+  "passes": 33,
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 1577
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-17r.mp4.sheet.png",
+  "spec": {
+   "seed": 202,
+   "twists": [
+    "swap"
+   ],
+   "n": 7,
+   "participants": "countries",
+   "countries": [
+    "US",
+    "GB",
+    "DE",
+    "FR",
+    "SE",
+    "CA",
+    "NL"
+   ],
+   "hook_sub": "Touch to pass it | Twist: Edge Swap",
+   "cta_text": "SUBSCRIBE + COMMENT YOUR COUNTRY TO ENTER",
+   "_ab": {
+    "cold_open_ab": "on",
+    "outro_ab": "long"
+   },
+   "outro": "long",
+   "start": "spiral",
+   "_tuned": {
+    "winner_t": 17.33,
+    "max_quiet": 3.3,
+    "pacing_ok": true,
+    "max_no_hit": 1.0,
+    "climax_ratio": 3.94,
+    "climax_ok": true,
+    "passes": 33,
+    "final_passes": 9
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 1577,
+   "winner_t": 17.33333333333455,
+   "max_quiet": 3.3,
+   "pacing_ok": true,
+   "max_no_hit": 1.0,
+   "climax_ratio": 3.94,
+   "climax_ok": true,
+   "passes": 33,
+   "final_passes": 9
+  },
+  "layout_audit": {},
+  "cold_open": {
+   "seconds": 1.25,
+   "from": 12.1,
+   "headline": "EDGE SWAP!",
+   "source": "twist",
+   "twist_shown": true,
+   "moment": "ko",
+   "slow_motion": true
+  },
+  "render_rules": "moments-endblur-bombpass-2026-12-14"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "Yo-sA6oeLOE",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-17T10:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "Bomb tag but the edge swaps with the center"
+ },
+ "thumb_test": {
+  "kind": "short",
+  "arms": [
+   "hook",
+   "closeup"
+  ],
+  "current": "hook",
+  "log": [],
+  "hook": {
+   "headline": "EDGE SWAP!",
+   "kicker": "NEW TWIST",
+   "source": "twist"
+  },
+  "files": {
+   "hook": "thumbs/hook.jpg",
+   "action": "thumbs/action.jpg",
+   "closeup": "thumbs/closeup.jpg"
+  }
+ },
+ "thumbnail": {
+  "ok": true
+ },
+ "pending": [
+  "first_comment",
+  "playlist",
+  "social"
+ ]
+}
