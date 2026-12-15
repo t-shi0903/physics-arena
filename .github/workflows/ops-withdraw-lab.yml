@@ -1,0 +1,50 @@
+name: ops-withdraw-lab
+# Second channel "Physics Lab 3D": withdraw a scheduled (not yet public) 3D Short and put it back in
+# channels/lab/queue for a fresh render (pipeline/withdraw.py run from the channels/lab copy with the lab token).
+# The old upload stays PRIVATE (never deleted). render3d.yml then renders the item again (no render3d.json marker)
+# and produce-lab uploads it into the next free slot. Trigger: push ids (one per line) to triggers/withdraw-lab.txt.
+on:
+  push:
+    branches: [main]
+    paths: ["triggers/withdraw-lab.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: physics-lab-produce
+  cancel-in-progress: false
+
+jobs:
+  withdraw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PA_CHANNEL: lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy requests
+      - name: Prepare the lab channel folder
+        run: bash pipeline/lab_root.sh
+      - name: Withdraw (keeps the old upload private) and re-queue
+        working-directory: channels/lab
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_LAB_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_LAB_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_LAB_REFRESH_TOKEN }}
+        run: |
+          ids=$(grep -v '^#' ../../triggers/withdraw-lab.txt | tr -s ' \n' ' ')
+          echo "withdrawing: $ids"
+          python pipeline/withdraw.py $ids
+      - name: Commit result
+        if: always()
+        run: |
+          git config user.name "physics-arena-bot"
+          git config user.email "physics-arena-bot@users.noreply.github.com"
+          git add -A channels/lab/queue channels/lab/videos channels/lab/withdrawn 2>/dev/null || true
+          git commit -m "ops: withdraw lab Short for a re-render" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done

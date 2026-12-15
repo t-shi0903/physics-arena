@@ -53,7 +53,21 @@ def used():
     return seen
 
 
-def make(item_id, entry, n):
+def tuned(exp, obst, shape, seed):
+    """Middle values chosen so every step is a visible jump; None when the experiment stays flat anyway
+    (sims/lab3d.contrast; owner 2026-12-15: every video needs clear change and escalation)."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sims"))
+    import lab3d as L
+    spec = L.prepare({"exp": exp, "obstacle": obst, "shape": shape, "seed": seed})
+    spec["values"] = L.tune_values(spec)
+    adj, total = L.contrast(spec)
+    if total < L.MIN_TOTAL or min(adj) < L.MIN_STEP:
+        print(f"lab3dgen: {exp}/{obst}/{shape} stays flat {adj} {total}; skipped")
+        return None
+    return spec["values"]
+
+
+def make(item_id, entry, n, values=None):
     exp, obst, shape, pal, title, joke = entry
     import zlib
     seed = zlib.crc32(f"{exp}{obst}{shape}".encode()) % 100000
@@ -63,7 +77,7 @@ def make(item_id, entry, n):
         "id": item_id,
         "sim": "lab3d",
         "spec": {"exp": exp, "obstacle": obst, "shape": shape, "palette": pal, "seed": seed,
-                 "render_id": item_id, "cold_open": False},
+                 "render_id": item_id, "cold_open": False, **({"values": values} if values else {})},
         "variant_key": f"lab3d:{exp}:{obst}:{shape}",
         "meta": {
             "title": title,
@@ -87,7 +101,11 @@ EXPS = ("softness", "bounce", "gravity")
 PALS = ("berry", "lime", "cyan", "orange", "violet", "gold")
 # combos that failed sanity locally 2026-12-14 (body leaves the stage) or looked wrong (jelly smearing up the stairs)
 BAD = {("softness", "stairs", "sphere"), ("bounce", "spikes", "sphere"), ("bounce", "pole", "sphere"),
-       ("bounce", "pins", "box"), ("softness", "stairs", "box")}
+       ("bounce", "pins", "box"), ("softness", "stairs", "box"),
+       # 2026-12-15 owner: "二本目が変化なくておもんない" — a hard ball/cube on the stairs looks nearly the same at
+       # every bounciness (it just hops down); contrast() 0.57-0.65 first-vs-last
+       ("bounce", "stairs", "sphere"), ("bounce", "stairs", "box"),
+       ("gravity", "stairs", "sphere"), ("gravity", "stairs", "box"), ("bounce", "spikes", "box")}   # flat too
 JOKES = [
     "Place your bets: which percent breaks first?",
     "Pause at every step and guess the next one. I dare you.",
@@ -130,9 +148,14 @@ def top_up(min_queued=6, today=None):
         e = auto_entry(k, seen)
         if not e:
             break
+        import zlib
+        vals = tuned(e[0], e[1], e[2], zlib.crc32(f"{e[0]}{e[1]}{e[2]}".encode()) % 100000)
+        if not vals:              # flat: never use this combo, try the next one
+            seen.add((e[0], e[1], e[2]))
+            continue
         last = max(have + made) if (have + made) else day.isoformat() + "l"
         iid = last[:10] + "l" + str(int(last[11:] or 0) + 1).zfill(2) if last[:10] >= day.isoformat() else day.isoformat() + "l"
-        it = make(iid, e, len(seen) + 1)
+        it = make(iid, e, len(seen) + 1, vals)
         it["labels"]["source"] = "lab3dgen.top_up"
         it["labels"]["role"] = "exploit"
         d = os.path.join(qd, iid)

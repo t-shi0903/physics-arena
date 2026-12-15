@@ -3,18 +3,25 @@
  "sim": "lab3d",
  "spec": {
   "exp": "gravity",
-  "obstacle": "pole",
-  "shape": "box",
-  "palette": "orange",
-  "seed": 41599,
+  "obstacle": "pins",
+  "shape": "sphere",
+  "palette": "violet",
+  "seed": 9677,
   "render_id": "2026-12-23l",
-  "cold_open": false
+  "cold_open": false,
+  "values": [
+   10,
+   100,
+   200,
+   500,
+   1000
+  ]
  },
- "variant_key": "lab3d:gravity:pole:box",
+ "variant_key": "lab3d:gravity:pins:sphere",
  "meta": {
-  "title": "10% vs 1000% Gravity vs One Pole",
+  "title": "10% vs 1000% Gravity: a Jelly Ball on a Bed of Nails",
   "thumb_text": "10% VS 1000% GRAVITY",
-  "lead": "What does gravity really do? A jelly cube meets one pole at 10%, then step by step up to 1000%.",
+  "lead": "What does gravity really do? A jelly ball meets a bed of nails at 10%, then step by step up to 1000%.",
   "tags": [
    "physics",
    "simulation",
@@ -23,24 +30,25 @@
    "gravity",
    "blender"
   ],
-  "first_comment": "At 1000% gravity the pole is the only one still standing."
+  "first_comment": "Moon ball floats. Jupiter ball files a complaint."
  },
  "labels": {
   "format": "lab3d",
   "rule": "lab3d_gravity",
-  "rule_detail": "pole/box",
+  "rule_detail": "pins/sphere",
   "participants": "object",
   "n": 1,
   "hook": "percent_sweep",
   "ending": "climax_max_value",
   "role": "explore",
   "pilot": "lab3d",
-  "pilot_n": 10,
+  "pilot_n": 13,
   "render": "blender_cycles",
   "length_target_s": 18,
   "cold_open": "off",
-  "source": "lab3dgen.py",
-  "novelty": "new_format"
+  "source": "claude 2026-12-15 (replaces flat gravity/stairs)",
+  "novelty": "new_format",
+  "values_tuned": "contrast-2026-12-15"
  },
  "hypothesis": "3D の1物体実験（0%→100%）は2Dの乱戦より『視聴を続けた割合』とヒット率（7日で1万回）が高い（ジャンル調査 2026-12-14）。パイロット10本で判定。"
 }

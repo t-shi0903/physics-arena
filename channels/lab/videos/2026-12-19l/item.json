@@ -9,7 +9,14 @@
   "seed": 23300,
   "render_id": "2026-12-19l",
   "cold_open": false,
-  "_ab": {}
+  "_ab": {},
+  "values": [
+   10,
+   100,
+   200,
+   500,
+   1000
+  ]
  },
  "variant_key": "lab3d:gravity:spikes:sphere",
  "meta": {
@@ -41,7 +48,8 @@
   "length_target_s": 18,
   "cold_open": "off",
   "source": "lab3dgen.py",
-  "novelty": "new_format"
+  "novelty": "new_format",
+  "values_tuned": "contrast-2026-12-15"
  },
  "hypothesis": "3D の1物体実験（0%→100%）は2Dの乱戦より『視聴を続けた割合』とヒット率（7日で1万回）が高い（ジャンル調査 2026-12-14）。パイロット10本で判定。"
 }

@@ -74,11 +74,15 @@ def body_params(spec, k):
         p["restitution"] = 0.97 * (val / 100) ** 0.5     # spread the visible difference over the 5 steps
         p["spin"] = (0.0, 1.5, 0.0)
     if spec["obstacle"] == "stairs":
-        p["vx"] = 0.55 if exp == "bounce" else 1.1      # a little push so it goes down the stairs
+        # a real push so every step travels DOWN the stairs (2026-12-15: at 0.55 the 0-75 % balls stayed on the top
+        # step and the video looked the same for 10 s); bounciness then shows as hop height and ricochets
+        p["vx"] = 2.5 if exp == "bounce" else 1.1
     elif exp == "gravity":
         p["gravity"] = val / 100
         # same fall time on screen: start faster in weak gravity, so every step hits at ~0.7 s
-        p["v0"] = -max(0.0, 3.5 - 3.5 * p["gravity"])
+        # weak gravity: a slow, floaty fall (the "moon" step looks different); strong gravity: a slam. Only a little
+        # push at low g so it still lands within ~1.2 s (2026-12-15: equal fall times made 10-100 % look identical)
+        p["v0"] = -max(0.0, 2.0 - 2.0 * p["gravity"])
     elif exp == "height":
         h = float(val)                                  # impact speed of a fall from h metres (no air)
         p["v0"] = -max(0.0, math.sqrt(2 * 9.81 * h) - 5.0)
@@ -113,6 +117,60 @@ def obstacle(kind, rng):
 def stiffness_of(soft):
     """0 % = rigid block, 100 % = jelly that splats (shape-matching pull per step, log scale)."""
     return 1.0 if soft <= 0 else 10 ** (-0.35 - 1.8 * soft)
+
+
+# ------------------------------------------------------------------ visible change between steps (owner 2026-12-15)
+# "二本目が変化なくておもんない": the bounce x stairs Short showed the ball sitting on the top step for 0-75 %.
+# contrast() measures how different two steps LOOK (centroid path + body extents over time, in body sizes);
+# tune_values() picks the middle values so every step is a clear jump; sanity() rejects flat experiments.
+MIN_STEP = 0.2      # adjacent steps must differ at least this much (0.08-0.15 looked identical on screen)
+MIN_TOTAL = 0.6     # first vs last step (the flat 2nd Short: 0.57 with 0.08-0.19 steps; the best one: 1.34)
+GRID = {"softness": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100], "bounce": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
+        "gravity": [10, 25, 50, 75, 100, 150, 200, 300, 500, 700, 1000]}
+
+
+def _curves(spec, k):
+    fr = segment_physics(spec, k)["frames"][:SEG_FRAMES]
+    return fr.mean(1), fr.max(1) - fr.min(1)
+
+
+def _dist(a, b, size):
+    (c1, e1), (c2, e2) = a, b
+    n = min(len(c1), len(c2))
+    return float((np.linalg.norm(c1[:n] - c2[:n], axis=1).mean() + np.abs(e1[:n] - e2[:n]).max(1).mean()) / size)
+
+
+def body_size(spec):
+    return 1.4 if spec["obstacle"] == "stairs" else 2.0
+
+
+def contrast(spec):
+    """(adjacent step differences, first-vs-last difference), in body sizes."""
+    C = [_curves(spec, k) for k in range(len(spec["values"]))]
+    sz = body_size(spec)
+    return [round(_dist(C[k], C[k + 1], sz), 3) for k in range(len(C) - 1)], round(_dist(C[0], C[-1], sz), 3)
+
+
+def tune_values(spec):
+    """Choose the 3 middle values on GRID so the visible change is spread evenly over the 4 jumps."""
+    spec = dict(spec)
+    grid = GRID.get(spec["exp"])
+    if not grid:
+        return spec["values"]
+    C = []
+    for v in grid:
+        spec["values"] = [v] * 5
+        C.append(_curves(spec, 2))      # a middle step's jitter: the same for every grid value
+    sz = body_size(spec)
+    cum = np.concatenate([[0.0], np.cumsum([_dist(C[i], C[i + 1], sz) for i in range(len(grid) - 1)])])
+    vals, last = [grid[0]], 0
+    for q in (0.25, 0.5, 0.75):
+        i = int(np.argmin(np.abs(cum - q * cum[-1])))
+        i = min(max(i, last + 1), len(grid) - 1 - (3 - len(vals)))
+        vals.append(grid[i])
+        last = i
+    vals.append(grid[-1])
+    return vals
 
 
 def prepare(spec):
@@ -171,6 +229,20 @@ def segment_physics(spec, k):
     return {"frames": frames, "events": events, "verts": verts, "faces": np.array(F), "colliders": cols}
 
 
+def key_frame(spec, phys):
+    """The frame that sums the step up on its comparison card: the highest hop after the first impact (bounce),
+    else the moment of strongest squash (deformation)."""
+    fr = phys["frames"][:SEG_FRAMES]
+    c, ext = fr.mean(1), fr.max(1) - fr.min(1)
+    ev = phys["events"]
+    i0 = min(len(fr) - 1, int(ev[0][0] * FPS) + 2) if ev else 15
+    if spec["exp"] == "bounce":
+        return int(i0 + np.argmax(c[i0:, 2])) if i0 < len(fr) - 1 else len(fr) - 1
+    sq = ext[:, 2] / np.maximum(ext[:, :2].max(1), 1e-6)
+    i = int(np.argmin(sq[max(0, i0 - 2):])) + max(0, i0 - 2)
+    return min(i, len(fr) - 1)
+
+
 def scene_json(spec, k, phys, seg_dir, res=RES, samples=8):
     pal = PALETTES[spec["palette"]]
     yaw = spec["cam_yaw"] + (k - 2) * 0.06          # the camera drifts a little between steps
@@ -205,6 +277,7 @@ def render_segment(spec, k, work, res=RES, samples=8):
     S = scene_json(spec, k, phys, seg_dir, res, samples)
     json.dump(S, open(os.path.join(seg_dir, "scene.json"), "w"))
     json.dump(phys["events"], open(os.path.join(seg_dir, "events.json"), "w"))
+    json.dump({"key": key_frame(spec, phys)}, open(os.path.join(seg_dir, "key.json"), "w"))
     nf = seg_frames(spec, k)
     have = [f for f in range(1, nf + 1) if os.path.exists(os.path.join(seg_dir, f"f_{f:04d}.png"))]
     first = max(have) + 1 if have else 1
@@ -331,6 +404,61 @@ def outlined(ctx, E, s, x, y, size, rgb, stroke=10, alpha=1.0):
     E.text(ctx, s, x, y, size, rgb, alpha=alpha)
 
 
+CARD_W, CARD_H, CARD_GAP, CARD_Y = 160, 120, 14, 392    # comparison strip under the big value (empty backdrop there)
+
+
+def make_card(img, cairo):
+    """Crop the object's area of a render frame into a small card surface."""
+    w, h = img.get_width(), img.get_height()
+    cw, ch = 0.66 * w, 0.66 * w * CARD_H / CARD_W
+    cx, cy = 0.5 * w, 0.58 * h
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, CARD_W, CARD_H)
+    c = cairo.Context(surf)
+    c.scale(CARD_W / cw, CARD_H / ch)
+    c.translate(-(cx - cw / 2), -(cy - ch / 2))
+    c.set_source_surface(img, 0, 0)
+    c.get_source().set_filter(cairo.FILTER_GOOD)
+    c.paint()
+    return surf
+
+
+def draw_strip(ctx, E, cards, vals, unit, k, t_seg, ending):
+    """Owner 2026-12-15 ("変化なくておもんない"): every finished step stays on screen as a card, so the escalation
+    0 % -> 100 % is visible side by side; the next slots wait as "?"."""
+    import cairo
+    n = len(vals)
+    x0 = 540 - (n * CARD_W + (n - 1) * CARD_GAP) / 2
+    for j in range(n):
+        x = x0 + j * (CARD_W + CARD_GAP)
+        col = value_rgb(vals[j] / max(vals[-1], 1))
+        shown = j in cards and (j < k or ending)
+        age = (t_seg if j == k - 1 else 9.0) if not ending else 9.0
+        pop = 1.0 + 0.25 * math.exp(-age * 9) if shown else 1.0
+        ctx.save()
+        ctx.translate(x + CARD_W / 2, CARD_Y + CARD_H / 2)
+        ctx.scale(pop, pop)
+        ctx.translate(-CARD_W / 2, -CARD_H / 2)
+        ctx.new_path()
+        ctx.rectangle(0, 0, CARD_W, CARD_H)
+        if shown:
+            ctx.set_source_surface(cards[j], 0, 0)
+            ctx.fill_preserve()
+            ctx.set_source_rgb(*col)
+            ctx.set_line_width(6)
+            ctx.stroke()
+            ctx.restore()
+            outlined(ctx, E, f"{vals[j]}{unit}", x + CARD_W / 2, CARD_Y + CARD_H + 38, 34, col, stroke=7)
+        else:
+            ctx.set_source_rgba(0, 0, 0, 0.35)
+            ctx.fill_preserve()
+            ctx.set_source_rgba(1, 1, 1, 0.55 if j == k else 0.25)
+            ctx.set_line_width(4 if j == k else 3)
+            ctx.stroke()
+            ctx.restore()
+            if j > k:
+                outlined(ctx, E, "?", x + CARD_W / 2, CARD_Y + CARD_H / 2 + 22, 60, (1, 1, 1), stroke=7, alpha=0.6)
+
+
 def compose(spec, work, out_mp4):
     import cairo
     import engine as E
@@ -353,6 +481,13 @@ def _compose(spec, work, out_mp4, E, cairo):
     hits = []
     snaps = {}
     last_img = None
+    keys = []
+    for k in range(nseg):
+        try:
+            keys.append(json.load(open(os.path.join(work, f"seg{k}", "key.json")))["key"])
+        except (OSError, ValueError, KeyError):
+            keys.append(int(1.4 * FPS))
+    cards = {}
     for fi in range(total_frames):
         k = max(j for j in range(nseg) if starts[j] <= fi) if fi < starts[nseg] else nseg - 1
         lf = fi - starts[k]                    # frame within the segment
@@ -361,6 +496,8 @@ def _compose(spec, work, out_mp4, E, cairo):
         if not ending:
             png = os.path.join(work, f"seg{k}", f"f_{lf + 1:04d}.png")
             last_img = cairo.ImageSurface.create_from_png(png)
+            if lf == min(keys[k], seg_frames(spec, k) - 1):
+                cards[k] = make_card(last_img, cairo)
         img = last_img
         ctx = vw.ctx
         ctx.identity_matrix()
@@ -401,21 +538,24 @@ def _compose(spec, work, out_mp4, E, cairo):
         if not ending:
             outlined(ctx, E, exp["label"], 540, 160, 62, (1, 1, 1), stroke=8)
             outlined(ctx, E, f"{vals[k]}{exp['unit']}", 540, 340 + 30 * (pop - 1), 160 * pop, value_rgb(frac), stroke=12)
-            for j in range(nseg):
-                x = 540 + (j - (nseg - 1) / 2) * 74
-                ctx.new_path()
-                ctx.arc(x, 405, 14 if j == k else 10, 0, 2 * math.pi)
-                if j <= k:
-                    ctx.set_source_rgb(*value_rgb(vals[j] / max(vals[-1], 1)))
-                    ctx.fill()
-                else:
-                    ctx.set_source_rgba(1, 1, 1, 0.35)
-                    ctx.set_line_width(3)
-                    ctx.stroke()
+            if not spec.get("strip", True):     # progress pips (the comparison strip replaces them)
+                for j in range(nseg):
+                    x = 540 + (j - (nseg - 1) / 2) * 74
+                    ctx.new_path()
+                    ctx.arc(x, 405, 14 if j == k else 10, 0, 2 * math.pi)
+                    if j <= k:
+                        ctx.set_source_rgb(*value_rgb(vals[j] / max(vals[-1], 1)))
+                        ctx.fill()
+                    else:
+                        ctx.set_source_rgba(1, 1, 1, 0.35)
+                        ctx.set_line_width(3)
+                        ctx.stroke()
             for (t, pos, speed) in seg_events[k]:
                 if abs(t_seg - t) < 0.5 / FPS:
                     hits.append(fi / FPS)
-        else:
+        if spec.get("strip", True):
+            draw_strip(ctx, E, cards, vals, exp["unit"], k, t_seg, ending)
+        if ending:
             E.cta(ctx, "SUBSCRIBE")
         if lf in (5, 25, 60) and not ending:
             vw.write(snapshot_key=fi)
@@ -500,6 +640,10 @@ def sanity(spec):
     rep = E.pacing(hits, end_t, None, start=1.0)
     # climax: the last step is the most extreme by design (largest value); measured as deformation, not hit count
     rep.update({"climax_ok": True, "climax_ratio": 9.9, "note": "climax = largest value in the last step"})
+    adj, total = contrast(spec)
+    rep["contrast"] = {"steps": adj, "total": total}
+    if total < MIN_TOTAL or min(adj) < MIN_STEP:
+        problems.append(f"flat: steps look alike (adjacent {adj}, first-vs-last {total}; need >= {MIN_STEP} / {MIN_TOTAL})")
     rep["problems"] = problems
     rep["ok"] = not problems and rep["pacing_ok"]
     return rep
@@ -535,5 +679,12 @@ if __name__ == "__main__":
         for f in sys.argv[4].split(","):
             subprocess.run([blender_python(), os.path.join(HERE, "lab3d_blend.py"), os.path.join(d, "scene.json"),
                             f, f], check=True, stdout=subprocess.DEVNULL)
+    elif cmd == "contrast":
+        sp = prepare(_load_spec(sys.argv[2]))
+        print(sp["values"], contrast(sp))
+    elif cmd == "tune":
+        sp = prepare(_load_spec(sys.argv[2]))
+        sp["values"] = tune_values(sp)
+        print(sp["values"], contrast(sp))
     elif cmd == "sanity":
         print(json.dumps(sanity(prepare(_load_spec(sys.argv[2]))), indent=1))

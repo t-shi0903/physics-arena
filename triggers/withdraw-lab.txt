@@ -1,0 +1,3 @@
+# one lab (Physics Lab 3D) item id per line; pushing this withdraws the scheduled upload and re-queues it (ops-withdraw-lab.yml)
+# 2026-12-15: 19l gravity 10/50/100 % looked identical -> re-render with tuned values
+2026-12-19l
