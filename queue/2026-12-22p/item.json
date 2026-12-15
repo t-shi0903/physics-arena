@@ -1,0 +1,45 @@
+{
+ "id": "2026-12-22p",
+ "sim": "territory_war",
+ "spec": {
+  "seed": 55066,
+  "n": 8,
+  "participants": "countries",
+  "countries": [
+   "IT",
+   "AT",
+   "GB",
+   "CH",
+   "NL",
+   "FR",
+   "DE",
+   "US"
+  ]
+ },
+ "variant_key": "exploit:territory_war:8 flags, one map. Least land is OUT",
+ "meta": {
+  "title": "8 flags, one map. Least land is OUT",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "paint the map",
+   "map"
+  ],
+  "first_comment": "Interior design, but competitive."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "west",
+  "n": 8,
+  "rule": "territory_war",
+  "league": false,
+  "hook": "burst_start+question",
+  "ending": "winner+question",
+  "role": "exploit",
+  "format": "territory_war",
+  "source": "variety.py",
+  "novelty": "exploit"
+ },
+ "hypothesis": "実績枠：これまで再生が良かった territory_war の作り直し（参加者・問いを変える）。冒険枠との差を labels.role で比較"
+}

@@ -1,0 +1,46 @@
+{
+ "id": "2026-12-21q",
+ "sim": "marble_race",
+ "spec": {
+  "seed": 40613,
+  "twists": [
+   "rocket"
+  ],
+  "n": 8,
+  "participants": "countries",
+  "league": true,
+  "target_seconds": 20,
+  "hook_sub": "Outrun the lava | Twist: Last-place rocket"
+ },
+ "variant_key": "variety:marble_race:rocket:league:8",
+ "meta": {
+  "title": "Lava race but last place gets a rocket · Matchday {md}",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "marble race",
+   "lava",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "Finally, a race where being last is a business strategy."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "league",
+  "n": 8,
+  "rule": "marble_race",
+  "format": "marble_race",
+  "twist": "rocket",
+  "rule_detail": "LAST-PLACE ROCKET",
+  "league": true,
+  "title_style": "twist+matchday_suffix",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "planner (variety.py, sim swapped: bomb_tag 19p/20q already)",
+  "novelty": "twist",
+  "role": "series"
+ },
+ "hypothesis": "シリーズ枠。未投稿の仕掛け「最下位にロケット」＝画面で見える逆転装置（オーナー好み）。溶岩レース休み明け1本目として戻るかも見る"
+}
