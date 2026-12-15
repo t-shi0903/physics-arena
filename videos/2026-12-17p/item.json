@@ -19,7 +19,13 @@
    "DE"
   ],
   "cta_text": "SUBSCRIBE + COMMENT YOUR COUNTRY TO ENTER",
-  "start": "charge"
+  "start": "charge",
+  "_ab": {
+   "cold_open_ab": "off",
+   "outro_ab": "long"
+  },
+  "cold_open": false,
+  "outro": "long"
  },
  "variant_key": "nordic_plus:two_exits",
  "meta": {
@@ -53,8 +59,10 @@
   "title_style": "count_first",
   "cta": "join",
   "start": "charge",
-  "cold_open": "on",
-  "redo_of": "31PPtSsCQ4A"
+  "cold_open": "off",
+  "redo_of": "31PPtSsCQ4A",
+  "cold_open_ab": "off",
+  "outro_ab": "long"
  },
  "hypothesis": "実績枠（リング2出口の作り直し）。地域名をタイトルから外した（12/9p『Northern Europe』は207回で最低）＝タイトルに地域名なしの同形式と比べて v24h が下がらないかも確認。seed 4242（97280 は climax 不合格だったので変更、sanity 合格）"
 }
