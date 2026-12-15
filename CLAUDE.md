@@ -106,6 +106,13 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   **Judge after 10 videos**: a Short with 10k+ views in 7 days, or median "stayed to watch" >= 60 % -> scale it up
   (more per day + a 3D compilation long-form for watch hours); neither -> change the form for 10 more. Owner
   2026-12-14: revenue first, and FAST — prefer what earns soonest.
+  **Lab has the 2D growth levers too (2026-12-15)**: comment replies (produce-lab: comment_watch -> engage, lab reply
+  style; comment-watch.yml watches both channels), per-experiment playlists + "Full-Length 3D Experiments" hub, 12-language
+  localizations, health.py [3D] checks, sister-channel lines in both descriptions, no custom-thumbnail calls on lab
+  (refused pre-phone-verification; `LAB_THUMBS=1`). **3D long-form** = `sims/lab3d_long.py` (16:9, 13 experiments x 11
+  steps + slow motion, ~8.6 min, <15 min because lab cannot post longer; render3d.yml one job per experiment ~2 h;
+  `python sims/lab3d_long.py make <id>` with new combos for the next one). Lab related videos:
+  `PA_DATA=channels/lab python pipeline/related.py`.
 - **Early-stall watch (owner 2026-12-13: "こういうのもしっかり分析して改善", `pipeline/early.py`)**: produce samples every
   public Short's views every ~30 min for 72 h (`results/early.json`) and compares them with the usual views at the same
   age -> STALL (<35 %) / WEAK (<65 %), with automatic cause candidates and ruled-out alternatives (review.py "初動チェック").
