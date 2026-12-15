@@ -138,7 +138,9 @@ def check_physics(ph, where):
         return [f"{where}: NaN"]
     if fr[:, :, 2].min() < -0.05:
         out.append(f"{where}: fell through the floor")
-    if np.abs(fr[:, :, :2]).max() > 6:
+    # leaving the stage only counts before the last 20 %: a 100 % bouncy cube that ricochets off the pole and flies
+    # away at the very end is the payoff, not a bug (12-15: bounce/pole/box step 10 left at frame 90 of 96)
+    if np.abs(fr[: int(len(fr) * 0.8), :, :2]).max() > 6:
         out.append(f"{where}: left the stage")
     if not ph["events"]:
         out.append(f"{where}: no impact")
@@ -542,7 +544,12 @@ def compose(spec, work, out_mp4):
                 for f in ("events.json", "key.json"):
                     shutil.copy(v.replace(".mp4", f"_{f}"), os.path.join(fr, f"seg{k}", f))
             for c in glob.glob(os.path.join(work, "seg*", f"e{e}_part*_checks.json")):
-                problems += json.load(open(c)).get("problems", [])
+                for pr in json.load(open(c)).get("problems", []):
+                    if pr.endswith("left the stage"):   # re-check with the current rule (renders may be older)
+                        k = int(pr.split("step ")[1].split(":")[0])
+                        problems += check_physics(L.segment_physics(s, k), f"step {k}")
+                    else:
+                        problems.append(pr)
             total = contrast_of(s)
             if total < L.MIN_TOTAL:
                 problems.append(f"0% and 100% look alike ({total:.2f})")

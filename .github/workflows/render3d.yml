@@ -8,9 +8,13 @@ on:
       item:
         description: "queue item id (empty = next one waiting)"
         required: false
+      from_run:
+        description: "reuse the rendered segments (artifacts) of this earlier run id: compose only"
+        required: false
 
 permissions:
   contents: write
+  actions: read   # download-artifact from an earlier run (from_run)
 
 env:
   PA_DATA: channels/lab   # 3D Shorts are the second channel's (owner 2026-12-14); its queue lives there
@@ -41,7 +45,7 @@ jobs:
 
   segment:
     needs: plan
-    if: needs.plan.outputs.id != ''
+    if: needs.plan.outputs.id != '' && github.event.inputs.from_run == ''
     runs-on: ubuntu-latest
     timeout-minutes: 300   # long-form: 1/3 of an experiment (3-4 steps, ~1-1.5 h); a Short segment ~10 min
     strategy:
@@ -90,6 +94,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: work
+          run-id: ${{ github.event.inputs.from_run || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Compose, check, upload
         env:
           ID: ${{ needs.plan.outputs.id }}
