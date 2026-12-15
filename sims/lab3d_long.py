@@ -613,8 +613,26 @@ def prepare(spec):
 
 
 def render(spec, out_mp4):
-    """produce.py: rendered ahead by render3d.yml and kept as a release asset (same as sims/lab3d.fetch)."""
-    return L.fetch(spec["render_id"], out_mp4)
+    """produce.py: rendered ahead by render3d.yml and kept as a release asset; the marker names the asset
+    (long renders get a per-run name, see render3d.yml)."""
+    import urllib.request
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), "pipeline"))
+    import render3d
+    try:
+        url = json.load(open(render3d.marker(spec["render_id"])))["asset"]
+    except (OSError, ValueError, KeyError):
+        url = render3d.asset_url(spec["render_id"])
+    for src, dst in ((url, out_mp4), (url + ".info.json", out_mp4 + ".r3d.json")):
+        urllib.request.urlretrieve(src, dst)
+    info = json.load(open(out_mp4 + ".r3d.json"))
+    os.remove(out_mp4 + ".r3d.json")
+    try:
+        import engine as E
+        E.LAST_AUDIT, E.LAST_FRAMING_ERRORS = {}, 0
+    except Exception:  # noqa: BLE001
+        pass
+    info.pop("sanity", None)
+    return info
 
 
 def sanity(spec):

@@ -64,9 +64,9 @@ def pending(root=ROOT):
     return out
 
 
-def mark(item_id, info_path):
+def mark(item_id, info_path, asset=None):
     info = json.load(open(info_path))
-    m = {"asset": asset_url(item_id), "rendered_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+    m = {"asset": asset_url(asset or item_id), "rendered_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
          "duration": info.get("duration"), "sanity": info.get("sanity"), "render_rules": info.get("render_rules")}
     json.dump(m, open(marker(item_id), "w"), indent=1)
 
@@ -87,6 +87,6 @@ if __name__ == "__main__":
         print(f"sim={it['sim']}")
         print(f"jobs={json.dumps(jobs(it))}")
     elif sys.argv[1] == "mark":
-        mark(sys.argv[2], sys.argv[3])
+        mark(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)
     elif sys.argv[1] == "fail":
         fail(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "")
