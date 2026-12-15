@@ -135,5 +135,17 @@
  "pending": [
   "first_comment",
   "playlist"
- ]
+ ],
+ "withdrawn": {
+  "at": "2026-12-15T16:35:16.098542+00:00",
+  "status": {
+   "uploadStatus": "processed",
+   "privacyStatus": "private",
+   "license": "youtube",
+   "embeddable": false,
+   "publicStatsViewable": false,
+   "madeForKids": false,
+   "selfDeclaredMadeForKids": false
+  }
+ }
 }

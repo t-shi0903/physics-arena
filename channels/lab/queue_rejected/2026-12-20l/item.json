@@ -1,0 +1,56 @@
+{
+ "id": "2026-12-20l",
+ "sim": "lab3d",
+ "spec": {
+  "exp": "bounce",
+  "obstacle": "balls",
+  "shape": "box",
+  "palette": "violet",
+  "seed": 23466,
+  "render_id": "2026-12-20l",
+  "cold_open": false,
+  "values": [
+   0,
+   20,
+   50,
+   70,
+   100
+  ],
+  "_ab": {}
+ },
+ "variant_key": "lab3d:bounce:balls:box",
+ "meta": {
+  "title": "Jelly Cube vs a Carpet of Steel Balls: 0% to 100% Bounciness",
+  "thumb_text": "0% VS 100% BOUNCINESS",
+  "lead": "What does bounciness really do? A jelly cube meets a carpet of steel balls at 0%, then step by step up to 100%.",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "3d",
+   "bounciness",
+   "blender"
+  ],
+  "first_comment": "Physics was not consulted. Physics was simply obeyed."
+ },
+ "labels": {
+  "format": "lab3d",
+  "rule": "lab3d_bounce",
+  "rule_detail": "balls/box",
+  "participants": "object",
+  "n": 1,
+  "hook": "percent_sweep",
+  "ending": "climax_max_value",
+  "role": "exploit",
+  "pilot": "lab3d",
+  "pilot_n": 11,
+  "render": "blender_cycles",
+  "length_target_s": 18,
+  "cold_open": "off",
+  "source": "lab3dgen.refit",
+  "novelty": "new_format",
+  "rerolled": "distinct: R2 same conditions as 2026-12-14l (lab3d:softness[stage:spikes]) within the last 18",
+  "redo_of": "dvTaZXmWq8Q"
+ },
+ "hypothesis": "3D の1物体実験（0%→100%）は2Dの乱戦より『視聴を続けた割合』とヒット率（7日で1万回）が高い（ジャンル調査 2026-12-14）。パイロット10本で判定。"
+}
