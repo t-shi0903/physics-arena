@@ -353,19 +353,96 @@ def side_panel(png, ev_i, n_ev, ev, alive, pts, order, cut_to, out, boosted=(), 
     surf.write_to_png(png)
 
 
-def composite(clip, panel, dst, speed=1.0):
-    """Arena crop fills the full height between the two strips; the clip's headline goes small into the left strip."""
+ZOOM_MAX = 1.8        # never zoom in further than this
+ZOOM_MARGIN = 110     # clip px kept visible outside the ring (balls flying out, "OUT" popups)
+ZOOM_EASE = 0.6       # seconds: the camera eases toward the target zoom (no jumps)
+
+
+def zoom_curve(track, fps=FPS):
+    """Per-frame (zoom, cx, cy) in arena-crop coordinates from the sim's logged ring (cx, cy, R) per frame.
+    The camera follows the shrinking ring so the fight stays big (owner 2026-12-15); zoom only ever eases in."""
+    ax, ay, aw, ah = ARENA_CROP
+    half = aw / 2
+    out, z, last = [], 1.0, None
+    k = 1 - math.exp(-1 / (ZOOM_EASE * fps))
+    for a in track:
+        last = a or last
+        if last:
+            cx, cy, R = last
+            target = min(ZOOM_MAX, max(1.0, half / (R + ZOOM_MARGIN)))
+            z += (target - z) * k
+            ccx, ccy = cx - ax, cy - ay
+        else:
+            ccx, ccy = half, ah / 2
+        # keep the window inside the crop: centre is clamped so the zoomed view never shows outside the arena crop
+        h = half / z
+        ccx = min(max(ccx, h), aw - h)
+        ccy = min(max(ccy, h), ah - h)
+        out.append((z, ccx, ccy))
+    return out
+
+
+def zoom_clip(clip, track, dst):
+    """Arena crop of the vertical clip, scaled to ARENA_PX with a per-frame zoom (cairo, sub-pixel smooth)."""
+    import subprocess
+    ax, ay, aw, ah = ARENA_CROP
+    curve = zoom_curve(track)
+    dec = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", clip, "-vf", f"crop={aw}:{ah}:{ax}:{ay},format=bgra",
+                            "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
+    enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s",
+                            f"{ARENA_PX}x{ARENA_PX}", "-r", str(FPS), "-i", "-", "-i", clip, "-map", "0:v",
+                            "-map", "1:a", "-c:a", "copy", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+                            "-pix_fmt", "yuv420p", "-shortest", dst], stdin=subprocess.PIPE)
+    out = cairo.ImageSurface(cairo.FORMAT_RGB24, ARENA_PX, ARENA_PX)
+    ctx = cairo.Context(out)
+    stride = cairo.ImageSurface.format_stride_for_width(cairo.FORMAT_RGB24, aw)
+    n, i = aw * ah * 4, 0
+    while True:
+        buf = dec.stdout.read(n)
+        if len(buf) < n:
+            break
+        if stride != aw * 4:
+            arr = np.frombuffer(buf, np.uint8).reshape(ah, aw * 4)
+            pad = np.zeros((ah, stride), np.uint8); pad[:, :aw * 4] = arr
+            buf = pad.tobytes()
+        src = cairo.ImageSurface.create_for_data(bytearray(buf), cairo.FORMAT_RGB24, aw, ah, stride)
+        z, cx, cy = curve[min(i, len(curve) - 1)] if curve else (1.0, aw / 2, ah / 2)
+        s = ARENA_PX / aw * z
+        ctx.set_source_rgb(*E.BG); ctx.paint()
+        ctx.save()
+        ctx.translate(ARENA_PX / 2, ARENA_PX / 2); ctx.scale(s, s); ctx.translate(-cx, -cy)
+        ctx.set_source_surface(src, 0, 0)
+        ctx.get_source().set_filter(cairo.FILTER_BILINEAR)
+        ctx.paint()
+        ctx.restore()
+        out.flush()
+        enc.stdin.write(bytes(out.get_data()))
+        i += 1
+    dec.wait()
+    enc.stdin.close()
+    enc.wait()
+    return i
+
+
+def composite(clip, panel, dst, speed=1.0, zoomed=None):
+    """Arena crop fills the full height between the two strips; the clip's headline goes small into the left strip.
+    zoomed = the arena already cropped + zoomed by zoom_clip() (ARENA_PX square, same timing as clip)."""
     ax, ay, aw, ah = ARENA_CROP
     hx, hy, hw, hh = HEAD_CROP
     hw2 = LEFT_W - 20
     hh2 = round(hh * hw2 / hw / 2) * 2
-    vf = (f"[1:v]setpts=PTS/{speed},split=2[a][b];"
-          f"[a]crop={aw}:{ah}:{ax}:{ay},scale={ARENA_PX}:{ARENA_PX},setsar=1[c];"
+    inputs = ["-loop", "1", "-framerate", str(FPS), "-i", panel, "-i", clip]
+    if zoomed:
+        inputs += ["-i", zoomed]
+        arena = f"[2:v]setpts=PTS/{speed},setsar=1[c];[1:v]setpts=PTS/{speed}[b];"
+    else:
+        arena = (f"[1:v]setpts=PTS/{speed},split=2[a][b];"
+                 f"[a]crop={aw}:{ah}:{ax}:{ay},scale={ARENA_PX}:{ARENA_PX},setsar=1[c];")
+    vf = (arena +
           f"[b]crop={hw}:{hh}:{hx}:{hy},scale={hw2}:{hh2},setsar=1[h];"
           f"[0:v][c]overlay={LEFT_W}:0:shortest=1[t];"
           f"[t][h]overlay=10:{HEAD_Y - hh2 // 2}:shortest=1,format=yuv420p[v];[1:a]atempo={speed}[a2]")
-    T.ff(["-loop", "1", "-framerate", str(FPS), "-i", panel, "-i", clip, "-filter_complex", vf,
-          "-map", "[v]", "-map", "[a2]"] + T.ENC + [dst])
+    T.ff(inputs + ["-filter_complex", vf, "-map", "[v]", "-map", "[a2]"] + T.ENC + [dst])
 
 
 # ------------------------------------------------------------------ events
@@ -386,6 +463,8 @@ def play_event(ev, keys, seed, tmp, gi, log):
     clip = os.path.join(tmp, f"e{gi:02d}.mp4")
     tries = [ev["game"], ev["game"], "shrinking_arena"]
     for attempt, g in enumerate(tries):
+        if os.path.exists(clip + ".arena.json"):
+            os.remove(clip + ".arena.json")
         mod = importlib.import_module(g)
         sp = {"seed": seed + 97 * attempt, "participants": "countries", "countries": list(keys), "n": len(keys),
               "hook_text": GAME_NAME.get(g, g.upper()), "hook_sub": ev.get("stage", ""), "cta_text": "",
@@ -472,8 +551,14 @@ def render(spec, out_path):
         side_panel(panel, gi, n_main, ev, alive, pts, order, ev.get("cut_to"), out, boosted, mult)
         rk, clip, used = play_event(ev, alive, spec["seed"] * 1000 + gi * 7, tmp, gi, log)
         dst = os.path.join(tmp, f"seg{gi:02d}.mp4")
-        composite(clip, panel, dst, ev.get("speed", 1.0))
+        zoomed = None
+        if os.path.exists(clip + ".arena.json"):   # ring sims: camera follows the shrinking ring
+            zoomed = os.path.join(tmp, f"z{gi:02d}.mp4")
+            zoom_clip(clip, json.load(open(clip + ".arena.json")), zoomed)
+        composite(clip, panel, dst, ev.get("speed", 1.0), zoomed)
         os.remove(clip)
+        if zoomed:
+            os.remove(zoomed)
         snaps[round(elapsed[0] + 1.0, 1)] = cairo.ImageSurface.create_from_png(panel)
         title = "Final" if ev.get("final") else f"Event {gi}"
         stage = ev.get("stage", "").title() if used == ev["game"] else "Replay"   # fallback game: no stage name

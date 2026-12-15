@@ -317,6 +317,7 @@ def render(spec, out_path):
             ctx.set_source_rgb(0.92, 0.94, 1.0)
             ctx.set_line_width(14)
         ctx.arc(CX, CY, w.R + 7, 0, 2 * math.pi)
+        E.ARENA_R = (CX, CY, w.R)
         ctx.stroke()
         E.draw_twists(ctx, w, tv)
         for b in w.balls:

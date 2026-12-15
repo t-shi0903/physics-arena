@@ -1510,14 +1510,19 @@ LAST_FRAMING_ERRORS = 0
 LAST_AUDIT = {}
 
 
+ARENA_R = None   # arena sims set (cx, cy, R) of the live ring every frame; frame_end logs it per frame and video_end
+#                  writes <path>.arena.json so the 16:9 long-form can zoom in as the ring shrinks (owner 2026-12-15)
+
+
 def video_begin():
     """Start of a video (VideoWriter, or a sim with its own ffmpeg writer): reset moments, audit and the end screen."""
-    global FRAME
+    global FRAME, ARENA_R
     FRAME = 0
+    ARENA_R = None
     MOMENTS.clear()
     _AUDIT["texts"], _AUDIT["discs"] = [], []
     _CTA["pending"] = None
-    return {"run": {}, "max": {}}
+    return {"run": {}, "max": {}, "arena": []}
 
 
 def frame_end(ctx, surf, audit):
@@ -1530,6 +1535,7 @@ def frame_end(ctx, surf, audit):
         _CTA["pending"] = None
         _AUDIT["texts"], _AUDIT["discs"] = [], []   # the scene under the blur is not read any more
     _audit_frame(audit, surf.get_width(), surf.get_height())
+    audit.setdefault("arena", []).append(ARENA_R)
 
 
 def video_end(path, audit):
@@ -1542,6 +1548,9 @@ def video_end(path, audit):
             json.dump(MOMENTS, f)
         with open(path + ".audit.json", "w") as f:
             json.dump(LAST_AUDIT, f)
+        if any(a is not None for a in audit.get("arena", [])):
+            with open(path + ".arena.json", "w") as f:
+                json.dump([[round(v, 1) for v in a] if a else None for a in audit["arena"]], f)
     except OSError:
         pass
     return LAST_AUDIT

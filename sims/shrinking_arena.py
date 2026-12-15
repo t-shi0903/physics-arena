@@ -425,6 +425,7 @@ def render(spec, out_path):
         ctx.translate(dx, dy)
         # ring with exits
         gw = s.gap_width()
+        E.ARENA_R = (s.cx, s.cy, s.R)
         ctx.set_line_width(12)
         ctx.set_line_cap(cairo.LINE_CAP_ROUND)
         ctx.set_source_rgb(0.92, 0.94, 1.0)

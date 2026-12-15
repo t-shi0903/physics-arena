@@ -320,6 +320,7 @@ def render(spec, out_path):
         ctx.set_source_rgb(0.92, 0.94 - 0.6 * heat * pulse, 1.0 - 0.7 * heat * pulse)
         ctx.set_line_width(14 + 6 * heat * pulse)
         ctx.arc(CX, CY, w.R + 7, 0, 2 * math.pi); ctx.stroke()
+        E.ARENA_R = (CX, CY, w.R)
         for b in live:
             p = b["body"].position
             tr = S["trails"].setdefault(b["idx"], [])
