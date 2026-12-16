@@ -283,7 +283,7 @@ def press_force(pr, t, z, v, g, s=SCALE):
 
 # ------------------------------------------------------------------ simulation
 def simulate(shape, size, pos, rot, vel, spin, cols, seconds, fps=30, soft=0.5, rigid=False, restitution=0.0,
-             friction=0.6, gravity=1.0, mesh=None, n=8, planar=False, press=None):
+             friction=0.6, gravity=1.0, mesh=None, n=8, planar=False, press=None, boost=None):
     """Returns dict(frames (F,N,3) scene units, verts (F,V,3), events [(t, pos, speed)], contacts per frame)."""
     import mujoco
     s = SCALE
@@ -368,6 +368,7 @@ def simulate(shape, size, pos, rot, vel, spin, cols, seconds, fps=30, soft=0.5, 
     frames, contacts, events = [], [], []
     last_touch, last_ev, prev_v = -1.0, -1.0, v0.copy()
     cur_b = None
+    in_touch = False
     if rigid:
         pts = V[:: max(1, len(V) // 400)]   # NB biased sample: only for shapes/contrast, not the centre
     for f in range(int(round(seconds * fps))):
@@ -387,6 +388,13 @@ def simulate(shape, size, pos, rot, vel, spin, cols, seconds, fps=30, soft=0.5, 
             if press:
                 data.qfrc_applied[pv] = press_force(press, data.time, data.qpos[pq], data.qvel[pv], g)
             mujoco.mj_step(model, data)
+            if boost and rigid:     # finale "150 % bounciness" (lab3d_burst): each bounce leaves faster than it hit
+                if data.ncon:
+                    in_touch = True
+                elif in_touch:
+                    in_touch = False
+                    if data.qvel[2] > 0:
+                        data.qvel[2] *= boost
             if press:           # the slam: the plate was coming down fast and is stopped by the body
                 pvel = data.qvel[pv]
                 if pvel < -0.8:

@@ -109,6 +109,7 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   another direction with the same machine; sample v3 OK'd "改良・工夫していけばいい")**: `sims/lab3d.py` = single-object
   3D experiments swept 0 % -> 100 % ("0% vs 100% SOFTNESS"), the genre that grew new channels in 2025-26 (2D ball
   battles: 1/44). **Physics = MuJoCo since 2026-12-15, Stable Neo-Hookean since 2026-12-16** (default StVK stayed dented/crumpled; owner "凹みっぱなし？"; spike tips tented, never inside the jelly; moving machine stage `press`) (`sims/lab3d_mj.py`, owner: "物理的におかしい、めり込み多い、ふわふわ"):
+  **Last step = punchline (owner 2026-12-16 "最後はオチとして振り切って", `sims/lab3d_burst.py`)**: 4 sweep steps + a step far past the scale (softness 1000 % / gravity 5000 % / height 1000 m = the jelly BURSTS into chunks that fly and splat into puddles, POP!/SPLAT!; bounciness 150 % = each bounce higher, BYE! out of the top); titles say "0% vs 1000%" (`lab3dgen.LOHI`); `spec.finale: false` turns it off; long-form not yet.
   real toy size (1 unit = 10 cm), FEM jelly (Young's modulus from softness) with vertex balls that cannot be pierced,
   native-shape rigid bodies, restitution from the contact spring; `spec.engine` "mj" (default) / "legacy"
   (`sims/lab3d_phys.py`, kept for 2026-12-16L); sanity rejects visible clipping > 6 % of the body size

@@ -31,6 +31,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import lab3d_phys as P  # noqa: E402
+import lab3d_burst as B  # noqa: E402
 
 FPS = 30
 FRAME_SHIFT = 150   # px (1080x1920 output): keeps the dropped object clear of the HUD
@@ -72,8 +73,9 @@ def body_params(spec, k):
         # what still looks alike is rejected by MIN_DEFORM)
         base_soft = 0.6 if spec["obstacle"] in ("spikes", "pins", "blade") else 0.85
     p = {"soft": base_soft, "restitution": 0.0, "gravity": 1.0, "v0": 0.0, "vx": 0.0, "decay": 0.45}
+    fin = B.is_finale(spec, k)
     if exp == "softness":
-        p["soft"] = val / 100
+        p["soft"] = 1.0 if fin else val / 100   # finale (1000 %): the softest jelly, squashed past its tear limit
         if val == 0:   # 0 % = a hard block: rigid-body impulses, it lands ON the spike tips and bounces
             p["rigid"] = True
             p["restitution"] = 0.35
@@ -84,20 +86,22 @@ def body_params(spec, k):
                 p["spin"] = (0.08, -0.06, 0.0)
     elif exp == "bounce":
         p["rigid"] = True                               # a hard ball: real impulses, restitution = bounciness
-        p["restitution"] = 0.97 * (val / 100) ** 0.5     # spread the visible difference over the 5 steps
+        p["restitution"] = 0.97 * (min(val, 100) / 100) ** 0.5     # spread the visible difference over the 5 steps
+        if fin:              # 150 %: every bounce ADDS energy (lab3d_burst), the ball leaves through the top
+            p["boost"] = 1.25    # vertical speed x1.25 per bounce: peaks ~1.5x higher every time
         p["spin"] = (0.0, 1.5, 0.0)
     if spec["obstacle"] == "stairs":
         # a real push so every step travels DOWN the stairs (2026-12-15: at 0.55 the 0-75 % balls stayed on the top
         # step and the video looked the same for 10 s); bounciness then shows as hop height and ricochets
         p["vx"] = 2.5 if exp == "bounce" else 1.1
     if exp == "gravity":      # (was an elif of the stairs branch: gravity never changed on the stairs, 2026-12-15)
-        p["gravity"] = val / 100
+        p["gravity"] = min(val, 1200) / 100   # finale 5000 %: the solid part runs at 12 g, then it bursts
         # same fall time on screen: start faster in weak gravity, so every step hits at ~0.7 s
         # weak gravity: a slow, floaty fall (the "moon" step looks different); strong gravity: a slam. Only a little
         # push at low g so it still lands within ~1.2 s (2026-12-15: equal fall times made 10-100 % look identical)
         p["v0"] = -max(0.0, 2.0 - 2.0 * p["gravity"])
     elif exp == "height":
-        h = float(val)                                  # impact speed of a fall from h metres (no air)
+        h = float(min(val, 200))         # impact speed of a fall from h metres (no air); the 1 km finale bursts
         p["v0"] = -max(0.0, math.sqrt(2 * 9.81 * h) - 5.0)
         if spec.get("engine", ENGINE) == "mj":          # the shown fall (~0.36 m) is part of the h metres
             import lab3d_mj as M
@@ -235,6 +239,9 @@ def prepare(spec):
     spec.setdefault("palette", "berry")
     spec.setdefault("values", EXPERIMENTS[spec["exp"]]["values"])
     spec.setdefault("engine", ENGINE)
+    if spec.get("finale", True) and spec["engine"] == "mj":
+        # owner 2026-12-16: the last step is the punchline (burst / leaves the frame), lab3d_burst.FINALE
+        spec["values"] = B.with_finale(spec["values"], spec["exp"])
     if spec["engine"] == "mj":
         # real toy size (lab3d_mj.SCALE): a 0.27-0.3 s fall from just above the frame onto the obstacle's top
         top = max([c["pos"][2] + (c["h"] if c["type"] in ("cone", "cyl") else c.get("size", (0, 0, 0))[2] / 2
@@ -287,12 +294,21 @@ def segment_physics(spec, k):
                        bp.get("spin", (0, 0, 0)), cols, seconds, fps=FPS, soft=v, rigid=bool(bp.get("rigid")),
                        restitution=bp["restitution"], gravity=bp["gravity"], mesh=(V, F),
                        planar=spec["obstacle"] == "stairs",
-                       press=M.PRESS if spec["obstacle"] == "press" else None)
+                       press=M.PRESS if spec["obstacle"] == "press" else None, boost=bp.get("boost"))
         out = {"frames": r["frames"], "events": r["events"], "verts": r["verts"], "faces": np.array(F),
                "colliders": cols}
         if "press_z" in r:
             out["press_z"] = r["press_z"]
-            out["moving"] = [M.press_box(M.PRESS, z) for z in r["press_z"]]
+        if B.is_finale(spec, k) and not bp.get("rigid"):
+            vol = size ** 3 * (0.5236 if spec["shape"] == "sphere" else 0.93)
+            g = min(spec["values"][k], 1200) / 100 if spec["exp"] == "gravity" else 1.0
+            out = B.apply(out, spec, FPS, gravity=g, volume=vol, seed=spec.get("seed", 1),
+                          press=M.PRESS if spec["obstacle"] == "press" else None,
+                          speed=1.5 if spec["exp"] == "height" else 1.0)
+        elif B.is_finale(spec, k):
+            out.update(B.exit_info(out, spec, FPS))
+        if out.get("press_z"):
+            out["moving"] = [M.press_box(M.PRESS, z) for z in out["press_z"]]
         return out
     if bp.get("rigid"):     # hard object: rigid-body impulses (real bounces), the mesh just moves and turns
         I = np.eye(3) * (0.1 * size ** 2 if spec["shape"] == "sphere" else size ** 2 / 6)
@@ -313,6 +329,8 @@ def segment_physics(spec, k):
 def key_frame(spec, phys):
     """The frame that sums the step up on its comparison card: the highest hop after the first impact (bounce),
     else the moment of strongest squash (deformation)."""
+    if phys.get("burst_frame") is not None and phys.get("drops") is not None:
+        return min(phys["burst_frame"] + 7, len(phys["frames"]) - 1)    # the chunks in mid-air
     fr = phys["frames"][:SEG_FRAMES]
     c, ext = fr.mean(1), fr.max(1) - fr.min(1)
     ev = phys["events"]
@@ -330,7 +348,11 @@ def scene_json(spec, k, phys, seg_dir, res=RES, samples=8):
     r, h = spec.get("cam_r", 7.2), spec.get("cam_h", 2.6)
     cam = (r * math.sin(yaw), -r * math.cos(yaw), h)
     np.savez(os.path.join(seg_dir, "mesh.npz"), verts=phys["verts"].astype(np.float32), faces=phys["faces"])
-    return {
+    extra = {}
+    if phys.get("drops") is not None:      # finale burst: the chunks + spray (lab3d_burst), parked until the burst
+        np.savez(os.path.join(seg_dir, "drops.npz"), verts=phys["drops"], faces=phys["drop_faces"])
+        extra["drops_npz"] = os.path.join(seg_dir, "drops.npz")
+    return {**extra,
         "fps": FPS, "res": list(res), "samples": samples, "out_dir": seg_dir,
         "stage": {"floor": pal["floor"], "back": 7.0},
         "colliders": phys["colliders"] + press_parts(phys), "collider_rgb": (0.82, 0.84, 0.9), "collider_metal": 1.0,
@@ -372,6 +394,9 @@ def render_segment(spec, k, work, res=RES, samples=8):
     json.dump(S, open(os.path.join(seg_dir, "scene.json"), "w"))
     json.dump(phys["events"], open(os.path.join(seg_dir, "events.json"), "w"))
     json.dump({"key": key_frame(spec, phys)}, open(os.path.join(seg_dir, "key.json"), "w"))
+    if B.is_finale(spec, k):
+        json.dump({"t": phys.get("burst_t"), "word": B.FINALE[spec["exp"]]["word"], "kind": "exit" if
+                   spec["exp"] == "bounce" else "burst"}, open(os.path.join(seg_dir, "burst.json"), "w"))
     nf = seg_frames(spec, k)
     have = [f for f in range(1, nf + 1) if os.path.exists(os.path.join(seg_dir, f"f_{f:04d}.png"))]
     first = max(have) + 1 if have else 1
@@ -435,6 +460,19 @@ def whoosh(rng):
     return (x * np.sin(np.pi * t / t[-1]) ** 2 * 0.35).astype(np.float32)
 
 
+def burst_sound(rng, kind):
+    n = int(SR * 0.9)
+    t = np.arange(n) / SR
+    if kind == "exit":            # a rising zip as the ball leaves through the top
+        f = 300 + 2400 * (t / t[-1]) ** 1.5
+        return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-2.5 * t) * 0.6).astype(np.float32)
+    pop = np.sin(2 * np.pi * np.cumsum(180 + 900 * np.exp(-40 * t)) / SR) * np.exp(-18 * t)
+    noise = rng.uniform(-1, 1, n)
+    wet = np.convolve(noise, np.ones(14) / 14, mode="same") * np.exp(-5 * t) * 3.0
+    crack = noise * np.exp(-90 * t)
+    return ((pop * 1.2 + wet + crack * 0.8) * 1.1).astype(np.float32)
+
+
 def soundtrack(spec, seg_events, total_s):
     rng = np.random.default_rng(spec.get("seed", 1))
     buf = np.zeros(int(SR * (total_s + 1)), np.float32)
@@ -458,10 +496,17 @@ def soundtrack(spec, seg_events, total_s):
         if k:
             add(st[k] - 0.18, whoosh(rng))
     for k, evs in enumerate(seg_events):
-        soft = spec["values"][k] / 100
+        soft = min(spec["values"][k], 100) / 100
         for (t, pos, speed) in evs:
             tt = st[k] + t
             add(tt, clank(speed, rng) if soft < 0.12 else squish(speed, soft, rng) * (1.0 + 0.4 * soft))
+    for k in range(nseg):          # the punchline: a wet pop + splash (or a rising zip for the ball that leaves)
+        try:
+            b = json.load(open(os.path.join(spec["_work"], f"seg{k}", "burst.json"))) if spec.get("_work") else None
+        except (OSError, ValueError):
+            b = None
+        if b and b.get("t") is not None:
+            add(st[k] + b["t"], burst_sound(rng, b.get("kind", "burst")))
     end = st[nseg]                # end screen: a bright two-note sting
     for j, f in enumerate((660, 990)):
         n = int(SR * 0.4)
@@ -553,6 +598,33 @@ def draw_strip(ctx, E, cards, vals, unit, k, t_seg, ending):
                 outlined(ctx, E, "?", x + CARD_W / 2, CARD_Y + CARD_H / 2 + 22, 60, (1, 1, 1), stroke=7, alpha=0.6)
 
 
+def draw_punchline(ctx, E, b, age):
+    """The finale's outcome (owner 2026-12-16 "オチ"): a white flash + a burst ring on the frame, then the outcome word
+    (POP! / SPLAT! / BYE!) slams in under the comparison strip. Words only for outcomes (owner 2026-12-14)."""
+    if age < 0.12:
+        ctx.save()
+        ctx.set_source_rgba(1, 1, 1, 0.55 * (1 - age / 0.12))
+        ctx.paint()
+        ctx.restore()
+    if b.get("kind") == "burst" and age < 0.35:
+        ctx.save()
+        ctx.new_path()
+        ctx.arc(540, 1180, 120 + 1400 * age, 0, 2 * math.pi)
+        ctx.set_source_rgba(1, 1, 1, 0.7 * (1 - age / 0.35))
+        ctx.set_line_width(18 * (1 - age / 0.35) + 2)
+        ctx.stroke()
+        ctx.restore()
+    if age < 1.6:
+        s = 1.0 + 0.35 * math.exp(-age * 12)
+        a = min(1.0, age / 0.05) * (1.0 if age < 1.3 else max(0.0, (1.6 - age) / 0.3))
+        ctx.save()
+        ctx.translate(540, 800)     # under the comparison strip's labels (y <= 590), over the machine
+        ctx.rotate(-0.08)
+        ctx.scale(s, s)
+        outlined(ctx, E, b["word"], 0, 0, 170, (1.0, 0.92, 0.2), stroke=16, alpha=a)
+        ctx.restore()
+
+
 def compose(spec, work, out_mp4):
     import cairo
     import engine as E
@@ -581,6 +653,12 @@ def _compose(spec, work, out_mp4, E, cairo):
             keys.append(json.load(open(os.path.join(work, f"seg{k}", "key.json")))["key"])
         except (OSError, ValueError, KeyError):
             keys.append(int(1.4 * FPS))
+    bursts = []
+    for k in range(nseg):
+        try:
+            bursts.append(json.load(open(os.path.join(work, f"seg{k}", "burst.json"))))
+        except (OSError, ValueError):
+            bursts.append(None)
     cards = {}
     for fi in range(total_frames):
         k = max(j for j in range(nseg) if starts[j] <= fi) if fi < starts[nseg] else nseg - 1
@@ -604,6 +682,12 @@ def _compose(spec, work, out_mp4, E, cairo):
                     amp = min(speed, 8) * 2.2 * (1 - age / 0.25)
                     dx += amp * math.sin(fi * 2.1)
                     dy += amp * math.cos(fi * 2.7)
+        bt = bursts[k]["t"] if (bursts[k] and bursts[k].get("t") is not None and not ending) else None
+        if bt is not None and 0 <= t_seg - bt < 0.4:      # the punchline hits: a hard shake
+            age = t_seg - bt
+            amp = 26 * (1 - age / 0.4)
+            dx += amp * math.sin(fi * 2.3)
+            dy += amp * math.cos(fi * 3.1)
         sx = 1080 / img.get_width()
         z = 1.02 + (0.08 * math.exp(-t_seg * 14) if (k > 0 and not ending) else 0.0)   # punch-in on every new step
         ctx.save()
@@ -647,6 +731,8 @@ def _compose(spec, work, out_mp4, E, cairo):
             for (t, pos, speed) in seg_events[k]:
                 if abs(t_seg - t) < 0.5 / FPS:
                     hits.append(fi / FPS)
+        if bt is not None and t_seg >= bt:
+            draw_punchline(ctx, E, bursts[k], t_seg - bt)
         if spec.get("strip", True):
             draw_strip(ctx, E, cards, vals, exp["unit"], k, t_seg, ending)
         if ending:
@@ -656,7 +742,7 @@ def _compose(spec, work, out_mp4, E, cairo):
         else:
             vw.write()
     wav = out_mp4 + ".wav"
-    buf = soundtrack(spec, seg_events, total_frames / FPS)
+    buf = soundtrack(dict(spec, _work=work), seg_events, total_frames / FPS)
     import wave
     with wave.open(wav, "wb") as wf:
         wf.setnchannels(1)
@@ -731,7 +817,12 @@ def sanity(spec):
         # the surface, in body sizes. Legacy renders measured 0.1-0.44; the MuJoCo engine stays under PEN_MAX.
         import lab3d_mj as M
         cols = [ph["colliders"] + [b] for b in ph["moving"]] if ph.get("moving") else ph["colliders"]
-        pin, pout = M.penetration(ph["verts"], ph["faces"], cols, body_size(spec), every=3)
+        vv = ph["verts"]
+        if ph.get("burst_frame") is not None:   # finale: the drawn body is parked once it bursts / leaves
+            vv = vv[:ph["burst_frame"]]
+            if isinstance(cols, list) and cols and isinstance(cols[0], list):
+                cols = cols[:ph["burst_frame"]]
+        pin, pout = M.penetration(vv, ph["faces"], cols, body_size(spec), every=3)
         pens.append([pin, pout])
         if max(pin, pout) > M.PEN_MAX:
             problems.append(f"segment {k}: clipping {max(pin, pout):.2f} body sizes (max {M.PEN_MAX})")

@@ -118,10 +118,28 @@ def main(scene_path, f0, f1):
     body.data.materials.append(mat("body", b["rgb"], b.get("rough", 0.18), 0.0, b.get("coat", 1.0),
                                    b.get("emit", 0.0), b.get("trans", 0.0), b.get("sss", 0.0)))
 
+    drops = None
+    if S.get("drops_npz"):    # finale burst chunks (sims/lab3d_burst.py): same jelly material, no smoothing modifier
+        dd = np.load(S["drops_npz"])
+        DV = dd["verts"]
+        dme = bpy.data.meshes.new("drops")
+        dme.from_pydata([tuple(v) for v in DV[0]], [], [tuple(int(i) for i in f) for f in dd["faces"]])
+        dob = bpy.data.objects.new("drops", dme)
+        sc.collection.objects.link(dob)
+        for p in dme.polygons:
+            p.use_smooth = True
+        dsd = dob.modifiers.new("sub", "SUBSURF")
+        dsd.levels = dsd.render_levels = 1
+        dob.data.materials.append(body.data.materials[0])
+        drops = (dme, DV)
+
     def set_frame(scene, *_):
         f = min(max(scene.frame_current - 1, 0), len(V) - 1)
         me.vertices.foreach_set("co", V[f].astype(np.float32).ravel())
         me.update()
+        if drops:
+            drops[0].vertices.foreach_set("co", drops[1][min(f, len(drops[1]) - 1)].astype(np.float32).ravel())
+            drops[0].update()
         for o, zs, off in moving:
             o.location.z = zs[min(f, len(zs) - 1)] + off
 

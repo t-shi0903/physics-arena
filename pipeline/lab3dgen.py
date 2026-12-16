@@ -104,7 +104,7 @@ def make(item_id, entry, n, values=None):
             "first_comment": joke,
         },
         "labels": {"format": "lab3d", "rule": f"lab3d_{exp}", "rule_detail": f"{obst}/{shape}", "participants": "object", "physics": "mujoco",
-                   "n": 1, "hook": "percent_sweep", "ending": "climax_max_value", "role": "explore", "pilot": "lab3d",
+                   "n": 1, "hook": "percent_sweep", "ending": "punchline_burst" if exp != "bounce" else "punchline_exit", "finale": "on", "role": "explore", "pilot": "lab3d",
                    "pilot_n": n, "render": "blender_cycles", "length_target_s": 18, "cold_open": "off",
                    "source": "lab3dgen.py", "novelty": "new_format"},
         "hypothesis": "3D の1物体実験（0%→100%）は2Dの乱戦より『視聴を続けた割合』とヒット率（7日で1万回）が高い"
@@ -158,7 +158,8 @@ JOKES = [
 ]
 
 
-LOHI = {"gravity": ("10%", "1000%"), "height": ("1 m", "200 m")}
+# the top of the title = the punchline step (sims/lab3d_burst.FINALE, owner 2026-12-16 "最後はオチとして振り切って")
+LOHI = {"softness": ("0%", "1000%"), "bounce": ("0%", "150%"), "gravity": ("10%", "5000%"), "height": ("1 m", "1000 m")}
 NEW_OBST = {"blade", "gap", "balls", "press", "grid"}
 
 
