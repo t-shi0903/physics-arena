@@ -1,70 +1,70 @@
 {
- "id": "2026-12-22l",
- "posted_at": "2026-12-22T12:47:00+00:00",
- "uploaded_at": "2026-12-16T03:27:43.311695+00:00",
+ "id": "2026-12-19l",
+ "posted_at": "2026-12-19T12:47:00+00:00",
+ "uploaded_at": "2026-12-16T02:47:58.630999+00:00",
  "render": {
-  "duration": 487.45,
-  "winner": "FINLAND",
+  "duration": 481.6,
+  "winner": "NETHERLANDS",
   "participants": [
-   "ROMANIA",
-   "GERMANY",
-   "ITALY",
+   "SWITZERLAND",
+   "FINLAND",
+   "IRELAND",
+   "SPAIN",
+   "VIETNAM",
+   "SWEDEN",
    "UK",
    "NORWAY",
-   "SWEDEN",
-   "CANADA",
-   "SPAIN",
+   "NETHERLANDS",
+   "POLAND",
+   "FRANCE",
+   "PHILIPPINES",
    "AUSTRALIA",
-   "DENMARK",
-   "FINLAND",
-   "AUSTRIA",
-   "ICELAND",
-   "USA",
-   "JAPAN",
-   "INDONESIA"
+   "GERMANY",
+   "CANADA",
+   "USA"
   ],
   "ranking": [
+   "NETHERLANDS",
    "FINLAND",
-   "ITALY",
-   "CANADA",
-   "UK",
-   "SWEDEN",
-   "SPAIN",
-   "NORWAY",
    "AUSTRALIA",
-   "GERMANY",
-   "JAPAN",
-   "AUSTRIA",
-   "DENMARK",
+   "FRANCE",
+   "POLAND",
+   "PHILIPPINES",
+   "SPAIN",
+   "CANADA",
    "USA",
-   "INDONESIA",
-   "ROMANIA",
-   "ICELAND"
+   "IRELAND",
+   "GERMANY",
+   "SWEDEN",
+   "NORWAY",
+   "UK",
+   "SWITZERLAND",
+   "VIETNAM"
   ],
   "games": [
    {
     "game": "bomb_tag",
-    "stage": "VORTEX",
+    "stage": "VORTEX BUMPERS",
     "n": 16,
-    "winner": "US",
+    "winner": "IE",
     "ok": true,
     "pacing_ok": true,
     "duration": 49.28
    },
    {
     "game": "shrinking_arena",
-    "stage": "LOW GRAVITY",
+    "stage": "SPINNING EXITS",
     "n": 16,
-    "winner": "AU",
+    "winner": "FI",
     "ok": true,
     "pacing_ok": true,
-    "duration": 28.33
+    "duration": 23.05
    },
    {
     "game": "bomb_tag",
-    "stage": "MAGNET CORE",
+    "stage": "GIANT CHAOS",
     "n": 16,
-    "winner": "RO",
+    "winner": "DE",
     "ok": true,
     "pacing_ok": true,
     "duration": 49.28
@@ -73,34 +73,34 @@
     "game": "shrinking_arena",
     "stage": "TWIN EXITS",
     "n": 16,
-    "winner": "IT",
+    "winner": "SE",
     "ok": true,
-    "pacing_ok": false,
-    "duration": 23.65
+    "pacing_ok": true,
+    "duration": 24.07
    },
    {
     "game": "bomb_tag",
-    "stage": "LASER SWEEP",
+    "stage": "BUMPER ARENA",
     "n": 12,
-    "winner": "NO",
+    "winner": "US",
     "ok": true,
     "pacing_ok": true,
     "duration": 36.08
    },
    {
     "game": "shrinking_arena",
-    "stage": "FLOATY TRIPLE",
+    "stage": "LOW GRAVITY",
     "n": 12,
-    "winner": "CA",
+    "winner": "NL",
     "ok": true,
     "pacing_ok": true,
-    "duration": 21.8
+    "duration": 22.43
    },
    {
     "game": "bomb_tag",
-    "stage": "CHAOS KICKS",
+    "stage": "MYSTERY ITEMS",
     "n": 12,
-    "winner": "IT",
+    "winner": "AU",
     "ok": true,
     "pacing_ok": true,
     "duration": 36.08
@@ -109,64 +109,64 @@
     "game": "shrinking_arena",
     "stage": "SPEED RING",
     "n": 12,
-    "winner": "SE",
+    "winner": "FI",
     "ok": true,
     "pacing_ok": true,
-    "duration": 25.23
+    "duration": 26.78
    },
    {
     "game": "territory_war",
     "stage": "FAST CUTS",
     "n": 8,
-    "winner": "FI",
+    "winner": "AU",
     "ok": true,
     "pacing_ok": true,
     "duration": 25.2
    },
    {
     "game": "shrinking_arena",
-    "stage": "SPINNING EXITS",
+    "stage": "FLOATY TRIPLE",
     "n": 8,
-    "winner": "CA",
+    "winner": "PH",
     "ok": true,
     "pacing_ok": true,
-    "duration": 26.4
+    "duration": 25.98
    },
    {
     "game": "territory_war",
     "stage": "PAINT RUSH",
     "n": 8,
-    "winner": "GB",
+    "winner": "PL",
     "ok": true,
     "pacing_ok": true,
     "duration": 23.72
    },
    {
     "game": "bomb_tag",
-    "stage": "MYSTERY ITEMS",
+    "stage": "GIANT MODE",
     "n": 8,
-    "winner": "IT",
+    "winner": "AU",
     "ok": true,
     "pacing_ok": true,
     "duration": 22.83
    },
    {
     "game": "ring_escape",
-    "stage": "HARD BRICKS",
+    "stage": "FAST BREAKOUT",
     "n": 4,
-    "winner": "IT",
+    "winner": "FR",
     "ok": true,
     "pacing_ok": true,
-    "duration": 19.85
+    "duration": 17.58
    },
    {
     "game": "sword_battle",
-    "stage": "GIANT SWORDS",
+    "stage": "LASER SWORDS",
     "n": 4,
-    "winner": "FI",
+    "winner": "AU",
     "ok": true,
     "pacing_ok": true,
-    "duration": 12.3
+    "duration": 10.65
    },
    {
     "game": "territory_war",
@@ -174,7 +174,7 @@
     "n": 4,
     "winner": "FI",
     "ok": true,
-    "pacing_ok": false,
+    "pacing_ok": true,
     "duration": 13.22
    }
   ],
@@ -185,158 +185,170 @@
    ],
    [
     3.8,
-    "Event 1: BOMB TAG – Vortex (16 countries)"
+    "Event 1: BOMB TAG – Vortex Bumpers (16 countries)"
    ],
    [
     56.4,
-    "Event 2: ESCAPE RING – Low Gravity (16 countries)"
+    "Event 2: ESCAPE RING – Spinning Exits (16 countries)"
    ],
    [
-    88.7,
-    "Event 3: BOMB TAG – Magnet Core (16 countries)"
+    83.4,
+    "Event 3: BOMB TAG – Giant Chaos (16 countries)"
    ],
    [
-    141.4,
+    136.1,
     "Event 4: ESCAPE RING – Twin Exits (16 countries)"
    ],
    [
-    171.8,
-    "Event 5: BOMB TAG – Laser Sweep (12 countries)"
+    166.3,
+    "Event 5: BOMB TAG – Bumper Arena (12 countries)"
    ],
    [
-    211.2,
-    "Event 6: ESCAPE RING – Floaty Triple (12 countries)"
+    206.3,
+    "Event 6: ESCAPE RING – Low Gravity (12 countries)"
    ],
    [
-    237.0,
-    "Event 7: BOMB TAG – Chaos Kicks (12 countries)"
+    232.7,
+    "Event 7: BOMB TAG – Mystery Items (12 countries)"
    ],
    [
-    276.4,
+    272.8,
     "Event 8: ESCAPE RING – Speed Ring (12 countries)"
    ],
    [
-    307.8,
+    305.7,
     "Event 9: PAINT THE MAP – Fast Cuts (8 countries)"
    ],
    [
-    336.4,
-    "Event 10: ESCAPE RING – Spinning Exits (8 countries)"
+    334.3,
+    "Event 10: ESCAPE RING – Floaty Triple (8 countries)"
    ],
    [
-    366.2,
+    363.6,
     "Event 11: PAINT THE MAP – Paint Rush (8 countries)"
    ],
    [
-    393.3,
-    "Event 12: BOMB TAG – Mystery Items (8 countries)"
+    390.7,
+    "Event 12: BOMB TAG – Giant Mode (8 countries)"
    ],
    [
-    422.3,
+    419.8,
     "Grand final"
    ],
    [
-    425.3,
-    "Final: BREAKOUT – Hard Bricks (4 countries)"
+    422.8,
+    "Final: BREAKOUT – Fast Breakout (4 countries)"
    ],
    [
-    448.5,
-    "Final: SWORD ROYALE – Giant Swords (4 countries)"
+    443.7,
+    "Final: SWORD ROYALE – Laser Swords (4 countries)"
    ],
    [
-    464.2,
+    458.4,
     "Final: PAINT THE MAP – Final Fast Cuts (4 countries)"
    ],
    [
-    481.4,
+    475.6,
     "Champion"
    ]
   ],
-  "thumbnail": "/home/runner/work/physics-arena/physics-arena/out/2026-12-22l.mp4.thumb.png",
-  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-22l.mp4.sheet.png",
+  "thumbnail": "/home/runner/work/physics-arena/physics-arena/out/2026-12-19l.mp4.thumb.png",
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-19l.mp4.sheet.png",
   "screen_share": {
-   "ROMANIA": 0.352,
-   "GERMANY": 0.626,
-   "ITALY": 0.97,
-   "UK": 0.97,
-   "NORWAY": 0.855,
-   "SWEDEN": 0.855,
-   "CANADA": 0.97,
-   "SPAIN": 0.855,
-   "AUSTRALIA": 0.855,
-   "DENMARK": 0.626,
-   "FINLAND": 0.983,
-   "AUSTRIA": 0.626,
-   "ICELAND": 0.352,
-   "USA": 0.352,
-   "JAPAN": 0.626,
-   "INDONESIA": 0.352
+   "SWITZERLAND": 0.345,
+   "FINLAND": 0.97,
+   "IRELAND": 0.629,
+   "SPAIN": 0.86,
+   "VIETNAM": 0.345,
+   "SWEDEN": 0.629,
+   "UK": 0.345,
+   "NORWAY": 0.345,
+   "NETHERLANDS": 0.983,
+   "POLAND": 0.86,
+   "FRANCE": 0.97,
+   "PHILIPPINES": 0.86,
+   "AUSTRALIA": 0.97,
+   "GERMANY": 0.629,
+   "CANADA": 0.86,
+   "USA": 0.629
   },
   "lead_changes": [
    {
     "event": 2,
-    "from": "US",
-    "to": "AU"
+    "from": "IE",
+    "to": "US"
    },
    {
-    "event": 4,
-    "from": "AU",
-    "to": "NO"
+    "event": 5,
+    "from": "US",
+    "to": "FR"
    },
    {
     "event": 6,
-    "from": "NO",
-    "to": "CA"
+    "from": "FR",
+    "to": "PL"
+   },
+   {
+    "event": 7,
+    "from": "PL",
+    "to": "AU"
+   },
+   {
+    "event": 14,
+    "from": "FR",
+    "to": "AU"
    },
    {
     "event": 15,
-    "from": "IT",
-    "to": "FI"
+    "from": "AU",
+    "to": "NL"
    }
   ],
-  "screen_share_median": 0.855,
+  "screen_share_median": 0.86,
   "spec": {
-   "seed": 20719,
+   "seed": 10271,
    "countries": [
-    "RO",
-    "DE",
-    "IT",
+    "CH",
+    "FI",
+    "IE",
+    "ES",
+    "VN",
+    "SE",
     "GB",
     "NO",
-    "SE",
-    "CA",
-    "ES",
+    "NL",
+    "PL",
+    "FR",
+    "PH",
     "AU",
-    "DK",
-    "FI",
-    "AT",
-    "IS",
-    "US",
-    "JP",
-    "ID"
+    "DE",
+    "CA",
+    "US"
    ],
    "events": [
     {
      "game": "bomb_tag",
-     "stage": "VORTEX",
+     "stage": "VORTEX BUMPERS",
      "twists": [
-      "vortex"
+      "vortex",
+      "bumpers"
      ]
     },
     {
      "game": "shrinking_arena",
-     "stage": "LOW GRAVITY",
+     "stage": "SPINNING EXITS",
      "opts": {
       "exits": 2,
-      "gravity": 300.0,
-      "target_seconds": 30
+      "spin_deg_per_s": 90.0,
+      "target_seconds": 28
      }
     },
     {
      "game": "bomb_tag",
-     "stage": "MAGNET CORE",
+     "stage": "GIANT CHAOS",
      "twists": [
-      "magnet"
+      "giant",
+      "chaos"
      ]
     },
     {
@@ -350,27 +362,27 @@
     },
     {
      "game": "bomb_tag",
-     "stage": "LASER SWEEP",
+     "stage": "BUMPER ARENA",
      "twists": [
-      "laser"
+      "bumpers"
      ],
      "mult": 2
     },
     {
      "game": "shrinking_arena",
-     "stage": "FLOATY TRIPLE",
+     "stage": "LOW GRAVITY",
      "opts": {
-      "exits": 3,
+      "exits": 2,
       "gravity": 300.0,
-      "target_seconds": 28
+      "target_seconds": 30
      },
      "mult": 2
     },
     {
      "game": "bomb_tag",
-     "stage": "CHAOS KICKS",
+     "stage": "MYSTERY ITEMS",
      "twists": [
-      "chaos"
+      "items"
      ],
      "mult": 2
     },
@@ -396,10 +408,10 @@
     },
     {
      "game": "shrinking_arena",
-     "stage": "SPINNING EXITS",
+     "stage": "FLOATY TRIPLE",
      "opts": {
-      "exits": 2,
-      "spin_deg_per_s": 90.0,
+      "exits": 3,
+      "gravity": 300.0,
       "target_seconds": 28
      },
      "mult": 3
@@ -411,31 +423,27 @@
     },
     {
      "game": "bomb_tag",
-     "stage": "MYSTERY ITEMS",
+     "stage": "GIANT MODE",
      "twists": [
-      "items"
+      "giant"
      ],
      "mult": 3,
      "cut_to": 4
     },
     {
      "game": "ring_escape",
-     "stage": "HARD BRICKS",
+     "stage": "FAST BREAKOUT",
      "opts": {
-      "hp": [
-       4,
-       5,
-       5
-      ]
+      "speed": 760.0
      },
      "final": true,
      "reset": true
     },
     {
      "game": "sword_battle",
-     "stage": "GIANT SWORDS",
+     "stage": "LASER SWORDS",
      "twists": [
-      "giant"
+      "laser"
      ],
      "final": true
     },
@@ -452,27 +460,27 @@
    "_games": [
     {
      "game": "bomb_tag",
-     "stage": "VORTEX",
+     "stage": "VORTEX BUMPERS",
      "n": 16,
-     "winner": "US",
+     "winner": "IE",
      "ok": true,
      "pacing_ok": true,
      "duration": 49.28
     },
     {
      "game": "shrinking_arena",
-     "stage": "LOW GRAVITY",
+     "stage": "SPINNING EXITS",
      "n": 16,
-     "winner": "AU",
+     "winner": "FI",
      "ok": true,
      "pacing_ok": true,
-     "duration": 28.33
+     "duration": 23.05
     },
     {
      "game": "bomb_tag",
-     "stage": "MAGNET CORE",
+     "stage": "GIANT CHAOS",
      "n": 16,
-     "winner": "RO",
+     "winner": "DE",
      "ok": true,
      "pacing_ok": true,
      "duration": 49.28
@@ -481,34 +489,34 @@
      "game": "shrinking_arena",
      "stage": "TWIN EXITS",
      "n": 16,
-     "winner": "IT",
+     "winner": "SE",
      "ok": true,
-     "pacing_ok": false,
-     "duration": 23.65
+     "pacing_ok": true,
+     "duration": 24.07
     },
     {
      "game": "bomb_tag",
-     "stage": "LASER SWEEP",
+     "stage": "BUMPER ARENA",
      "n": 12,
-     "winner": "NO",
+     "winner": "US",
      "ok": true,
      "pacing_ok": true,
      "duration": 36.08
     },
     {
      "game": "shrinking_arena",
-     "stage": "FLOATY TRIPLE",
+     "stage": "LOW GRAVITY",
      "n": 12,
-     "winner": "CA",
+     "winner": "NL",
      "ok": true,
      "pacing_ok": true,
-     "duration": 21.8
+     "duration": 22.43
     },
     {
      "game": "bomb_tag",
-     "stage": "CHAOS KICKS",
+     "stage": "MYSTERY ITEMS",
      "n": 12,
-     "winner": "IT",
+     "winner": "AU",
      "ok": true,
      "pacing_ok": true,
      "duration": 36.08
@@ -517,64 +525,64 @@
      "game": "shrinking_arena",
      "stage": "SPEED RING",
      "n": 12,
-     "winner": "SE",
+     "winner": "FI",
      "ok": true,
      "pacing_ok": true,
-     "duration": 25.23
+     "duration": 26.78
     },
     {
      "game": "territory_war",
      "stage": "FAST CUTS",
      "n": 8,
-     "winner": "FI",
+     "winner": "AU",
      "ok": true,
      "pacing_ok": true,
      "duration": 25.2
     },
     {
      "game": "shrinking_arena",
-     "stage": "SPINNING EXITS",
+     "stage": "FLOATY TRIPLE",
      "n": 8,
-     "winner": "CA",
+     "winner": "PH",
      "ok": true,
      "pacing_ok": true,
-     "duration": 26.4
+     "duration": 25.98
     },
     {
      "game": "territory_war",
      "stage": "PAINT RUSH",
      "n": 8,
-     "winner": "GB",
+     "winner": "PL",
      "ok": true,
      "pacing_ok": true,
      "duration": 23.72
     },
     {
      "game": "bomb_tag",
-     "stage": "MYSTERY ITEMS",
+     "stage": "GIANT MODE",
      "n": 8,
-     "winner": "IT",
+     "winner": "AU",
      "ok": true,
      "pacing_ok": true,
      "duration": 22.83
     },
     {
      "game": "ring_escape",
-     "stage": "HARD BRICKS",
+     "stage": "FAST BREAKOUT",
      "n": 4,
-     "winner": "IT",
+     "winner": "FR",
      "ok": true,
      "pacing_ok": true,
-     "duration": 19.85
+     "duration": 17.58
     },
     {
      "game": "sword_battle",
-     "stage": "GIANT SWORDS",
+     "stage": "LASER SWORDS",
      "n": 4,
-     "winner": "FI",
+     "winner": "AU",
      "ok": true,
      "pacing_ok": true,
-     "duration": 12.3
+     "duration": 10.65
     },
     {
      "game": "territory_war",
@@ -582,7 +590,7 @@
      "n": 4,
      "winner": "FI",
      "ok": true,
-     "pacing_ok": false,
+     "pacing_ok": true,
      "duration": 13.22
     }
    ],
@@ -593,70 +601,70 @@
     ],
     [
      3.8,
-     "Event 1: BOMB TAG – Vortex (16 countries)"
+     "Event 1: BOMB TAG – Vortex Bumpers (16 countries)"
     ],
     [
      56.4,
-     "Event 2: ESCAPE RING – Low Gravity (16 countries)"
+     "Event 2: ESCAPE RING – Spinning Exits (16 countries)"
     ],
     [
-     88.7,
-     "Event 3: BOMB TAG – Magnet Core (16 countries)"
+     83.4,
+     "Event 3: BOMB TAG – Giant Chaos (16 countries)"
     ],
     [
-     141.4,
+     136.1,
      "Event 4: ESCAPE RING – Twin Exits (16 countries)"
     ],
     [
-     171.8,
-     "Event 5: BOMB TAG – Laser Sweep (12 countries)"
+     166.3,
+     "Event 5: BOMB TAG – Bumper Arena (12 countries)"
     ],
     [
-     211.2,
-     "Event 6: ESCAPE RING – Floaty Triple (12 countries)"
+     206.3,
+     "Event 6: ESCAPE RING – Low Gravity (12 countries)"
     ],
     [
-     237.0,
-     "Event 7: BOMB TAG – Chaos Kicks (12 countries)"
+     232.7,
+     "Event 7: BOMB TAG – Mystery Items (12 countries)"
     ],
     [
-     276.4,
+     272.8,
      "Event 8: ESCAPE RING – Speed Ring (12 countries)"
     ],
     [
-     307.8,
+     305.7,
      "Event 9: PAINT THE MAP – Fast Cuts (8 countries)"
     ],
     [
-     336.4,
-     "Event 10: ESCAPE RING – Spinning Exits (8 countries)"
+     334.3,
+     "Event 10: ESCAPE RING – Floaty Triple (8 countries)"
     ],
     [
-     366.2,
+     363.6,
      "Event 11: PAINT THE MAP – Paint Rush (8 countries)"
     ],
     [
-     393.3,
-     "Event 12: BOMB TAG – Mystery Items (8 countries)"
+     390.7,
+     "Event 12: BOMB TAG – Giant Mode (8 countries)"
     ],
     [
-     422.3,
+     419.8,
      "Grand final"
     ],
     [
-     425.3,
-     "Final: BREAKOUT – Hard Bricks (4 countries)"
+     422.8,
+     "Final: BREAKOUT – Fast Breakout (4 countries)"
     ],
     [
-     448.5,
-     "Final: SWORD ROYALE – Giant Swords (4 countries)"
+     443.7,
+     "Final: SWORD ROYALE – Laser Swords (4 countries)"
     ],
     [
-     464.2,
+     458.4,
      "Final: PAINT THE MAP – Final Fast Cuts (4 countries)"
     ],
     [
-     481.4,
+     475.6,
      "Champion"
     ]
    ]
@@ -665,7 +673,7 @@
    "ok": true,
    "games": 15,
    "bad_games": [],
-   "slow_games": 2,
+   "slow_games": 0,
    "pacing_ok": true,
    "climax_ok": true,
    "climax_note": "points rise x2/x3 per phase, cuts after each phase, final four reset to 0"
@@ -675,28 +683,28 @@
  },
  "scheduled": true,
  "youtube": {
-  "video_id": "i4ruVmPjHe4",
+  "video_id": "sFyCKytmPUA",
   "status": {
    "uploadStatus": "uploaded",
    "privacyStatus": "private",
-   "publishAt": "2026-12-22T12:47:00Z",
+   "publishAt": "2026-12-19T12:47:00Z",
    "license": "youtube",
    "embeddable": true,
    "publicStatsViewable": true,
    "selfDeclaredMadeForKids": false
   },
-  "title": "The Physics Grand Prix: 16 Countries, 15 Events, 1 Winner"
+  "title": "15 Events, 3 Cuts, 1 Champion: Country Physics Grand Prix"
  },
  "thumb_test": {
   "kind": "long",
   "arms": [
-   "question",
-   "action"
+   "action",
+   "question"
   ],
-  "current": "question",
+  "current": "action",
   "log": [],
   "hook": {
-   "headline": "15 EVENTS. 1 CHAMPION",
+   "headline": "EVERY COUNTRY. EVERY EVENT.",
    "kicker": "16 COUNTRIES",
    "source": "format"
   },
@@ -714,5 +722,17 @@
   "first_comment",
   "funnel",
   "playlist"
- ]
+ ],
+ "withdrawn": {
+  "at": "2026-12-16T14:04:15.746398+00:00",
+  "status": {
+   "uploadStatus": "processed",
+   "privacyStatus": "private",
+   "license": "youtube",
+   "embeddable": false,
+   "publicStatsViewable": false,
+   "madeForKids": false,
+   "selfDeclaredMadeForKids": false
+  }
+ }
 }

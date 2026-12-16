@@ -2,33 +2,34 @@
  "id": "2026-12-17r",
  "sim": "bomb_tag",
  "spec": {
-  "seed": 202,
+  "seed": 10296,
   "twists": [
-   "swap"
+   "giant"
   ],
   "n": 7,
   "participants": "countries",
   "countries": [
-   "US",
+   "AU",
+   "IE",
    "GB",
    "DE",
-   "FR",
-   "SE",
    "CA",
-   "NL"
+   "NL",
+   "FR"
   ],
-  "hook_sub": "Touch to pass it | Twist: Edge Swap",
+  "hook_sub": "Touch to pass it | Twist: Giant Mode",
   "cta_text": "SUBSCRIBE + COMMENT YOUR COUNTRY TO ENTER",
   "_ab": {
-   "cold_open_ab": "on",
-   "outro_ab": "long"
+   "cold_open_ab": "off",
+   "outro_ab": "short"
   },
-  "outro": "long",
+  "cold_open": false,
+  "outro": "short",
   "start": "spiral"
  },
- "variant_key": "variety:bomb_tag:swap:anglo:7",
+ "variant_key": "variety:bomb_tag:giant:anglo:7",
  "meta": {
-  "title": "Bomb tag but the edge swaps with the center",
+  "title": "Bomb tag but everyone is GIANT (7 flags)",
   "tags": [
    "physics",
    "simulation",
@@ -38,7 +39,7 @@
    "countries",
    "flags"
   ],
-  "first_comment": "Hugging the wall is a strategy now. Apparently."
+  "first_comment": "Today's twist: giant mode. Pick fast, no refunds."
  },
  "labels": {
   "participants": "countries",
@@ -46,20 +47,21 @@
   "n": 7,
   "rule": "bomb_tag",
   "format": "bomb_tag",
-  "twist": "swap",
-  "rule_detail": "EDGE SWAP",
+  "twist": "giant",
+  "rule_detail": "GIANT MODE",
   "league": false,
   "title_style": "twist_suffix",
   "hook": "twist_banner",
   "ending": "winner+question",
-  "source": "planner-2026-12-11",
-  "novelty": "new_twist",
+  "source": "variety.py",
+  "novelty": "twist",
   "role": "explore",
   "cta": "join",
-  "cold_open_ab": "on",
-  "outro_ab": "long",
+  "rerolled": "swap -> giant: twist:swap RETIRED (unreadable on one watch, owner 2026-12-16)",
+  "cold_open_ab": "off",
+  "outro_ab": "short",
   "start": "spiral",
-  "cold_open": "on"
+  "cold_open": "off"
  },
- "hypothesis": "新ツイスト EDGE SWAP（壁際の玉と中心の玉が入れ替わる公平な救済ルール、終盤は2組）。初出ツイストが同形式のツイストなし回より v24h／stayed が高いか。seed 202 は試し描画済み（20.8秒、pacing/climax 合格、入れ替えの紫の線とアイコンを確認）"
+ "hypothesis": "[early.py で差し替え] ツイスト『GIANT MODE』（bomb_tag）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
 }
