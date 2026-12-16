@@ -2071,6 +2071,20 @@
 "tr": "Bomba tag ama bir lazer arenayı süpürüyor",
 "vi": "Trò chơi tag bom nhưng có tia laser quét khắp đấu trường"
 },
+"Bomb tag but everyone is GIANT (7 flags)": {
+"ar": "لعبة القنبلة لكن الجميع عمالقة (7 أعلام)",
+"de": "Bomb Tag, aber alle sind RIESIG (7 Flaggen)",
+"es": "Bomb tag pero todos son GIGANTES (7 banderas)",
+"fr": "Bomb tag mais tout le monde est GÉANT (7 drapeaux)",
+"hi": "बम टैग लेकिन सब के सब GIANT हैं (7 झंडे)",
+"id": "Bomb tag tapi semuanya RAKSASA (7 bendera)",
+"it": "Bomb tag ma tutti sono GIGANTI (7 bandiere)",
+"ja": "全員がジャイアントなボムタグ（7か国の旗）",
+"ko": "모두가 거대해진 폭탄 태그 (국기 7개)",
+"pt": "Bomb tag, mas todo mundo é GIGANTE (7 bandeiras)",
+"tr": "Herkes DEV olduğunda Bomb tag (7 bayrak)",
+"vi": "Trò bom tag nhưng ai cũng KHỔNG LỒ (7 quốc kỳ)"
+},
 "Bomb tag but mystery items drop in": {
 "ar": "لعبة القنبلة، لكن عناصر غامضة بدأت تتساقط!",
 "de": "Bomb Tag, aber mysteriöse Items fallen herab",
@@ -4632,6 +4646,20 @@
 "pt": "🌍 Neste: 🇦🇹 Áustria, 🇫🇷 França, 🇩🇰 Dinamarca, 🇫🇮 Finlândia, 🇵🇱 Polônia, 🇩🇪 Alemanha, 🇧🇪 Bélgica, 🇺🇸 EUA",
 "tr": "🌍 Bu videoda: 🇦🇹 Avusturya, 🇫🇷 Fransa, 🇩🇰 Danimarka, 🇫🇮 Finlandiya, 🇵🇱 Polonya, 🇩🇪 Almanya, 🇧🇪 Belçika, 🇺🇸 ABD",
 "vi": "🌍 Trong video này: 🇦🇹 Áo, 🇫🇷 Pháp, 🇩🇰 Đan Mạch, 🇫🇮 Phần Lan, 🇵🇱 Ba Lan, 🇩🇪 Đức, 🇧🇪 Bỉ, 🇺🇸 Mỹ"
+},
+"🌍 In this one: 🇦🇺 Australia, 🇮🇪 Ireland, 🇬🇧 UK, 🇩🇪 Germany, 🇨🇦 Canada, 🇳🇱 Netherlands, 🇫🇷 France": {
+"ar": "🌍 في هذه: 🇦🇺 أستراليا، 🇮🇪 أيرلندا، 🇬🇧 المملكة المتحدة، 🇩🇪 ألمانيا، 🇨🇦 كندا، 🇳🇱 هولندا، 🇫🇷 فرنسا",
+"de": "🌍 Hier dabei: 🇦🇺 Australien, 🇮🇪 Irland, 🇬🇧 Großbritannien, 🇩🇪 Deutschland, 🇨🇦 Kanada, 🇳🇱 Niederlande, 🇫🇷 Frankreich",
+"es": "🌍 En este: 🇦🇺 Australia, 🇮🇪 Irlanda, 🇬🇧 Reino Unido, 🇩🇪 Alemania, 🇨🇦 Canadá, 🇳🇱 Países Bajos, 🇫🇷 Francia",
+"fr": "🌍 Dans celui-ci : 🇦🇺 Australie, 🇮🇪 Irlande, 🇬🇧 Royaume-Uni, 🇩🇪 Allemagne, 🇨🇦 Canada, 🇳🇱 Pays-Bas, 🇫🇷 France",
+"hi": "🌍 इसमें: 🇦🇺 ऑस्ट्रेलिया, 🇮🇪 आयरलैंड, 🇬🇧 यूके, 🇩🇪 जर्मनी, 🇨🇦 कनाडा, 🇳🇱 नीदरलैंड, 🇫🇷 फ्रांस",
+"id": "🌍 Di sini: 🇦🇺 Australia, 🇮🇪 Irlandia, 🇬🇧 Inggris, 🇩🇪 Jerman, 🇨🇦 Kanada, 🇳🇱 Belanda, 🇫🇷 Prancis",
+"it": "🌍 In questo: 🇦🇺 Australia, 🇮🇪 Irlanda, 🇬🇧 Regno Unito, 🇩🇪 Germania, 🇨🇦 Canada, 🇳🇱 Paesi Bassi, 🇫🇷 Francia",
+"ja": "🌍 今回の参加国：🇦🇺 オーストラリア、🇮🇪 アイルランド、🇬🇧 イギリス、🇩🇪 ドイツ、🇨🇦 カナダ、🇳🇱 オランダ、🇫🇷 フランス",
+"ko": "🌍 이번 참가국: 🇦🇺 호주, 🇮🇪 아일랜드, 🇬🇧 영국, 🇩🇪 독일, 🇨🇦 캐나다, 🇳🇱 네덜란드, 🇫🇷 프랑스",
+"pt": "🌍 Neste: 🇦🇺 Austrália, 🇮🇪 Irlanda, 🇬🇧 Reino Unido, 🇩🇪 Alemanha, 🇨🇦 Canadá, 🇳🇱 Países Baixos, 🇫🇷 França",
+"tr": "🌍 Bu videoda: 🇦🇺 Avustralya, 🇮🇪 İrlanda, 🇬🇧 Birleşik Krallık, 🇩🇪 Almanya, 🇨🇦 Kanada, 🇳🇱 Hollanda, 🇫🇷 Fransa",
+"vi": "🌍 Trong video này: 🇦🇺 Úc, 🇮🇪 Ireland, 🇬🇧 Anh, 🇩🇪 Đức, 🇨🇦 Canada, 🇳🇱 Hà Lan, 🇫🇷 Pháp"
 },
 "🌍 In this one: 🇧🇪 Belgium, 🇫🇷 France, 🇫🇮 Finland, 🇸🇪 Sweden, 🇬🇧 UK, 🇦🇹 Austria": {
 "ar": "🌍 في هذا الفيديو: 🇧🇪 بلجيكا، 🇫🇷 فرنسا، 🇫🇮 فنلندا، 🇸🇪 السويد، 🇬🇧 المملكة المتحدة، 🇦🇹 النمسا",
