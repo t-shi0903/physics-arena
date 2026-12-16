@@ -303,9 +303,25 @@
   "ok": true
  },
  "pending": [
-  "first_comment",
-  "playlist",
-  "link_next",
   "social"
- ]
+ ],
+ "first_comment": "UgyiB6Pfgg4kMpIUFv94AaABAg",
+ "playlist": {
+  "World League": "UExjR3g3NXZScDMtZy4zMDg5MkQ5MEVDMEM1NTg2"
+ },
+ "link_next": {
+  "next_on_prev": {
+   "updated": true
+  },
+  "prev_on_this": {
+   "unchanged": true
+  }
+ },
+ "social": {
+  "facebook": {
+   "video_id": "2059135368091513"
+  }
+ },
+ "social_error": "instagram: POST https://rupload.facebook.com/ig-api-upload/v25.0/17886081183543556 -> 400 {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+ "chore_tries": 1
 }
