@@ -9,7 +9,7 @@
  },
  "variant_key": "league:exploit:ring_escape:Break out of 3 rings: 5 flags race",
  "meta": {
-  "title": "Break out of 3 rings: 6 flags race · Matchday {md}",
+  "title": "Break out of 3 rings: 6 flags race · Matchday 12",
   "tags": [
    "physics",
    "simulation",
@@ -32,7 +32,10 @@
   "novelty": "exploit",
   "hook": "number_hook+question",
   "ending": "winner+question",
-  "cta": "league_table"
+  "cta": "league_table",
+  "cold_open_ab": "off",
+  "outro_ab": "short",
+  "cold_open": "off"
  },
  "hypothesis": "シリーズ枠（リーグ第N節）。形式を広げて『また来た』を減らす（2026-12-15）"
 }

@@ -111,6 +111,20 @@
 "tr": "10. 🇩🇪 Almanya 1 puan",
 "vi": "10. 🇩🇪 Đức 1 điểm"
 },
+"10. 🇩🇪 Germany 12 pts": {
+"ar": "10. 🇩🇪 ألمانيا 12 نقطة",
+"de": "10. 🇩🇪 Deutschland 12 Pkt.",
+"es": "10. 🇩🇪 Alemania 12 pts",
+"fr": "10. 🇩🇪 Allemagne 12 pts",
+"hi": "10. 🇩🇪 जर्मनी 12 अंक",
+"id": "10. 🇩🇪 Jerman 12 poin",
+"it": "10. 🇩🇪 Germania 12 pt",
+"ja": "10. 🇩🇪 ドイツ 12 pts",
+"ko": "10. 🇩🇪 독일 12점",
+"pt": "10. 🇩🇪 Alemanha 12 pts",
+"tr": "10. 🇩🇪 Almanya 12 puan",
+"vi": "10. 🇩🇪 Đức 12 điểm"
+},
 "10. 🇫🇷 France 0 pts": {
 "ar": "10. 🇫🇷 فرنسا 0 نقطة",
 "de": "10. 🇫🇷 Frankreich 0 Pkt.",
@@ -279,6 +293,20 @@
 "tr": "11. 🇺🇸 ABD 0 puan",
 "vi": "11. 🇺🇸 Mỹ 0 điểm"
 },
+"11. 🇺🇸 USA 11 pts": {
+"ar": "11. 🇺🇸 أمريكا 11 نقطة",
+"de": "11. 🇺🇸 USA 11 Pkt.",
+"es": "11. 🇺🇸 EE. UU. 11 pts",
+"fr": "11. 🇺🇸 États-Unis 11 pts",
+"hi": "11. 🇺🇸 अमेरिका 11 अंक",
+"id": "11. 🇺🇸 AS 11 poin",
+"it": "11. 🇺🇸 USA 11 pt",
+"ja": "11. 🇺🇸 アメリカ 11 pts",
+"ko": "11. 🇺🇸 미국 11점",
+"pt": "11. 🇺🇸 EUA 11 pts",
+"tr": "11. 🇺🇸 ABD 11 puan",
+"vi": "11. 🇺🇸 Mỹ 11 điểm"
+},
 "11. 🇺🇸 USA 2 pts": {
 "ar": "11. 🇺🇸 الولايات المتحدة 2 نقطة",
 "de": "11. 🇺🇸 USA 2 Pkt",
@@ -334,6 +362,20 @@
 "pt": "12. 🇧🇪 Bélgica 7 pts",
 "tr": "12. 🇧🇪 Belçika 7 puan",
 "vi": "12. 🇧🇪 Bỉ 7 điểm"
+},
+"12. 🇧🇪 Belgium 8 pts": {
+"ar": "12. 🇧🇪 بلجيكا 8 نقاط",
+"de": "12. 🇧🇪 Belgien 8 Pkt.",
+"es": "12. 🇧🇪 Bélgica 8 pts",
+"fr": "12. 🇧🇪 Belgique 8 pts",
+"hi": "12. 🇧🇪 बेल्जियम 8 अंक",
+"id": "12. 🇧🇪 Belgia 8 poin",
+"it": "12. 🇧🇪 Belgio 8 pt",
+"ja": "12. 🇧🇪 ベルギー 8 pts",
+"ko": "12. 🇧🇪 벨기에 8점",
+"pt": "12. 🇧🇪 Bélgica 8 pts",
+"tr": "12. 🇧🇪 Belçika 8 puan",
+"vi": "12. 🇧🇪 Bỉ 8 điểm"
 },
 "12. 🇩🇪 Germany 1 pt": {
 "ar": "12. 🇩🇪 ألمانيا نقطة واحدة",
@@ -741,6 +783,20 @@
 "tr": "3. 🇳🇴 Norveç 4 puan",
 "vi": "3. 🇳🇴 Na Uy 4 điểm"
 },
+"3. 🇵🇱 Poland 26 pts": {
+"ar": "3. 🇵🇱 بولندا 26 نقطة",
+"de": "3. 🇵🇱 Polen 26 Pkt.",
+"es": "3. 🇵🇱 Polonia 26 pts",
+"fr": "3. 🇵🇱 Pologne 26 pts",
+"hi": "3. 🇵🇱 पोलैंड 26 अंक",
+"id": "3. 🇵🇱 Polandia 26 poin",
+"it": "3. 🇵🇱 Polonia 26 pt",
+"ja": "3. 🇵🇱 ポーランド 26 pts",
+"ko": "3. 🇵🇱 폴란드 26점",
+"pt": "3. 🇵🇱 Polônia 26 pts",
+"tr": "3. 🇵🇱 Polonya 26 puan",
+"vi": "3. 🇵🇱 Ba Lan 26 điểm"
+},
 "4 countries, 4 swords. Every hit makes the sword longer": {
 "ar": "4 دول، 4 سيوف. كل ضربة تُطيل السيف",
 "de": "4 Länder, 4 Schwerter. Jeder Treffer macht das Schwert länger",
@@ -810,6 +866,20 @@
 "pt": "4. 🇫🇷 França 18 pts",
 "tr": "4. 🇫🇷 Fransa 18 puan",
 "vi": "4. 🇫🇷 Pháp 18 điểm"
+},
+"4. 🇫🇷 France 25 pts": {
+"ar": "4. 🇫🇷 فرنسا 25 نقطة",
+"de": "4. 🇫🇷 Frankreich 25 Pkt.",
+"es": "4. 🇫🇷 Francia 25 pts",
+"fr": "4. 🇫🇷 France 25 pts",
+"hi": "4. 🇫🇷 फ़्रांस 25 अंक",
+"id": "4. 🇫🇷 Prancis 25 poin",
+"it": "4. 🇫🇷 Francia 25 pt",
+"ja": "4. 🇫🇷 フランス 25 pts",
+"ko": "4. 🇫🇷 프랑스 25점",
+"pt": "4. 🇫🇷 França 25 pts",
+"tr": "4. 🇫🇷 Fransa 25 puan",
+"vi": "4. 🇫🇷 Pháp 25 điểm"
 },
 "4. 🇬🇧 UK 10 pts": {
 "ar": "4. 🇬🇧 المملكة المتحدة 10 نقاط",
@@ -1007,6 +1077,20 @@
 "tr": "5. 🇫🇷 Fransa 6 puan",
 "vi": "5. 🇫🇷 Pháp 6 điểm"
 },
+"5. 🇬🇧 UK 21 pts": {
+"ar": "5. 🇬🇧 المملكة المتحدة 21 نقطة",
+"de": "5. 🇬🇧 Großbritannien 21 Pkt.",
+"es": "5. 🇬🇧 Reino Unido 21 pts",
+"fr": "5. 🇬🇧 Royaume-Uni 21 pts",
+"hi": "5. 🇬🇧 यूके 21 अंक",
+"id": "5. 🇬🇧 Inggris 21 poin",
+"it": "5. 🇬🇧 Regno Unito 21 pt",
+"ja": "5. 🇬🇧 イギリス 21 pts",
+"ko": "5. 🇬🇧 영국 21점",
+"pt": "5. 🇬🇧 Reino Unido 21 pts",
+"tr": "5. 🇬🇧 İngiltere 21 puan",
+"vi": "5. 🇬🇧 Anh 21 điểm"
+},
 "5. 🇳🇴 Norway 20 pts": {
 "ar": "5. 🇳🇴 النرويج 20 نقطة",
 "de": "5. 🇳🇴 Norwegen 20 Pkt",
@@ -1048,6 +1132,20 @@
 "pt": "6 países numa batalha de bombas em equipe. Qual país vence? Escolha o seu antes de começar!",
 "tr": "Takım bomba savaşında 6 ülke! Hangi ülke kazanacak? Başlamadan önce ülkeni seç!",
 "vi": "6 quốc gia đấu bom theo đội. Quốc gia nào thắng? Chọn đội của bạn trước khi bắt đầu!"
+},
+"6 countries in a ring escape race. Which country wins? Pick yours before the start!": {
+"ar": "6 دول داخل حلقة: سباق الهروب. أي دولة ستفوز؟ اختر دولتك قبل البداية!",
+"de": "6 Länder in einem Ring: Fluchtrennen. Welches Land gewinnt? Wähle deins vor dem Start!",
+"es": "6 países en un anillo: carrera de escape. ¿Qué país gana? ¡Elige el tuyo antes del inicio!",
+"fr": "6 pays dans un anneau : course d'évasion. Quel pays gagne ? Choisis le tien avant le départ !",
+"hi": "एक रिंग में 6 देश, बचकर निकलने की दौड़। कौन सा देश जीतेगा? शुरू होने से पहले अपना चुनें!",
+"id": "6 negara dalam satu cincin: balapan kabur. Negara mana yang menang? Pilih jagoanmu sebelum mulai!",
+"it": "6 paesi in un anello: gara di fuga. Quale paese vince? Scegli il tuo prima della partenza!",
+"ja": "1つのリングに6か国、脱出レース。どの国が勝つ？スタート前に推しを選ぼう！",
+"ko": "한 고리에 6개국, 탈출 레이스. 어느 나라가 이길까? 시작 전에 응원할 나라를 고르세요!",
+"pt": "6 países em um anel: corrida de fuga. Qual país vence? Escolha o seu antes do início!",
+"tr": "Bir halkada 6 ülke, kaçış yarışı. Hangi ülke kazanacak? Başlamadan önce kendi ülkeni seç!",
+"vi": "6 quốc gia trong một vòng: cuộc đua thoát ra. Nước nào sẽ thắng? Chọn đội của bạn trước khi bắt đầu!"
 },
 "6 countries in a sword battle. Which country wins? Pick yours before the start!": {
 "ar": "6 دول في معركة السيوف! أي دولة ستفوز؟ اختر دولتك قبل البداية!",
@@ -1217,6 +1315,20 @@
 "tr": "6. 🇵🇱 Polonya 4 puan",
 "vi": "6. 🇵🇱 Ba Lan 4 điểm"
 },
+"6. 🇸🇪 Sweden 21 pts": {
+"ar": "6. 🇸🇪 السويد 21 نقطة",
+"de": "6. 🇸🇪 Schweden 21 Pkt.",
+"es": "6. 🇸🇪 Suecia 21 pts",
+"fr": "6. 🇸🇪 Suède 21 pts",
+"hi": "6. 🇸🇪 स्वीडन 21 अंक",
+"id": "6. 🇸🇪 Swedia 21 poin",
+"it": "6. 🇸🇪 Svezia 21 pt",
+"ja": "6. 🇸🇪 スウェーデン 21 pts",
+"ko": "6. 🇸🇪 스웨덴 21점",
+"pt": "6. 🇸🇪 Suécia 21 pts",
+"tr": "6. 🇸🇪 İsveç 21 puan",
+"vi": "6. 🇸🇪 Thụy Điển 21 điểm"
+},
 "7 countries in a bomb tag battle. Which country wins? Pick yours before the start!": {
 "ar": "7 دول في معركة كرة القنبلة. أي دولة ستفوز؟ اختر دولتك قبل بدء المباراة!",
 "de": "7 Länder in einem Bomb-Tag-Kampf. Welches Land gewinnt? Wähle deins vor dem Start!",
@@ -1300,6 +1412,20 @@
 "pt": "7. 🇫🇮 Finlândia 15 pts",
 "tr": "7. 🇫🇮 Finlandiya 15 puan",
 "vi": "7. 🇫🇮 Phần Lan 15 điểm"
+},
+"7. 🇫🇮 Finland 21 pts": {
+"ar": "7. 🇫🇮 فنلندا 21 نقطة",
+"de": "7. 🇫🇮 Finnland 21 Pkt.",
+"es": "7. 🇫🇮 Finlandia 21 pts",
+"fr": "7. 🇫🇮 Finlande 21 pts",
+"hi": "7. 🇫🇮 फ़िनलैंड 21 अंक",
+"id": "7. 🇫🇮 Finlandia 21 poin",
+"it": "7. 🇫🇮 Finlandia 21 pt",
+"ja": "7. 🇫🇮 フィンランド 21 pts",
+"ko": "7. 🇫🇮 핀란드 21점",
+"pt": "7. 🇫🇮 Finlândia 21 pts",
+"tr": "7. 🇫🇮 Finlandiya 21 puan",
+"vi": "7. 🇫🇮 Phần Lan 21 điểm"
 },
 "7. 🇫🇷 France 12 pts": {
 "ar": "7. 🇫🇷 فرنسا 12 نقطة",
@@ -1595,6 +1721,20 @@
 "tr": "8. 🇬🇧 İngiltere 10 puan",
 "vi": "8. 🇬🇧 Anh 10 điểm"
 },
+"8. 🇳🇴 Norway 20 pts": {
+"ar": "8. 🇳🇴 النرويج 20 نقطة",
+"de": "8. 🇳🇴 Norwegen 20 Pkt.",
+"es": "8. 🇳🇴 Noruega 20 pts",
+"fr": "8. 🇳🇴 Norvège 20 pts",
+"hi": "8. 🇳🇴 नॉर्वे 20 अंक",
+"id": "8. 🇳🇴 Norwegia 20 poin",
+"it": "8. 🇳🇴 Norvegia 20 pt",
+"ja": "8. 🇳🇴 ノルウェー 20 pts",
+"ko": "8. 🇳🇴 노르웨이 20점",
+"pt": "8. 🇳🇴 Noruega 20 pts",
+"tr": "8. 🇳🇴 Norveç 20 puan",
+"vi": "8. 🇳🇴 Na Uy 20 điểm"
+},
 "8. 🇵🇱 Poland 16 pts": {
 "ar": "8. 🇵🇱 بولندا 16 نقطة",
 "de": "8. 🇵🇱 Polen 16 Pkt",
@@ -1636,6 +1776,20 @@
 "pt": "8. 🇸🇪 Suécia 14 pts",
 "tr": "8. 🇸🇪 İsveç 14 puan",
 "vi": "8. 🇸🇪 Thụy Điển 14 điểm"
+},
+"9. 🇦🇹 Austria 18 pts": {
+"ar": "9. 🇦🇹 النمسا 18 نقطة",
+"de": "9. 🇦🇹 Österreich 18 Pkt.",
+"es": "9. 🇦🇹 Austria 18 pts",
+"fr": "9. 🇦🇹 Autriche 18 pts",
+"hi": "9. 🇦🇹 ऑस्ट्रिया 18 अंक",
+"id": "9. 🇦🇹 Austria 18 poin",
+"it": "9. 🇦🇹 Austria 18 pt",
+"ja": "9. 🇦🇹 オーストリア 18 pts",
+"ko": "9. 🇦🇹 오스트리아 18점",
+"pt": "9. 🇦🇹 Áustria 18 pts",
+"tr": "9. 🇦🇹 Avusturya 18 puan",
+"vi": "9. 🇦🇹 Áo 18 điểm"
 },
 "9. 🇩🇰 Denmark 2 pts": {
 "ar": "9. 🇩🇰 الدنمارك نقطتان",
@@ -1819,6 +1973,20 @@
 "tr": "MAVİ vs TURUNCU: her vuruşta kılıç büyüyor!",
 "vi": "XANH vs CAM: mỗi cú đánh lại làm thanh kiếm to thêm!"
 },
+"Balls start inside three spinning rings of numbered bricks. Every hit takes one off a brick; at 0 it breaks and leaves a gap for everyone. The further behind a ball is, the faster it flies. First one out of all three rings wins. Every frame is computed by real physics code. Nothing is scripted or edited.": {
+"ar": "تبدأ الكرات داخل ثلاث حلقات دوارة من طوب مرقّم. كل اصطدام ينقص رقمًا من الطوبة؛ عند الصفر تنكسر وتفتح ثغرة للجميع. كلما تأخرت الكرة أكثر، انطلقت أسرع. الكرة الأولى التي تخرج من الحلقات الثلاث الفوز لها. كل إطار محسوب بكود فيزياء حقيقي. لا شيء مُعدّ مسبقًا أو معدّل.",
+"de": "Die Kugeln starten in drei sich drehenden Ringen aus nummerierten Steinen. Jeder Treffer nimmt einem Stein einen Punkt; bei 0 bricht er und hinterlässt eine Lücke für alle. Je weiter hinten eine Kugel liegt, desto schneller fliegt sie. Wer zuerst aus allen drei Ringen raus ist, gewinnt. Jedes Bild wird von echtem Physikcode berechnet. Nichts ist gescriptet oder geschnitten.",
+"es": "Las bolas empiezan dentro de tres anillos giratorios de ladrillos numerados. Cada golpe le quita uno a un ladrillo; al llegar a 0 se rompe y deja un hueco para todos. Cuanto más atrás esté una bola, más rápido vuela. La primera en salir de los tres anillos gana. Cada fotograma lo calcula código de física real. Nada está guionizado ni editado.",
+"fr": "Les billes démarrent à l'intérieur de trois anneaux tournants de briques numérotées. Chaque impact retire un point à une brique ; à 0, elle se brise et ouvre une brèche pour tout le monde. Plus une bille est en retard, plus elle file vite. La première à sortir des trois anneaux gagne. Chaque image est calculée par un vrai code de physique. Rien n'est scénarisé ni monté.",
+"hi": "गेंदें नंबर वाली ईंटों से बनी तीन घूमती रिंग्स के अंदर से शुरू होती हैं। हर टक्कर से ईंट का एक अंक कम होता है; 0 पर ईंट टूट जाती है और सबके लिए रास्ता बना देती है। गेंद जितनी पीछे होगी, वह उतनी ही तेज़ उड़ेगी। तीनों रिंग्स से सबसे पहले बाहर निकलने वाली गेंद जीतती है। हर फ़्रेम असली फ़िज़िक्स कोड से गणना किया जाता है। कुछ भी स्क्रिप्टेड या एडिट नहीं है।",
+"id": "Bola-bola mulai dari dalam tiga cincin berputar berisi bata bernomor. Setiap tumbukan mengurangi satu dari bata; saat mencapai 0, bata pecah dan membuka celah untuk semua. Makin tertinggal sebuah bola, makin cepat ia melesat. Yang pertama keluar dari ketiga cincin menang. Setiap frame dihitung oleh kode fisika sungguhan. Tidak ada skrip atau editan.",
+"it": "Le biglie partono dentro tre anelli rotanti di mattoncini numerati. Ogni colpo toglie uno a un mattoncino; a 0 si rompe e apre un varco per tutti. Più una biglia è indietro, più vola veloce. Vince chi esce per primo da tutti e tre gli anelli. Ogni fotogramma è calcolato da vero codice di fisica. Niente è scritto a copione o montato.",
+"ja": "ボールは、番号付きのブロックでできた3つの回転リングの中からスタートします。当たるたびにブロックの数字が1つ減り、0になるとブロックが壊れて全員のための隙間ができます。後ろにいるボールほど速く飛びます。3つのリングを最初に抜けたボールの勝ちです。すべてのフレームは本物の物理演算コードで計算されています。台本も編集もありません。",
+"ko": "공은 번호가 적힌 벽돌로 이루어진 세 개의 회전하는 고리 안에서 출발합니다. 맞을 때마다 벽돌의 숫자가 하나씩 줄고, 0이 되면 벽돌이 부서져 모두를 위한 틈이 생깁니다. 뒤처질수록 공은 더 빠르게 날아갑니다. 세 고리를 가장 먼저 빠져나온 공이 우승합니다. 모든 프레임은 실제 물리 코드로 계산됩니다. 대본도 편집도 없습니다.",
+"pt": "As bolas começam dentro de três anéis giratórios de tijolos numerados. Cada batida tira um ponto de um tijolo; quando chega a 0, ele quebra e abre uma brecha para todos. Quanto mais atrás uma bola está, mais rápido ela voa. A primeira a sair dos três anéis vence. Cada quadro é calculado por código de física real. Nada é roteirizado ou editado.",
+"tr": "Toplar, numaralı tuğlalardan oluşan üç dönen halkanın içinde başlıyor. Her çarpma tuğlanın sayısını bir azaltır; 0'a inince tuğla kırılır ve herkes için bir boşluk açar. Top ne kadar geride kalırsa o kadar hızlı uçar. Üç halkanın hepsinden ilk çıkan kazanır. Her kare gerçek fizik koduyla hesaplanır. Hiçbir şey senaryo ya da kurgu değildir.",
+"vi": "Các quả bóng xuất phát bên trong ba vòng xoay gồm những viên gạch có số. Mỗi cú va chạm trừ đi một điểm của viên gạch; khi về 0, viên gạch vỡ và tạo khe hở cho tất cả. Quả bóng càng tụt lại phía sau thì bay càng nhanh. Quả bóng đầu tiên thoát khỏi cả ba vòng sẽ thắng. Mỗi khung hình đều được tính bằng mã vật lý thực sự. Không có kịch bản hay chỉnh sửa nào."
+},
 "Balls with country flags and colors fight to stay inside a shrinking, spinning ring. Last one inside wins. Newest first.": {
 "ar": "كرات تحمل أعلام الدول وألوانها تتقاتل للبقاء داخل حلقة تتقلص وتدور! آخر كرة متبقية في الداخل تفوز. الأحدث أولاً.",
 "de": "Kugeln mit Länderflaggen und -farben kämpfen darum, im schrumpfenden, sich drehenden Ring zu bleiben! Wer als Letzter drinnen ist, gewinnt. Neueste zuerst.",
@@ -1944,6 +2112,20 @@
 "pt": "Bomb tag: CHUTES CAÓTICOS + MODO GIGANTE",
 "tr": "Bomb tag: KAOS VURUŞLARI + DEV MOD",
 "vi": "Bomb tag: ĐÁ LOẠN + CHẾ ĐỘ KHỔNG LỒ"
+},
+"Break out of 3 rings: 6 flags race · Matchday 12": {
+"ar": "اهرب من 3 حلقات: 6 أعلام تتسابق · الجولة 12",
+"de": "Raus aus 3 Ringen: 6 Flaggen im Rennen · Spieltag 12",
+"es": "Sal de 3 anillos: 6 banderas compiten · Jornada 12",
+"fr": "Sortir des 3 anneaux : 6 drapeaux en course · Journée 12",
+"hi": "3 रिंग से बाहर निकलो: 6 झंडे दौड़ में · मैचडे 12",
+"id": "Keluar dari 3 cincin: 6 bendera balapan · Pekan 12",
+"it": "Esci dai 3 anelli: 6 bandiere in gara · Giornata 12",
+"ja": "3つのリングから脱出！6つの国旗がレース · 第12節",
+"ko": "3개의 고리에서 탈출! 6개 국기 레이스 · 12라운드",
+"pt": "Saia dos 3 anéis: 6 bandeiras competem · Rodada 12",
+"tr": "3 halkadan kaç: 6 bayrak yarışta · 12. Hafta",
+"vi": "Thoát khỏi 3 vòng: 6 lá cờ đua · Vòng 12"
 },
 "Champion": {
 "ar": "البطل",
@@ -3709,6 +3891,20 @@
 "tr": "11. Haftadan önceki tablo:",
 "vi": "Bảng xếp hạng trước Vòng 11:"
 },
+"Table before Matchday 12:": {
+"ar": "الترتيب قبل الجولة 12:",
+"de": "Tabelle vor Spieltag 12:",
+"es": "Tabla antes de la Jornada 12:",
+"fr": "Classement avant la Journée 12 :",
+"hi": "मैचडे 12 से पहले की तालिका:",
+"id": "Klasemen sebelum Pekan 12:",
+"it": "Classifica prima della Giornata 12:",
+"ja": "第12節前の順位表：",
+"ko": "12라운드 전 순위표:",
+"pt": "Tabela antes da Rodada 12:",
+"tr": "12. Haftadan önceki tablo:",
+"vi": "Bảng xếp hạng trước Vòng 12:"
+},
 "Table before Matchday 2:": {
 "ar": "الترتيب قبل الجولة 2:",
 "de": "Tabelle vor Spieltag 2:",
@@ -4129,6 +4325,20 @@
 "tr": "⏮ Önceki: 10. Hafta →",
 "vi": "⏮ Trước đó: Vòng 10 →"
 },
+"⏮ Previous: Matchday 11 →": {
+"ar": "⏮ السابق: الجولة 11 ←",
+"de": "⏮ Zurück: Spieltag 11 →",
+"es": "⏮ Anterior: Jornada 11 →",
+"fr": "⏮ Précédent : Journée 11 →",
+"hi": "⏮ पिछला: मैचडे 11 →",
+"id": "⏮ Sebelumnya: Pekan 11 →",
+"it": "⏮ Precedente: Giornata 11 →",
+"ja": "⏮ 前へ：第11節 →",
+"ko": "⏮ 이전: 11라운드 →",
+"pt": "⏮ Anterior: Rodada 11 →",
+"tr": "⏮ Önceki: 11. Hafta →",
+"vi": "⏮ Trước: Vòng 11 →"
+},
 "⏮ Previous: Matchday 2 →": {
 "ar": "⏮ السابق: الجولة 2 ←",
 "de": "⏮ Zurück: Spieltag 2 →",
@@ -4507,6 +4717,20 @@
 "tr": "🌍 Bu videoda: 🇮🇪 İrlanda, 🇦🇹 Avusturya, 🇳🇱 Hollanda, 🇧🇪 Belçika, 🇩🇪 Almanya, 🇬🇧 Birleşik Krallık, 🇨🇭 İsviçre",
 "vi": "🌍 Trong video này: 🇮🇪 Ireland, 🇦🇹 Áo, 🇳🇱 Hà Lan, 🇧🇪 Bỉ, 🇩🇪 Đức, 🇬🇧 Anh, 🇨🇭 Thụy Sĩ"
 },
+"🌍 In this one: 🇮🇪 Ireland, 🇺🇸 USA, 🇸🇪 Sweden, 🇫🇮 Finland, 🇳🇴 Norway, 🇬🇧 UK": {
+"ar": "🌍 في هذا الفيديو: 🇮🇪 أيرلندا، 🇺🇸 أمريكا، 🇸🇪 السويد، 🇫🇮 فنلندا، 🇳🇴 النرويج، 🇬🇧 المملكة المتحدة",
+"de": "🌍 Diesmal dabei: 🇮🇪 Irland, 🇺🇸 USA, 🇸🇪 Schweden, 🇫🇮 Finnland, 🇳🇴 Norwegen, 🇬🇧 Großbritannien",
+"es": "🌍 En este: 🇮🇪 Irlanda, 🇺🇸 EE. UU., 🇸🇪 Suecia, 🇫🇮 Finlandia, 🇳🇴 Noruega, 🇬🇧 Reino Unido",
+"fr": "🌍 Au programme : 🇮🇪 Irlande, 🇺🇸 États-Unis, 🇸🇪 Suède, 🇫🇮 Finlande, 🇳🇴 Norvège, 🇬🇧 Royaume-Uni",
+"hi": "🌍 इस बार: 🇮🇪 आयरलैंड, 🇺🇸 अमेरिका, 🇸🇪 स्वीडन, 🇫🇮 फ़िनलैंड, 🇳🇴 नॉर्वे, 🇬🇧 यूके",
+"id": "🌍 Kali ini: 🇮🇪 Irlandia, 🇺🇸 AS, 🇸🇪 Swedia, 🇫🇮 Finlandia, 🇳🇴 Norwegia, 🇬🇧 Inggris",
+"it": "🌍 In questo video: 🇮🇪 Irlanda, 🇺🇸 USA, 🇸🇪 Svezia, 🇫🇮 Finlandia, 🇳🇴 Norvegia, 🇬🇧 Regno Unito",
+"ja": "🌍 今回の参加国：🇮🇪 アイルランド、🇺🇸 アメリカ、🇸🇪 スウェーデン、🇫🇮 フィンランド、🇳🇴 ノルウェー、🇬🇧 イギリス",
+"ko": "🌍 이번 참가국: 🇮🇪 아일랜드, 🇺🇸 미국, 🇸🇪 스웨덴, 🇫🇮 핀란드, 🇳🇴 노르웨이, 🇬🇧 영국",
+"pt": "🌍 Neste: 🇮🇪 Irlanda, 🇺🇸 EUA, 🇸🇪 Suécia, 🇫🇮 Finlândia, 🇳🇴 Noruega, 🇬🇧 Reino Unido",
+"tr": "🌍 Bu sefer: 🇮🇪 İrlanda, 🇺🇸 ABD, 🇸🇪 İsveç, 🇫🇮 Finlandiya, 🇳🇴 Norveç, 🇬🇧 İngiltere",
+"vi": "🌍 Lần này có: 🇮🇪 Ireland, 🇺🇸 Mỹ, 🇸🇪 Thụy Điển, 🇫🇮 Phần Lan, 🇳🇴 Na Uy, 🇬🇧 Anh"
+},
 "🌍 In this one: 🇮🇹 Italy, 🇬🇧 UK, 🇳🇱 Netherlands, 🇸🇪 Sweden, 🇺🇸 USA, 🇵🇱 Poland, 🇫🇷 France, 🇯🇵 Japan": {
 "ar": "🌍 في هذا: 🇮🇹 إيطاليا، 🇬🇧 المملكة المتحدة، 🇳🇱 هولندا، 🇸🇪 السويد، 🇺🇸 الولايات المتحدة، 🇵🇱 بولندا، 🇫🇷 فرنسا، 🇯🇵 اليابان",
 "de": "🌍 Dabei: 🇮🇹 Italien, 🇬🇧 Vereinigtes Königreich, 🇳🇱 Niederlande, 🇸🇪 Schweden, 🇺🇸 USA, 🇵🇱 Polen, 🇫🇷 Frankreich, 🇯🇵 Japan",
@@ -4786,6 +5010,20 @@
 "pt": "🏆 Physics Arena World League, Rodada 11 de 20. Pontos: 10/6/4/2/1 para os lugares 1-5. A nova tabela está no final do vídeo.",
 "tr": "🏆 Physics Arena World League, 20 haftanın 11.'si. Puanlar: 1-5. sıralar için 10/6/4/2/1. Yeni tablo videonun sonunda!",
 "vi": "🏆 Physics Arena World League, Vòng 11 trên 20. Điểm: 10/6/4/2/1 cho các vị trí 1-5. Bảng xếp hạng mới ở cuối video."
+},
+"🏆 Physics Arena World League, Matchday 12 of 20. Points: 10/6/4/2/1 for places 1-5. The new table is at the end of the video.": {
+"ar": "🏆 Physics Arena World League، الجولة 12 من 20. النقاط: 10/6/4/2/1 للمراكز من 1 إلى 5. الترتيب الجديد في نهاية الفيديو.",
+"de": "🏆 Physics Arena World League, Spieltag 12 von 20. Punkte: 10/6/4/2/1 für Platz 1-5. Die neue Tabelle steht am Ende des Videos.",
+"es": "🏆 Physics Arena World League, Jornada 12 de 20. Puntos: 10/6/4/2/1 para los puestos 1-5. La nueva tabla está al final del video.",
+"fr": "🏆 Physics Arena World League, Journée 12 sur 20. Points : 10/6/4/2/1 pour les places 1 à 5. Le nouveau classement est à la fin de la vidéo.",
+"hi": "🏆 Physics Arena World League, 20 में से मैचडे 12। अंक: पहले 5 स्थानों के लिए 10/6/4/2/1। नई तालिका वीडियो के अंत में है।",
+"id": "🏆 Physics Arena World League, Pekan 12 dari 20. Poin: 10/6/4/2/1 untuk posisi 1-5. Klasemen terbaru ada di akhir video.",
+"it": "🏆 Physics Arena World League, Giornata 12 di 20. Punti: 10/6/4/2/1 per i posti 1-5. La nuova classifica è alla fine del video.",
+"ja": "🏆 Physics Arena World League、第12節（全20節）。ポイント：1〜5位に10/6/4/2/1点。新しい順位表は動画の最後にあります。",
+"ko": "🏆 Physics Arena World League, 20라운드 중 12라운드. 1~5위 득점: 10/6/4/2/1점. 새로운 순위표는 영상 끝에 있습니다.",
+"pt": "🏆 Physics Arena World League, Rodada 12 de 20. Pontos: 10/6/4/2/1 para as posições 1-5. A nova tabela está no final do vídeo.",
+"tr": "🏆 Physics Arena World League, 20 haftanın 12. haftası. Puanlar: 1-5. sıralar için 10/6/4/2/1. Yeni tablo videonun sonunda.",
+"vi": "🏆 Physics Arena World League, Vòng 12 trên 20. Điểm: 10/6/4/2/1 cho các vị trí 1-5. Bảng xếp hạng mới ở cuối video."
 },
 "🏆 Physics Arena World League, Matchday 2 of 20. Points: 10/6/4/2/1 for places 1-5. The new table is at the end of the video.": {
 "ar": "🏆 Physics Arena World League، الجولة 2 من 20. النقاط: 10/6/4/2/1 للمراكز 1-5. الترتيب الجديد في نهاية الفيديو.",

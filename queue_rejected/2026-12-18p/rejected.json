@@ -1,0 +1,72 @@
+{
+ "problems": [
+  "duration 11.12s outside 12-59s"
+ ],
+ "render": {
+  "duration": 11.12,
+  "winner": "POLAND",
+  "participants": [
+   "UK",
+   "POLAND",
+   "NETHERLANDS",
+   "GERMANY"
+  ],
+  "ko_order": [
+   "NETHERLANDS",
+   "GERMANY",
+   "UK"
+  ],
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 762
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-18p.mp4.sheet.png",
+  "spec": {
+   "seed": 72939,
+   "participants": "countries",
+   "countries": [
+    "GB",
+    "PL",
+    "NL",
+    "DE"
+   ],
+   "n": 4,
+   "_ab": {
+    "cold_open_ab": "off",
+    "outro_ab": "short"
+   },
+   "cold_open": false,
+   "outro": "short",
+   "start": "counter",
+   "damage": 27,
+   "damage_ramp": 0.06,
+   "_tuned": {
+    "winner_t": 9.44,
+    "max_quiet": 4.01,
+    "pacing_ok": true,
+    "max_no_hit": 0.92,
+    "climax_ratio": 1.52,
+    "climax_ok": true
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 762,
+   "winner_t": 9.438888888889725,
+   "max_quiet": 4.01,
+   "pacing_ok": true,
+   "max_no_hit": 0.92,
+   "climax_ratio": 1.52,
+   "climax_ok": true
+  },
+  "layout_audit": {
+   "text_on_token": {
+    "seconds": 0.05,
+    "what": "KO!",
+    "at": 7.9
+   }
+  }
+ }
+}
