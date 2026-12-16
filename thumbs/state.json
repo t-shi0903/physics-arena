@@ -32,8 +32,8 @@
  "short": {
   "champion": "hook",
   "challengers": [
-   "closeup",
-   "action"
+   "action",
+   "closeup"
   ],
   "trial": null,
   "history": [
@@ -96,6 +96,20 @@
       "impr": 91,
       "ctr": 0.0,
       "avd_s": 15.9
+     }
+    }
+   },
+   {
+    "at": "2026-12-16T05:13+00:00",
+    "champion": "hook",
+    "challenger": "closeup",
+    "verdict": "no_data",
+    "videos": 8,
+    "pooled": {
+     "closeup": {
+      "impr": 17,
+      "ctr": 0.0,
+      "avd_s": null
      }
     }
    }
