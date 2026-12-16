@@ -60,3 +60,4 @@ in 2D ball battles and 3D physics experiments). Readers: planner (step 3), autop
 | 2 | Side-by-side course comparisons ("Straight vs Zigzag Funnel: Which Empties First?") reach 20-90k views/day from channels with <300 subs and are already being copied. | competitor_watch 12-15 (A) | our marble races are one course, many balls | NEW_FORMATS candidate #2 "twin course duel" |
 | 3 | One escalating number per event (x2 strings per bounce, power x10 per floor) + "guess" titles -> 0.3-1M views on brand-new channels. | competitor_watch 12-15 (A) | not tried | candidate #3 (3D doubling) + clone_clash knob idea |
 
+| 4 | Web search 2026-12-16 for "grow vs split / linear vs exponential ball simulation" found no other channel doing growth-law duels yet (only maths explainers): the Boinkverse pattern is still fresh in our niche. | web search (C, thin) | none yet | built `law_duel` (3 laws, 3 pairs) and queued 2026-12-21r; judge on the early curve vs median |

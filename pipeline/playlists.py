@@ -56,6 +56,8 @@ DESCRIPTIONS = {
                  "out first? Newest first.",
     "Ring Escape": "Ring escape races: balls break numbered bricks of three spinning rings. First one out wins. "
                    "Newest first.",
+    "Law Duel": "Law duels: two sides, two different rules (grow, split or build on every bounce). First to fill "
+                "its share of the arena wins. Newest first.",
     "Bomb Tag": "Bomb tag in a physics arena: don't hold the bomb when it explodes. Newest first.",
     "Physics Tournaments": "Knockout tournaments between countries, every match freshly simulated. Newest first.",
     "Physics Grand Prix": "Grand prix: every country plays every event, points decide the champion. Newest first.",

@@ -13,7 +13,7 @@ whole new formats, on both channels.
   Shorts; then `performance()` decides whether it becomes an exploit format. Register a new 2D format there.
 
 ## Next candidates (from competitor research, research/COMPETITORS.md — take the top one that fits the channel)
-1. 2D **rule duel** (seen: Boinkverse "Grow vs Split", 2026-12-16): each team follows a different growth law
+1. ~~2D **rule duel**~~ -> built 2026-12-16 as `law_duel` (GROW / SPLIT / BUILD). Was: (seen: Boinkverse "Grow vs Split", 2026-12-16): each team follows a different growth law
    (grows on wall hit / splits in two / speeds up / eats / magnet), race to fill X % of the circle; the slow-starting
    exponential law overtakes late = built-in reversal. Live % bar per team with a goal tick. Knobs for distinct.py:
    which pair of laws, goal %, arena shape. Our own look and rules, not their video.
@@ -56,3 +56,4 @@ every step must look clearly different; top_up also skips flat combos, but scree
 | 2026-12-15 | 2D | clone_clash | 1v1: every wall bounce clones, enemies pop 1-for-1, underdog clones x2, squeeze | 2026-12-19r |
 | 2026-12-15 | 2D | ring_escape | 4-6 balls break numbered bricks of 3 spinning rings; behind = faster; first out wins | 2026-12-18r |
 | 2026-12-15 | 3D | lab3d stages blade / gap / balls + exp height | knife edge, tiny gap, steel-ball carpet, drop height (14 of 30 new combos pass the contrast screen) | lab queue (top_up, new stages first) |
+| 2026-12-16 | 2D | law_duel | 2 teams, 2 different growth laws (GROW bigger / SPLIT new ball / BUILD brick that stays) per bounce, first to fill 28 % of the arena; behind = BOOST (law x3, chevron mark), TURBO at 60 %; knobs = law pair (3), goal | 2026-12-21r (marble tiny -> queue_hold) |

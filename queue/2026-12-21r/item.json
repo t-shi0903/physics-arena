@@ -1,59 +1,48 @@
 {
  "id": "2026-12-21r",
- "sim": "marble_race",
+ "sim": "law_duel",
  "spec": {
-  "seed": 51229,
-  "twists": [
-   "tiny"
+  "seed": 69634,
+  "n": 2,
+  "laws": [
+   "GROW",
+   "SPLIT"
   ],
-  "n": 8,
-  "participants": "countries",
-  "countries": [
-   "DE",
-   "DK",
-   "IS",
-   "GB",
-   "NO",
-   "FI",
-   "SE",
-   "NL"
-  ],
-  "target_seconds": 20,
-  "layout": "press"
+  "goal": 0.28,
+  "participants": "colors",
+  "colors": [
+   "RED",
+   "GREEN"
+  ]
  },
- "variant_key": "variety:marble_race:tiny:nordic:8",
+ "variant_key": "explore:law_duel:Red grows, Green splits. Who fills the arena first?",
  "meta": {
-  "title": "Lava race with tiny marbles",
+  "title": "Red grows, Green splits. Who fills the arena first?",
   "tags": [
    "physics",
    "simulation",
    "satisfying",
-   "marble race",
-   "lava",
-   "race",
-   "countries",
-   "flags"
+   "law duel",
+   "grow vs split",
+   "versus",
+   "1v1"
   ],
-  "first_comment": "Small balls, big lava energy."
+  "first_comment": "Exponential growth: slow, slow, slow, everywhere.",
+  "thumb_text": "GROW vs SPLIT"
  },
  "labels": {
-  "participants": "countries",
-  "group": "nordic",
-  "n": 8,
-  "rule": "marble_race",
-  "format": "marble_race",
-  "twist": "tiny",
-  "rule_detail": "TINY MARBLES",
+  "participants": "colors",
+  "group": "colors",
+  "n": 2,
+  "rule": "law_duel",
   "league": false,
-  "title_style": "twist_suffix",
-  "hook": "twist_banner",
-  "ending": "winner+question",
-  "source": "variety.py",
-  "novelty": "twist",
   "role": "explore",
-  "rerolled": "distinct: R5 retired twist heavy_end: unreadable on one watch -> same format, new condition",
-  "layout": "press",
-  "machines": "new-2026-12-16"
+  "format": "law_duel",
+  "source": "variety.py",
+  "novelty": "new_format",
+  "hook": "number_hook+question",
+  "ending": "winner+question",
+  "laws": "GROW+SPLIT"
  },
- "hypothesis": "ツイスト『TINY MARBLES』（marble_race）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
+ "hypothesis": "\u65b0\u5f62\u5f0f law_duel\uff082026-12-16, \u7af6\u5408 Boinkverse\u300eGrow vs Split\u300f\u3092\u53c2\u8003\u306b\u72ec\u81ea\u5316\uff09: 2\u3064\u306e\u9055\u3046\u6210\u9577\u30eb\u30fc\u30eb\uff08GROW/SPLIT/BUILD\uff09\u3067\u9663\u5730%\u3092\u7af6\u3046\u3002\u4f38\u3073\u65b9\u306e\u9055\u3044\u3067\u7d42\u76e4\u306b\u9006\u8ee2\u304c\u8d77\u304d\u308b\uff0b\u9045\u308c\u305f\u5074BOOST\u3002\u521d\u52d5\u30ab\u30fc\u30d6\u3068 stayed \u3092\u65e2\u5b58\u5f62\u5f0f\u306e\u4e2d\u592e\u5024\u3068\u6bd4\u3079\u308b"
 }

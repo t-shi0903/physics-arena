@@ -48,6 +48,12 @@ FORMAT["ring_escape"] = {   # new format 2026-12-15
     "tags": ["#physics", "#simulation", "#ringescape", "#satisfying", "#shorts"],
     "series": "Ring Escape",
 }
+FORMAT["law_duel"] = {   # new format 2026-12-16
+    "phrase": "law duel",
+    "rule": "Two sides, two different rules. Every bounce, GROW makes that ball bigger, SPLIT adds a new ball, BUILD lays a brick that stays. The side that falls behind gets a boost (its rule works three times). The first side to cover the goal share of the arena wins.",
+    "tags": ["#physics", "#simulation", "#growvssplit", "#satisfying", "#shorts"],
+    "series": "Law Duel",
+}
 FORMAT["tournament_long"] = {
     "phrase": "knockout physics tournament",
     "rule": "Every match is a brand-new physics simulation (sword duels and marble races), best of 3, so any match can turn around.",

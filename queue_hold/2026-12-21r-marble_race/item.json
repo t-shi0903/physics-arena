@@ -1,0 +1,59 @@
+{
+ "id": "2026-12-21r",
+ "sim": "marble_race",
+ "spec": {
+  "seed": 51229,
+  "twists": [
+   "tiny"
+  ],
+  "n": 8,
+  "participants": "countries",
+  "countries": [
+   "DE",
+   "DK",
+   "IS",
+   "GB",
+   "NO",
+   "FI",
+   "SE",
+   "NL"
+  ],
+  "target_seconds": 20,
+  "layout": "press"
+ },
+ "variant_key": "variety:marble_race:tiny:nordic:8",
+ "meta": {
+  "title": "Lava race with tiny marbles",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "marble race",
+   "lava",
+   "race",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "Small balls, big lava energy."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "nordic",
+  "n": 8,
+  "rule": "marble_race",
+  "format": "marble_race",
+  "twist": "tiny",
+  "rule_detail": "TINY MARBLES",
+  "league": false,
+  "title_style": "twist_suffix",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "variety.py",
+  "novelty": "twist",
+  "role": "explore",
+  "rerolled": "distinct: R5 retired twist heavy_end: unreadable on one watch -> same format, new condition",
+  "layout": "press",
+  "machines": "new-2026-12-16"
+ },
+ "hypothesis": "ツイスト『TINY MARBLES』（marble_race）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
+}

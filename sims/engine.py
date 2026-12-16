@@ -861,6 +861,20 @@ def draw_icon(ctx, key, x, y, size, t=0.0, rgb=(0.45, 1.0, 0.95), alpha=1.0, d=1
     elif key == "UNJAM":                        # gust from below: up arrows with wavy tails
         for xx in (-0.4, 0.0, 0.4):
             _arrow(ctx, xx * s + w_ * 4, 0.7 * s, xx * s, -0.45 * s, lw * 0.8, s * 0.2)
+    elif key == "SPLIT":                        # one ball -> two balls (law_duel)
+        ctx.new_path(); ctx.arc(-0.45 * s, 0, 0.24 * s, 0, 2 * math.pi); ctx.fill()
+        _arrow(ctx, -0.16 * s, 0, 0.12 * s, -0.28 * s, lw * 0.6, s * 0.13)
+        _arrow(ctx, -0.16 * s, 0, 0.12 * s, 0.28 * s, lw * 0.6, s * 0.13)
+        for yy in (-0.42, 0.42):
+            ctx.new_path(); ctx.arc(0.42 * s, yy * s, 0.2 * s, 0, 2 * math.pi); ctx.fill()
+    elif key == "BUILD":                        # a wall of bricks growing (law_duel)
+        for (xx, yy) in ((-0.5, 0.25), (0.0, 0.25), (0.5, 0.25), (-0.25, -0.2), (0.25, -0.2)):
+            ctx.new_path(); ctx.rectangle((xx - 0.22) * s, (yy - 0.19) * s, 0.44 * s, 0.38 * s); ctx.fill()
+        _arrow(ctx, 0, -0.42 * s, 0, -0.72 * s, lw * 0.6, s * 0.13)
+    elif key == "X2":                           # two stacked chevrons up = double rate (comeback mark)
+        for yy in (0.25, -0.15):
+            ctx.new_path(); ctx.move_to(-0.45 * s, (yy + 0.3) * s); ctx.line_to(0, (yy - 0.1) * s)
+            ctx.line_to(0.45 * s, (yy + 0.3) * s); ctx.set_line_width(lw * 1.3); ctx.stroke()
     else:
         ctx.new_path(); ctx.arc(0, 0, 0.3 * s, 0, 2 * math.pi); ctx.fill()
     ctx.restore()

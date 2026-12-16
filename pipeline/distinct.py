@@ -70,6 +70,8 @@ def cond(item):
         for k, base in (("cut_every", 2.7), ("speed", None)):
             if s.get(k) is not None and base:
                 t.add(f"{k}:" + _bucket(s[k], base))
+    elif sim == "law_duel":
+        t.add("laws:" + "+".join(sorted(s.get("laws") or ["GROW", "SPLIT"])))   # which pair of laws; sides/goal do not count
     elif sim == "marble_race":
         t.add("layout:" + str(s.get("layout") or "classic"))   # course family (2026-12-15); colour theme alone doesn't count
         for k in ("stages", "sections"):

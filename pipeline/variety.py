@@ -251,7 +251,7 @@ ROLE_BY_SLOT = {"p": "exploit", "q": "series", "r": "explore", "s": "exploit"}
 SERIES_SIMS = ("marble_race", "bomb_tag", "sword_battle", "territory_war", "shrinking_arena", "ring_escape")   # league-capable sims this file can build (territory_war:
 # the planner queues it by hand); n >= 6 so most of the 12-country roster plays each matchday
 EXPLOIT_SIMS = ("sword_battle", "shrinking_arena", "bomb_tag", "marble_race", "territory_war",
-                "clone_clash", "ring_escape")   # sims this file can re-make
+                "clone_clash", "ring_escape", "law_duel")   # sims this file can re-make
 COLOR_PAIRS = [("GREEN", "PURPLE"), ("ORANGE", "CYAN"), ("YELLOW", "PINK"), ("RED", "GREEN"), ("BLUE", "ORANGE"),
                ("PURPLE", "YELLOW"), ("CYAN", "RED"), ("PINK", "LIME")]
 EXPLOIT_JOKES = {
@@ -296,7 +296,19 @@ NEW_SIMS = {
                   "The gap moves. Your pick panics."],
         "tags": ["escape", "ring escape", "race"],
     },
+    "law_duel": {   # 2026-12-16: two teams, two growth laws (GROW / SPLIT / BUILD), first to fill the goal % wins
+        "titles_c": ["{a} {va}, {b} {vb}. Who fills the arena first?", "{A} vs {B}: which law fills the arena?",
+                     "{a} can only {la}. {b} can only {lb}. Who wins?", "{A} or {B}? First to {g}% wins"],
+        "titles_f": ["{A} vs {B}: which flag fills the arena first?", "One flag can only {la}, one can only {lb}",
+                     "{A} or {B}? First flag to {g}% wins", "Every bounce: {la} or {lb}. Pick a side"],
+        "jokes": ["Linear growth walked in confident. Then the maths arrived.", "Bricks don't move. That's the whole plan.",
+                  "Exponential growth: slow, slow, slow, everywhere.", "Being behind triples your law. Plot armour.",
+                  "Big ball energy versus a hundred tiny opinions.", "Nobody asked the arena if it wanted roommates."],
+        "tags": ["law duel", "grow vs split", "versus", "1v1"],
+    },
 }
+LAW_VERB = {"GROW": ("grows", "grow"), "SPLIT": ("splits", "split"), "BUILD": ("builds", "build")}
+LAW_PAIRS = [("GROW", "SPLIT"), ("GROW", "BUILD"), ("SPLIT", "BUILD")]
 
 
 def new_counts():
@@ -312,10 +324,18 @@ def make_new(item_id, sim, rng, titles, comments, role="explore"):
     cfg = NEW_SIMS[sim]
     seed = rng.randint(1, 99999)
     grp = rng.choice(["colors", "big5", "anglo", "west"]) if sim == "ring_escape" else rng.choice(["colors", "colors", "anglo"])
-    n = 2 if sim == "clone_clash" else rng.choice([4, 5, 6])
+    n = 2 if sim in ("clone_clash", "law_duel") else rng.choice([4, 5, 6])
     spec = {"seed": seed, "n": n}
+    law = {}
+    if sim == "law_duel":   # the pair of laws is the condition (distinct.py); a pair not used lately comes first
+        used = [tuple(sorted(it.get("spec", {}).get("laws") or ())) for _, it in _items() if it.get("sim") == "law_duel"]
+        pairs = sorted(LAW_PAIRS, key=lambda p: (used.count(tuple(sorted(p))), rng.random()))
+        la, lb = pairs[0] if rng.random() < 0.5 else pairs[0][::-1]
+        spec.update(laws=[la, lb], goal=0.28)
+        law = {"A": la.title(), "B": lb.title(), "la": la.lower(), "lb": lb.lower(), "va": LAW_VERB[la][0],
+               "vb": LAW_VERB[lb][0], "g": 28}
     if grp == "colors":
-        if sim == "clone_clash":
+        if sim in ("clone_clash", "law_duel"):
             a, b = rng.choice(COLOR_PAIRS)
             spec.update(participants="colors", colors=[a, b])
         else:
@@ -327,7 +347,9 @@ def make_new(item_id, sim, rng, titles, comments, role="explore"):
         spec["countries"] = pick_flags(rng, GROUPS[grp], n)
         spec["n"] = n = len(spec["countries"])
         pool = cfg["titles_f"]
-    fmt = {"n": n, "a": (spec.get("colors") or ["", ""])[0], "b": (spec.get("colors") or ["", ""])[-1]}
+    fmt = {"n": n, "a": (spec.get("colors") or ["", ""])[0], "b": (spec.get("colors") or ["", ""])[-1], **law}
+    if law:
+        fmt["a"], fmt["b"] = fmt["a"].title(), fmt["b"].title()
     opts = [t.format(**fmt) for t in pool if t.format(**fmt) not in titles]
     jokes = [j for j in cfg["jokes"] if j not in comments]
     if not opts or not jokes:
@@ -335,11 +357,13 @@ def make_new(item_id, sim, rng, titles, comments, role="explore"):
     title = rng.choice(opts)
     it = {"id": item_id, "sim": sim, "spec": spec, "variant_key": f"{role}:{sim}:{title}",
           "meta": {"title": title, "tags": ["physics", "simulation", "satisfying"] + cfg["tags"],
-                   "first_comment": rng.choice(jokes)},
+                   "first_comment": rng.choice(jokes),
+                   **({"thumb_text": f"{law['A'].upper()} vs {law['B'].upper()}"} if law else {})},
           "labels": {"participants": spec["participants"], "group": grp, "n": n, "rule": sim, "league": False,
                      "role": role, "format": sim, "source": "variety.py",
                      "novelty": "new_format" if role == "explore" else "exploit",
-                     "hook": "number_hook+question", "ending": "winner+question"},
+                     "hook": "number_hook+question", "ending": "winner+question",
+                     **({"laws": "+".join(spec["laws"])} if law else {})},
           "hypothesis": (f"新形式 {sim}（2026-12-15）: 1つの問い＋衝突ごとに動く数字（research 2026-12-14）。"
                          "初動カーブと stayed を既存形式の中央値と比べ、勝てば実績枠へ")}
     comments.add(it["meta"]["first_comment"])
