@@ -2085,6 +2085,20 @@
 "tr": "Etkinlik 10: KAÇIŞ HALKASI – Ağır Halka (8 ülke)",
 "vi": "Nội dung 10: VÒNG THOÁT HIỂM – Vòng nặng (8 quốc gia)"
 },
+"Event 10: ESCAPE RING – Spinning Exits (8 countries)": {
+"ar": "الحدث 10: ESCAPE RING – مخارج دوارة (8 دول)",
+"de": "Event 10: ESCAPE RING – Rotierende Ausgänge (8 Länder)",
+"es": "Evento 10: ESCAPE RING – Salidas giratorias (8 países)",
+"fr": "Épreuve 10 : ESCAPE RING – Sorties tournoyantes (8 pays)",
+"hi": "इवेंट 10: ESCAPE RING – घूमते एग्ज़िट (8 देश)",
+"id": "Event 10: ESCAPE RING – Jalan Keluar Berputar (8 negara)",
+"it": "Evento 10: ESCAPE RING – Uscite rotanti (8 paesi)",
+"ja": "種目10：ESCAPE RING – くるくる出口（8か国）",
+"ko": "종목 10: ESCAPE RING – 빙글빙글 출구 (8개국)",
+"pt": "Evento 10: ESCAPE RING – Saídas giratórias (8 países)",
+"tr": "Etkinlik 10: ESCAPE RING – Dönen Çıkışlar (8 ülke)",
+"vi": "Sự kiện 10: ESCAPE RING – Lối thoát xoay vòng (8 quốc gia)"
+},
 "Event 10: ESCAPE RING – Triple Exit Spin (8 countries)": {
 "ar": "الحدث 10: ESCAPE RING – دوران الخروج الثلاثي (8 دول)",
 "de": "Event 10: ESCAPE RING – Dreifach-Ausgangsdrehung (8 Länder)",
@@ -2183,6 +2197,20 @@
 "tr": "Etkinlik 12: BOMBA TOPACI – Mıknatıs Çekirdeği (8 ülke)",
 "vi": "Nội dung 12: ĐÁNH BOM ĐUỔI BẮT – Lõi nam châm (8 quốc gia)"
 },
+"Event 12: BOMB TAG – Mystery Items (8 countries)": {
+"ar": "الحدث 12: BOMB TAG – عناصر غامضة (8 دول)",
+"de": "Event 12: BOMB TAG – Mystery-Items (8 Länder)",
+"es": "Evento 12: BOMB TAG – Objetos misteriosos (8 países)",
+"fr": "Épreuve 12 : BOMB TAG – Objets mystères (8 pays)",
+"hi": "इवेंट 12: BOMB TAG – मिस्ट्री आइटम (8 देश)",
+"id": "Event 12: BOMB TAG – Item Misterius (8 negara)",
+"it": "Evento 12: BOMB TAG – Oggetti misteriosi (8 paesi)",
+"ja": "種目12：BOMB TAG – ミステリーアイテム（8か国）",
+"ko": "종목 12: BOMB TAG – 미스터리 아이템 (8개국)",
+"pt": "Evento 12: BOMB TAG – Itens misteriosos (8 países)",
+"tr": "Etkinlik 12: BOMB TAG – Gizemli Eşyalar (8 ülke)",
+"vi": "Sự kiện 12: BOMB TAG – Vật phẩm bí ẩn (8 quốc gia)"
+},
 "Event 12: BOMB TAG – Vortex Bumpers (8 countries)": {
 "ar": "الحدث 12: BOMB TAG – نابضات دوامية (8 دول)",
 "de": "Event 12: BOMB TAG – Wirbel-Bumper (8 Länder)",
@@ -2196,6 +2224,20 @@
 "pt": "Evento 12: BOMB TAG – Impulsores de vórtice (8 países)",
 "tr": "Etkinlik 12: BOMB TAG – Girdap Tamponları (8 ülke)",
 "vi": "Sự kiện 12: BOMB TAG – Bumper xoáy (8 quốc gia)"
+},
+"Event 1: BOMB TAG – Vortex (16 countries)": {
+"ar": "الحدث 1: BOMB TAG – الدوامة (16 دولة)",
+"de": "Event 1: BOMB TAG – Wirbel (16 Länder)",
+"es": "Evento 1: BOMB TAG – Vórtice (16 países)",
+"fr": "Épreuve 1 : BOMB TAG – Vortex (16 pays)",
+"hi": "इवेंट 1: BOMB TAG – भंवर (16 देश)",
+"id": "Event 1: BOMB TAG – Pusaran (16 negara)",
+"it": "Evento 1: BOMB TAG – Vortice (16 paesi)",
+"ja": "種目1：BOMB TAG – ヴォルテックス（16か国）",
+"ko": "종목 1: BOMB TAG – 소용돌이 (16개국)",
+"pt": "Evento 1: BOMB TAG – Vórtice (16 países)",
+"tr": "Etkinlik 1: BOMB TAG – Girdap (16 ülke)",
+"vi": "Sự kiện 1: BOMB TAG – Xoáy nước (16 quốc gia)"
 },
 "Event 1: BOMB TAG – Vortex Bumpers (16 countries)": {
 "ar": "الحدث 1: BOMB TAG – دوّارات الدوامة (16 دولة)",
@@ -2267,6 +2309,20 @@
 "tr": "Etkinlik 2: BOMBA OYUNU – Şok Dalgaları (16 ülke)",
 "vi": "Vòng 2: BOM TAG – Sóng xung kích (16 quốc gia)"
 },
+"Event 2: ESCAPE RING – Low Gravity (16 countries)": {
+"ar": "الحدث 2: ESCAPE RING – جاذبية منخفضة (16 دولة)",
+"de": "Event 2: ESCAPE RING – Niedrige Schwerkraft (16 Länder)",
+"es": "Evento 2: ESCAPE RING – Baja gravedad (16 países)",
+"fr": "Épreuve 2 : ESCAPE RING – Faible gravité (16 pays)",
+"hi": "इवेंट 2: ESCAPE RING – कम गुरुत्व (16 देश)",
+"id": "Event 2: ESCAPE RING – Gravitasi Rendah (16 negara)",
+"it": "Evento 2: ESCAPE RING – Bassa gravità (16 paesi)",
+"ja": "種目2：ESCAPE RING – 低重力（16か国）",
+"ko": "종목 2: ESCAPE RING – 저중력 (16개국)",
+"pt": "Evento 2: ESCAPE RING – Baixa gravidade (16 países)",
+"tr": "Etkinlik 2: ESCAPE RING – Düşük Yerçekimi (16 ülke)",
+"vi": "Sự kiện 2: ESCAPE RING – Trọng lực thấp (16 quốc gia)"
+},
 "Event 2: ESCAPE RING – Spinning Exits (16 countries)": {
 "ar": "الحدث 2: ESCAPE RING – مخارج دوّارة (16 دولة)",
 "de": "Event 2: ESCAPE RING – Rotierende Ausgänge (16 Länder)",
@@ -2294,6 +2350,20 @@
 "pt": "Evento 3: BOMB TAG – Caos Gigante (16 países)",
 "tr": "Etkinlik 3: BOMB TAG – Dev Kaos (16 ülke)",
 "vi": "Sự kiện 3: BOMB TAG – Hỗn Loạn Khổng Lồ (16 quốc gia)"
+},
+"Event 3: BOMB TAG – Magnet Core (16 countries)": {
+"ar": "الحدث 3: BOMB TAG – النواة المغناطيسية (16 دولة)",
+"de": "Event 3: BOMB TAG – Magnetkern (16 Länder)",
+"es": "Evento 3: BOMB TAG – Núcleo magnético (16 países)",
+"fr": "Épreuve 3 : BOMB TAG – Noyau magnétique (16 pays)",
+"hi": "इवेंट 3: BOMB TAG – मैग्नेट कोर (16 देश)",
+"id": "Event 3: BOMB TAG – Inti Magnet (16 negara)",
+"it": "Evento 3: BOMB TAG – Nucleo magnetico (16 paesi)",
+"ja": "種目3：BOMB TAG – マグネットコア（16か国）",
+"ko": "종목 3: BOMB TAG – 자석 코어 (16개국)",
+"pt": "Evento 3: BOMB TAG – Núcleo magnético (16 países)",
+"tr": "Etkinlik 3: BOMB TAG – Mıknatıs Çekirdeği (16 ülke)",
+"vi": "Sự kiện 3: BOMB TAG – Lõi nam châm (16 quốc gia)"
 },
 "Event 3: ESCAPE RING – Floaty Triple (16 countries)": {
 "ar": "الفعالية 3: حلقة الهروب – ثلاثية عائمة (16 دولة)",
@@ -2393,6 +2463,20 @@
 "tr": "Etkinlik 5: BOMB TAG – Tampon Arenası (12 ülke)",
 "vi": "Sự kiện 5: BOMB TAG – Đấu Trường Bumper (12 quốc gia)"
 },
+"Event 5: BOMB TAG – Laser Sweep (12 countries)": {
+"ar": "الحدث 5: BOMB TAG – مسح الليزر (12 دولة)",
+"de": "Event 5: BOMB TAG – Laserwischer (12 Länder)",
+"es": "Evento 5: BOMB TAG – Barrido láser (12 países)",
+"fr": "Épreuve 5 : BOMB TAG – Balayage laser (12 pays)",
+"hi": "इवेंट 5: BOMB TAG – लेज़र स्वीप (12 देश)",
+"id": "Event 5: BOMB TAG – Sapuan Laser (12 negara)",
+"it": "Evento 5: BOMB TAG – Spazzata laser (12 paesi)",
+"ja": "種目5：BOMB TAG – レーザースイープ（12か国）",
+"ko": "종목 5: BOMB TAG – 레이저 쓸기 (12개국)",
+"pt": "Evento 5: BOMB TAG – Varredura de laser (12 países)",
+"tr": "Etkinlik 5: BOMB TAG – Lazer Süpürme (12 ülke)",
+"vi": "Sự kiện 5: BOMB TAG – Quét laser (12 quốc gia)"
+},
 "Event 5: ESCAPE RING – Floaty Triple (12 countries)": {
 "ar": "الحدث 5: ESCAPE RING – ثلاثي عائم (12 دولة)",
 "de": "Event 5: ESCAPE RING – Schwebendes Dreifach (12 Länder)",
@@ -2463,6 +2547,20 @@
 "tr": "Etkinlik 6: BOMBA TOPACI – Girdap (12 ülke)",
 "vi": "Nội dung 6: ĐÁNH BOM ĐUỔI BẮT – Xoáy nước (12 quốc gia)"
 },
+"Event 6: ESCAPE RING – Floaty Triple (12 countries)": {
+"ar": "الحدث 6: ESCAPE RING – الثلاثي العائم (12 دولة)",
+"de": "Event 6: ESCAPE RING – Schwebendes Dreifach (12 Länder)",
+"es": "Evento 6: ESCAPE RING – Triple flotante (12 países)",
+"fr": "Épreuve 6 : ESCAPE RING – Triple flottant (12 pays)",
+"hi": "इवेंट 6: ESCAPE RING – फ्लोटी ट्रिपल (12 देश)",
+"id": "Event 6: ESCAPE RING – Tiga Melayang (12 negara)",
+"it": "Evento 6: ESCAPE RING – Triplo fluttuante (12 paesi)",
+"ja": "種目6：ESCAPE RING – ふわふわトリプル（12か国）",
+"ko": "종목 6: ESCAPE RING – 둥둥 트리플 (12개국)",
+"pt": "Evento 6: ESCAPE RING – Triplo flutuante (12 países)",
+"tr": "Etkinlik 6: ESCAPE RING – Süzülen Üçlü (12 ülke)",
+"vi": "Sự kiện 6: ESCAPE RING – Ba bồng bềnh (12 quốc gia)"
+},
 "Event 6: ESCAPE RING – Low Gravity (12 countries)": {
 "ar": "الحدث 6: ESCAPE RING – جاذبية منخفضة (12 دولة)",
 "de": "Event 6: ESCAPE RING – Niedrige Schwerkraft (12 Länder)",
@@ -2476,6 +2574,20 @@
 "pt": "Evento 6: ESCAPE RING – Baixa Gravidade (12 países)",
 "tr": "Etkinlik 6: ESCAPE RING – Düşük Yerçekimi (12 ülke)",
 "vi": "Sự kiện 6: ESCAPE RING – Trọng Lực Thấp (12 quốc gia)"
+},
+"Event 7: BOMB TAG – Chaos Kicks (12 countries)": {
+"ar": "الحدث 7: BOMB TAG – ركلات الفوضى (12 دولة)",
+"de": "Event 7: BOMB TAG – Chaos-Tritte (12 Länder)",
+"es": "Evento 7: BOMB TAG – Patadas caóticas (12 países)",
+"fr": "Épreuve 7 : BOMB TAG – Coups chaotiques (12 pays)",
+"hi": "इवेंट 7: BOMB TAG – केओस किक्स (12 देश)",
+"id": "Event 7: BOMB TAG – Tendangan Kacau (12 negara)",
+"it": "Evento 7: BOMB TAG – Calci caotici (12 paesi)",
+"ja": "種目7：BOMB TAG – カオスキック（12か国）",
+"ko": "종목 7: BOMB TAG – 혼돈의 킥 (12개국)",
+"pt": "Evento 7: BOMB TAG – Chutes caóticos (12 países)",
+"tr": "Etkinlik 7: BOMB TAG – Kaotik Tekmeler (12 ülke)",
+"vi": "Sự kiện 7: BOMB TAG – Cú đá hỗn loạn (12 quốc gia)"
 },
 "Event 7: BOMB TAG – Mystery Items (12 countries)": {
 "ar": "الحدث 7: BOMB TAG – عناصر غامضة (12 دولة)",
@@ -2672,6 +2784,20 @@
 "pt": "Final: BREAKOUT – Fuga Rápida (4 países)",
 "tr": "Final: BREAKOUT – Hızlı Kaçış (4 ülke)",
 "vi": "Chung kết: BREAKOUT – Thoát Nhanh (4 quốc gia)"
+},
+"Final: BREAKOUT – Hard Bricks (4 countries)": {
+"ar": "النهائي: BREAKOUT – طوب صلب (4 دول)",
+"de": "Finale: BREAKOUT – Harte Steine (4 Länder)",
+"es": "Final: BREAKOUT – Ladrillos duros (4 países)",
+"fr": "Finale : BREAKOUT – Briques solides (4 pays)",
+"hi": "फाइनल: BREAKOUT – कठोर ईंटें (4 देश)",
+"id": "Final: BREAKOUT – Batu Bata Keras (4 negara)",
+"it": "Finale: BREAKOUT – Mattoni duri (4 paesi)",
+"ja": "決勝：BREAKOUT – ハードブリック（4か国）",
+"ko": "결승: BREAKOUT – 단단한 벽돌 (4개국)",
+"pt": "Final: BREAKOUT – Tijolos duros (4 países)",
+"tr": "Final: BREAKOUT – Sert Tuğlalar (4 ülke)",
+"vi": "Chung kết: BREAKOUT – Gạch cứng (4 quốc gia)"
 },
 "Final: ESCAPE RING – Heavy Ring (4 countries)": {
 "ar": "النهائي: حلقة الهروب – الحلقة الثقيلة (4 دول)",
@@ -3708,6 +3834,20 @@
 "pt": "A World League do Physics Arena em ordem, começando pela Rodada 1. 12 países, uma só tabela, uma rodada nova todo dia. Cada quadro é física real: nada é roteirizado. Escolha seu país e acompanhe-o até o topo.",
 "tr": "Physics Arena World League, 1. Maç Günü'nden başlayarak sırayla. 12 ülke, tek bir tablo, her gün yeni bir maç günü. Her kare gerçek fizik: hiçbir şey senaryolu değil. Ülkeni seç ve zirveye kadar takip et!",
 "vi": "World League của Physics Arena theo thứ tự, bắt đầu từ Vòng 1. 12 quốc gia, một bảng xếp hạng, mỗi ngày một vòng mới. Mọi khung hình đều là vật lý thật: không có gì được dàn dựng sẵn. Chọn đất nước của bạn và theo dõi đến tận đỉnh!"
+},
+"The Physics Grand Prix: 16 Countries, 15 Events, 1 Winner": {
+"ar": "سباق الفيزياء الكبير: 16 دولة، 15 حدثًا، فائز واحد!",
+"de": "Der Physik-Grand-Prix: 16 Länder, 15 Events, 1 Gewinner",
+"es": "El Gran Premio de Física: 16 países, 15 eventos, 1 ganador",
+"fr": "Le Grand Prix de Physique : 16 pays, 15 épreuves, 1 gagnant",
+"hi": "फिजिक्स ग्रैंड प्रिक्स: 16 देश, 15 इवेंट, 1 विजेता",
+"id": "Grand Prix Fisika: 16 Negara, 15 Event, 1 Pemenang",
+"it": "Il Gran Premio della Fisica: 16 paesi, 15 eventi, 1 vincitore",
+"ja": "フィジックス・グランプリ：16の国、15の種目、優勝は1名！",
+"ko": "피직스 그랑프리: 16개국, 15개 종목, 우승자 1명!",
+"pt": "O Grande Prêmio da Física: 16 países, 15 eventos, 1 vencedor",
+"tr": "Fizik Grand Prix'si: 16 Ülke, 15 Etkinlik, 1 Kazanan",
+"vi": "Giải Đua Vật Lý: 16 quốc gia, 15 sự kiện, 1 nhà vô địch"
 },
 "The exit spins fast. Can your pick survive? (8 colors)": {
 "ar": "المخرج يدور بسرعة. هل سيصمد اختيارك؟ (8 ألوان)",
