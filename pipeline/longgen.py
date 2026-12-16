@@ -37,9 +37,11 @@ RING = [   # shrinking_arena opts already used in grand prix renders (no unteste
 BOMB = [   # owner 2026-12-16: only effects that read on one watch (see sims/grand_prix_long.SAFE_STAGES)
     ("BUMPER ARENA", ["bumpers"]), ("GIANT MODE", ["giant"]), ("CLASSIC BOMB", [], {}),
     ("FAST BOMB", [], {"speed": 720.0}), ("GIANT BUMPERS", ["giant", "bumpers"]),   # two static, visible conditions
+    ("SPINNER ARENA", ["spinner"]), ("ORBIT ARENA", ["orbit"]),   # 2026-12-16: solid obstacles that act to the end
 ]
 TERRITORY = [("PAINT RUSH", {}), ("FAST CUTS", {"cut_every": 3.0})]   # no war/conquest wording (flag respect rule)
-SWORD = [("GIANT SWORDS", ["giant"]), ("BUMPER SWORDS", ["bumpers"]), ("CLASSIC SWORDS", [])]
+SWORD = [("GIANT SWORDS", ["giant"]), ("BUMPER SWORDS", ["bumpers"]), ("CLASSIC SWORDS", []),
+         ("SPINNER SWORDS", ["spinner"])]
 
 BREAKOUT = [("BREAKOUT", {}), ("FAST BREAKOUT", {"speed": 760.0}), ("HARD BRICKS", {"hp": [4, 5, 5]})]
 # ring_escape (2026-12-15) handles 4-6 balls: grand final only. Owner 12-15: long videos felt like the same match

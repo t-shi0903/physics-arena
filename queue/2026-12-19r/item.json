@@ -4,7 +4,7 @@
  "spec": {
   "seed": 70492,
   "twists": [
-   "giant"
+   "spinner"
   ],
   "n": 6,
   "participants": "countries",
@@ -16,11 +16,11 @@
    "DE",
    "DK"
   ],
-  "hook_sub": "Touch to pass it | Twist: Giant Mode"
+  "hook_sub": "Touch to pass it | Twist: Spinner"
  },
- "variant_key": "variety:bomb_tag:giant:nordic:6",
+ "variant_key": "variety:bomb_tag:spinner:nordic:6",
  "meta": {
-  "title": "Bomb tag but everyone is GIANT",
+  "title": "Bomb tag, but a spinning bar guards the middle",
   "tags": [
    "physics",
    "simulation",
@@ -30,7 +30,7 @@
    "countries",
    "flags"
   ],
-  "first_comment": "Same arena. Way less room."
+  "first_comment": "The bar spins. Nobody relaxes."
  },
  "labels": {
   "participants": "countries",
@@ -38,15 +38,16 @@
   "n": 6,
   "rule": "bomb_tag",
   "format": "bomb_tag",
-  "twist": "giant",
-  "rule_detail": "GIANT MODE",
+  "twist": "spinner",
+  "rule_detail": "SPINNER",
   "league": false,
   "title_style": "twist_suffix",
   "hook": "twist_banner",
   "ending": "winner+question",
   "source": "variety.py",
   "novelty": "twist",
-  "role": "explore"
+  "role": "explore",
+  "effect_v": "2026-12-16"
  },
- "hypothesis": "ツイスト『GIANT MODE』（bomb_tag）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
+ "hypothesis": "新効果 SPINNER（中で回る棒、円と一緒に短くなり終盤ほど速い＝最後まで効く）。オーナーが好んだ『中の障害物』型の2つ目。同形式の効果なしと比べ再生・維持率（effects.py）"
 }

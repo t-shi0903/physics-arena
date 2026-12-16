@@ -197,6 +197,11 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   (`marble_race.LAYOUTS` / `variety.MARBLE_LAYOUTS`, spec.layout counts as a condition); owner 2026-12-16 ("毎回単調、同じ仕組み"):
   every family now has moving MACHINES (`MOTOR_KINDS`: wrecking ball, wall pistons, flippers, tilters, sliding floor
   with a running hole; kinematic, ≥80 px clearance from static parts so nothing is crushed) — add new machines there. League slot formats: 6.
+  **Effects = things inside the arena that act to the END (owner 2026-12-16 evening, EFFECTS.md, PLAYBOOK 33)**:
+  bumpers merge into one MEGA centre bumper as the ring closes (never vanish), SPINNER / ORBIT BUMPERS shrink with the
+  ring and spin faster at the end, rocket fires a 4th time at 84 %. Every live twist needs a readability card in
+  `pipeline/effects.py` (tests/effects_check.py); review.py prints the effect scoreboard (KEEP/REWORK/RETIRE vs the
+  same format without effect). Planner/new-format task: add at least one effect from `effects.BACKLOG` per cycle.
 - **New formats on a cadence (owner 2026-12-15: "形式は定期的に増やしてや")**: a Claude scheduled task builds one new
   format every 3 days, alternating 2D / 3D lab (`NEW_FORMATS.md`: procedure + log). New 2D formats are registered in
   `variety.NEW_SIMS` and get the explore slot first until each has 3 Shorts. 2026-12-15: clone_clash, ring_escape.

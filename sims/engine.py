@@ -218,6 +218,14 @@ TWISTS = {
                   "events": [(0.45, "announce", "MAGNET ON!")], "pull": (0.45, 900.0)},
     "vortex":    {"kinds": ("arena",), "name": "VORTEX", "title": "inside a spinning vortex",
                   "events": [(0.35, "announce", "VORTEX!"), (0.72, "announce", "VORTEX x2!")], "swirl": (0.35, 520.0, 0.72)},
+    # 2026-12-16 (owner: obstacles inside the arena read at once; keep the effect to the END): a solid bar turning
+    # round the centre. It shortens with a closing ring and turns faster as the ring closes (built-in climax).
+    "spinner":   {"kinds": ("arena",), "name": "SPINNER", "title": "but a spinning bar guards the middle",
+                  "events": [(0.04, "announce", "SPINNER!")], "spinner": (1.35, 0.60)},
+    # two big bumpers circling the arena on one arm; the arm shortens with the ring, so at the end they orbit tight
+    # round the middle like one double bumper
+    "orbit":     {"kinds": ("arena",), "name": "ORBIT BUMPERS", "title": "but two bumpers orbit the arena",
+                  "events": [(0.04, "announce", "ORBIT!")], "orbit": (0.95, 0.52)},
     "giant":     {"kinds": ("arena",), "name": "GIANT MODE", "title": "but everyone is GIANT",
                   "events": [(0.02, "announce", "GIANT MODE!")], "radius_mul": 1.22},
     "items":     {"kinds": ("arena",), "name": "MYSTERY ITEMS", "title": "but mystery items drop in",
@@ -246,9 +254,10 @@ TWISTS = {
                   "events": [(0.02, "announce", "TINY MODE!")], "radius_mul": 0.8},
     # visible comeback device (2026-12-13): the marble nearest the lava gets a rocket -- ~0.9 s of thrust along its
     # own path with a flame trail; the final one fires for the last two (same rule for everyone, no words needed)
+    # 2026-12-16 (owner: an effect should run through to the end): a 4th rocket for the final stretch
     "rocket":    {"kinds": ("course",), "name": "LAST-PLACE ROCKET", "title": "but last place gets a rocket",
                   "events": [(0.22, "rocket", "ROCKET!", 1), (0.44, "rocket", "ROCKET!!", 1),
-                             (0.68, "rocket", "DOUBLE ROCKET!", 2)]},
+                             (0.66, "rocket", "DOUBLE ROCKET!", 2), (0.84, "rocket", "FINAL ROCKET!", 1)]},
 }
 ROCKET_S, ROCKET_A, ROCKET_VMAX = 0.9, 2600.0, 1900.0
 # Owner 2026-12-16 ("特別効果が何してるかわからん。わからんならなくていい。シンプルでわかりやすい効果を大きく"): only
@@ -433,15 +442,38 @@ def apply_twists(w, spec, arena=None, T=None):
         cx, cy, R = arena
         spots = [(0, 0)] + [(0.5 * R * math.cos(a), 0.5 * R * math.sin(a))
                             for a in (math.pi / 4, 3 * math.pi / 4, 5 * math.pi / 4, 7 * math.pi / 4)]
-        for dx, dy in spots:
+        for k, (dx, dy) in enumerate(spots):
             c = pymunk.Circle(w.space.static_body, BUMPER_R, (cx + dx, cy + dy))
             c.elasticity, c.friction = 1.1, 0.0
             w.space.add(c)
-            tw["pegs"].append({"shape": c, "pos": (cx + dx, cy + dy), "r": BUMPER_R, "hit": -9.0})
+            tw["pegs"].append({"shape": c, "pos": (cx + dx, cy + dy), "r": BUMPER_R, "hit": -9.0, "outer": k > 0})
+    T_ = T
+    for key, kind in (("spinner", "bar"), ("orbit", "pair")):
+        if key in keys and arena:
+            cx, cy, R = arena
+            omega, frac = TWISTS[key][key]
+            body = pymunk.Body(body_type=pymunk.Body.KINEMATIC)
+            body.position = (cx, cy)
+            body.angular_velocity = omega * (1 if (spec.get("seed", 0) % 2) else -1)
+            L = frac * R
+            if kind == "bar":
+                shapes = [pymunk.Segment(body, (-L, 0), (L, 0), SPINNER_W)]
+            else:
+                shapes = [pymunk.Circle(body, ORBIT_R, (L, 0)), pymunk.Circle(body, ORBIT_R, (-L, 0))]
+            for sh in shapes:
+                sh.elasticity, sh.friction = 1.05, 0.0
+            w.space.add(body, *shapes)
+            tw.setdefault("movers", []).append({"key": key, "kind": kind, "body": body, "shapes": shapes, "L": L,
+                                                "L0": L, "frac": frac, "omega": omega, "hit": -9.0})
+    tw["R0"] = arena[2] if arena else None
     w.tw = tw
 
 
-BUMPER_R = 46   # 2026-12-16: was 30 -- big enough to read as a stage piece at phone size, flashes on every hit
+BUMPER_R = 46   # 2026-12-16: was 30 -- big enough to read as a stage piece at phone size
+MEGA_R = 62     # the centre bumper after the outer four merged into it (owner 12-16: "真ん中に1個残る")
+MERGE_S = 0.55  # the outer bumpers slide into the centre over this long
+SPINNER_W = 16  # half thickness of the SPINNER bar
+ORBIT_R = 44    # ORBIT BUMPERS radius
 
 
 def _live(w):
@@ -523,13 +555,71 @@ def _twist_tick(w, h):
             q = b["body"].position
             if math.hypot(q.x - p["pos"][0], q.y - p["pos"][1]) < p["r"] + b["r"] + 3:
                 p["hit"] = t
-    if tw["pegs"] and hasattr(w, "R") and tw["arena"]:   # bumpers vanish as a shrinking arena reaches them
-        cx, cy, _ = tw["arena"]
+    if tw["arena"] and hasattr(w, "R"):
+        _stage_follow_ring(w, tw, t)
+
+
+def _ball_room(w):
+    """Free width a ball needs to get past an obstacle (diameter of the biggest live ball + a margin)."""
+    live = _live(w)
+    return 2.0 * max((b["r"] for b in live), default=36) + 26
+
+
+def _stage_follow_ring(w, tw, t):
+    """Owner 2026-12-16: a stage effect must not just vanish when the ring closes; it stays to the end.
+    BUMPERS: when the closing wall reaches the outer four, they slide into the centre one, which grows into a MEGA
+    bumper that stays to the last ball (the merge is the visible event). SPINNER / ORBIT: the arm shortens with the
+    ring so a ball always fits between its tip and the wall, and turns faster as the ring closes (climax)."""
+    cx, cy, R0 = tw["arena"]
+    room = _ball_room(w)
+    outer = [p for p in tw["pegs"] if p.get("outer") and p["shape"] is not None]
+    if outer and any(math.hypot(p["pos"][0] - cx, p["pos"][1] - cy) + p["r"] + room > w.R for p in outer):
+        for p in outer:
+            w.space.remove(p["shape"])
+            p["shape"] = None
+            p["merge_t"] = t
+        tw["merge_t"] = t
+        w.events.append((t, "twist", -4, "MERGE"))
+    if tw.get("merge_t") is not None:
+        f = min(1.0, (t - tw["merge_t"]) / MERGE_S)
         for p in tw["pegs"]:
-            if p["shape"] is not None and (math.hypot(p["pos"][0] - cx, p["pos"][1] - cy) + p["r"] + 90 > w.R
-                                           or w.R < 0.75 * tw["arena"][2]):   # small final ring: clear the floor
-                w.space.remove(p["shape"])
-                p["shape"] = None
+            if not p.get("outer") and p["shape"] is not None:
+                r_new = BUMPER_R + (MEGA_R - BUMPER_R) * f
+                r_new = min(r_new, max(BUMPER_R, w.R - room - 4))
+                if abs(r_new - p["r"]) > 0.5:
+                    p["shape"].unsafe_set_radius(r_new)
+                    p["r"] = r_new
+                    w.space.reindex_static()
+    shrink = max(0.0, 1.0 - w.R / R0)          # 0 at the start, ~0.4-0.6 at the end
+    for m in tw.get("movers", ()):
+        if m["kind"] == "bar":
+            L = min(m["L0"], w.R - room - SPINNER_W)
+        else:
+            L = min(m["L0"], w.R - room - ORBIT_R)
+            L = max(L, ORBIT_R + 2)            # the pair closes into one double bumper, never overlaps itself
+        if abs(L - m["L"]) > 1.0:
+            m["L"] = L
+            if m["kind"] == "bar":
+                m["shapes"][0].unsafe_set_endpoints((-L, 0), (L, 0))
+            else:
+                m["shapes"][0].unsafe_set_offset((L, 0))
+                m["shapes"][1].unsafe_set_offset((-L, 0))
+        sgn = 1 if m["body"].angular_velocity >= 0 else -1
+        m["body"].angular_velocity = sgn * m["omega"] * (1 + 1.6 * shrink)
+        if len(_live(w)) <= 1:
+            m["body"].angular_velocity = 0.0
+        for b in _live(w):    # remember hits (for the moment log / a soft glow)
+            q = b["body"].position
+            ang = m["body"].angle
+            ux, uy = math.cos(ang), math.sin(ang)
+            dx, dy = q.x - cx, q.y - cy
+            if m["kind"] == "bar":
+                along = max(-m["L"], min(m["L"], dx * ux + dy * uy))
+                dist = math.hypot(dx - along * ux, dy - along * uy) - SPINNER_W
+            else:
+                dist = min(math.hypot(dx - s_ * m["L"] * ux, dy - s_ * m["L"] * uy) for s_ in (1, -1)) - ORBIT_R
+            if dist < b["r"] + 3:
+                m["hit"] = t
 
 
 def _laser_tick(w, tw, t, h):
@@ -718,6 +808,22 @@ def draw_icon(ctx, key, x, y, size, t=0.0, rgb=(0.45, 1.0, 0.95), alpha=1.0, d=1
         ctx.close_path(); ctx.stroke()
         _arrow(ctx, 0.3 * s, -0.4 * s, 0.75 * s, -0.75 * s, lw * 0.7, s * 0.16)
         _arrow(ctx, -0.75 * s, 0.45 * s, -0.42 * s, 0.25 * s, lw * 0.7, s * 0.16)
+    elif key == "spinner":                      # a bar with two curved arrows round it
+        ctx.new_path(); ctx.set_line_width(lw * 1.6); ctx.move_to(-0.6 * s, 0.35 * s); ctx.line_to(0.6 * s, -0.35 * s)
+        ctx.stroke(); ctx.set_line_width(lw)
+        for a0 in (0.2, math.pi + 0.2):
+            ctx.new_path(); ctx.arc(0, 0, 0.82 * s, a0, a0 + 1.1); ctx.stroke()
+            ex, ey = 0.82 * s * math.cos(a0 + 1.1), 0.82 * s * math.sin(a0 + 1.1)
+            ctx.new_path(); ctx.arc(ex, ey, lw * 1.1, 0, 2 * math.pi); ctx.fill()
+    elif key == "orbit":                        # two hexagons on a circle
+        ctx.new_path(); ctx.arc(0, 0, 0.6 * s, 0, 2 * math.pi); ctx.stroke()
+        for sx in (1, -1):
+            hx, hy = sx * 0.6 * s * 0.8, sx * -0.6 * s * 0.6
+            ctx.new_path()
+            for k in range(6):
+                (ctx.move_to if k == 0 else ctx.line_to)(hx + 0.28 * s * math.cos(math.pi / 3 * k),
+                                                         hy + 0.28 * s * math.sin(math.pi / 3 * k))
+            ctx.close_path(); ctx.fill()
     elif key == "rocket":                       # ball with a flame tail behind it (it shoots forward)
         ctx.new_path(); ctx.arc(0.18 * s, -0.18 * s, 0.3 * s, 0, 2 * math.pi); ctx.fill()
         fl = 1 + 0.15 * math.sin(t * 30)
@@ -767,6 +873,14 @@ def twist_fx(fx, label, y=H / 2, w=None, idx=-1):
     if idx == -2 and tw and tw["items"]:
         x, iy = tw["items"][-1]["pos"]
         fx.ring(x, iy, (1.0, 0.82, 0.1), r0=10, r1=120, life=0.4, width=8)
+        return
+    if idx == -4:   # BUMPERS merge into one MEGA bumper in the centre: no words, a boom where it happens
+        if tw and tw["arena"]:
+            cx, cy, _ = tw["arena"]
+            fx.ring(cx, cy, (0.45, 1.0, 0.95), r0=MEGA_R, r1=MEGA_R + 220, life=0.5, width=12)
+            fx.burst(cx, cy, [(1, 1, 1), (0.45, 1.0, 0.95)], n=22, speed=(250, 650), life=(0.25, 0.5),
+                     size=(4, 8), gravity=0)
+        fx.shake(9, 0.25)
         return
     if idx is not None and idx >= 0 and w is not None and idx < len(w.balls):
         p = w.balls[idx]["body"].position
@@ -888,24 +1002,84 @@ def draw_twists(ctx, w, t=0.0):
     _draw_fields(ctx, w, tw)
     for p in tw["pegs"]:
         if p["shape"] is None:
+            mt = p.get("merge_t")
+            if mt is None or not tw["arena"] or not 0 <= w.t - mt < MERGE_S:
+                continue
+            f = (w.t - mt) / MERGE_S             # sliding into the centre bumper (the merge is the event)
+            f = f * f * (3 - 2 * f)
+            cx, cy, _ = tw["arena"]
+            x = p["pos"][0] + (cx - p["pos"][0]) * f
+            y = p["pos"][1] + (cy - p["pos"][1]) * f
+            _hex(ctx, x, y, BUMPER_R * (1 - 0.5 * f), 0.0, t, alpha=1.0 - 0.6 * f)
             continue
-        x, y = p["pos"]
-        pulse = 0.5 + 0.5 * math.sin(t * 8)   # a hexagonal bumper: must not look like a participant disc
-        flash = max(0.0, 1.0 - (w.t - p["hit"]) / 0.25)
-        hexa = [(x + p["r"] * math.cos(math.pi / 3 * k), y + p["r"] * math.sin(math.pi / 3 * k)) for k in range(6)]
-        ctx.new_path()
-        for k, q in enumerate(hexa):
-            (ctx.move_to if k == 0 else ctx.line_to)(*q)
-        ctx.close_path()
-        ctx.set_source_rgb(0.08 + 0.85 * flash, 0.12 + 0.85 * flash, 0.18 + 0.8 * flash)
-        ctx.fill_preserve()
-        ctx.set_source_rgba(0.45, 1.0, 0.95, 0.6 + 0.4 * pulse)
-        ctx.set_line_width(9 + 8 * flash)
+        flash = 0.35 * max(0.0, 1.0 - (w.t - p["hit"]) / 0.25)   # owner 12-16: a flash is not needed -> subtle
+        _hex(ctx, p["pos"][0], p["pos"][1], p["r"], flash, t)
+    for m in tw.get("movers", ()):
+        _draw_mover(ctx, tw, m, w.t)
+
+
+def _hex(ctx, x, y, r, flash, t, alpha=1.0):
+    """A hexagonal bumper: must not look like a participant disc."""
+    pulse = 0.5 + 0.5 * math.sin(t * 8)
+    hexa = [(x + r * math.cos(math.pi / 3 * k), y + r * math.sin(math.pi / 3 * k)) for k in range(6)]
+    ctx.new_path()
+    for k, q in enumerate(hexa):
+        (ctx.move_to if k == 0 else ctx.line_to)(*q)
+    ctx.close_path()
+    ctx.set_source_rgba(0.08 + 0.85 * flash, 0.12 + 0.85 * flash, 0.18 + 0.8 * flash, alpha)
+    ctx.fill_preserve()
+    ctx.set_source_rgba(0.45, 1.0, 0.95, (0.6 + 0.4 * pulse) * alpha)
+    ctx.set_line_width(9 + 8 * flash)
+    ctx.stroke()
+    ctx.new_path()
+    ctx.set_source_rgba(0.45, 1.0, 0.95, 0.9 * alpha)
+    ctx.arc(x, y, 7 + 0.1 * r, 0, 2 * math.pi)
+    ctx.fill()
+
+
+def _draw_mover(ctx, tw, m, t):
+    """SPINNER: a solid striped bar with a hub (stripes make the turning obvious). ORBIT: two hexagonal bumpers on a
+    faint arm, with a short motion arc behind each."""
+    cx, cy, _ = tw["arena"]
+    ang = m["body"].angle
+    ux, uy = math.cos(ang), math.sin(ang)
+    L = m["L"]
+    if m["kind"] == "bar":
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang)
+        ctx.new_path(); ctx.set_line_cap(1)
+        ctx.set_source_rgba(1.0, 0.62, 0.15, 1.0); ctx.set_line_width(2 * SPINNER_W + 8)
+        ctx.move_to(-L, 0); ctx.line_to(L, 0); ctx.stroke()
+        ctx.new_path(); ctx.set_source_rgb(0.12, 0.08, 0.04); ctx.set_line_width(2 * SPINNER_W - 6)
+        ctx.move_to(-L, 0); ctx.line_to(L, 0); ctx.stroke()
+        ctx.set_source_rgba(1.0, 0.62, 0.15, 0.9); ctx.set_line_width(2 * SPINNER_W - 10)
+        ctx.set_line_cap(0); ctx.set_dash([22, 22], 0)
+        ctx.new_path(); ctx.move_to(-L + 10, 0); ctx.line_to(L - 10, 0); ctx.stroke()
+        ctx.set_dash([])
+        ctx.new_path(); ctx.set_source_rgb(1.0, 0.62, 0.15); ctx.arc(0, 0, SPINNER_W + 12, 0, 2 * math.pi); ctx.fill()
+        ctx.new_path(); ctx.set_source_rgb(0.12, 0.08, 0.04); ctx.arc(0, 0, 9, 0, 2 * math.pi); ctx.fill()
+        ctx.restore()
+        # motion smear at both tips (shows the direction and the speed)
+        sgn = 1 if m["body"].angular_velocity >= 0 else -1
+        sweep = min(0.9, 0.18 * abs(m["body"].angular_velocity))
+        for s_ in (0, math.pi):
+            ctx.new_path(); ctx.set_source_rgba(1.0, 0.62, 0.15, 0.28); ctx.set_line_width(14)
+            a1 = ang + s_
+            ctx.arc(cx, cy, L, a1 - sgn * sweep if sgn > 0 else a1, a1 if sgn > 0 else a1 + sweep)
+            ctx.stroke()
+        return
+    ctx.new_path(); ctx.set_source_rgba(0.45, 1.0, 0.95, 0.18); ctx.set_line_width(6)
+    ctx.arc(cx, cy, L, 0, 2 * math.pi); ctx.stroke()
+    ctx.new_path(); ctx.set_source_rgba(0.45, 1.0, 0.95, 0.35); ctx.set_line_width(5)
+    ctx.move_to(cx - L * ux, cy - L * uy); ctx.line_to(cx + L * ux, cy + L * uy); ctx.stroke()
+    sgn = 1 if m["body"].angular_velocity >= 0 else -1
+    for s_ in (1, -1):
+        x, y = cx + s_ * L * ux, cy + s_ * L * uy
+        a0 = ang + (0 if s_ > 0 else math.pi)
+        ctx.new_path(); ctx.set_source_rgba(0.45, 1.0, 0.95, 0.3); ctx.set_line_width(2 * ORBIT_R * 0.7)
+        sweep = min(0.6, 0.2 * abs(m["body"].angular_velocity))
+        ctx.arc(cx, cy, L, a0 - sweep, a0) if sgn > 0 else ctx.arc(cx, cy, L, a0, a0 + sweep)
         ctx.stroke()
-        ctx.new_path()
-        ctx.set_source_rgba(0.45, 1.0, 0.95, 0.9)
-        ctx.arc(x, y, 7, 0, 2 * math.pi)
-        ctx.fill()
+        _hex(ctx, x, y, ORBIT_R, 0.0, t)
 
 
 def _draw_swaps(ctx, tw, t):

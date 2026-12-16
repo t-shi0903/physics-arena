@@ -100,8 +100,10 @@ def prepare(spec):
 # game instead, preferring one the video does not use yet.
 SAFE_STAGES = {
     "bomb_tag": [("BUMPER ARENA", ["bumpers"], {}), ("GIANT MODE", ["giant"], {}), ("CLASSIC BOMB", [], {}),
-                 ("FAST BOMB", [], {"speed": 720.0}), ("GIANT BUMPERS", ["giant", "bumpers"], {})],
-    "sword_battle": [("GIANT SWORDS", ["giant"], {}), ("BUMPER SWORDS", ["bumpers"], {}), ("CLASSIC SWORDS", [], {})],
+                 ("FAST BOMB", [], {"speed": 720.0}), ("GIANT BUMPERS", ["giant", "bumpers"], {}),
+                 ("SPINNER ARENA", ["spinner"], {}), ("ORBIT ARENA", ["orbit"], {})],
+    "sword_battle": [("GIANT SWORDS", ["giant"], {}), ("BUMPER SWORDS", ["bumpers"], {}), ("CLASSIC SWORDS", [], {}),
+                     ("SPINNER SWORDS", ["spinner"], {})],
 }
 
 

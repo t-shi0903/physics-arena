@@ -37,6 +37,10 @@ TWIST_TEXT = {
     "shockwave": ("but shockwaves keep hitting", ["Every shockwave is a free reroll. Use it wisely.", "Physics said: everybody out of the middle."]),
     "magnet": ("but the center is a magnet", ["The magnet has no favorites. It just wants hugs.", "Running away was never an option."]),
     "vortex": ("inside a spinning vortex", ["Nobody asked for a washing machine. We built one.", "Spin cycle: on. Mercy: off."]),
+    "spinner": ("but a spinning bar guards the middle", ["The bar spins. Nobody relaxes.",
+                                                          "Somebody please oil the spinner. Or don't."]),
+    "orbit": ("but two bumpers orbit the arena", ["Two bumpers on patrol. Zero chill.",
+                                                   "Two moons, zero mercy."]),
     "giant": ("but everyone is GIANT", ["Bigger balls, smaller arena, zero personal space.", "Same arena. Way less room."]),
     "items": ("but mystery items drop in", ["Free item in the middle. What could go wrong?",
                                              "Luck is a skill now. Officially."]),
@@ -55,9 +59,9 @@ TWIST_TEXT = {
 
 FORMATS = {
     # sim: (twists allowed, n choices, base title for stand-alone, base title for league, tags)
-    "bomb_tag": (["bumpers", "giant"], [6, 7, 8],
+    "bomb_tag": (["bumpers", "spinner", "orbit", "giant"], [6, 7, 8],
                  "Bomb tag", "Bomb tag · Matchday {md}", ["hot potato", "bomb"]),
-    "sword_battle": (["bumpers", "giant"], [2, 4, 6],
+    "sword_battle": (["bumpers", "spinner", "orbit", "giant"], [2, 4, 6],
                      "Sword battle", "Sword battle · Matchday {md}", ["sword battle", "battle"]),
     "marble_race": (["bouncy", "tiny", "rocket"], [8, 10],
                     "Lava race", "Lava race · Matchday {md}", ["marble race", "lava", "race"]),
@@ -214,6 +218,13 @@ def plan(ids, seed=None, last_sim=None, prefer_new=None, state=None, league=True
         if prefer_new:   # explore: twists viewers have never seen first
             never = [c for c in pool if "+".join(c[1]) not in prefer_new]
             pool = never + [c for c in pool if c not in never]
+            try:   # then effects that still owe TRIES judged Shorts (pipeline/effects.py, owner 2026-12-16)
+                import effects
+                owed = set(effects.fresh())
+                owe = [c for c in pool if c not in never and set(c[1]) & owed]
+                pool = never + owe + [c for c in pool if c not in never and c not in owe]
+            except Exception:  # noqa: BLE001
+                pass
         if before is not None:   # formats that keep the spacing rule (distinct R1/R3) first
             import distinct
             okf = {f for f in FORMATS if distinct.format_ok(f, before + out)}

@@ -27,6 +27,7 @@ import datetime as dt
 import difflib
 import glob
 import json
+import re
 import os
 import statistics as stt
 import sys
@@ -321,9 +322,18 @@ def blocked(sim, twists):
             return f"twist:{'+'.join(gone)} RETIRED (unreadable on one watch, owner 2026-12-16)"
     except Exception:  # noqa: BLE001
         pass
+    since = {}
+    try:   # a REWORKED effect starts fresh: stalls of videos made before its card's `since` no longer count
+        import effects   # (pipeline/effects.py; owner 2026-12-16: bumpers rebuilt bigger + kept to the end)
+        since = {t: c.get("since", "") for t, c in effects.CARDS.items()}
+    except Exception:  # noqa: BLE001
+        pass
     for t in twists or []:
         for k in (f"twist:{t}", f"sim+twist:{sim}+{t}"):
             if k in bm:
+                ids = re.findall(r"(\d{4}-\d{2}-\d{2})[a-z]+=", bm[k])
+                if ids and since.get(t) and all(d_ < since[t] for d_ in ids):
+                    continue
                 return f"{k} {bm[k]}"
     return None
 

@@ -9,6 +9,14 @@ B = analytics firms with stated data, C = creator blogs (no data shown, often ma
 Automatic input: `research/competitor_watch.md` (weekly, `niche_scan.py watch`: what breaks out in the last 14 days
 in 2D ball battles and 3D physics experiments). Readers: planner (step 3), autopilot Claude task, new-format task.
 
+## Round 2026-12-16b (thread 特殊効果を最後まで効かせて増やす)
+
+| # | outside claim | source (rel.) | our data | action |
+|---|---|---|---|---|
+| 1 | In 2D ball Shorts the container/stage itself is the hook: "Who Will Survive the Hexagon String Battle?", "Ring Conquest", "One Ball, 10 Glass Floors" (264k views/day) — viewers see the setup in frame 1. | research/competitor_watch.md 2026-12-15 (A, API data) | owner: bumpers inside the arena read at once and differentiate (12-16) | stage-object effects first: SPINNER, ORBIT built; effects.BACKLOG |
+| 2 | Breaking things is the strongest pull right now (glass floors, "snapped a million lines", shredding shapes). | same (A) + Ballistic Lab top titles | not tested by us | breakable_walls = next effect (effects.BACKLOG #1) |
+| 3 | Weapon-ball genre (Earclacks) spread on one readable rule per video; app clones (Spin Striker, Weapon Ball Fight) show the arena-gimmick space is crowded. | knowyourmeme.com weapon-ball-battles-earclacks; App Store listings (C) | - | differentiate by stage objects + flags/league, not by weapons |
+
 ## Round 2026-12-16 (thread 2Dの特殊効果をシンプルにする)
 
 | # | outside claim | source (rel.) | our data | action |

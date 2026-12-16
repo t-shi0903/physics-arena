@@ -544,7 +544,7 @@ def apply_entries(item, spec):
 
 # Bump when on-screen rules change so renders kept in actions/cache are made again (flag respect rule 2026-12-10:
 # flags upright and whole, no flag-coloured debris, no X over a flag).
-RENDER_RULES = "telegraph-layouts-2026-12-15"
+RENDER_RULES = "effects-to-end-2026-12-16"   # bumpers merge + spinner/orbit (EFFECTS.md)
 
 
 START_SIMS = {"bomb_tag", "sword_battle", "shrinking_arena", "survival_ring", "territory_war"}

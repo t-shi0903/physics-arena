@@ -204,6 +204,12 @@ def main():
     except Exception as e:  # noqa: BLE001
         print("early report failed:", e)
     longform()
+    try:   # special effects: readability cards + scoreboard vs same-format baseline (pipeline/effects.py, 12-16)
+        import effects
+        print()
+        print(effects.report())
+    except Exception as e:  # noqa: BLE001
+        print("effects report failed:", e)
     try:   # thumbnail switchback tests (pipeline/thumbs.py): champion vs challenger, CTR from results/reach.json
         import thumbs
         print()
