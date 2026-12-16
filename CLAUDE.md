@@ -104,7 +104,7 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
 - **3D lab = second channel "Physics Lab 3D" (@physicslab3dshorts; owner 2026-12-14: keep 2D here, attack from
   another direction with the same machine; sample v3 OK'd "改良・工夫していけばいい")**: `sims/lab3d.py` = single-object
   3D experiments swept 0 % -> 100 % ("0% vs 100% SOFTNESS"), the genre that grew new channels in 2025-26 (2D ball
-  battles: 1/44). **Physics = MuJoCo since 2026-12-15** (`sims/lab3d_mj.py`, owner: "物理的におかしい、めり込み多い、ふわふわ"):
+  battles: 1/44). **Physics = MuJoCo since 2026-12-15, Stable Neo-Hookean since 2026-12-16** (default StVK stayed dented/crumpled; owner "凹みっぱなし？"; spike tips tented, never inside the jelly; moving machine stage `press`) (`sims/lab3d_mj.py`, owner: "物理的におかしい、めり込み多い、ふわふわ"):
   real toy size (1 unit = 10 cm), FEM jelly (Young's modulus from softness) with vertex balls that cannot be pierced,
   native-shape rigid bodies, restitution from the contact spring; `spec.engine` "mj" (default) / "legacy"
   (`sims/lab3d_phys.py`, kept for 2026-12-16L); sanity rejects visible clipping > 6 % of the body size
@@ -125,7 +125,7 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   localizations, health.py [3D] checks, sister-channel lines in both descriptions, no custom-thumbnail calls on lab
   (refused pre-phone-verification; `LAB_THUMBS=1`). **3D long-form** = `sims/lab3d_long.py` (16:9, 13 experiments x 11
   steps + slow motion, ~8.6 min, <15 min because lab cannot post longer; render3d.yml one job per experiment ~2 h;
-  `python sims/lab3d_long.py make <id>` with new combos for the next one). Lab related videos:
+  `python sims/lab3d_long.py make <id>` picks ~20 experiments and, per experiment, only the steps that LOOK different (`pick_values`, owner 2026-12-16: "変化がわからん部分は意味ない"; ~40 min on 4 cores)). Lab related videos:
   `PA_DATA=channels/lab python pipeline/related.py`.
 - **Early-stall watch (owner 2026-12-13: "こういうのもしっかり分析して改善", `pipeline/early.py`)**: produce samples every
   public Short's views every ~30 min for 72 h (`results/early.json`) and compares them with the usual views at the same

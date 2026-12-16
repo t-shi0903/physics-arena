@@ -65,6 +65,10 @@ def body_params(spec, k):
     """Body + world settings of step k for each experiment (everything else stays the same in all 5 steps)."""
     exp, val = spec["exp"], spec["values"][k]
     base_soft = spec.get("softness", 0.6)            # body softness when softness is not the variable
+    if exp == "gravity" and spec["obstacle"] in ("spikes", "pins", "blade") and "softness" not in spec:
+        # 3-10 g on needles: a 60 % jelly was impaled (tips 0.10-0.19 body sizes inside, owner 2026-12-16 "貫通");
+        # a firmer 40 % body still flattens a lot at 10 g and springs back, with tips staying outside
+        base_soft = 0.4
     p = {"soft": base_soft, "restitution": 0.0, "gravity": 1.0, "v0": 0.0, "vx": 0.0, "decay": 0.45}
     if exp == "softness":
         p["soft"] = val / 100
@@ -129,6 +133,8 @@ def obstacle(kind, rng, wide=False):
         s = 0.7
         return [{"type": "sphere", "pos": (i * s, j * s, 0.3), "r": 0.3} for i in range(-3 - w, 4 + w)
                 for j in range(-2 - w, 3 + min(w, 1))]
+    if kind == "press":      # a moving machine (lab3d_mj.PRESS): nothing static, the plate is simulated
+        return []
     if kind == "pins":
         s = 0.55
         return [{"type": "cyl", "pos": (i * s, j * s, 0), "r": 0.07, "h": 1.2} for i in range(-3 - w, 4 + w)
@@ -210,6 +216,10 @@ def prepare(spec):
         top = max([c["pos"][2] + (c["h"] if c["type"] in ("cone", "cyl") else c.get("size", (0, 0, 0))[2] / 2
                                   if c["type"] == "box" else c.get("r", 0)) for c in obstacle(spec["obstacle"], rng)]
                   + [0.0])
+        if spec["obstacle"] == "press":   # the body is set down under the waiting plate, then the plate slams
+            spec.setdefault("drop", round(body_size(spec) / 2 + float(rng.uniform(0.9, 1.1)), 2))
+            spec.setdefault("cam_h", 3.2)
+            spec.setdefault("cam_tz", 2.4)
         spec.setdefault("drop", round(top + body_size(spec) / 2 + float(rng.uniform(3.4, 3.9)), 2))
     spec.setdefault("drop", round(float(rng.uniform(3.5, 3.8)), 2))
     spec.setdefault("tilt", [round(float(v), 2) for v in rng.uniform(-0.3, 0.3, 3)])
@@ -250,9 +260,14 @@ def segment_physics(spec, k):
         r = M.simulate(spec["shape"], size, (x0, 0.04, spec["drop"]), tuple(tilt), (bp["vx"], 0, bp["v0"]),
                        bp.get("spin", (0, 0, 0)), cols, seconds, fps=FPS, soft=v, rigid=bool(bp.get("rigid")),
                        restitution=bp["restitution"], gravity=bp["gravity"], mesh=(V, F),
-                       planar=spec["obstacle"] == "stairs")
-        return {"frames": r["frames"], "events": r["events"], "verts": r["verts"], "faces": np.array(F),
-                "colliders": cols}
+                       planar=spec["obstacle"] == "stairs",
+                       press=M.PRESS if spec["obstacle"] == "press" else None)
+        out = {"frames": r["frames"], "events": r["events"], "verts": r["verts"], "faces": np.array(F),
+               "colliders": cols}
+        if "press_z" in r:
+            out["press_z"] = r["press_z"]
+            out["moving"] = [M.press_box(M.PRESS, z) for z in r["press_z"]]
+        return out
     if bp.get("rigid"):     # hard object: rigid-body impulses (real bounces), the mesh just moves and turns
         I = np.eye(3) * (0.1 * size ** 2 if spec["shape"] == "sphere" else size ** 2 / 6)
         pts = V[:: max(1, len(V) // 400)]
@@ -292,7 +307,9 @@ def scene_json(spec, k, phys, seg_dir, res=RES, samples=8):
     return {
         "fps": FPS, "res": list(res), "samples": samples, "out_dir": seg_dir,
         "stage": {"floor": pal["floor"], "back": 7.0},
-        "colliders": phys["colliders"], "collider_rgb": (0.82, 0.84, 0.9), "collider_metal": 1.0,
+        "colliders": phys["colliders"] + press_parts(phys), "collider_rgb": (0.82, 0.84, 0.9), "collider_metal": 1.0,
+        # the press plate must never be the body's colour: safety yellow, or signal blue under a warm body
+        "accent_rgb": (0.1, 0.45, 1.0) if pal["body"][1] > 0.35 and pal["body"][2] < 0.3 else (1.0, 0.62, 0.05),
         "mesh_npz": os.path.join(seg_dir, "mesh.npz"),
         "body": {"rgb": pal["body"], "rough": 0.12, "coat": 1.0, "sss": 0.0},
         "camera": {"pos": cam, "target": (0, 0, spec.get("cam_tz", 2.0)), "lens": spec.get("lens", 30)},
@@ -304,6 +321,17 @@ def scene_json(spec, k, phys, seg_dir, res=RES, samples=8):
         "world_rgb": (0.012, 0.016, 0.028),
         "view": spec.get("view", "Standard"), "look": spec.get("look", "Medium High Contrast"),
     }
+
+
+def press_parts(phys):
+    """The press plate + its piston rod as colliders animated per frame (anim_z = bottom of each part, scene units)."""
+    if not phys.get("press_z"):
+        return []
+    import lab3d_mj as M
+    sx, sy, sz = M.PRESS["size"]
+    z = [round(float(v), 4) for v in phys["press_z"]]
+    return [{"type": "box", "pos": (0.0, 0.0, z[0] + sz / 2), "size": (sx, sy, sz), "anim_z": z, "accent": True},
+            {"type": "cyl", "pos": (0.0, 0.0, z[0] + sz), "r": 0.45, "h": 12.0, "anim_z": [v + sz for v in z]}]
 
 
 def blender_python():
@@ -676,7 +704,8 @@ def sanity(spec):
         # visible clipping (owner 2026-12-15 "めり込みがまだいっぱい"): surface into an obstacle / a tip or edge into
         # the surface, in body sizes. Legacy renders measured 0.1-0.44; the MuJoCo engine stays under PEN_MAX.
         import lab3d_mj as M
-        pin, pout = M.penetration(ph["verts"], ph["faces"], ph["colliders"], body_size(spec), every=3)
+        cols = [ph["colliders"] + [b] for b in ph["moving"]] if ph.get("moving") else ph["colliders"]
+        pin, pout = M.penetration(ph["verts"], ph["faces"], cols, body_size(spec), every=3)
         pens.append([pin, pout])
         if max(pin, pout) > M.PEN_MAX:
             problems.append(f"segment {k}: clipping {max(pin, pout):.2f} body sizes (max {M.PEN_MAX})")

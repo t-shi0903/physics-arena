@@ -103,7 +103,7 @@ jobs:
         if: steps.slot.outputs.post == 'true'
         with:
           python-version: "3.12"
-      - run: pip install numpy pycairo requests pymunk anthropic mujoco
+      - run: pip install numpy pycairo requests pymunk anthropic "mujoco>=4.1"
         if: steps.slot.outputs.post == 'true'
       - name: Produce and post
         if: steps.slot.outputs.post == 'true'

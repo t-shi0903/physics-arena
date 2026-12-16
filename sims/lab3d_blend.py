@@ -94,8 +94,12 @@ def main(scene_path, f0, f1):
     cyc.data.materials.append(mat("floor", st["floor"], st.get("floor_rough", 0.55)))
     # colliders
     cm = mat("coll", S["collider_rgb"], S.get("collider_rough", 0.25), S.get("collider_metal", 1.0))
+    acc = mat("accent", S.get("accent_rgb", (1.0, 0.62, 0.05)), 0.35, 0.6)    # the press plate: safety yellow, reads as a machine
+    moving = []
     for c in S["colliders"]:
-        add_collider(c, cm)
+        o = add_collider(c, acc if c.get("accent") else cm)
+        if c.get("anim_z"):     # moving machine part: its bottom height per frame (lab3d.press_parts)
+            moving.append((o, c["anim_z"], o.location.z - c["anim_z"][0]))
     # the body: surface mesh animated by a shape key per frame would be heavy; use a frame-change handler
     data = np.load(S["mesh_npz"])
     V = data["verts"]            # (F, Nv, 3)
@@ -118,6 +122,8 @@ def main(scene_path, f0, f1):
         f = min(max(scene.frame_current - 1, 0), len(V) - 1)
         me.vertices.foreach_set("co", V[f].astype(np.float32).ravel())
         me.update()
+        for o, zs, off in moving:
+            o.location.z = zs[min(f, len(zs) - 1)] + off
 
     bpy.app.handlers.frame_change_pre.append(set_frame)
     # camera

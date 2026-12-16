@@ -23,6 +23,12 @@ in 2D ball battles and 3D physics experiments). Readers: planner (step 3), autop
 |---|---|---|---|---|
 | 1 | Breakout 2D ball Shorts right now are ONE rule, stated in the title, visible from frame 1 ("One Ball, 10 Glass Floors: Power 1 → 10B", 9 s, ~264k views/day; "Will the ball escape?" meme genre). | research/competitor_watch.md 2026-12-15 (A, API data); knowyourmeme "Will the Ball Escape" (C) | agrees: twist Shorts median 856 views / 36 % stayed (n=7) vs no twist 1,200 / 48 % (n=24); confounded with the late-12-13 dip, so medium confidence | 10 unreadable twists retired (engine.RETIRED_TWISTS), kept ones enlarged; PLAYBOOK 32 |
 | 2 | Creator guides: "too much on screen" raises swipe-away; one focal point per moment. | contentstudio / opus.pro Shorts retention guides (C, no data shown) | owner watched and could not tell which effect did what | small floating pictograms over tokens removed (TURBO/DANGER/spring) |
+## Round 2026-12-16 (thread 3Dの違和感と長尺の退屈を直す)
+
+| # | outside claim | source (rel.) | our data | action |
+|---|---|---|---|---|
+| 1 | MuJoCo's default 3D flex elasticity is Saint Venant-Kirchhoff "for large displacements and small strains"; StVK is known to soften under compression and to have a stable inverted state, so big squashes stay crumpled. MuJoCo 4.1 adds an experimental Stable Neo-Hookean (mjsFlex.elastic3d = 1, API only). | MuJoCo XMLreference + changelog in the pip package (A) | a 0.14 MPa ball stayed 23 % flat on a plain floor (physical 1.4 %); owner: "凹んで戻るのか凹みっぱなしかわからん" | lab3d_mj.ELASTIC3D = 1 (SNH): bodies squash and spring back (checked on renders) |
+| 2 | The biggest 3D soft-body Shorts are "object x object / machine" interactions (Bouncelegant "0% vs 100% Sphere x Capsule" 1.5M, "Machine x Torus"; 2F2G "Jelly x Curved Marble Arms"), plus hydraulic-press style crush videos that have been a satisfying staple for years. | competitor_watch 3d_softbody (A), YouTube blog "hydraulic press" culture post (A) | ours = one object dropped on a static bed; owner: "見てて面白みがない" | new moving-machine stage "press" (force-limited plate: hard block stops it, jelly goes flat and pops back), queued first by lab3dgen; next: two soft bodies colliding, rotating arms |
 
 ## Round 2026-12-15 (thread 3Dの物理を正確な動きにする)
 

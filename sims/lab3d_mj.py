@@ -27,14 +27,20 @@ SCALE = 0.1            # metres per scene unit: a 2-unit body = 20 cm
 DENSITY = 1000.0       # kg/m^3 (jelly / rubber ~ water)
 RIGID_K = 1.0e6        # contact stiffness (1/s^2): a 20 cm ball at 5 m/s sinks ~5 mm into the floor, then rebounds
 POISSON = float(__import__("os").environ.get("LAB3D_POISSON", "0.42"))
+# Elasticity model (owner 2026-12-16): MuJoCo's default 3D flex model is Saint Venant-Kirchhoff, which softens under
+# compression and has a stable INVERTED state past ~40 % squash: a squashed jelly stayed dented / crumpled (a ball at
+# 0.14 MPa stayed 23 % flat on a plain floor; physical: 1.4 %). 1 = MuJoCo 4.1's Stable Neo-Hookean (mjsFlex.elastic3d,
+# not in MJCF): it resists compression harder the more it is squashed, so every soft body springs back to its shape.
+ELASTIC3D = int(__import__("os").environ.get("LAB3D_SNH", "1"))
 PEN_MAX = 0.06         # body sizes (a 20 cm cube: 12 mm) of visible clipping allowed in any frame
 
 
 # ------------------------------------------------------------------ material
 def young_of(soft):
-    """softness 0..1 -> Young's modulus (Pa). 100 % ~ 1.5 kPa (a jelly that slumps under its own weight),
-    10 % ~ 0.3 MPa (firm rubber). 0 % is a rigid body (not FEM)."""
-    return 10 ** (5.8 - 2.6 * soft)
+    """softness 0..1 -> Young's modulus (Pa). 100 % ~ 3 kPa (a wobbly jelly: squashes to ~40 % on impact and springs
+    back, owner 2026-12-16 "凹んで戻るのか凹みっぱなしかわからん"), 10 % ~ 0.4 MPa (firm rubber). 0 % = rigid body.
+    (Was 1.5 kPa: under its own weight that jelly stayed pancaked, which read as "stuck dented".)"""
+    return 10 ** (5.8 - 2.0 * soft)
 
 
 def damping_ratio(e):
@@ -176,6 +182,40 @@ def project_out(X, cols, floor=0.0):
     return X
 
 
+def tent(X, F, cols, margin=0.03, slope=1.0, reach=0.45):
+    """Owner 2026-12-16 ("貫通したりとか違和感"): a spike or nail tip must never show INSIDE the jelly. The FEM skin
+    is a union of vertex balls one lattice spacing wide, so a needle tip can still slip up between two of them (up to
+    0.19 body sizes at 3-10 g). Where a tip is under the body, the downward-facing skin around it is lifted into a
+    small tent over the tip (a cone of the given slope), which is what a real rubber sheet pressed by a needle does."""
+    tips = []
+    for c in cols:
+        x, y, z = c["pos"]
+        if c["type"] == "cone":
+            tips.append((x, y, z + c["h"], 0.0))
+        elif c["type"] == "cyl" and c["r"] < 0.2:          # thin pins; the wide pole is a flat top, handled by SDF
+            tips.append((x, y, z + c["h"], c["r"]))
+    if not tips:
+        return X
+    T = np.array(tips, float)
+    for f in range(len(X)):
+        V = X[f]
+        N = vertex_normals(V, F)
+        down = N[:, 2] < -0.2
+        lo, hi = V[:, :2].min(0) - reach, V[:, :2].max(0) + reach
+        near = T[((T[:, :2] >= lo) & (T[:, :2] <= hi)).all(1)]
+        if not len(near):
+            continue
+        need = np.full(len(V), -np.inf)
+        for tx, ty, tz, tr in near:
+            rho = np.hypot(V[:, 0] - tx, V[:, 1] - ty)
+            m = down & (rho < reach + tr) & (V[:, 2] < tz + margin + 0.6)
+            if m.any():
+                need[m] = np.maximum(need[m], tz + margin - slope * np.maximum(rho[m] - tr, 0.0))
+        lift = need - V[:, 2]
+        V[:, 2] += np.where(lift > 0, lift, 0.0)
+    return X
+
+
 def taubin(X, F, iters=8, lam=0.6, mu=-0.63):
     """Volume-keeping smoothing of the drawn surface (all frames): the coarse lattice dents a surface around each
     spike tip with folds (285 of 11.6k triangles flipped, seen as dark creases); 8 passes leave ~30, clipping +0.004."""
@@ -213,9 +253,37 @@ def rounded_box_geoms(size, r, mass):
     return "".join(g)
 
 
+# ------------------------------------------------------------------ hydraulic press (owner 2026-12-16 "面白みがない")
+# A moving machine instead of a static bed: a steel plate slams down with a FIXED force, holds, then lifts. A firm
+# body barely gives, a jelly goes flat, and when the plate lifts every soft body visibly springs back to its shape
+# (answers "凹んで戻るのか凹みっぱなしかわからん"). Force-limited (not position-driven), so the squash depends on the
+# material, as with a real press. Plate = a box on a vertical slide joint driven by a speed controller with a force cap.
+PRESS = {"size": (3.0, 3.0, 0.5), "z0": 4.3, "force": 400.0, "mass": 20.0, "t_down": 0.55, "t_up": 1.35,
+         "v_down": 2.2, "v_up": 1.4}
+
+
+def press_xml(pr, s=SCALE):
+    sx, sy, sz = (v * s / 2 for v in pr["size"])
+    zc = pr["z0"] * s + sz
+    return (f'<body name="press" pos="0 0 {zc:.5f}"><joint name="pz" type="slide" axis="0 0 1"/>'
+            f'<geom type="box" size="{sx:.5f} {sy:.5f} {sz:.5f}" mass="{pr["mass"]}"/></body>')
+
+
+def press_force(pr, t, z, v, g, s=SCALE):
+    """Generalised force on the plate's slide joint (N): hold, slam down (capped at pr.force), lift back."""
+    m = pr["mass"]
+    if t < pr["t_down"]:
+        f = 4000.0 * (0.0 - z) - 400.0 * v
+    elif t < pr["t_up"]:
+        f = max(-pr["force"], min(pr["force"], 3000.0 * (-pr["v_down"] - v)))
+    else:
+        f = 2000.0 * ((pr["v_up"] if z < 0 else 0.0) - v) if z < 0 else 4000.0 * (0.0 - z) - 400.0 * v
+    return f + m * g
+
+
 # ------------------------------------------------------------------ simulation
 def simulate(shape, size, pos, rot, vel, spin, cols, seconds, fps=30, soft=0.5, rigid=False, restitution=0.0,
-             friction=0.6, gravity=1.0, mesh=None, n=8, planar=False):
+             friction=0.6, gravity=1.0, mesh=None, n=8, planar=False, press=None):
     """Returns dict(frames (F,N,3) scene units, verts (F,V,3), events [(t, pos, speed)], contacts per frame)."""
     import mujoco
     s = SCALE
@@ -224,6 +292,7 @@ def simulate(shape, size, pos, rot, vel, spin, cols, seconds, fps=30, soft=0.5, 
     p0 = np.asarray(pos, float) * s
     g = 9.81 * gravity
     V, F = mesh
+    pxml = press_xml(press) if press else ""
     if rigid:
         dt = 0.0002
         m = DENSITY * (size * s) ** 3 * (0.5236 if shape == "sphere" else 1.0)
@@ -248,7 +317,7 @@ def simulate(shape, size, pos, rot, vel, spin, cols, seconds, fps=30, soft=0.5, 
  <flag multiccd="enable"/></option>
  <default><geom friction="{friction} 0.005 0.0001" solref="{sref}" solimp="0.9 0.95 0.001"/></default>
  <asset>{assets}</asset><worldbody><geom type="plane" size="5 5 .1"/>{geoms}
- <body name="b" pos="{_f(p0)}" quat="{_f(quat)}">{joint}{body_geom}</body></worldbody></mujoco>"""
+ <body name="b" pos="{_f(p0)}" quat="{_f(quat)}">{joint}{body_geom}</body>{pxml}</worldbody></mujoco>"""
     else:
         dt = 0.0005 if soft < 0.35 else 0.001
         # contacts stiffen with gravity (10 g pressed the jelly 12-15 % of its size into the spikes with 2 ms contacts)
@@ -263,7 +332,7 @@ def simulate(shape, size, pos, rot, vel, spin, cols, seconds, fps=30, soft=0.5, 
         mass = DENSITY * (size * s) ** 3 * (0.5236 if shape == "sphere" else 1.0)
         E = young_of(soft)
         # material damping: firm rubber rings a little, jelly wobbles a few times and settles (no endless jiggle)
-        damp = 0.0015 + 0.004 * soft
+        damp = 0.001 + 0.0025 * soft
         xml = f"""<mujoco><option timestep="{dt}" gravity="0 0 {-g}" integrator="discrete" solver="Newton"/>
  <asset>{assets}</asset><worldbody><geom type="plane" size="5 5 .1"/>{geoms}
  <flexcomp name="b" type="direct" dim="3" radius="{r * s:.5f}" mass="{mass:.4f}" dof="full"
@@ -271,8 +340,13 @@ def simulate(shape, size, pos, rot, vel, spin, cols, seconds, fps=30, soft=0.5, 
   <edge equality="false"/>
   <elasticity young="{E:.1f}" poisson="{POISSON}" damping="{damp:.5f}"/>
   <contact condim="3" friction="{friction}" solref="{tc:.5f} 1" solimp="0.95 0.99 0.0005" selfcollide="none"/>
- </flexcomp></worldbody></mujoco>"""
-    model = mujoco.MjModel.from_xml_string(xml)
+ </flexcomp>{pxml}</worldbody></mujoco>"""
+    if rigid:
+        model = mujoco.MjModel.from_xml_string(xml)
+    else:
+        sp = mujoco.MjSpec.from_string(xml)
+        sp.flexes[0].elastic3d = ELASTIC3D
+        model = sp.compile()
     data = mujoco.MjData(model)
     v0 = np.asarray(vel, float) * s
     w0 = np.asarray(spin, float)
@@ -281,7 +355,14 @@ def simulate(shape, size, pos, rot, vel, spin, cols, seconds, fps=30, soft=0.5, 
         data.qvel[3:6] = R0.T @ w0          # free joint angular velocity is in the body frame
     else:
         rel = P0 - p0
-        data.qvel[:] = (v0 + np.cross(w0, rel)).ravel()
+        data.qvel[:3 * len(P0)] = (v0 + np.cross(w0, rel)).ravel()
+    if press:
+        pj = model.joint("pz")
+        pq, pv = pj.qposadr[0], pj.dofadr[0]
+        nb = 6 if rigid else 3 * len(P0)     # the body's own dofs come first (the press body is last in the XML)
+        press_z, p_moving = [], False
+    else:
+        nb = 6 if rigid else len(data.qvel)
     mujoco.mj_forward(model, data)
     steps = max(1, int(round(1.0 / fps / dt)))
     frames, contacts, events = [], [], []
@@ -303,12 +384,23 @@ def simulate(shape, size, pos, rot, vel, spin, cols, seconds, fps=30, soft=0.5, 
                 if b != cur_b:
                     model.geom_solref[:, 1] = -b
                     cur_b = b
+            if press:
+                data.qfrc_applied[pv] = press_force(press, data.time, data.qpos[pq], data.qvel[pv], g)
             mujoco.mj_step(model, data)
+            if press:           # the slam: the plate was coming down fast and is stopped by the body
+                pvel = data.qvel[pv]
+                if pvel < -0.8:
+                    p_moving = True
+                elif p_moving and pvel > -0.3:
+                    p_moving = False
+                    zb = (data.qpos[pq] / s + press["z0"])
+                    events.append((round(data.time, 3), [0.0, 0.0, float(zb)], 9.0))
+                    last_ev = data.time
             # impacts are found per substep: a stiff bounce starts and ends inside one video frame
             nc = data.ncon
             if nc:
                 t = data.time
-                vc = data.qvel[:3].copy() if rigid else data.qvel.reshape(-1, 3).mean(0)
+                vc = data.qvel[:3].copy() if rigid else data.qvel[:nb].reshape(-1, 3).mean(0)
                 speed = float(np.linalg.norm(prev_v) / s)
                 dv = np.linalg.norm(vc - prev_v) / s
                 if (t - last_touch > 0.1 or dv > 4.0) and speed > 1.2 and t - last_ev > 0.12:
@@ -316,8 +408,10 @@ def simulate(shape, size, pos, rot, vel, spin, cols, seconds, fps=30, soft=0.5, 
                     events.append((round(t, 3), [float(u) for u in cp / s], round(speed, 2)))
                     last_ev = t
                 last_touch = t
-            prev_v = data.qvel[:3].copy() if rigid else data.qvel.reshape(-1, 3).mean(0)
+            prev_v = data.qvel[:3].copy() if rigid else data.qvel[:nb].reshape(-1, 3).mean(0)
         contacts.append(int(data.ncon))
+        if press:
+            press_z.append(float(data.qpos[pq] / s + press["z0"]))   # plate bottom, scene units
         if rigid:
             frames.append((data.xmat[1].reshape(3, 3).copy(), data.qpos[:3].copy()))
         else:
@@ -327,8 +421,22 @@ def simulate(shape, size, pos, rot, vel, spin, cols, seconds, fps=30, soft=0.5, 
         fr = np.array([(pts @ Rm.T) + x / s for Rm, x in frames])
     else:
         fr = np.array(frames) / s
-        verts = project_out(skin_offset(nodes, tets, V, F, r, fr), cols)
-    return {"frames": fr, "verts": verts, "events": events, "contacts": contacts}
+        verts = skin_offset(nodes, tets, V, F, r, fr)
+        if press:
+            for f in range(len(verts)):
+                verts[f:f + 1] = project_out(verts[f:f + 1], cols + [press_box(press, press_z[f])])
+        else:
+            verts = project_out(verts, cols)
+        verts = tent(verts, F, cols)
+    out = {"frames": fr, "verts": verts, "events": events, "contacts": contacts}
+    if press:
+        out["press_z"] = press_z
+    return out
+
+
+def press_box(pr, zb):
+    """The plate as a static collider at bottom height zb (scene units), for clipping checks and drawing."""
+    return {"type": "box", "pos": (0.0, 0.0, zb + pr["size"][2] / 2), "size": pr["size"]}
 
 
 # ------------------------------------------------------------------ measurement: visible clipping
@@ -379,10 +487,13 @@ def _tri_dist(P, Vt, tris):
 def penetration(verts, faces, cols, size, every=2, floor=0.0):
     """Worst visible clipping over the segment, in body sizes: (surface into obstacle, obstacle into surface)."""
     tris = np.array([t for q in faces for t in ((q[0], q[1], q[2]), (q[0], q[2], q[3]))], int)
-    feat = _feature_points(cols)
+    feat = _feature_points(cols[0] if cols and isinstance(cols[0], list) else cols)
     worst_in, worst_out = 0.0, 0.0
-    for Vt in verts[::every]:
-        d, _ = P._all_sdf(Vt, cols, floor)
+    per_frame = bool(cols) and isinstance(cols[0], list)     # moving machine: one collider list per frame
+    for fi in range(0, len(verts), every):
+        Vt = verts[fi]
+        cf = cols[fi] if per_frame else cols
+        d, _ = P._all_sdf(Vt, cf, floor)
         worst_in = max(worst_in, float(-d.min()))
         if len(feat):
             lo, hi = Vt.min(0) - 1e-6, Vt.max(0) + 1e-6

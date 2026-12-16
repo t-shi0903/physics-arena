@@ -45,7 +45,8 @@ OUTRO_S = 10.0
 CRF = "18"
 EXP_WORD = {"softness": "SOFTNESS", "bounce": "BOUNCINESS", "gravity": "GRAVITY", "height": "DROP HEIGHT"}
 OBJ = {"box": "JELLY CUBE", "sphere": "JELLY BALL"}
-OBST = {"spikes": "BED OF SPIKES", "stairs": "STAIRS", "pole": "ONE POLE", "pins": "BED OF NAILS"}
+OBST = {"spikes": "BED OF SPIKES", "stairs": "STAIRS", "pole": "ONE POLE", "pins": "BED OF NAILS",
+        "blade": "KNIFE EDGE", "gap": "NARROW GAP", "balls": "STEEL BALLS", "press": "HYDRAULIC PRESS"}
 
 
 # ------------------------------------------------------------------ plan
@@ -56,11 +57,16 @@ def experiments(spec):
         # engine: items queued before the MuJoCo switch (2026-12-15, e.g. 2026-12-16L) keep the legacy solver so a
         # re-run job never mixes two physics in one video; new long items set spec.engine = "mj"
         s = L.prepare(dict(e, seed=e.get("seed", 1000 + i), engine=e.get("engine", spec.get("engine", "legacy"))))
-        s["values"] = list(L.GRID.get(s["exp"]) or s["values"])
+        # values: the steps picked at queue time (pick_values: only steps that LOOK different from the one before,
+        # owner 2026-12-16 "変化がわからん部分も長尺にしちゃってて意味ない"); items before that ran all 11 grid values
+        s["values"] = list(e.get("values") or L.GRID.get(s["exp"]) or s["values"])
         # 16:9: Blender fits the sensor to the WIDTH, so the portrait lens would crop the drop; a shorter lens keeps
         # the same height in view and shows more of the studio left and right
         s["lens"] = round(s.get("lens", 30) * 0.85, 1)
         s["cam_tz"] = s.get("cam_tz", 2.0) - 0.55
+        if s["obstacle"] == "press":     # keep the waiting plate in the 16:9 frame (it was cut at the top)
+            s["cam_tz"] += 0.6
+            s["lens"] = round(s["lens"] * 0.8, 1)
         out.append(s)
     return out
 
@@ -476,7 +482,7 @@ def opener(spec, chunks, out_mp4):
         dim(ctx, 0.35)
         pop = 1.0 + 0.12 * math.exp(-(fi / FPS) * 6)
         text(ctx, E, cairo, "0% → MAX", W / 2, 470, 190 * pop, L.value_rgb(min(1.0, fi / nf)))
-        text(ctx, E, cairo, f"{n} EXPERIMENTS · 11 STEPS EACH", W / 2, 620, 72, (1, 1, 1))
+        text(ctx, E, cairo, f"{n} EXPERIMENTS · 0% TO MAX", W / 2, 620, 72, (1, 1, 1))
         surf.flush()
         ff.stdin.write(bytes(surf.get_data()))
     ff.stdin.close()
@@ -704,26 +710,121 @@ FIRST_LONG = [   # 13 combos whose 0 % vs 100 % differ clearly in 11 steps (cont
     ("gravity", "pole", "box"), ("softness", "pole", "sphere"), ("gravity", "pins", "sphere")]
 
 
-def make_item(item_id, combos=FIRST_LONG, title=None):
+# ------------------------------------------------------------------ steps that show a change (owner 2026-12-16)
+# The first long (16L) ran every 10 % of 13 experiments: in most of them 3-5 neighbouring steps looked the same
+# ("変化がわからん部分も一緒に長尺にしちゃってて、そこは面白みがない"). Now each experiment keeps only the grid values whose
+# result looks clearly different from the previous kept one (lab3d._dist >= LONG_STEP body sizes: the Shorts need
+# 0.2 between 5 steps; 0.08-0.15 looked identical), always ends on the max, and is dropped with fewer than MIN_STEPS.
+LONG_STEP = 0.3
+MIN_STEPS, MAX_STEPS = 4, 7
+CANDIDATES = [   # (exp, obstacle, shape); MuJoCo engine; tried in order until TARGET_S of video is filled
+    ("softness", "press", "box"), ("softness", "pole", "box"), ("gravity", "spikes", "sphere"), ("softness", "pins", "sphere"),
+    ("bounce", "pole", "box"), ("gravity", "balls", "box"), ("softness", "blade", "sphere"),
+    ("height", "spikes", "box"), ("softness", "gap", "box"), ("gravity", "pole", "sphere"),
+    ("softness", "spikes", "box"), ("height", "pole", "sphere"), ("gravity", "blade", "box"),
+    ("softness", "balls", "sphere"), ("bounce", "balls", "sphere"), ("gravity", "pins", "box"),
+    ("softness", "pole", "sphere"), ("softness", "press", "sphere"), ("height", "pins", "sphere"), ("softness", "gap", "sphere"),
+    ("gravity", "gap", "box"), ("softness", "spikes", "sphere"), ("height", "balls", "box"),
+    ("gravity", "spikes", "box"), ("softness", "blade", "box"), ("height", "blade", "sphere"),
+    ("softness", "pins", "box"), ("gravity", "pole", "box"), ("height", "gap", "sphere"),
+]
+TARGET_S = 500     # content seconds (+ outro) -> ~8.5 min; the lab channel cannot post > 15 min
+
+
+def pick_values(e):
+    """Grid values of experiment e (dict exp/obstacle/shape/seed, engine mj) that each look different."""
+    s = L.prepare(dict(e, engine="mj"))
+    import lab3d_mj as M
+    grid, C = [], []
+    for v in L.GRID[s["exp"]]:
+        s["values"] = [v] * 5
+        ph = L.segment_physics(s, 2)
+        if check_physics(ph, "") or max(M.penetration(ph["verts"], ph["faces"], ph["colliders"], L.body_size(s),
+                                                     every=3)) > M.PEN_MAX:
+            continue                       # a value that clips / leaves the set / never hits is never shown
+        fr = ph["frames"][:L.SEG_FRAMES]
+        grid.append(v)
+        C.append((fr.mean(1), fr.max(1) - fr.min(1)))
+    if len(grid) < MIN_STEPS:
+        return grid, []
+    sz = L.body_size(s)
+    keep = [0]
+    for i in range(1, len(grid)):
+        if L._dist(C[keep[-1]], C[i], sz) >= LONG_STEP:
+            keep.append(i)
+    if keep[-1] != len(grid) - 1:          # always end on the max: replace a last step that is too close to it
+        if len(keep) > 1 and L._dist(C[keep[-1]], C[-1], sz) < LONG_STEP:
+            keep[-1] = len(grid) - 1
+        else:
+            keep.append(len(grid) - 1)
+    while len(keep) > MAX_STEPS:           # too many: drop the kept step closest to its predecessor (never ends)
+        gaps = [L._dist(C[keep[j - 1]], C[keep[j]], sz) for j in range(1, len(keep) - 1)]
+        del keep[1 + int(np.argmin(gaps))]
+    steps = [round(L._dist(C[keep[j]], C[keep[j + 1]], sz), 3) for j in range(len(keep) - 1)]
+    return [grid[i] for i in keep], steps
+
+
+def plan(combos=None, target_s=TARGET_S, log=print):
+    """Experiments for one long video: candidates in order, each with its picked values, until target_s is filled."""
     import zlib
     pals = list(L.PALETTES)
-    exps = [{"exp": e, "obstacle": o, "shape": sh, "palette": pals[i % len(pals)],
-             "seed": zlib.crc32(f"long{e}{o}{sh}".encode()) % 100000} for i, (e, o, sh) in enumerate(combos)]
+    combos = list(combos or CANDIDATES)
+    base = [{"exp": e, "obstacle": o, "shape": sh, "engine": "mj", "seed": zlib.crc32(f"long{e}{o}{sh}".encode()) % 100000}
+            for (e, o, sh) in combos]
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(int(os.environ.get("LAB3D_WORKERS", os.cpu_count() or 2))) as ex_:
+        futs = [ex_.submit(pick_values, b) for b in base]
+        res = []
+        for f in futs:
+            try:
+                res.append(f.result())
+            except Exception as err:      # noqa: BLE001 - a combo that does not simulate is simply skipped
+                res.append(err)
+    out, t = [], OPEN_S
+    for b, r in zip(base, res):
+        e, o, sh = b["exp"], b["obstacle"], b["shape"]
+        ex = dict(b, palette=pals[len(out) % len(pals)])
+        if isinstance(r, Exception):
+            log(f"skip {e}/{o}/{sh}: {r}")
+            continue
+        vals, steps = r
+        if len(vals) < MIN_STEPS:
+            log(f"skip {e}/{o}/{sh}: only {len(vals)} visibly different steps {vals}")
+            continue
+        ex["values"] = vals
+        ex["step_contrast"] = steps
+        s = L.prepare(dict(ex))
+        t += chunk_seconds(s)
+        out.append(ex)
+        log(f"keep {e}/{o}/{sh}: {vals} jumps {steps} -> {t:.0f} s")
+        if t >= target_s:
+            break
+    return out
+
+
+def make_item(item_id, combos=FIRST_LONG, title=None, exps=None):
+    import zlib
+    pals = list(L.PALETTES)
+    if exps is None:
+        exps = [{"exp": e, "obstacle": o, "shape": sh, "palette": pals[i % len(pals)],
+                 "seed": zlib.crc32(f"long{e}{o}{sh}".encode()) % 100000} for i, (e, o, sh) in enumerate(combos)]
     n = len(exps)
+    picked = any(e.get("values") for e in exps)
     return {
         "id": item_id, "sim": "lab3d_long", "format": "long",
         "spec": {"experiments": exps, "render_id": item_id, "cold_open": False, "engine": "mj"},
         "variant_key": f"lab3d_long:{n}:" + ",".join(f"{e['exp']}/{e['obstacle']}/{e['shape']}" for e in exps),
         "meta": {
-            "title": title or f"0% to MAX in 11 Steps: {n} Satisfying 3D Physics Experiments",
-            "lead": f"{n} experiments, one object each: softness, gravity and bounciness go from 0% to the max in 11 "
-                    "steps (gravity: 10% to 1000%), so you see exactly where everything changes. Then the most extreme one in slow motion.",
+            "title": title or (f"0% to MAX: {n} Satisfying 3D Physics Experiments" if picked
+                               else f"0% to MAX in 11 Steps: {n} Satisfying 3D Physics Experiments"),
+            "lead": f"{n} experiments, one object each: softness, gravity, bounciness and drop height go from 0% to the "
+                    "max, one big jump at a time, so every step looks different. Then the most extreme one in slow motion.",
             "tags": ["physics", "simulation", "satisfying", "3d", "blender", "0 vs 100", "softness", "gravity"],
             "first_comment": "Pause at 50% on every experiment. That is where the jelly starts making life choices.",
         },
         "labels": {"format": "lab3d_long", "rule": "lab3d_long_sweep", "participants": "object", "n": n,
                    "hook": "montage_100pct", "ending": "question_most_satisfying", "role": "long", "render": "blender_cycles",
-                   "length_target_s": 510, "steps": 11, "slowmo": True, "source": "lab3d_long.make_item",
+                   "length_target_s": 510, "steps": "picked" if picked else 11, "slowmo": True, "source": "lab3d_long.make_item",
                    "novelty": "first_lab_long"},
         "hypothesis": "3D Shorts の視聴者を長尺（16:9・約8.5分・10%刻み）へ送ると、Shorts だけより総再生時間が伸びる。"
                       "判定: 公開7日の視聴回数と平均視聴時間、Shorts→長尺の流入（関連動画/説明欄）。",
@@ -763,7 +864,9 @@ if __name__ == "__main__":
         root = os.environ.get("PA_DATA") or os.path.join(os.path.dirname(HERE), "channels", "lab")
         d = os.path.join(root, "queue", sys.argv[2])
         os.makedirs(d, exist_ok=True)
-        json.dump(make_item(sys.argv[2]), open(os.path.join(d, "item.json"), "w"), indent=1, ensure_ascii=False)
+        # picks the visibly different steps of each candidate (simulates every grid value: ~30-60 min on 4 cores)
+        json.dump(make_item(sys.argv[2], exps=plan(log=lambda m: print(m, file=sys.stderr, flush=True))),
+                  open(os.path.join(d, "item.json"), "w"), indent=1, ensure_ascii=False)
         print(d)
     elif cmd == "sanity":
         print(json.dumps(sanity(_load(sys.argv[2]))))

@@ -13,7 +13,9 @@ ROOT = os.path.abspath(os.environ.get("PA_DATA") or os.path.join(os.path.dirname
 
 OBST = {"spikes": "a Bed of Spikes", "stairs": "the Stairs", "pole": "One Pole", "pins": "a Bed of Nails",
         # 2026-12-15 owner: "バリエーションを常に増やしていって" -> new stages; top_up drops any that stay flat
-        "blade": "a Knife Edge", "gap": "a Tiny Gap", "balls": "a Carpet of Steel Balls"}
+        "blade": "a Knife Edge", "gap": "a Tiny Gap", "balls": "a Carpet of Steel Balls",
+        # 2026-12-16 owner "面白みがない": a moving machine (hydraulic press, lab3d_mj.PRESS); softness only
+        "press": "a Hydraulic Press"}
 SHAPE = {"box": "Jelly Cube", "sphere": "Jelly Ball"}
 
 PILOT = [
@@ -136,6 +138,8 @@ BAD |= {
     ('height', 'spikes', 'sphere'),
 }
 
+BAD |= {(e, "press", sh) for e in ("bounce", "gravity", "height") for sh in ("box", "sphere")}
+
 JOKES = [
     "Place your bets: which percent breaks first?",
     "Pause at every step and guess the next one. I dare you.",
@@ -149,7 +153,7 @@ JOKES = [
 
 
 LOHI = {"gravity": ("10%", "1000%"), "height": ("1 m", "200 m")}
-NEW_OBST = {"blade", "gap", "balls"}
+NEW_OBST = {"blade", "gap", "balls", "press"}
 
 
 def last_combo():
@@ -187,7 +191,7 @@ def auto_entry(k, seen, before=None, nxt=None):
         return None
     last = last_combo() if before is None else tuple((before[-1].get("spec") or {}).get(x) for x in ("exp", "obstacle", "shape")) if before else (None, None, None)
     # never the same experiment or stage twice in a row (variety), new stages first
-    combos.sort(key=lambda c: (c[0] == last[0], c[1] == last[1], c[1] not in NEW_OBST))
+    combos.sort(key=lambda c: (c[0] == last[0], c[1] == last[1], c[1] not in NEW_OBST, c[1] != "press"))
     exp, obst, shape = combos[0]
     pal = PALS[(len(seen) + k) % len(PALS)]
     lo, hi = LOHI.get(exp, ("0%", "100%"))
