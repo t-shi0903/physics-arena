@@ -65,10 +65,12 @@ def body_params(spec, k):
     """Body + world settings of step k for each experiment (everything else stays the same in all 5 steps)."""
     exp, val = spec["exp"], spec["values"][k]
     base_soft = spec.get("softness", 0.6)            # body softness when softness is not the variable
-    if exp == "gravity" and spec["obstacle"] in ("spikes", "pins", "blade") and "softness" not in spec:
-        # 3-10 g on needles: a 60 % jelly was impaled (tips 0.10-0.19 body sizes inside, owner 2026-12-16 "貫通");
-        # a firmer 40 % body still flattens a lot at 10 g and springs back, with tips staying outside
-        base_soft = 0.4
+    if exp == "gravity" and "softness" not in spec:
+        # owner 2026-12-16 "単調になった": with an elastic 60 % body every gravity step was "a round ball bounces"
+        # (peak squash 0.83 vs 0.55 at 10 % vs 1000 %). A soft 85 % jelly sags under its own weight as gravity
+        # grows, so the steps go round-and-bouncy -> squat -> pancake. Needles: 60 % (85 % is impaled at 3-10 g;
+        # what still looks alike is rejected by MIN_DEFORM)
+        base_soft = 0.6 if spec["obstacle"] in ("spikes", "pins", "blade") else 0.85
     p = {"soft": base_soft, "restitution": 0.0, "gravity": 1.0, "v0": 0.0, "vx": 0.0, "decay": 0.45}
     if exp == "softness":
         p["soft"] = val / 100
@@ -133,6 +135,14 @@ def obstacle(kind, rng, wide=False):
         s = 0.7
         return [{"type": "sphere", "pos": (i * s, j * s, 0.3), "r": 0.3} for i in range(-3 - w, 4 + w)
                 for j in range(-2 - w, 3 + min(w, 1))]
+    if kind == "grid":       # a steel grate on 4 legs (owner 2026-12-16 "設定した物理法則で面白くなるように"): the
+        # hole (0.68 units) is a third of the body: a hard block sits on it, a jelly bulges and squeezes down the holes
+        z, pitch, bar, half = 1.6, 0.8, 0.12, 3.2 if wide else 2.4
+        n = int(half / pitch)
+        out = [{"type": "box", "pos": (0, j * pitch, z), "size": (2 * half, bar, bar)} for j in range(-n, n + 1)]
+        out += [{"type": "box", "pos": (i * pitch, 0, z), "size": (bar, 2 * half, bar)} for i in range(-n, n + 1)]
+        out += [{"type": "cyl", "pos": (sx * half, sy * half, 0), "r": 0.1, "h": z, "leg": True} for sx in (-1, 1) for sy in (-1, 1)]
+        return out
     if kind == "press":      # a moving machine (lab3d_mj.PRESS): nothing static, the plate is simulated
         return []
     if kind == "pins":
@@ -156,6 +166,20 @@ MIN_TOTAL = 0.6     # first vs last step (the flat 2nd Short: 0.57 with 0.08-0.1
 GRID = {"softness": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100], "bounce": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
         "gravity": [10, 25, 50, 75, 100, 150, 200, 300, 500, 700, 1000],
         "height": [1, 2, 5, 10, 20, 30, 50, 75, 100, 150, 200]}
+
+
+MIN_DEFORM = 0.3   # owner 2026-12-16 "動きがなくなって単調": first vs last step must differ this much in how flat the
+                   # body gets (peak) or stays (end), height ratios; bounciness is judged by its hops instead
+
+
+def deform(fr):
+    """(peak squash, end squash) of one step: body height / start height."""
+    ext = fr.max(1) - fr.min(1)
+    return float(ext[:, 2].min() / ext[0, 2]), float(ext[-1, 2] / ext[0, 2])
+
+
+def deform_range(a, b):
+    return max(abs(a[0] - b[0]), abs(a[1] - b[1]))
 
 
 def _curves(spec, k):
@@ -217,9 +241,9 @@ def prepare(spec):
                                   if c["type"] == "box" else c.get("r", 0)) for c in obstacle(spec["obstacle"], rng)]
                   + [0.0])
         if spec["obstacle"] == "press":   # the body is set down under the waiting plate, then the plate slams
-            spec.setdefault("drop", round(body_size(spec) / 2 + float(rng.uniform(0.9, 1.1)), 2))
+            spec.setdefault("drop", round(body_size(spec) / 2 + float(rng.uniform(0.6, 0.8)), 2))
             spec.setdefault("cam_h", 3.2)
-            spec.setdefault("cam_tz", 2.4)
+            spec.setdefault("cam_tz", 2.7)     # the waiting plate stays under the HUD (it covered the % at 2.4)
         spec.setdefault("drop", round(top + body_size(spec) / 2 + float(rng.uniform(3.4, 3.9)), 2))
     spec.setdefault("drop", round(float(rng.uniform(3.5, 3.8)), 2))
     spec.setdefault("tilt", [round(float(v), 2) for v in rng.uniform(-0.3, 0.3, 3)])
@@ -241,6 +265,8 @@ def segment_physics(spec, k):
     tilt = np.array(spec["tilt"]) + rng.uniform(-0.05, 0.05, 3)
     if bp.get("rigid") and spec["exp"] == "softness" and spec.get("engine", ENGINE) == "mj":
         tilt = tilt * 0.1      # the 0 % block is dropped flat: a perfectly rigid edge hit (4-17 deg tilt) set it rocking 20-40 cm across the set
+    if spec["obstacle"] == "press":
+        tilt = tilt * 0.1      # set down flat: a tilted firm cube was squirted sideways out of the frame by the slam
     if bp.get("rigid") and spec["obstacle"] == "stairs":
         tilt = np.array([0.0, tilt[1], 0.0])         # planar motion: only a tilt about the y axis
     x0 = -1.3 if spec["obstacle"] == "stairs" else 0.08
@@ -688,7 +714,7 @@ def render(spec, out_mp4, res=RES, samples=8):
 def sanity(spec):
     import engine as E
     spec = prepare(spec) if "drop" not in spec else spec
-    problems, hits, pens = [], [], []
+    problems, hits, pens, defs = [], [], [], []
     for k in range(len(spec["values"])):
         ph = segment_physics(spec, k)
         fr = ph["frames"]
@@ -709,6 +735,7 @@ def sanity(spec):
         pens.append([pin, pout])
         if max(pin, pout) > M.PEN_MAX:
             problems.append(f"segment {k}: clipping {max(pin, pout):.2f} body sizes (max {M.PEN_MAX})")
+        defs.append(deform(fr))
         t0 = seg_start(spec, k) / FPS
         hits += [t0 + t for t, _, _ in ph["events"]]
         hits.append(t0)                   # every new step is itself a highlight (new value + flash)
@@ -722,6 +749,9 @@ def sanity(spec):
     rep["engine"] = spec.get("engine", "legacy")
     if total < MIN_TOTAL or min(adj) < MIN_STEP:
         problems.append(f"flat: steps look alike (adjacent {adj}, first-vs-last {total}; need >= {MIN_STEP} / {MIN_TOTAL})")
+    if spec["exp"] != "bounce" and len(defs) > 1 and deform_range(defs[0], defs[-1]) < MIN_DEFORM:
+        problems.append(f"monotone: first and last step deform alike {defs[0]} vs {defs[-1]} (need {MIN_DEFORM})")
+    rep["deform"] = [[round(a, 2), round(b, 2)] for a, b in defs]
     rep["problems"] = problems
     rep["ok"] = not problems and rep["pacing_ok"]
     return rep

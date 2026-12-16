@@ -192,7 +192,7 @@ def tent(X, F, cols, margin=0.03, slope=1.0, reach=0.45):
         x, y, z = c["pos"]
         if c["type"] == "cone":
             tips.append((x, y, z + c["h"], 0.0))
-        elif c["type"] == "cyl" and c["r"] < 0.2:          # thin pins; the wide pole is a flat top, handled by SDF
+        elif c["type"] == "cyl" and c["r"] < 0.2 and not c.get("leg"):   # thin pins; the wide pole is a flat top, handled by SDF
             tips.append((x, y, z + c["h"], c["r"]))
     if not tips:
         return X
@@ -258,7 +258,7 @@ def rounded_box_geoms(size, r, mass):
 # body barely gives, a jelly goes flat, and when the plate lifts every soft body visibly springs back to its shape
 # (answers "凹んで戻るのか凹みっぱなしかわからん"). Force-limited (not position-driven), so the squash depends on the
 # material, as with a real press. Plate = a box on a vertical slide joint driven by a speed controller with a force cap.
-PRESS = {"size": (3.0, 3.0, 0.5), "z0": 4.3, "force": 400.0, "mass": 20.0, "t_down": 0.55, "t_up": 1.35,
+PRESS = {"size": (3.0, 3.0, 0.5), "z0": 3.5, "force": 1200.0, "mass": 20.0, "t_down": 0.55, "t_up": 1.35,
          "v_down": 2.2, "v_up": 1.4}
 
 

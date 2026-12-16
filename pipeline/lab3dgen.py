@@ -13,7 +13,7 @@ ROOT = os.path.abspath(os.environ.get("PA_DATA") or os.path.join(os.path.dirname
 
 OBST = {"spikes": "a Bed of Spikes", "stairs": "the Stairs", "pole": "One Pole", "pins": "a Bed of Nails",
         # 2026-12-15 owner: "バリエーションを常に増やしていって" -> new stages; top_up drops any that stay flat
-        "blade": "a Knife Edge", "gap": "a Tiny Gap", "balls": "a Carpet of Steel Balls",
+        "blade": "a Knife Edge", "gap": "a Tiny Gap", "balls": "a Carpet of Steel Balls", "grid": "a Steel Grate",
         # 2026-12-16 owner "面白みがない": a moving machine (hydraulic press, lab3d_mj.PRESS); softness only
         "press": "a Hydraulic Press"}
 SHAPE = {"box": "Jelly Cube", "sphere": "Jelly Ball"}
@@ -69,11 +69,17 @@ def tuned(exp, obst, shape, seed):
         print(f"lab3dgen: {exp}/{obst}/{shape} stays flat {adj} {total}; skipped")
         return None
     import numpy as np
+    defs = []
     for k in range(len(spec["values"])):   # real physics: a hard box on a carpet of balls slides off the set
         fr = L.segment_physics(spec, k)["frames"]
+        defs.append(L.deform(fr))
         if np.abs(fr.mean(1)[:, :2]).max() > 5.0:
             print(f"lab3dgen: {exp}/{obst}/{shape} leaves the stage at {spec['values'][k]}; skipped")
             return None
+    if exp != "bounce" and L.deform_range(defs[0], defs[-1]) < L.MIN_DEFORM:
+        # owner 2026-12-16 "単調": the body must end up clearly different at the max (flat / sagging / squeezed)
+        print(f"lab3dgen: {exp}/{obst}/{shape} deforms alike at min and max {defs[0]} {defs[-1]}; skipped")
+        return None
     return spec["values"]
 
 
@@ -153,7 +159,7 @@ JOKES = [
 
 
 LOHI = {"gravity": ("10%", "1000%"), "height": ("1 m", "200 m")}
-NEW_OBST = {"blade", "gap", "balls", "press"}
+NEW_OBST = {"blade", "gap", "balls", "press", "grid"}
 
 
 def last_combo():

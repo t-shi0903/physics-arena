@@ -46,7 +46,8 @@ CRF = "18"
 EXP_WORD = {"softness": "SOFTNESS", "bounce": "BOUNCINESS", "gravity": "GRAVITY", "height": "DROP HEIGHT"}
 OBJ = {"box": "JELLY CUBE", "sphere": "JELLY BALL"}
 OBST = {"spikes": "BED OF SPIKES", "stairs": "STAIRS", "pole": "ONE POLE", "pins": "BED OF NAILS",
-        "blade": "KNIFE EDGE", "gap": "NARROW GAP", "balls": "STEEL BALLS", "press": "HYDRAULIC PRESS"}
+        "blade": "KNIFE EDGE", "gap": "NARROW GAP", "balls": "STEEL BALLS", "press": "HYDRAULIC PRESS",
+        "grid": "STEEL GRATE"}
 
 
 # ------------------------------------------------------------------ plan
@@ -718,7 +719,11 @@ FIRST_LONG = [   # 13 combos whose 0 % vs 100 % differ clearly in 11 steps (cont
 LONG_STEP = 0.3
 MIN_STEPS, MAX_STEPS = 4, 7
 CANDIDATES = [   # (exp, obstacle, shape); MuJoCo engine; tried in order until TARGET_S of video is filled
-    ("softness", "press", "box"), ("softness", "pole", "box"), ("gravity", "spikes", "sphere"), ("softness", "pins", "sphere"),
+    ("softness", "press", "box"), ("gravity", "balls", "sphere"), ("softness", "grid", "box"),
+    ("bounce", "pins", "sphere"), ("gravity", "pole", "box"), ("softness", "balls", "box"),
+    ("gravity", "grid", "sphere"), ("softness", "grid", "sphere"), ("bounce", "pole", "sphere"),
+    ("gravity", "balls", "box"), ("gravity", "grid", "box"), ("softness", "balls", "sphere"),
+    ("softness", "pole", "box"), ("gravity", "spikes", "sphere"), ("softness", "pins", "sphere"),
     ("bounce", "pole", "box"), ("gravity", "balls", "box"), ("softness", "blade", "sphere"),
     ("height", "spikes", "box"), ("softness", "gap", "box"), ("gravity", "pole", "sphere"),
     ("softness", "spikes", "box"), ("height", "pole", "sphere"), ("gravity", "blade", "box"),
@@ -735,7 +740,7 @@ def pick_values(e):
     """Grid values of experiment e (dict exp/obstacle/shape/seed, engine mj) that each look different."""
     s = L.prepare(dict(e, engine="mj"))
     import lab3d_mj as M
-    grid, C = [], []
+    grid, C, D = [], [], []
     for v in L.GRID[s["exp"]]:
         s["values"] = [v] * 5
         ph = L.segment_physics(s, 2)
@@ -745,8 +750,11 @@ def pick_values(e):
         fr = ph["frames"][:L.SEG_FRAMES]
         grid.append(v)
         C.append((fr.mean(1), fr.max(1) - fr.min(1)))
+        D.append(L.deform(ph["frames"]))
     if len(grid) < MIN_STEPS:
         return grid, []
+    if s["exp"] != "bounce" and L.deform_range(D[0], D[-1]) < L.MIN_DEFORM:
+        return [], []                      # monotone (owner 2026-12-16): min and max end up the same shape
     sz = L.body_size(s)
     keep = [0]
     for i in range(1, len(grid)):
@@ -768,7 +776,7 @@ def plan(combos=None, target_s=TARGET_S, log=print):
     """Experiments for one long video: candidates in order, each with its picked values, until target_s is filled."""
     import zlib
     pals = list(L.PALETTES)
-    combos = list(combos or CANDIDATES)
+    combos = list(dict.fromkeys(combos or CANDIDATES))
     base = [{"exp": e, "obstacle": o, "shape": sh, "engine": "mj", "seed": zlib.crc32(f"long{e}{o}{sh}".encode()) % 100000}
             for (e, o, sh) in combos]
     from concurrent.futures import ProcessPoolExecutor
