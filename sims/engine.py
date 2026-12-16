@@ -251,6 +251,13 @@ TWISTS = {
                              (0.68, "rocket", "DOUBLE ROCKET!", 2)]},
 }
 ROCKET_S, ROCKET_A, ROCKET_VMAX = 0.9, 2600.0, 1900.0
+# Owner 2026-12-16 ("特別効果が何してるかわからん。わからんならなくていい。シンプルでわかりやすい効果を大きく"): only
+# twists you can SEE from the first frame (a different stage or different balls) or whose cause and effect sit on one
+# token (the last marble catches fire and shoots forward) stay. Invisible forces (magnet, vortex, wind, gravity
+# switches), teleports (swap), random powers (items, chaos) and pushes from off-screen (shockwave, laser) are retired:
+# never planned again (variety/longgen), re-planned by produce (distinct R5) and replaced in long-form events
+# (grand_prix_long.prepare). Data 2026-12-16: 7 twist Shorts median 856 views / 36 % stayed vs 24 no-twist 1,200 / 48 %.
+RETIRED_TWISTS = {"chaos", "shockwave", "magnet", "vortex", "items", "laser", "swap", "low_gravity", "heavy_end", "wind"}
 
 
 # Owner 2026-12-10: gimmicks must read on first watch WITHOUT words: each twist has a pictogram (draw_icon) shown
@@ -427,11 +434,14 @@ def apply_twists(w, spec, arena=None, T=None):
         spots = [(0, 0)] + [(0.5 * R * math.cos(a), 0.5 * R * math.sin(a))
                             for a in (math.pi / 4, 3 * math.pi / 4, 5 * math.pi / 4, 7 * math.pi / 4)]
         for dx, dy in spots:
-            c = pymunk.Circle(w.space.static_body, 30, (cx + dx, cy + dy))
+            c = pymunk.Circle(w.space.static_body, BUMPER_R, (cx + dx, cy + dy))
             c.elasticity, c.friction = 1.1, 0.0
             w.space.add(c)
-            tw["pegs"].append({"shape": c, "pos": (cx + dx, cy + dy), "r": 30, "hit": -9.0})
+            tw["pegs"].append({"shape": c, "pos": (cx + dx, cy + dy), "r": BUMPER_R, "hit": -9.0})
     w.tw = tw
+
+
+BUMPER_R = 46   # 2026-12-16: was 30 -- big enough to read as a stage piece at phone size, flashes on every hit
 
 
 def _live(w):
@@ -506,6 +516,13 @@ def _twist_tick(w, h):
             if tw["swirl"] and t >= tw["swirl"][0]:
                 k = 2.0 if t >= tw["swirl"][2] else 1.0
                 b["body"].velocity += (-n.y * tw["swirl"][1] * k * h, n.x * tw["swirl"][1] * k * h)
+    for p in tw["pegs"]:   # remember hits so the bumper flashes (cause -> effect on the spot)
+        if p["shape"] is None:
+            continue
+        for b in _live(w):
+            q = b["body"].position
+            if math.hypot(q.x - p["pos"][0], q.y - p["pos"][1]) < p["r"] + b["r"] + 3:
+                p["hit"] = t
     if tw["pegs"] and hasattr(w, "R") and tw["arena"]:   # bumpers vanish as a shrinking arena reaches them
         cx, cy, _ = tw["arena"]
         for p in tw["pegs"]:
@@ -874,15 +891,16 @@ def draw_twists(ctx, w, t=0.0):
             continue
         x, y = p["pos"]
         pulse = 0.5 + 0.5 * math.sin(t * 8)   # a hexagonal bumper: must not look like a participant disc
+        flash = max(0.0, 1.0 - (w.t - p["hit"]) / 0.25)
         hexa = [(x + p["r"] * math.cos(math.pi / 3 * k), y + p["r"] * math.sin(math.pi / 3 * k)) for k in range(6)]
         ctx.new_path()
         for k, q in enumerate(hexa):
             (ctx.move_to if k == 0 else ctx.line_to)(*q)
         ctx.close_path()
-        ctx.set_source_rgb(0.08, 0.12, 0.18)
+        ctx.set_source_rgb(0.08 + 0.85 * flash, 0.12 + 0.85 * flash, 0.18 + 0.8 * flash)
         ctx.fill_preserve()
         ctx.set_source_rgba(0.45, 1.0, 0.95, 0.6 + 0.4 * pulse)
-        ctx.set_line_width(7)
+        ctx.set_line_width(9 + 8 * flash)
         ctx.stroke()
         ctx.new_path()
         ctx.set_source_rgba(0.45, 1.0, 0.95, 0.9)

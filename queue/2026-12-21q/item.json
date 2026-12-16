@@ -4,16 +4,16 @@
  "spec": {
   "seed": 46554,
   "twists": [
-   "laser"
+   "bumpers"
   ],
   "n": 6,
   "participants": "countries",
   "league": true,
-  "hook_sub": "Hits grow your sword | Twist: Laser Sweep"
+  "hook_sub": "Hits grow your sword | Twist: Bumper Arena"
  },
- "variant_key": "variety:sword_battle:laser:league:6",
+ "variant_key": "variety:sword_battle:bumpers:league:6",
  "meta": {
-  "title": "Sword battle but a laser sweeps the arena · Matchday {md}",
+  "title": "Swords in a pinball arena · Matchday {md}",
   "tags": [
    "physics",
    "simulation",
@@ -23,7 +23,7 @@
    "countries",
    "flags"
   ],
-  "first_comment": "Duck. Dodge. Get zapped anyway."
+  "first_comment": "Five bumpers, six swords, zero places to hide."
  },
  "labels": {
   "participants": "countries",
@@ -31,15 +31,16 @@
   "n": 6,
   "rule": "sword_battle",
   "format": "sword_battle",
-  "twist": "laser",
-  "rule_detail": "LASER SWEEP",
+  "twist": "bumpers",
+  "rule_detail": "BUMPER ARENA",
   "league": true,
   "title_style": "twist+matchday_suffix",
   "hook": "twist_banner",
   "ending": "winner+question",
   "source": "variety.py",
   "novelty": "twist",
-  "role": "series"
+  "role": "series",
+  "rerolled": "R5 retired twist laser -> bumpers (owner 2026-12-16: unreadable effects dropped)"
  },
- "hypothesis": "シリーズ枠（ワールドリーグ第N節、形式は毎回ローテーション）。単発と比べて subs_per_1k と完走率が上がるか（labels.league / role=series）"
+ "hypothesis": "ツイスト『BUMPER ARENA』（sword_battle）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
 }

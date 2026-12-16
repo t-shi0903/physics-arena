@@ -41,10 +41,12 @@
    },
    {
     "game": "bomb_tag",
-    "stage": "LASER SWEEP",
+    "stage": "GIANT BUMPERS",
     "twists": [
-     "laser"
-    ]
+     "giant",
+     "bumpers"
+    ],
+    "replaced": "retired twist (owner 2026-12-16)"
    },
    {
     "game": "shrinking_arena",
@@ -58,11 +60,10 @@
    },
    {
     "game": "bomb_tag",
-    "stage": "CHAOS KICKS",
-    "twists": [
-     "chaos"
-    ],
-    "mult": 2
+    "stage": "CLASSIC BOMB",
+    "twists": [],
+    "mult": 2,
+    "replaced": "retired twist (owner 2026-12-16)"
    },
    {
     "game": "shrinking_arena",
@@ -118,13 +119,14 @@
    },
    {
     "game": "bomb_tag",
-    "stage": "VORTEX BUMPERS",
-    "twists": [
-     "vortex",
-     "bumpers"
-    ],
+    "stage": "FAST BOMB",
+    "twists": [],
     "mult": 3,
-    "cut_to": 4
+    "cut_to": 4,
+    "opts": {
+     "speed": 720.0
+    },
+    "replaced": "retired twist (owner 2026-12-16)"
    },
    {
     "game": "ring_escape",
@@ -142,11 +144,10 @@
    },
    {
     "game": "sword_battle",
-    "stage": "SWORDS + SHOCKWAVES",
-    "twists": [
-     "shockwave"
-    ],
-    "final": true
+    "stage": "CLASSIC SWORDS",
+    "twists": [],
+    "final": true,
+    "replaced": "retired twist (owner 2026-12-16)"
    }
   ]
  },

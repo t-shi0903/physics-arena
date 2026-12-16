@@ -34,14 +34,12 @@ RING = [   # shrinking_arena opts already used in grand prix renders (no unteste
     ("SPINNING EXITS", {"exits": 2, "spin_deg_per_s": 90.0, "target_seconds": 28}),
     ("FLOATY TRIPLE", {"exits": 3, "gravity": 300.0, "target_seconds": 28}),
 ]
-BOMB = [   # engine.TWISTS of kind "arena"
-    ("BUMPER ARENA", ["bumpers"]), ("GIANT MODE", ["giant"]), ("VORTEX", ["vortex"]), ("CHAOS KICKS", ["chaos"]),
-    ("MAGNET CORE", ["magnet"]), ("SHOCKWAVES", ["shockwave"]), ("MYSTERY ITEMS", ["items"]),
-    ("LASER SWEEP", ["laser"]), ("GIANT CHAOS", ["giant", "chaos"]), ("VORTEX BUMPERS", ["vortex", "bumpers"]),
+BOMB = [   # owner 2026-12-16: only effects that read on one watch (see sims/grand_prix_long.SAFE_STAGES)
+    ("BUMPER ARENA", ["bumpers"]), ("GIANT MODE", ["giant"]), ("CLASSIC BOMB", [], {}),
+    ("FAST BOMB", [], {"speed": 720.0}), ("GIANT BUMPERS", ["giant", "bumpers"]),   # two static, visible conditions
 ]
 TERRITORY = [("PAINT RUSH", {}), ("FAST CUTS", {"cut_every": 3.0})]   # no war/conquest wording (flag respect rule)
-SWORD = [("GIANT SWORDS", ["giant"]), ("SWORDS + SHOCKWAVES", ["shockwave"]), ("SWORDS + ITEMS", ["items"]),
-         ("LASER SWORDS", ["laser"])]
+SWORD = [("GIANT SWORDS", ["giant"]), ("BUMPER SWORDS", ["bumpers"]), ("CLASSIC SWORDS", [])]
 
 BREAKOUT = [("BREAKOUT", {}), ("FAST BREAKOUT", {"speed": 760.0}), ("HARD BRICKS", {"hp": [4, 5, 5]})]
 # ring_escape (2026-12-15) handles 4-6 balls: grand final only. Owner 12-15: long videos felt like the same match
@@ -60,14 +58,14 @@ TITLES = [
     "The Physics Grand Prix: 16 Countries, 15 Events, 1 Winner",
     "15 Events, 3 Cuts, 1 Champion: Country Physics Grand Prix",
     "16 Countries Enter the Physics Gauntlet. One Leaves Champion.",
-    "Physics Grand Prix: Bombs, Lasers, Swords and 16 Countries",
+    "Physics Grand Prix: Bombs, Rings, Swords and 16 Countries",
 ]
 COMMENTS = [
     "15 events and zero excuses. Who's your pick to make the final four? 🏁",
     "Bottom four get cut three times. Brave of your country to show up 😅",
     "Points double, then triple. Leaders, start sweating 💦",
     "Final four reset to zero. Every lead before that is a rumor 👀",
-    "Lasers, bombs, swords. Somebody's flag is getting hurt today 🔥",
+    "Bombs, rings, swords. Somebody's lead is getting hurt today 🔥",
     "Pick your country now. No transfers after event 1 🚫",
     "The table lies until the grand final. Trust nobody 😤",
     "16 countries in, 1 crown out. Call your champion below 👑",
@@ -115,8 +113,8 @@ def events(rng):
             st, opts = pick(RING)
             e = {"game": game, "stage": st, "opts": dict(opts)}
         elif game == "bomb_tag":
-            st, tw = pick(BOMB)
-            e = {"game": game, "stage": st, "twists": list(tw)}
+            st, tw, *op = pick(BOMB)
+            e = {"game": game, "stage": st, "twists": list(tw), **({"opts": dict(op[0])} if op and op[0] else {})}
         elif game == "territory_war":
             st, opts = pick(TERRITORY)
             e = {"game": game, "stage": st, **({"opts": dict(opts)} if opts else {})}
@@ -124,7 +122,7 @@ def events(rng):
             st, opts = pick(BREAKOUT)
             e = {"game": game, "stage": st, **({"opts": dict(opts)} if opts else {})}
         else:
-            st, tw = pick(SWORD)
+            st, tw, *_ = pick(SWORD)
             e = {"game": game, "stage": st, "twists": list(tw)}
         if mult:
             e["mult"] = mult

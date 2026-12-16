@@ -190,7 +190,10 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   **Owner 2026-12-15 ("何が起こってるかわからない", "また来た")**: R3 = the same format is not in the 3 videos before
   (so never the same slot two days running; planners also keep it to 2 per 9 = `format_ok`), R4 = one twist per
   video (stacked pairs are off, CHAOS KICKS retired: `variety.RETIRED`). Every timed twist is telegraphed 0.9 s
-  before it fires (icon + closing ring, targets marked; lever `telegraph`). Marble races rotate 5 course families
+  before it fires (icon + closing ring, targets marked; lever `telegraph`). **Owner 2026-12-16 ("何してるかわからん、わからんならなくていい"):
+  only effects readable on one silent watch stay** — invisible forces, teleports, random powers and off-screen pushes are
+  retired (`engine.RETIRED_TWISTS`; distinct R5 re-plans queued ones, `grand_prix_long.readable_events` swaps them in
+  long-form, no warp portals, no small floating pictograms on tokens; PLAYBOOK 32). Marble races rotate 5 course families
   (`marble_race.LAYOUTS` / `variety.MARBLE_LAYOUTS`, spec.layout counts as a condition). League slot formats: 6.
 - **New formats on a cadence (owner 2026-12-15: "形式は定期的に増やしてや")**: a Claude scheduled task builds one new
   format every 3 days, alternating 2D / 3D lab (`NEW_FORMATS.md`: procedure + log). New 2D formats are registered in

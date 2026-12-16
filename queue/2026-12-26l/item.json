@@ -49,11 +49,10 @@
    },
    {
     "game": "bomb_tag",
-    "stage": "MAGNET CORE",
-    "twists": [
-     "magnet"
-    ],
-    "cut_to": 12
+    "stage": "CLASSIC BOMB",
+    "twists": [],
+    "cut_to": 12,
+    "replaced": "retired twist (owner 2026-12-16)"
    },
    {
     "game": "shrinking_arena",
@@ -67,12 +66,13 @@
    },
    {
     "game": "bomb_tag",
-    "stage": "GIANT CHAOS",
+    "stage": "GIANT BUMPERS",
     "twists": [
      "giant",
-     "chaos"
+     "bumpers"
     ],
-    "mult": 2
+    "mult": 2,
+    "replaced": "retired twist (owner 2026-12-16)"
    },
    {
     "game": "shrinking_arena",
@@ -86,12 +86,14 @@
    },
    {
     "game": "bomb_tag",
-    "stage": "MYSTERY ITEMS",
-    "twists": [
-     "items"
-    ],
+    "stage": "FAST BOMB",
+    "twists": [],
     "mult": 2,
-    "cut_to": 8
+    "cut_to": 8,
+    "opts": {
+     "speed": 720.0
+    },
+    "replaced": "retired twist (owner 2026-12-16)"
    },
    {
     "game": "territory_war",
@@ -127,12 +129,13 @@
    },
    {
     "game": "sword_battle",
-    "stage": "SWORDS + ITEMS",
+    "stage": "GIANT SWORDS",
     "twists": [
-     "items"
+     "giant"
     ],
     "final": true,
-    "reset": true
+    "reset": true,
+    "replaced": "retired twist (owner 2026-12-16)"
    },
    {
     "game": "shrinking_arena",

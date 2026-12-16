@@ -4,15 +4,15 @@
  "spec": {
   "seed": 43077,
   "twists": [
-   "magnet"
+   "bumpers"
   ],
   "n": 8,
   "participants": "colors",
-  "hook_sub": "Touch to pass it | Twist: Magnet Core"
+  "hook_sub": "Touch to pass it | Twist: Bumper Arena"
  },
- "variant_key": "variety:bomb_tag:magnet:colors:8",
+ "variant_key": "variety:bomb_tag:bumpers:colors:8",
  "meta": {
-  "title": "Bomb tag but the center is a magnet (8 colors)",
+  "title": "Bomb tag in a pinball arena (8 colors)",
   "tags": [
    "physics",
    "simulation",
@@ -21,7 +21,7 @@
    "bomb",
    "colors"
   ],
-  "first_comment": "Today's twist: magnet core. Pick fast, no refunds."
+  "first_comment": "The bumpers bounce everyone. Even the one holding the bomb."
  },
  "labels": {
   "participants": "colors",
@@ -29,15 +29,16 @@
   "n": 8,
   "rule": "bomb_tag",
   "format": "bomb_tag",
-  "twist": "magnet",
-  "rule_detail": "MAGNET CORE",
+  "twist": "bumpers",
+  "rule_detail": "BUMPER ARENA",
   "league": false,
   "title_style": "twist_suffix",
   "hook": "twist_banner",
   "ending": "winner+question",
   "source": "variety.py",
   "novelty": "twist",
-  "role": "explore"
+  "role": "explore",
+  "rerolled": "R5 retired twist magnet -> bumpers (owner 2026-12-16: unreadable effects dropped)"
  },
- "hypothesis": "ツイスト『MAGNET CORE』（bomb_tag）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
+ "hypothesis": "ツイスト『BUMPER ARENA』（bomb_tag）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
 }

@@ -146,6 +146,15 @@ def timeline(root=None):
     return [(iid, item, where) for _, iid, item, where in out]
 
 
+def _retired():
+    try:
+        sys.path.insert(0, HERE)
+        import variety
+        return variety.RETIRED
+    except Exception:  # noqa: BLE001
+        return set()
+
+
 def problems(item, before, window=None, soft=False):
     """Reasons this item breaks R1/R2/R3/R4 given the Shorts before it (oldest first). [] = OK.
     soft=True adds the R3 spread check (planners prefer it; the produce gate does not block on it: with 7 formats,
@@ -161,6 +170,9 @@ def problems(item, before, window=None, soft=False):
         tws = (item.get("spec") or {}).get("twists") or []
         if len(tws) > 1:   # owner 2026-12-15: stacked gimmicks were unreadable -> one simple add-on rule per video
             out.append(f"R4 {len(tws)} twists stacked ({'+'.join(tws)}): one simple rule per video")
+        gone = [t for t in tws if t in _retired()]
+        if gone:           # owner 2026-12-16: effects you cannot read on one watch are dropped (engine.RETIRED_TWISTS)
+            out.append(f"R5 retired twist {'+'.join(gone)}: unreadable on one watch")
         for k, b in enumerate(reversed(before[-GAP:-1]), 2):
             if fmt(b) == fmt(item):
                 out.append(f"R3 same format {k} videos ago ({b.get('id')}, {fmt(item)}): 'また来た'")

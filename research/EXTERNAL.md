@@ -9,6 +9,13 @@ B = analytics firms with stated data, C = creator blogs (no data shown, often ma
 Automatic input: `research/competitor_watch.md` (weekly, `niche_scan.py watch`: what breaks out in the last 14 days
 in 2D ball battles and 3D physics experiments). Readers: planner (step 3), autopilot Claude task, new-format task.
 
+## Round 2026-12-16 (thread 2Dの特殊効果をシンプルにする)
+
+| # | outside claim | source (rel.) | our data | action |
+|---|---|---|---|---|
+| 1 | Breakout 2D ball Shorts right now are ONE rule, stated in the title, visible from frame 1 ("One Ball, 10 Glass Floors: Power 1 → 10B", 9 s, ~264k views/day; "Will the ball escape?" meme genre). | research/competitor_watch.md 2026-12-15 (A, API data); knowyourmeme "Will the Ball Escape" (C) | agrees: twist Shorts median 856 views / 36 % stayed (n=7) vs no twist 1,200 / 48 % (n=24); confounded with the late-12-13 dip, so medium confidence | 10 unreadable twists retired (engine.RETIRED_TWISTS), kept ones enlarged; PLAYBOOK 32 |
+| 2 | Creator guides: "too much on screen" raises swipe-away; one focal point per moment. | contentstudio / opus.pro Shorts retention guides (C, no data shown) | owner watched and could not tell which effect did what | small floating pictograms over tokens removed (TURBO/DANGER/spring) |
+
 ## Round 2026-12-15 (thread 3Dの物理を正確な動きにする)
 
 | # | outside claim | source (rel.) | our data | action |

@@ -329,7 +329,7 @@ def render(spec, out_path):
                 E.moment("close", p.x, p.y)
             elif kind == "turbo":
                 p = V["body"].position
-                fx.icon("TURBO", p.x, p.y - 64, size=64, rgb=(1, 0.7, 0.2), life=0.8)
+                fx.ring(p.x, p.y, (1, 0.7, 0.2), r0=BR, r1=BR + 70, life=0.35, width=8)   # no floating icon (12-16)
             elif kind == "lead":
                 pass
             elif kind == "final":

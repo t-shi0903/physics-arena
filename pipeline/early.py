@@ -314,6 +314,13 @@ def blocked_map(now=None):
 def blocked(sim, twists):
     """Reason string when this format + twist(s) must not be made now, else None."""
     bm = blocked_map()
+    try:   # owner 2026-12-16: unreadable effects are retired for good (sims/engine.py RETIRED_TWISTS)
+        import variety
+        gone = [t for t in twists or [] if t in variety.RETIRED]
+        if gone:
+            return f"twist:{'+'.join(gone)} RETIRED (unreadable on one watch, owner 2026-12-16)"
+    except Exception:  # noqa: BLE001
+        pass
     for t in twists or []:
         for k in (f"twist:{t}", f"sim+twist:{sim}+{t}"):
             if k in bm:

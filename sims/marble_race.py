@@ -165,14 +165,16 @@ def theme_of(spec):
     return keys[(int(spec.get("seed", 0)) * 7 + 3) % len(keys)]
 
 
-STAGE_POOL = ["pins", "ramps", "spinners", "belts", "portals", "springs"]
+# owner 2026-12-16 ("どれが何さしてるかわからん"): warp portals made marbles vanish and reappear elsewhere -- nobody
+# could follow who went where. Out of every layout (add_portal kept for old specs that name it in spec.stages).
+STAGE_POOL = ["pins", "ramps", "spinners", "belts", "springs"]
 # Course families (owner 2026-12-15: "マーブルレースはコースを変えたら全然別のものになる ... ちゃんとやっていくべき").
 # A layout changes the whole SHAPE of the course (what the race looks like from the first second), not only the
 # order of the same stages: each family has its own opener and stage pool, and spec.layout is a condition in
 # pipeline/distinct.py, so two races in a row never share one. "classic" = the course every race had until 12-15.
 LAYOUTS = {
     "classic":  {"opener": ("ramps", "belts"), "pool": STAGE_POOL},
-    "pinball":  {"opener": ("funnels",), "pool": ["pins", "springs", "portals", "mill", "funnels"]},
+    "pinball":  {"opener": ("funnels",), "pool": ["pins", "springs", "mill", "funnels"]},
     "factory":  {"opener": ("stairs",), "pool": ["belts", "stairs", "mill", "lanes", "spinners"]},
     "chutes":   {"opener": ("lanes",), "pool": ["lanes", "funnels", "ramps", "mill", "stairs"]},
     "windmill": {"opener": ("mill",), "pool": ["mill", "spinners", "funnels", "springs", "pins"]},
@@ -937,7 +939,6 @@ def render(spec, out_path):
                     fx.ring(x, y, (0.45, 1.0, 0.95), r0=b["r"] * cam.scale, r1=b["r"] * cam.scale + 70, life=0.3, width=7)
                     if tv - st.get("boing", -9) > 1.6 and tv > 2.2:
                         st["boing"] = tv
-                        fx.icon("bouncy", min(max(x, 160), E.W - 160), y - 90, size=80, life=0.6)
                         vev.append((tv, "boing", idx, 1))
             elif kind == "unjam":
                 show = tv - st.get("unjam_pop", -9) > 0.9
@@ -949,8 +950,8 @@ def render(spec, out_path):
                 fx.burst(x, y, [GOLD, (1, 1, 1)], n=10, speed=(200, 500), life=(0.2, 0.4), size=(3, 6), gravity=0)
                 if tv - st.get("boost_pop", -9) > 0.5 and tv > 1.3 and tv - max(st["out_v"].values(), default=-9) > 0.9:  # one popup at a time (no text pile-ups)
                     st["boost_pop"] = tv
-                    # owner 2026-12-14: effects read from marks, not words -> speed chevrons over the marble
-                    fx.icon("TURBO", min(max(x, 120), E.W - 120), y - 70, size=70, rgb=GOLD, life=0.55)
+                    # owner 2026-12-16: no small floating pictograms (noise); the pad's own flash + the speed-up read
+                    fx.ring(x, y, GOLD, r0=20, r1=110, life=0.3, width=8)
                 vev.append((tv, "boost", idx, 1))
             elif kind == "warp":
                 pt = race.c.portals[s]

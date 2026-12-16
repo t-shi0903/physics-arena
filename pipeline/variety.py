@@ -55,11 +55,11 @@ TWIST_TEXT = {
 
 FORMATS = {
     # sim: (twists allowed, n choices, base title for stand-alone, base title for league, tags)
-    "bomb_tag": (["bumpers", "shockwave", "magnet", "vortex", "giant", "chaos", "items", "laser", "swap"], [6, 7, 8],
+    "bomb_tag": (["bumpers", "giant"], [6, 7, 8],
                  "Bomb tag", "Bomb tag · Matchday {md}", ["hot potato", "bomb"]),
-    "sword_battle": (["shockwave", "vortex", "chaos", "bumpers", "items", "laser"], [2, 4, 6],
+    "sword_battle": (["bumpers", "giant"], [2, 4, 6],
                      "Sword battle", "Sword battle · Matchday {md}", ["sword battle", "battle"]),
-    "marble_race": (["bouncy", "low_gravity", "heavy_end", "wind", "tiny", "rocket"], [8, 10],
+    "marble_race": (["bouncy", "tiny", "rocket"], [8, 10],
                     "Lava race", "Lava race · Matchday {md}", ["marble race", "lava", "race"]),
 }
 # compatible twist pairs. OFF since 2026-12-15 (owner: "何が起こってるかわからない ... 単純な追加のルールに"): stacked
@@ -70,9 +70,11 @@ PAIRS_OFF = {
     "marble_race": [("bouncy", "wind"), ("tiny", "low_gravity"), ("bouncy", "heavy_end"), ("wind", "heavy_end")],
 }
 PAIRS = {}
-# twists that do not read on one watch (2026-12-15): CHAOS KICKS = random invisible pushes, nobody can tell what
-# happened or why. Still rendered for already-queued items, never planned again.
-RETIRED = {"chaos"}
+# twists that do not read on one watch: CHAOS KICKS (2026-12-15), and since owner 2026-12-16 ("何してるかわからん、
+# わからんならなくていい") every invisible force / teleport / random power: single source = sims/engine.py
+# RETIRED_TWISTS (read as text, no cairo here). Never planned again; produce re-plans queued ones (distinct R5).
+RETIRED = set(re.findall(r'"([a-z_]+)"', re.search(r"RETIRED_TWISTS = \{([^}]*)\}", open(
+    os.path.join(ROOT, "sims", "engine.py"), encoding="utf-8").read()).group(1)))
 # participants: target-market groups (CLAUDE.md), colours, or the league (produce.py picks league countries)
 GROUPS = {
     "league": None,

@@ -18,4 +18,10 @@
 # 2026-12-15: sword_battle rests (last 4 swords stalled/weak, early.fatigued); 16p = sword 1v1 -> re-render, early.vet swaps the format
 # done: 2026-12-16p
 # 2026-12-15: long 19l re-rendered with grand prix v2 (big arena, comeback rules, BREAKOUT final; owner 12-15)
+# done: 2026-12-19l
+# 2026-12-16 owner: "特別効果が何してるかわからん、わからんならなくていい" -> retired twists (engine.RETIRED_TWISTS).
+# 17r (EDGE SWAP) and 18r (gravity switch) re-planned by early.vet/distinct R5; longs 19l/22l get readable events
+2026-12-17r
+2026-12-18r
 2026-12-19l
+2026-12-22l

@@ -2,18 +2,18 @@
  "id": "2026-12-19q",
  "sim": "sword_battle",
  "spec": {
-  "seed": 29255,
+  "seed": 14904,
   "twists": [
-   "vortex"
+   "giant"
   ],
   "n": 6,
   "participants": "countries",
   "league": true,
-  "hook_sub": "Hits grow your sword | Twist: Vortex"
+  "hook_sub": "Hits grow your sword | Twist: Giant Mode"
  },
- "variant_key": "variety:sword_battle:vortex:league:6",
+ "variant_key": "variety:sword_battle:giant:league:6",
  "meta": {
-  "title": "Sword battle inside a spinning vortex · Matchday {md}",
+  "title": "Sword battle but everyone is GIANT · Matchday {md}",
   "tags": [
    "physics",
    "simulation",
@@ -23,7 +23,7 @@
    "countries",
    "flags"
   ],
-  "first_comment": "Nobody asked for a washing machine. We built one."
+  "first_comment": "Giant balls, giant swords, same tiny arena. Good luck."
  },
  "labels": {
   "participants": "countries",
@@ -31,15 +31,16 @@
   "n": 6,
   "rule": "sword_battle",
   "format": "sword_battle",
-  "twist": "vortex",
-  "rule_detail": "VORTEX",
+  "twist": "giant",
+  "rule_detail": "GIANT MODE",
   "league": true,
   "title_style": "twist+matchday_suffix",
   "hook": "twist_banner",
   "ending": "winner+question",
   "source": "variety.py",
   "novelty": "twist",
-  "role": "series"
+  "role": "series",
+  "rerolled": "distinct: R5 retired twist vortex: unreadable on one watch -> same format, new condition"
  },
- "hypothesis": "シリーズ枠（ワールドリーグ第N節、形式は毎回ローテーション）。単発と比べて subs_per_1k と完走率が上がるか（labels.league / role=series）"
+ "hypothesis": "ツイスト『GIANT MODE』（sword_battle）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
 }

@@ -2,28 +2,27 @@
  "id": "2026-12-21r",
  "sim": "marble_race",
  "spec": {
-  "seed": 34012,
+  "seed": 51229,
   "twists": [
-   "heavy_end"
+   "tiny"
   ],
   "n": 8,
   "participants": "countries",
   "countries": [
    "DE",
    "DK",
-   "GB",
    "IS",
-   "NL",
+   "GB",
    "NO",
+   "FI",
    "SE",
-   "FI"
+   "NL"
   ],
-  "target_seconds": 20,
-  "layout": "windmill"
+  "target_seconds": 20
  },
- "variant_key": "variety:marble_race:heavy_end:nordic:8",
+ "variant_key": "variety:marble_race:tiny:nordic:8",
  "meta": {
-  "title": "Lava race and gravity doubles at the end (8 flags)",
+  "title": "Lava race with tiny marbles",
   "tags": [
    "physics",
    "simulation",
@@ -34,7 +33,7 @@
    "countries",
    "flags"
   ],
-  "first_comment": "The final drop hits different."
+  "first_comment": "Small balls, big lava energy."
  },
  "labels": {
   "participants": "countries",
@@ -42,8 +41,8 @@
   "n": 8,
   "rule": "marble_race",
   "format": "marble_race",
-  "twist": "heavy_end",
-  "rule_detail": "HEAVY FINISH",
+  "twist": "tiny",
+  "rule_detail": "TINY MARBLES",
   "league": false,
   "title_style": "twist_suffix",
   "hook": "twist_banner",
@@ -51,7 +50,7 @@
   "source": "variety.py",
   "novelty": "twist",
   "role": "explore",
-  "layout": "windmill"
+  "rerolled": "distinct: R5 retired twist heavy_end: unreadable on one watch -> same format, new condition"
  },
- "hypothesis": "ツイスト『HEAVY FINISH』（marble_race）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
+ "hypothesis": "ツイスト『TINY MARBLES』（marble_race）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
 }

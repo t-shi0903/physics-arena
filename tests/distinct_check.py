@@ -20,8 +20,10 @@ assert not d.problems(it("e", "shrinking_arena", exits=3, gravity=300), [ring, b
 assert d.problems(it("e2", "shrinking_arena", exits=3, gravity=300), [ring, bomb, sw]), "R3: same format 3 videos ago"
 assert d.problems(it("f", "bomb_tag", twists=["vortex"]), [bomb, ring, sw, mr]), "subset twist = slightly different"
 assert not d.problems(it("g", "bomb_tag"), [bomb, ring, sw, mr]), "plain is not inside a twist set"
-assert not d.problems(it("h", "bomb_tag", twists=["laser"]), [bomb, ring, sw, mr])
-assert d.problems(it("h2", "bomb_tag", twists=["laser", "giant"]), [ring, sw, mr]), "R4: one simple rule per video"
+assert not d.problems(it("h", "bomb_tag", twists=["bumpers"]), [bomb, ring, sw, mr])
+assert any(p.startswith("R5") for p in d.problems(it("h1", "bomb_tag", twists=["laser"]), [bomb, ring, sw, mr])), \
+    "R5: retired (unreadable) twist, owner 2026-12-16"
+assert d.problems(it("h2", "bomb_tag", twists=["bumpers", "giant"]), [ring, sw, mr]), "R4: one simple rule per video"
 assert not d.problems(it("m2", "marble_race", layout="windmill"), [mr, ring, sw, te] * 1 + [bomb, ring, sw, te])
 assert d.problems(it("m3", "marble_race"), [mr, ring, sw, te, bomb]), "same (classic) course within the window"
 assert d.problems(it("h3", "bomb_tag"), [bomb, ring, sw, mr, bomb, te], soft=True), "R3 soft: 3rd in 9"

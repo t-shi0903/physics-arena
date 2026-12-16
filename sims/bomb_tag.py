@@ -267,7 +267,6 @@ def render(spec, out_path):
                 continue
             if kind == "close":   # passed it on just before the blast: a warning mark, no words (owner 12-14)
                 p = w.balls[idx]["body"].position
-                fx.icon("DANGER", p.x, p.y - w.balls[idx]["r"] - 70, size=90, rgb=(1, 0.5, 0.3), life=0.8)
                 fx.shake(6, 0.15)
                 E.moment("close", p.x, p.y)
                 continue

@@ -68,18 +68,18 @@ DEFAULT_EVENTS = [
     {"game": "bomb_tag", "stage": "GIANT MODE", "twists": ["giant"], "cut_to": 12},
     {"game": "shrinking_arena", "stage": "TRIPLE EXIT SPIN", "opts": {"exits": 3, "spin_deg_per_s": 90.0,
                                                                      "target_seconds": 28}, "mult": 2},
-    {"game": "bomb_tag", "stage": "VORTEX", "twists": ["vortex"], "mult": 2},
+    {"game": "bomb_tag", "stage": "CLASSIC BOMB", "mult": 2},
     {"game": "shrinking_arena", "stage": "SPEED RING", "opts": {"exits": 1, "speed_start": 1100.0, "speed_end": 1350.0,
                                                                "target_seconds": 28}, "mult": 2},
-    {"game": "bomb_tag", "stage": "CHAOS KICKS", "twists": ["chaos"], "mult": 2, "cut_to": 8},
+    {"game": "bomb_tag", "stage": "FAST BOMB", "opts": {"speed": 720.0}, "mult": 2, "cut_to": 8},
     {"game": "territory_war", "stage": "PAINT RUSH", "mult": 3},
     {"game": "shrinking_arena", "stage": "HEAVY RING", "opts": {"exits": 1, "gravity": 1000.0, "target_seconds": 26},
      "mult": 3},
     {"game": "territory_war", "stage": "FAST CUTS", "opts": {"cut_every": 3.0}, "mult": 3},
-    {"game": "bomb_tag", "stage": "MAGNET CORE", "twists": ["magnet"], "mult": 3, "cut_to": 4},
+    {"game": "bomb_tag", "stage": "BUMPER ARENA", "twists": ["bumpers"], "mult": 3, "cut_to": 4},
     {"game": "sword_battle", "stage": "GIANT SWORDS", "twists": ["giant"], "reset": True, "final": True},
     {"game": "territory_war", "stage": "FINAL PAINT RUSH", "final": True},
-    {"game": "bomb_tag", "stage": "SHOCKWAVES", "twists": ["shockwave"], "final": True},
+    {"game": "bomb_tag", "stage": "GIANT MODE", "twists": ["giant"], "final": True},
 ]
 
 
@@ -91,7 +91,43 @@ def prepare(spec):
     if conflicts(spec["countries"]):
         raise ValueError(f"look-alike flags: {conflicts(spec['countries'])}")
     spec.setdefault("events", DEFAULT_EVENTS)
+    spec["events"] = readable_events(spec["events"])
     return spec
+
+
+# Owner 2026-12-16: effects nobody can read on one watch are dropped everywhere, long-form included. An event built
+# with a retired twist (engine.RETIRED_TWISTS; e.g. items queued before the change) gets a readable stage of the same
+# game instead, preferring one the video does not use yet.
+SAFE_STAGES = {
+    "bomb_tag": [("BUMPER ARENA", ["bumpers"], {}), ("GIANT MODE", ["giant"], {}), ("CLASSIC BOMB", [], {}),
+                 ("FAST BOMB", [], {"speed": 720.0}), ("GIANT BUMPERS", ["giant", "bumpers"], {})],
+    "sword_battle": [("GIANT SWORDS", ["giant"], {}), ("BUMPER SWORDS", ["bumpers"], {}), ("CLASSIC SWORDS", [], {})],
+}
+
+
+def readable_events(events):
+    out = [dict(e) for e in events]
+    used = {e.get("stage") for e in out}
+    for k, e in enumerate(out):
+        tw = [t for t in (e.get("twists") or []) if t not in E.RETIRED_TWISTS]
+        if tw == list(e.get("twists") or []):
+            continue
+        pool = SAFE_STAGES.get(e["game"])
+        if not pool:
+            e["twists"] = tw
+            continue
+        prev = out[k - 1].get("stage") if k else None
+        nxt = out[k + 1].get("stage") if k + 1 < len(out) else None
+        free = [p for p in pool if p[0] not in used] or [p for p in pool if p[0] not in (prev, nxt)] or pool
+        st, tws, opts = free[k % len(free)] if len(free) > 1 else free[0]
+        if st in used:     # all readable stages already in this video: announce it as the rematch
+            st += " II"
+        used.add(st)
+        e["stage"], e["twists"] = st, list(tws)
+        if opts:
+            e["opts"] = {**(e.get("opts") or {}), **opts}
+        e["replaced"] = "retired twist (owner 2026-12-16)"
+    return out
 
 
 # ------------------------------------------------------------------ table drawing
