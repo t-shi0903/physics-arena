@@ -133,9 +133,7 @@
  "thumbnail": {
   "ok": true
  },
- "pending": [
-  "social"
- ],
+ "pending": [],
  "related_video": "NtK9bMopRLE",
  "related_arm": "new",
  "related_set_at": "2026-12-16T07:00:37+00:00",
@@ -146,8 +144,10 @@
  "social": {
   "facebook": {
    "video_id": "1496333082630659"
+  },
+  "instagram": {
+   "media_id": "18384286330245429"
   }
  },
- "social_error": "instagram: POST https://rupload.facebook.com/ig-api-upload/v25.0/17886161511543556 -> 400 {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
- "chore_tries": 2
+ "chore_tries": 3
 }
