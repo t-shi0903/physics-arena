@@ -67,6 +67,7 @@ class Course:
         self.pads, self.bumpers, self.gates = [], [], []
         self.belts, self.portals, self.springs = [], [], []   # stage systems added 2026-12-10 (owner: new systems)
         self.stages = []
+        self.motors = []    # machines that move on their own (2026-12-16)
 
 
 def peg_row(w, y, x0, x1, step, rp, r, skip=()):
@@ -173,11 +174,16 @@ STAGE_POOL = ["pins", "ramps", "spinners", "belts", "springs"]
 # order of the same stages: each family has its own opener and stage pool, and spec.layout is a condition in
 # pipeline/distinct.py, so two races in a row never share one. "classic" = the course every race had until 12-15.
 LAYOUTS = {
-    "classic":  {"opener": ("ramps", "belts"), "pool": STAGE_POOL},
-    "pinball":  {"opener": ("funnels",), "pool": ["pins", "springs", "mill", "funnels"]},
-    "factory":  {"opener": ("stairs",), "pool": ["belts", "stairs", "mill", "lanes", "spinners"]},
-    "chutes":   {"opener": ("lanes",), "pool": ["lanes", "funnels", "ramps", "mill", "stairs"]},
-    "windmill": {"opener": ("mill",), "pool": ["mill", "spinners", "funnels", "springs", "pins"]},
+    "classic":  {"opener": ("ramps", "belts"), "pool": STAGE_POOL + ["tilters"]},
+    "pinball":  {"opener": ("funnels",), "pool": ["pins", "springs", "mill", "funnels", "flippers"]},
+    "factory":  {"opener": ("stairs",), "pool": ["belts", "stairs", "mill", "lanes", "spinners", "pistons"]},
+    "chutes":   {"opener": ("lanes",), "pool": ["lanes", "funnels", "ramps", "mill", "stairs", "slider"]},
+    "windmill": {"opener": ("mill",), "pool": ["mill", "spinners", "funnels", "springs", "pins", "hammers"]},
+    # 2026-12-16 (owner: "仕組み増やして ... 毎回新しいのが見れた方が"): four families built around the MACHINES
+    "hammers":  {"opener": ("hammers",), "pool": ["hammers", "tilters", "pistons", "pins", "belts"]},
+    "arcade":   {"opener": ("flippers",), "pool": ["flippers", "slider", "springs", "pins", "funnels"]},
+    "press":    {"opener": ("pistons",), "pool": ["pistons", "slider", "stairs", "hammers", "lanes"]},
+    "seesaw":   {"opener": ("tilters",), "pool": ["tilters", "flippers", "mill", "ramps", "slider"]},
 }
 LAYOUT_KEYS = sorted(LAYOUTS)
 
@@ -267,6 +273,198 @@ def add_lanes(w, c, y, r, rng):
     w.add_segment((RIGHT, bot - 20), (640, bot + 120), 8)
 
 
+# ---------------------------------------------------------------- motor stages (owner 2026-12-16)
+# Owner 2026-12-16: "マーブルレースが、コースが毎回単調やったり、同じような仕組みの繰り返し ... 仕組み増やしたり、面白い
+# 仕組みにしたり ... 毎回新しいのが見れた方が絶対面白い". Five MACHINES that move on their own (motors), each readable
+# on one muted watch because the machine itself is big and visibly moving: swinging HAMMERS, wall PISTONS that
+# shove the field off a shelf, PINBALL FLIPPERS that flick, rocking TILTERS that tip marbles off either end, and a
+# SLIDING FLOOR whose hole runs left/right. Every machine is a kinematic body driven by position f(t) (velocity set
+# from the next position each substep, so the physics sees real speeds and the race stays deterministic).
+MOTOR_KINDS = ("hammers", "pistons", "flippers", "tilters", "slider")
+
+
+def _motor(w, c, kind, f, shapes, **info):
+    body = pymunk.Body(body_type=pymunk.Body.KINEMATIC)
+    x, y, a = f(0.0)
+    body.position, body.angle = (x, y), a
+    sh = shapes(body)
+    for s in sh:
+        s.collision_type = 9
+        s.pa_motor = len(c.motors)
+    w.space.add(body, *sh)
+    m = {"kind": kind, "body": body, "f": f, "flash": -9.0, **info}
+    c.motors.append(m)
+    return m
+
+
+def drive_motors(c, t, h):
+    for m in c.motors:
+        x, y, a = m["f"](t + h)
+        b = m["body"]
+        b.velocity = ((x - b.position.x) / h, (y - b.position.y) / h)
+        b.angular_velocity = (a - b.angle) / h
+
+
+def _ramp_y(a, b, x):
+    return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0])
+
+
+def add_hammers(w, c, y, r, rng):
+    """GIANT WRECKING BALL: a huge pendulum hung from the top of the stage swings across the whole course; marbles
+    raining down get whacked along the swing, then a funnel collects everyone. The ball's whole path keeps 80+ px
+    (more than a marble) from every wall and funnel, so it can only hit, never crush."""
+    L, R = 450.0, 84.0
+    px, py = 540.0, y + 20
+    amp = math.radians(float(rng.uniform(41, 44)))   # ball edge stays 90+ px from both walls
+    om = 2 * math.pi / float(rng.uniform(1.8, 2.2))
+    ph = float(rng.uniform(0, 2 * math.pi))
+
+    def f(t):
+        return px, py, amp * math.sin(om * t + ph)
+
+    def shapes(body):
+        arm = pymunk.Segment(body, (0, 0), (0, L), 10)
+        head = pymunk.Circle(body, R, (0, L))
+        for s in (arm, head):
+            s.elasticity, s.friction = 0.6, 0.3
+        return [arm, head]
+    _motor(w, c, "hammer", f, shapes, L=L, R=R, piv=(px, py), om=om)
+    gap = 4.6 * r
+    cx = float(rng.uniform(420, 660))
+    w.add_segment((LEFT, y + 640), (cx - gap / 2, y + 900), 8)
+    w.add_segment((RIGHT, y + 640), (cx + gap / 2, y + 900), 8)
+    add_bumper(w, c, (float(rng.uniform(220, 340)), y + 1000), 40)
+    add_bumper(w, c, (float(rng.uniform(740, 860)), y + 1000), 40)
+
+
+def add_pistons(w, c, y, r, rng):
+    """Three shelves; at the high end of each a wall piston fires along the shelf and shoves everything off it
+    (the box is longer than its stroke, so nothing can fall behind it and be crushed against the wall)."""
+    flip = bool(rng.integers(2))
+    Hb, back, front, stroke = 66.0, 520.0, 40.0, float(rng.uniform(360, 420))
+    for j in range(3):
+        yy = y + 110 + j * 330
+        if (j % 2 == 0) != flip:
+            a, b = (LEFT, yy), (RIGHT - 300, yy + 150)
+        else:
+            a, b = (RIGHT, yy), (LEFT + 300, yy + 150)
+        w.add_segment(a, b, 8)
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        Ls = math.hypot(dx, dy)
+        u = (dx / Ls, dy / Ls)
+        n = (u[1], -u[0])
+        if n[1] > 0:
+            n = (-n[0], -n[1])
+        perp = (-u[1], u[0])
+        sg = 1.0 if n[0] * perp[0] + n[1] * perp[1] > 0 else -1.0
+        ang = math.atan2(u[1], u[0])
+        base = (a[0] + n[0] * 9, a[1] + n[1] * 9)
+        P = float(rng.uniform(1.3, 1.6))
+        ph = float(rng.uniform(0, P))
+
+        def prof(t, P=P, ph=ph):
+            q = (t + ph) % P
+            if q < 0.36:
+                return 0.5 - 0.5 * math.cos(math.pi * q / 0.36)   # fires (peak ~1,700 px/s: shoves, never explodes)
+            if q < 0.48:
+                return 1.0
+            if q < 0.90:
+                return 0.5 + 0.5 * math.cos(math.pi * (q - 0.48) / 0.42)   # slides back
+            return 0.0
+
+        def f(t, base=base, u=u, ang=ang, stroke=stroke, prof=prof):
+            s = stroke * prof(t)
+            return base[0] + u[0] * s, base[1] + u[1] * s, ang
+
+        def shapes(body, sg=sg):
+            box = pymunk.Poly(body, [(-back, 0), (front, 0), (front, sg * Hb), (-back, sg * Hb)])
+            box.elasticity, box.friction = 0.1, 0.6
+            return [box]
+        _motor(w, c, "piston", f, shapes, u=u, n=n, Hb=Hb, back=back, front=front, prof=prof, stroke=stroke)
+
+
+def add_flippers(w, c, y, r, rng):
+    """Two rows of pinball flippers hinged on the walls; they flick up in turn and fire whatever rolls on them up
+    and across the course. A bumper under each row's gap keeps the drop lively."""
+    L = 330.0
+    rest, up = math.radians(25), math.radians(-28)
+    for row in range(2):
+        yy = y + 300 + row * 400
+        P = float(rng.uniform(1.0, 1.25))
+        ph0 = float(rng.uniform(0, P))
+        for side in (0, 1):
+            px = LEFT + 18 if side == 0 else RIGHT - 18
+            sgn = 1.0 if side == 0 else -1.0
+            ph = ph0 + side * P / 2
+
+            def ang(t, P=P, ph=ph, sgn=sgn):
+                q = (t + ph) % P
+                if q < 0.09:
+                    k = q / 0.09
+                elif q < 0.21:
+                    k = 1.0
+                elif q < 0.51:
+                    k = 1 - (q - 0.21) / 0.30
+                else:
+                    k = 0.0
+                return sgn * (rest + (up - rest) * k), q < 0.21
+
+            def f(t, px=px, yy=yy, ang=ang):
+                return px, yy, ang(t)[0]
+
+            def shapes(body, sgn=sgn):
+                s = pymunk.Segment(body, (0, 0), (sgn * L, 0), 15)
+                s.elasticity, s.friction = 0.4, 0.5
+                return [s]
+            _motor(w, c, "flipper", f, shapes, L=L, sgn=sgn, flicking=ang, piv=(px, yy))
+        add_bumper(w, c, (float(rng.uniform(480, 600)), yy + 330), 44)
+
+
+def add_tilters(w, c, y, r, rng):
+    """Three rocking platforms: each tips one way, then the other, on its own beat; marbles ride and get dumped
+    off whichever end is down (they are 200+ px from the walls, so nothing wedges)."""
+    xs = [[470, 610, 540], [610, 470, 540]][int(rng.integers(2))]
+    half = 260.0
+    for j in range(3):
+        cx, cy = float(xs[j] + rng.uniform(-20, 20)), y + 200 + j * 300
+        P = float(rng.uniform(1.7, 2.2))
+        ph = float(rng.uniform(0, 2 * math.pi))
+
+        def f(t, cx=cx, cy=cy, P=P, ph=ph):
+            return cx, cy, 0.46 * max(-1.0, min(1.0, 1.8 * math.sin(2 * math.pi * t / P + ph)))
+
+        def shapes(body):
+            s = pymunk.Segment(body, (-half, 0), (half, 0), 11)
+            s.elasticity, s.friction = 0.35, 0.6
+            return [s]
+        _motor(w, c, "tilter", f, shapes, half=half)
+
+
+def add_slider(w, c, y, r, rng):
+    """Two sliding floors: a moving plate with one hole that runs left/right; both halves slope down into the hole,
+    so the marbles chase it. The two floors run in opposite directions."""
+    gap = 7.0 * r
+    for j in range(2):
+        yy = y + 270 + j * 420
+        A = float(rng.uniform(270, 320))
+        P = float(rng.uniform(1.9, 2.5))
+        ph = float(rng.uniform(0, 2 * math.pi)) if j == 0 else 0.0
+        if j == 1:
+            ph = c.motors[-1]["ph"] + math.pi
+        drop = 260.0
+
+        def f(t, yy=yy, A=A, P=P, ph=ph):
+            return 540 + A * math.sin(2 * math.pi * t / P + ph), yy, 0.0
+
+        def shapes(body):
+            s1 = pymunk.Segment(body, (-1000, -drop), (-gap / 2, 0), 9)
+            s2 = pymunk.Segment(body, (gap / 2, 0), (1000, -drop), 9)
+            for s in (s1, s2):
+                s.elasticity, s.friction = 0.3, 0.8
+            return [s1, s2]
+        _motor(w, c, "slider", f, shapes, gap=gap, drop=drop, ph=ph, yy=yy)
+
+
 def build(spec):
     rng = np.random.default_rng(spec["seed"])
     parts = E.participants(spec, rng)
@@ -276,7 +474,8 @@ def build(spec):
     # (belts, portals, springs) come first in the draw so each race shows at least one of them
     lay = LAYOUTS[layout_of(spec)]
     pool = list(spec.get("stages") or lay["pool"])
-    new_sys = [k for k in ("belts", "portals", "springs", "funnels", "mill", "stairs", "lanes") if k in pool]
+    new_sys = [k for k in MOTOR_KINDS if k in pool] or \
+        [k for k in ("belts", "portals", "springs", "funnels", "mill", "stairs", "lanes") if k in pool]
     first = [new_sys[int(rng.integers(len(new_sys)))]] if new_sys else []
     rest = [pool[int(i)] for i in rng.permutation(len(pool)) if pool[int(i)] not in first]
     mid = (first + rest)[:n_mid]
@@ -293,7 +492,8 @@ def build(spec):
             order[i] = next(k for k in pool + ["pins", "spinners"] if k not in (order[i - 1], order[min(i + 1, len(order) - 1)]))
     heights = {"ramps": 1000, "pins": 900, "gate": 760, "spinners": 900, "final": 1150,
                "belts": 1000, "portals": 1000, "springs": 1000,
-               "funnels": 1000, "mill": 1050, "stairs": 1300, "lanes": 1000}
+               "funnels": 1000, "mill": 1050, "stairs": 1300, "lanes": 1000,
+               "hammers": 1150, "pistons": 1100, "flippers": 1100, "tilters": 1000, "slider": 1000}
     finish_y = START_Y + 260 + sum(heights[k] for k in order)
     w = E.World(gravity=(0, GRAV), bounds=(LEFT - 20, -3000, RIGHT + 20, finish_y + 700))
     E.apply_twists(w, spec)
@@ -375,6 +575,16 @@ def build(spec):
             add_stairs(w, c, y, r, rng)
         elif k == "lanes":
             add_lanes(w, c, y, r, rng)
+        elif k == "hammers":
+            add_hammers(w, c, y, r, rng)
+        elif k == "pistons":
+            add_pistons(w, c, y, r, rng)
+        elif k == "flippers":
+            add_flippers(w, c, y, r, rng)
+        elif k == "tilters":
+            add_tilters(w, c, y, r, rng)
+        elif k == "slider":
+            add_slider(w, c, y, r, rng)
         elif k == "gate":
             gap = 4.6 * r   # > 2 marble widths: two marbles can no longer arch across the throat (12-10)
             cx = float(rng.uniform(440, 640))
@@ -457,7 +667,8 @@ class Race:
         self.w.on_contact(6, 1, self._bump)
         self.w.on_contact(7, 1, self._warp)
         self.w.on_contact(8, 1, self._spring)
-        self.warps, self.springs = [], []
+        self.w.on_contact(9, 1, self._machine)
+        self.warps, self.springs, self.machine_hits = [], [], []
 
     @staticmethod
     def _get(arb, attr):
@@ -479,6 +690,9 @@ class Race:
     def _spring(self, arb, w):
         self.pending.append(("spring", self._get(arb, "pa_idx"), self._get(arb, "pa_spring")))
 
+    def _machine(self, arb, w):
+        self.pending.append(("motor", self._get(arb, "pa_idx"), self._get(arb, "pa_motor")))
+
     def _held(self, b):
         y = b["body"].position.y
         return any(g["open"] is None and g["top"] < y < g["y"] + 40 for g in self.c.gates)
@@ -493,6 +707,7 @@ class Race:
         w = self.w
         if w.tw:
             E._twist_tick(w, H_STEP)
+        drive_motors(self.c, w.t, H_STEP)
         w.space.step(H_STEP)
         w.t += H_STEP
         t = w.t
@@ -504,6 +719,38 @@ class Race:
                 continue
             self.cool[(kind, i, p)] = t
             body = b["body"]
+            if kind == "motor":
+                m = self.c.motors[p]
+                v = body.velocity
+                if m["kind"] == "hammer":   # whacked along the swing, a little upward
+                    d = 1.0 if m["body"].angular_velocity > 0 else -1.0
+                    # angle grows -> head moves to -x (local (0,L) rotated): swing direction is -sign(omega)
+                    body.velocity = (-d * 1250.0, -420.0 + 0.3 * v.y)
+                elif m["kind"] == "flipper":
+                    if not m["flicking"](t)[1]:
+                        self.cool.pop((kind, i, p), None)
+                        continue
+                    ang = m["body"].angle
+                    ux, uy = math.cos(ang) * m["sgn"], math.sin(ang) * m["sgn"]
+                    nx, ny = uy, -ux
+                    if ny > 0:
+                        nx, ny = -nx, -ny
+                    body.velocity = (nx * 1250 + ux * 450, ny * 1250 + uy * 450)
+                elif m["kind"] == "piston":
+                    ux, uy = m["u"]
+                    if m["body"].velocity.dot((ux, uy)) < 300:
+                        self.cool.pop((kind, i, p), None)
+                        continue
+                    along = v.x * ux + v.y * uy
+                    add = max(1050.0, along) - along
+                    body.velocity = (v.x + ux * add, v.y + uy * add)
+                else:
+                    self.cool.pop((kind, i, p), None)
+                    continue
+                m["flash"] = t
+                self.machine_hits.append((t, i))
+                w.events.append((t, "machine", i, float(p)))
+                continue
             if kind == "warp":
                 pt = self.c.portals[p]
                 if b.get("warped_" + str(p)):
@@ -741,6 +988,7 @@ def evaluate(r):
     ev += [(t, 2.0) for (t, _) in race.saves]
     ev += [(t, 0.4) for (t, _) in race.boosts + race.kicks + race.unjam.kicks + race.springs]
     ev += [(t, 1.2) for (t, _) in race.warps]
+    ev += [(t, 0.6) for (t, _) in race.machine_hits]
     ev = [(t, wt) for t, wt in ev if t <= end_t]
     rep = E.pacing([t for t, _ in ev], end_t, start=1.0)
     cl = E.climax([t for t, _ in ev], end_t, start=1.0, weights=[wt for _, wt in ev])
@@ -754,6 +1002,7 @@ def evaluate(r):
     rep["max_slow"] = r.get("max_slow", 0.0)
     rep["unjams"] = len(race.unjam.kicks)
     rep["warps"] = len(race.warps)
+    rep["machine_hits"] = len(race.machine_hits)
     rep["stages"] = list(race.order)
     out_t = {i: t for (t, i, _) in race.outs}
     # a rescue only pays off if the saved marble then lives on (not eaten again within 4 s)
@@ -891,6 +1140,133 @@ def _twist_chip(ctx, w, tv):
                     d=-1.0 if (k == "wind" and wind < 0) else 1.0)
 
 
+STEEL = (0.78, 0.8, 0.86)
+HAZ = (1.0, 0.82, 0.1)
+
+
+def _draw_motors(ctx, race, t, wall, view0, view1):
+    """The machines are drawn big and mechanical (steel, hazard stripes, hubs) so a muted first-time viewer sees at
+    once that the course is MOVING: the wrecking ball leaves a ghost of its swing, pistons show their rods,
+    flippers glow while they flick, tilters stand on a hub, the sliding floor's hole is lit."""
+    for m in race.c.motors:
+        b = m["body"]
+        k = m["kind"]
+        fl = max(0.0, 1 - (t - m["flash"]) / 0.25)
+        if k == "hammer":
+            px, py = m["piv"]
+            if py > view1 or py + m["L"] + m["R"] < view0:
+                continue
+            for g in (2, 1):   # ghost of the swing (motion blur)
+                a_ = b.angle - b.angular_velocity * 0.035 * g
+                hx, hy = px - m["L"] * math.sin(a_), py + m["L"] * math.cos(a_)
+                ctx.new_path(); ctx.set_source_rgba(*STEEL, 0.10 * (3 - g)); ctx.arc(hx, hy, m["R"], 0, 2 * math.pi); ctx.fill()
+            hx, hy = px - m["L"] * math.sin(b.angle), py + m["L"] * math.cos(b.angle)
+            ctx.set_line_cap(1)
+            ctx.set_source_rgb(0.45, 0.47, 0.52); ctx.set_line_width(22)
+            ctx.new_path(); ctx.move_to(px, py); ctx.line_to(hx, hy); ctx.stroke()
+            ctx.set_source_rgb(*STEEL); ctx.set_line_width(5)
+            ctx.set_dash([14, 10]); ctx.new_path(); ctx.move_to(px, py); ctx.line_to(hx, hy); ctx.stroke(); ctx.set_dash([])
+            ctx.new_path(); ctx.set_source_rgb(0.3, 0.3, 0.35); ctx.rectangle(px - 46, py - 26, 92, 22); ctx.fill()
+            ctx.new_path(); ctx.set_source_rgb(*STEEL); ctx.arc(px, py, 16, 0, 2 * math.pi); ctx.fill()
+            R = m["R"] * (1 + 0.1 * fl)
+            g_ = E.cairo.RadialGradient(hx - R * 0.35, hy - R * 0.35, R * 0.1, hx, hy, R)
+            g_.add_color_stop_rgb(0, 0.95, 0.95, 1.0)
+            g_.add_color_stop_rgb(0.5, 0.45 + 0.5 * fl, 0.47, 0.55)
+            g_.add_color_stop_rgb(1, 0.15, 0.15, 0.2)
+            ctx.new_path(); ctx.set_source(g_); ctx.arc(hx, hy, R, 0, 2 * math.pi); ctx.fill()
+            ctx.new_path(); ctx.set_source_rgba(*HAZ, 0.9); ctx.set_line_width(7)
+            ctx.arc(hx, hy, R - 4, 0, 2 * math.pi); ctx.stroke()
+        elif k == "piston":
+            ux, uy = m["u"]
+            nx, ny = m["n"]
+            o = b.position
+            if o.y + 80 < view0 or o.y - 160 > view1:
+                continue
+            P = lambda s, h: (o.x + ux * s + nx * h, o.y + uy * s + ny * h)   # noqa: E731
+            ctx.save()
+            ctx.rectangle(LEFT, view0, RIGHT - LEFT, view1 - view0); ctx.clip()
+            pts = [P(-m["back"], 0), P(m["front"], 0), P(m["front"], m["Hb"]), P(-m["back"], m["Hb"])]
+            ctx.new_path(); ctx.move_to(*pts[0])
+            for q in pts[1:]:
+                ctx.line_to(*q)
+            ctx.close_path(); ctx.set_source_rgb(0.5, 0.53, 0.6); ctx.fill()
+            ctx.new_path(); ctx.move_to(*P(-m["back"], m["Hb"] * 0.5)); ctx.line_to(*P(m["front"] - 60, m["Hb"] * 0.5))
+            ctx.set_source_rgb(0.85, 0.87, 0.93); ctx.set_line_width(10); ctx.stroke()   # piston rod
+            # hazard-striped ram head (yellow/black), the part that does the shoving
+            fw = 70.0
+            for j in range(6):
+                s0, s1 = m["front"] - fw + fw * j / 6, m["front"] - fw + fw * (j + 1) / 6
+                ctx.new_path(); ctx.move_to(*P(s0, 0)); ctx.line_to(*P(s1, 0)); ctx.line_to(*P(s1, m["Hb"]))
+                ctx.line_to(*P(s0, m["Hb"])); ctx.close_path()
+                ctx.set_source_rgb(*(HAZ if j % 2 == 0 else (0.1, 0.1, 0.1))); ctx.fill()
+            if b.velocity.dot((ux, uy)) > 300:   # firing: speed lines behind the ram
+                for q in range(3):
+                    hh = m["Hb"] * (0.25 + 0.25 * q)
+                    ctx.new_path(); ctx.move_to(*P(m["front"] - fw - 20, hh)); ctx.line_to(*P(m["front"] - fw - 150, hh))
+                    ctx.set_source_rgba(1, 1, 1, 0.6); ctx.set_line_width(5); ctx.stroke()
+            ctx.set_source_rgba(*STEEL, 0.9); ctx.set_line_width(4)
+            ctx.new_path(); ctx.move_to(*P(-m["back"], m["Hb"])); ctx.line_to(*P(m["front"], m["Hb"])); ctx.stroke()
+            if fl > 0:
+                ctx.new_path(); ctx.set_source_rgba(1, 1, 1, 0.5 * fl)
+                ctx.move_to(*pts[1]); ctx.line_to(*pts[2]); ctx.set_line_width(14); ctx.stroke()
+            ctx.restore()
+        elif k == "flipper":
+            px, py = m["piv"]
+            if py + 200 < view0 or py - 200 > view1:
+                continue
+            ang = b.angle
+            tx, ty = px + m["sgn"] * m["L"] * math.cos(ang), py + m["sgn"] * m["L"] * math.sin(ang)
+            on = m["flicking"](t)[1]
+            col = (1.0, 0.95, 0.4) if on else (1.0, 0.3, 0.3)
+            ctx.set_line_cap(1)
+            for wd, al in ((52, 0.15 + 0.25 * on), (34, 1.0)):
+                ctx.set_source_rgba(*col, al); ctx.set_line_width(wd)
+                ctx.new_path(); ctx.move_to(px, py); ctx.line_to(tx, ty); ctx.stroke()
+            ctx.set_source_rgb(1, 1, 1); ctx.set_line_width(8)
+            ctx.new_path(); ctx.move_to(px, py); ctx.line_to(px + (tx - px) * 0.8, py + (ty - py) * 0.8); ctx.stroke()
+            ctx.new_path(); ctx.set_source_rgb(0.25, 0.25, 0.3); ctx.arc(px, py, 22, 0, 2 * math.pi); ctx.fill()
+            ctx.new_path(); ctx.set_source_rgb(*STEEL); ctx.arc(px, py, 10, 0, 2 * math.pi); ctx.fill()
+        elif k == "tilter":
+            o = b.position
+            if o.y + 200 < view0 or o.y - 200 > view1:
+                continue
+            ang, hf = b.angle, m["half"]
+            ax_, ay_ = o.x - hf * math.cos(ang), o.y - hf * math.sin(ang)
+            bx_, by_ = o.x + hf * math.cos(ang), o.y + hf * math.sin(ang)
+            ctx.new_path(); ctx.set_source_rgb(0.3, 0.3, 0.36)   # stand
+            ctx.move_to(o.x, o.y); ctx.line_to(o.x - 46, o.y + 90); ctx.line_to(o.x + 46, o.y + 90); ctx.close_path(); ctx.fill()
+            _glow_line(ctx, (ax_, ay_), (bx_, by_), 22, (1.0, 0.6, 0.2))
+            low = (ax_, ay_) if ay_ > by_ else (bx_, by_)   # the end that is going down glows
+            ctx.new_path(); ctx.set_source_rgba(1, 0.95, 0.5, 0.35 + 0.3 * abs(math.sin(ang * 2)))
+            ctx.arc(low[0], low[1], 26, 0, 2 * math.pi); ctx.fill()
+            ctx.new_path(); ctx.set_source_rgb(*STEEL); ctx.arc(o.x, o.y, 14, 0, 2 * math.pi); ctx.fill()
+        elif k == "slider":
+            o = b.position
+            if o.y + 60 < view0 or o.y - m["drop"] - 60 > view1:
+                continue
+            gp, dr = m["gap"] / 2, m["drop"]
+            ctx.save()
+            ctx.rectangle(LEFT, view0, RIGHT - LEFT, view1 - view0); ctx.clip()
+            for sgn in (-1, 1):
+                a_ = (o.x + sgn * gp, o.y)
+                b_ = (o.x + sgn * 1000, o.y - dr)
+                ctx.set_line_cap(0)
+                ctx.set_source_rgb(0.45, 0.48, 0.56); ctx.set_line_width(34)
+                ctx.new_path(); ctx.move_to(*a_); ctx.line_to(*b_); ctx.stroke()
+                ctx.set_source_rgba(*HAZ, 0.95); ctx.set_line_width(16)   # stripes travel with the plate
+                ctx.set_dash([34, 30]); ctx.new_path(); ctx.move_to(*a_); ctx.line_to(*b_); ctx.stroke(); ctx.set_dash([])
+            vx = b.velocity.x
+            for sgn in (-1, 1):   # the hole's lit edges + an arrow showing where it is running
+                ctx.new_path(); ctx.set_source_rgb(0.4, 1.0, 0.55); ctx.arc(o.x + sgn * gp, o.y, 20, 0, 2 * math.pi); ctx.fill()
+            d = 1 if vx > 0 else -1
+            ax0 = o.x + d * (gp + 50)
+            ctx.set_source_rgba(0.4, 1.0, 0.55, min(1.0, abs(vx) / 500)); ctx.set_line_width(8); ctx.set_line_join(1)
+            for q in range(2):
+                xx = ax0 + d * q * 30
+                ctx.new_path(); ctx.move_to(xx - d * 12, o.y + 34); ctx.line_to(xx + d * 6, o.y + 48); ctx.line_to(xx - d * 12, o.y + 62); ctx.stroke()
+            ctx.restore()
+
+
 def render(spec, out_path):
     vw = E.VideoWriter(out_path)
     ctx = vw.ctx
@@ -929,7 +1305,8 @@ def render(spec, out_path):
             spring_keys.update((sp["a"], sp["b"], 9) for sp in race.c.springs)
         for e in w.events[st["ev"]:]:
             et, kind, idx, s = e
-            b = w.balls[idx] if kind in ("boost", "bump", "out", "finish", "save", "lead", "unjam", "hit", "warp", "spring") else None
+            b = w.balls[idx] if kind in ("boost", "bump", "out", "finish", "save", "lead", "unjam", "hit", "warp", "spring",
+                                         "machine") else None
             if b is not None:
                 p = b["body"].position
                 x, y = cam.sx(p.x), cam.sy(p.y)
@@ -961,6 +1338,22 @@ def render(spec, out_path):
                 fx.burst(x, y, [(0.3, 0.75, 1.0), (1, 1, 1)], n=22, speed=(250, 700), life=(0.25, 0.5), size=(3, 7), gravity=0)
                 fx.shake(5, 0.12)
                 vev.append((tv, "warp", idx, 1))
+            elif kind == "machine":   # a machine hit a marble: sparks + shake sized to the machine
+                mk = race.c.motors[int(s)]["kind"]
+                if mk == "hammer":
+                    fx.burst(x, y, [(1, 1, 1), HAZ, (0.8, 0.85, 1.0)], n=30, speed=(400, 1000), life=(0.25, 0.5), size=(3, 8), gravity=0)
+                    fx.ring(x, y, (1, 1, 1), r0=20, r1=160, life=0.3, width=9)
+                    fx.shake(11, 0.2)
+                    E.moment("hit", x, y)
+                    vev.append((tv, "smash", idx, 1))
+                elif mk == "flipper":
+                    fx.burst(x, y, [(1.0, 0.95, 0.4), (1, 1, 1)], n=14, speed=(250, 650), life=(0.2, 0.4), size=(3, 6), gravity=0)
+                    fx.shake(5, 0.1)
+                    vev.append((tv, "flip", idx, 1))
+                else:
+                    fx.burst(x, y, [HAZ, (1, 1, 1)], n=14, speed=(250, 600), life=(0.2, 0.35), size=(3, 6), gravity=0)
+                    fx.shake(6, 0.12)
+                    vev.append((tv, "push", idx, 1))
             elif kind == "spring":
                 fx.burst(x, y, [(1.0, 0.7, 0.2), (1, 1, 1)], n=10, speed=(200, 500), life=(0.2, 0.35), size=(3, 6), gravity=0)
                 vev.append((tv, "spring", idx, 1))
@@ -1140,6 +1533,7 @@ def render(spec, out_path):
             ctx.new_path(); ctx.set_source_rgb(1, 0.3 + 0.7 * fl, 0.8 + 0.2 * fl); ctx.arc(cx, cy, rr, 0, 2 * math.pi); ctx.fill()
             ctx.new_path(); ctx.set_source_rgb(0.15, 0.02, 0.15); ctx.arc(cx, cy, rr * 0.55, 0, 2 * math.pi); ctx.fill()
             ctx.new_path(); ctx.set_source_rgb(1, 0.85, 1); ctx.arc(cx, cy, rr * 0.3, 0, 2 * math.pi); ctx.fill()
+        _draw_motors(ctx, race, t, wall, view0, view1)
         for (body, seg) in w.kinematics:
             if not body.space:
                 continue
@@ -1351,6 +1745,19 @@ def render(spec, out_path):
             f = 220 + 700 * np.linspace(0, 1, n_b) ** 0.5
             sw = np.sin(2 * np.pi * np.cumsum(f) / E.SR).astype(np.float32)
             au.add(t, sw * np.linspace(0.2, 0, n_b).astype(np.float32))
+        elif kind == "smash":   # wrecking ball: low thud + metal clang
+            n_b = int(E.SR * 0.35)
+            env = np.exp(-np.linspace(0, 9, n_b)).astype(np.float32)
+            f = np.linspace(140, 55, n_b)
+            au.add(t, np.sin(2 * np.pi * np.cumsum(f) / E.SR).astype(np.float32) * env * 0.5)
+            au.add(t, E.tone(E.midi(83), 0.18, 0.12, 30, True))
+        elif kind == "flip":   # flipper: sharp click-thwack
+            au.add(t, E.tone(E.midi(76), 0.07, 0.16, 40, True))
+            au.add(t, _noise(int(E.SR * 0.04), nrng) * np.linspace(0.25, 0, int(E.SR * 0.04)).astype(np.float32))
+        elif kind == "push":   # piston: pneumatic hiss + clunk
+            n_h = int(E.SR * 0.16)
+            au.add(t, _noise(n_h, nrng) * np.linspace(0.18, 0, n_h).astype(np.float32))
+            au.add(t, E.tone(E.midi(48), 0.1, 0.22, 20, True))
         elif kind == "twist":
             E.twist_sound(au, t)
         elif kind == "unjam":
@@ -1395,7 +1802,7 @@ def render(spec, out_path):
             "out_order": [names[i] for (_, i, _) in race.outs],
             "saved": [names[i] for (_, i) in race.saves],
             "participants": names, "sections": race.order, "theme": theme_of(spec),
-            "layout": layout_of(spec),
+            "layout": layout_of(spec), "machines": sorted({m["kind"] for m in race.c.motors}),
             "world_check": res["report"], "pacing": evaluate(res), "contact_sheet": sheet}
 
 

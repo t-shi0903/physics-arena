@@ -18,7 +18,8 @@
    "SE",
    "NL"
   ],
-  "target_seconds": 20
+  "target_seconds": 20,
+  "layout": "press"
  },
  "variant_key": "variety:marble_race:tiny:nordic:8",
  "meta": {
@@ -50,7 +51,9 @@
   "source": "variety.py",
   "novelty": "twist",
   "role": "explore",
-  "rerolled": "distinct: R5 retired twist heavy_end: unreadable on one watch -> same format, new condition"
+  "rerolled": "distinct: R5 retired twist heavy_end: unreadable on one watch -> same format, new condition",
+  "layout": "press",
+  "machines": "new-2026-12-16"
  },
  "hypothesis": "ツイスト『TINY MARBLES』（marble_race）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
 }

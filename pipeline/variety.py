@@ -558,7 +558,7 @@ def _exploit_twist(iid, sim, rng, titles, comments, keys):
 
 # Marble race course families (sims/marble_race.py LAYOUTS; owner 2026-12-15 "コースを変えたら全然別のもの"). Read as
 # text-free constants here (no pymunk in light jobs); keep in sync with LAYOUT_KEYS.
-MARBLE_LAYOUTS = ["chutes", "classic", "factory", "pinball", "windmill"]
+MARBLE_LAYOUTS = ["arcade", "chutes", "classic", "factory", "hammers", "pinball", "press", "seesaw", "windmill"]
 
 
 def add_layout(it, before, rng):

@@ -193,8 +193,10 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   before it fires (icon + closing ring, targets marked; lever `telegraph`). **Owner 2026-12-16 ("何してるかわからん、わからんならなくていい"):
   only effects readable on one silent watch stay** — invisible forces, teleports, random powers and off-screen pushes are
   retired (`engine.RETIRED_TWISTS`; distinct R5 re-plans queued ones, `grand_prix_long.readable_events` swaps them in
-  long-form, no warp portals, no small floating pictograms on tokens; PLAYBOOK 32). Marble races rotate 5 course families
-  (`marble_race.LAYOUTS` / `variety.MARBLE_LAYOUTS`, spec.layout counts as a condition). League slot formats: 6.
+  long-form, no warp portals, no small floating pictograms on tokens; PLAYBOOK 32). Marble races rotate 9 course families
+  (`marble_race.LAYOUTS` / `variety.MARBLE_LAYOUTS`, spec.layout counts as a condition); owner 2026-12-16 ("毎回単調、同じ仕組み"):
+  every family now has moving MACHINES (`MOTOR_KINDS`: wrecking ball, wall pistons, flippers, tilters, sliding floor
+  with a running hole; kinematic, ≥80 px clearance from static parts so nothing is crushed) — add new machines there. League slot formats: 6.
 - **New formats on a cadence (owner 2026-12-15: "形式は定期的に増やしてや")**: a Claude scheduled task builds one new
   format every 3 days, alternating 2D / 3D lab (`NEW_FORMATS.md`: procedure + log). New 2D formats are registered in
   `variety.NEW_SIMS` and get the explore slot first until each has 3 Shorts. 2026-12-15: clone_clash, ring_escape.

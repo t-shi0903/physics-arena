@@ -21,7 +21,7 @@
    "IS"
   ],
   "target_seconds": 20,
-  "layout": "factory"
+  "layout": "hammers"
  },
  "variant_key": "variety:marble_race:bouncy:west:10",
  "meta": {
@@ -53,7 +53,8 @@
   "source": "variety.py",
   "novelty": "twist",
   "role": "explore",
-  "layout": "factory"
+  "layout": "hammers",
+  "machines": "new-2026-12-16"
  },
  "hypothesis": "ツイスト『BOUNCY MARBLES』（marble_race）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
 }
