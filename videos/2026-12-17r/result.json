@@ -1,133 +1,136 @@
 {
- "id": "2026-12-17r",
- "posted_at": "2026-12-17T10:47:00+00:00",
- "uploaded_at": "2026-12-16T14:04:31.945453+00:00",
- "render": {
-  "duration": 18.42,
-  "winner": "GERMANY",
-  "participants": [
-   "AUSTRALIA",
-   "IRELAND",
-   "UK",
-   "GERMANY",
-   "CANADA",
-   "NETHERLANDS",
-   "FRANCE"
-  ],
-  "ranking": [
-   "GERMANY",
-   "FRANCE",
-   "CANADA",
-   "NETHERLANDS",
-   "IRELAND",
-   "UK",
-   "AUSTRALIA"
-  ],
-  "ko_order": [
-   "AUSTRALIA",
-   "UK",
-   "IRELAND",
-   "NETHERLANDS",
-   "CANADA",
-   "FRANCE"
-  ],
-  "passes": 36,
-  "world_check": {
-   "ok": true,
-   "problems": [],
-   "max_speed": 1678
-  },
-  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-17r.mp4.sheet.png",
-  "spec": {
-   "seed": 10297,
-   "twists": [
-    "giant"
-   ],
-   "n": 7,
-   "participants": "countries",
-   "countries": [
-    "AU",
-    "IE",
-    "GB",
-    "DE",
-    "CA",
-    "NL",
-    "FR"
-   ],
-   "hook_sub": "Touch to pass it | Twist: Giant Mode",
-   "cta_text": "SUBSCRIBE + COMMENT YOUR COUNTRY TO ENTER",
-   "_ab": {
-    "cold_open_ab": "off",
-    "outro_ab": "short"
-   },
-   "cold_open": false,
-   "outro": "short",
-   "start": "spiral",
-   "_tuned": {
-    "winner_t": 17.33,
-    "max_quiet": 3.3,
-    "pacing_ok": true,
-    "max_no_hit": 0.84,
-    "climax_ratio": 2.04,
-    "climax_ok": true,
+  "id": "2026-12-17r",
+  "posted_at": "2026-12-17T10:47:00+00:00",
+  "uploaded_at": "2026-12-16T14:04:31.945453+00:00",
+  "render": {
+    "duration": 18.42,
+    "winner": "GERMANY",
+    "participants": [
+      "AUSTRALIA",
+      "IRELAND",
+      "UK",
+      "GERMANY",
+      "CANADA",
+      "NETHERLANDS",
+      "FRANCE"
+    ],
+    "ranking": [
+      "GERMANY",
+      "FRANCE",
+      "CANADA",
+      "NETHERLANDS",
+      "IRELAND",
+      "UK",
+      "AUSTRALIA"
+    ],
+    "ko_order": [
+      "AUSTRALIA",
+      "UK",
+      "IRELAND",
+      "NETHERLANDS",
+      "CANADA",
+      "FRANCE"
+    ],
     "passes": 36,
-    "final_passes": 5
-   }
+    "world_check": {
+      "ok": true,
+      "problems": [],
+      "max_speed": 1678
+    },
+    "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-17r.mp4.sheet.png",
+    "spec": {
+      "seed": 10297,
+      "twists": [
+        "giant"
+      ],
+      "n": 7,
+      "participants": "countries",
+      "countries": [
+        "AU",
+        "IE",
+        "GB",
+        "DE",
+        "CA",
+        "NL",
+        "FR"
+      ],
+      "hook_sub": "Touch to pass it | Twist: Giant Mode",
+      "cta_text": "SUBSCRIBE + COMMENT YOUR COUNTRY TO ENTER",
+      "_ab": {
+        "cold_open_ab": "off",
+        "outro_ab": "short"
+      },
+      "cold_open": false,
+      "outro": "short",
+      "start": "spiral",
+      "_tuned": {
+        "winner_t": 17.33,
+        "max_quiet": 3.3,
+        "pacing_ok": true,
+        "max_no_hit": 0.84,
+        "climax_ratio": 2.04,
+        "climax_ok": true,
+        "passes": 36,
+        "final_passes": 5
+      }
+    },
+    "sanity": {
+      "ok": true,
+      "problems": [],
+      "max_speed": 1678,
+      "winner_t": 17.33333333333455,
+      "max_quiet": 3.3,
+      "pacing_ok": true,
+      "max_no_hit": 0.84,
+      "climax_ratio": 2.04,
+      "climax_ok": true,
+      "passes": 36,
+      "final_passes": 5
+    },
+    "layout_audit": {},
+    "render_rules": "telegraph-layouts-2026-12-15"
   },
-  "sanity": {
-   "ok": true,
-   "problems": [],
-   "max_speed": 1678,
-   "winner_t": 17.33333333333455,
-   "max_quiet": 3.3,
-   "pacing_ok": true,
-   "max_no_hit": 0.84,
-   "climax_ratio": 2.04,
-   "climax_ok": true,
-   "passes": 36,
-   "final_passes": 5
+  "scheduled": true,
+  "youtube": {
+    "video_id": "ni-rpzC7wg4",
+    "status": {
+      "uploadStatus": "uploaded",
+      "privacyStatus": "private",
+      "publishAt": "2026-12-17T10:47:00Z",
+      "license": "youtube",
+      "embeddable": true,
+      "publicStatsViewable": true,
+      "selfDeclaredMadeForKids": false
+    },
+    "title": "Bomb tag but everyone is GIANT (7 flags)"
   },
-  "layout_audit": {},
-  "render_rules": "telegraph-layouts-2026-12-15"
- },
- "scheduled": true,
- "youtube": {
-  "video_id": "ni-rpzC7wg4",
-  "status": {
-   "uploadStatus": "uploaded",
-   "privacyStatus": "private",
-   "publishAt": "2026-12-17T10:47:00Z",
-   "license": "youtube",
-   "embeddable": true,
-   "publicStatsViewable": true,
-   "selfDeclaredMadeForKids": false
+  "thumb_test": {
+    "kind": "short",
+    "arms": [
+      "closeup",
+      "hook"
+    ],
+    "current": "closeup",
+    "log": [],
+    "hook": {
+      "headline": "GIANT MODE!",
+      "kicker": "NEW TWIST",
+      "source": "twist"
+    },
+    "files": {
+      "hook": "thumbs/hook.jpg",
+      "action": "thumbs/action.jpg",
+      "closeup": "thumbs/closeup.jpg"
+    }
   },
-  "title": "Bomb tag but everyone is GIANT (7 flags)"
- },
- "thumb_test": {
-  "kind": "short",
-  "arms": [
-   "closeup",
-   "hook"
+  "thumbnail": {
+    "ok": true
+  },
+  "pending": [
+    "first_comment",
+    "playlist"
   ],
-  "current": "closeup",
-  "log": [],
-  "hook": {
-   "headline": "GIANT MODE!",
-   "kicker": "NEW TWIST",
-   "source": "twist"
-  },
-  "files": {
-   "hook": "thumbs/hook.jpg",
-   "action": "thumbs/action.jpg",
-   "closeup": "thumbs/closeup.jpg"
-  }
- },
- "thumbnail": {
-  "ok": true
- },
- "pending": [
-  "first_comment",
-  "playlist"
- ]
+  "related_video": "7Lp7DhtCKNg",
+  "related_arm": "proven",
+  "related_set_at": "2026-12-16T18:54:50+00:00"
 }

@@ -1,210 +1,213 @@
 {
- "id": "2026-12-18r",
- "posted_at": "2026-12-18T00:47:00+00:00",
- "uploaded_at": "2026-12-16T15:16:47.111770+00:00",
- "render": {
-  "duration": 22.13,
-  "winner": "YELLOW",
-  "finish_order": [
-   "YELLOW",
-   "RED"
+  "id": "2026-12-18r",
+  "posted_at": "2026-12-18T00:47:00+00:00",
+  "uploaded_at": "2026-12-16T15:16:47.111770+00:00",
+  "render": {
+    "duration": 22.13,
+    "winner": "YELLOW",
+    "finish_order": [
+      "YELLOW",
+      "RED"
+    ],
+    "out_order": [
+      "PINK",
+      "LIME",
+      "WHITE",
+      "ORANGE",
+      "PURPLE",
+      "BLUE",
+      "CYAN",
+      "GREEN"
+    ],
+    "saved": [
+      "RED",
+      "BLUE"
+    ],
+    "participants": [
+      "RED",
+      "ORANGE",
+      "YELLOW",
+      "GREEN",
+      "CYAN",
+      "BLUE",
+      "PURPLE",
+      "PINK",
+      "WHITE",
+      "LIME"
+    ],
+    "sections": [
+      "hammers",
+      "tilters",
+      "pins",
+      "gate",
+      "tilters",
+      "belts",
+      "pistons",
+      "gate",
+      "final"
+    ],
+    "theme": "neon",
+    "layout": "hammers",
+    "machines": [
+      "hammer",
+      "piston",
+      "tilter"
+    ],
+    "world_check": {
+      "ok": true,
+      "problems": [],
+      "max_speed": 2373
+    },
+    "pacing": {
+      "max_quiet": 2.06,
+      "pacing_ok": true,
+      "climax_ratio": 2.26,
+      "climax_ok": true,
+      "outs": 8,
+      "max_quiet_outs": 3.13,
+      "lead_changes": 15,
+      "late_lead_changes": 6,
+      "saves": 2,
+      "max_slow": 0.17,
+      "unjams": 0,
+      "warps": 0,
+      "machine_hits": 11,
+      "stages": [
+        "hammers",
+        "tilters",
+        "pins",
+        "gate",
+        "tilters",
+        "belts",
+        "pistons",
+        "gate",
+        "final"
+      ],
+      "wasted_saves": 0,
+      "margin": 0.2
+    },
+    "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-18r.mp4.sheet.png",
+    "spec": {
+      "seed": 38508,
+      "twists": [
+        "tiny"
+      ],
+      "n": 10,
+      "participants": "colors",
+      "target_seconds": 20,
+      "_ab": {
+        "cold_open_ab": "on",
+        "outro_ab": "short"
+      },
+      "outro": "short",
+      "sections": 8,
+      "last_out_frac": 0.8,
+      "_tuned": {
+        "winner_t": 18.475,
+        "max_quiet": 2.06,
+        "climax_ratio": 2.26,
+        "outs": 8,
+        "lead_changes": 15,
+        "late_lead_changes": 6,
+        "saves": 2,
+        "wasted_saves": 0,
+        "margin": 0.2,
+        "unjams": 0,
+        "max_slow": 0.17
+      }
+    },
+    "sanity": {
+      "ok": true,
+      "problems": [],
+      "max_speed": 2373,
+      "winner_t": 18.475000000000666,
+      "max_quiet": 2.06,
+      "pacing_ok": true,
+      "climax_ratio": 2.26,
+      "climax_ok": true,
+      "outs": 8,
+      "max_quiet_outs": 3.13,
+      "lead_changes": 15,
+      "late_lead_changes": 6,
+      "saves": 2,
+      "max_slow": 0.17,
+      "unjams": 0,
+      "warps": 0,
+      "machine_hits": 11,
+      "stages": [
+        "hammers",
+        "tilters",
+        "pins",
+        "gate",
+        "tilters",
+        "belts",
+        "pistons",
+        "gate",
+        "final"
+      ],
+      "wasted_saves": 0,
+      "margin": 0.2
+    },
+    "layout_audit": {
+      "text_on_token": {
+        "seconds": 0.5,
+        "what": "BLUE OUT!",
+        "at": 16.47
+      }
+    },
+    "cold_open": {
+      "seconds": 1.25,
+      "from": 10.55,
+      "headline": "TINY MARBLES!",
+      "source": "twist",
+      "twist_shown": true,
+      "moment": "ko",
+      "slow_motion": true
+    },
+    "render_rules": "effects-to-end-2026-12-16"
+  },
+  "scheduled": true,
+  "youtube": {
+    "video_id": "gH2kG-BHG2w",
+    "status": {
+      "uploadStatus": "uploaded",
+      "privacyStatus": "private",
+      "publishAt": "2026-12-18T00:47:00Z",
+      "license": "youtube",
+      "embeddable": true,
+      "publicStatsViewable": true,
+      "selfDeclaredMadeForKids": false
+    },
+    "title": "Lava race with tiny marbles (10 colors)"
+  },
+  "thumb_test": {
+    "kind": "short",
+    "arms": [
+      "hook",
+      "closeup"
+    ],
+    "current": "hook",
+    "log": [],
+    "hook": {
+      "headline": "TINY MARBLES!",
+      "kicker": "NEW TWIST",
+      "source": "twist"
+    },
+    "files": {
+      "hook": "thumbs/hook.jpg",
+      "action": "thumbs/action.jpg",
+      "closeup": "thumbs/closeup.jpg"
+    }
+  },
+  "thumbnail": {
+    "ok": true
+  },
+  "pending": [
+    "first_comment",
+    "playlist",
+    "social"
   ],
-  "out_order": [
-   "PINK",
-   "LIME",
-   "WHITE",
-   "ORANGE",
-   "PURPLE",
-   "BLUE",
-   "CYAN",
-   "GREEN"
-  ],
-  "saved": [
-   "RED",
-   "BLUE"
-  ],
-  "participants": [
-   "RED",
-   "ORANGE",
-   "YELLOW",
-   "GREEN",
-   "CYAN",
-   "BLUE",
-   "PURPLE",
-   "PINK",
-   "WHITE",
-   "LIME"
-  ],
-  "sections": [
-   "hammers",
-   "tilters",
-   "pins",
-   "gate",
-   "tilters",
-   "belts",
-   "pistons",
-   "gate",
-   "final"
-  ],
-  "theme": "neon",
-  "layout": "hammers",
-  "machines": [
-   "hammer",
-   "piston",
-   "tilter"
-  ],
-  "world_check": {
-   "ok": true,
-   "problems": [],
-   "max_speed": 2373
-  },
-  "pacing": {
-   "max_quiet": 2.06,
-   "pacing_ok": true,
-   "climax_ratio": 2.26,
-   "climax_ok": true,
-   "outs": 8,
-   "max_quiet_outs": 3.13,
-   "lead_changes": 15,
-   "late_lead_changes": 6,
-   "saves": 2,
-   "max_slow": 0.17,
-   "unjams": 0,
-   "warps": 0,
-   "machine_hits": 11,
-   "stages": [
-    "hammers",
-    "tilters",
-    "pins",
-    "gate",
-    "tilters",
-    "belts",
-    "pistons",
-    "gate",
-    "final"
-   ],
-   "wasted_saves": 0,
-   "margin": 0.2
-  },
-  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-18r.mp4.sheet.png",
-  "spec": {
-   "seed": 38508,
-   "twists": [
-    "tiny"
-   ],
-   "n": 10,
-   "participants": "colors",
-   "target_seconds": 20,
-   "_ab": {
-    "cold_open_ab": "on",
-    "outro_ab": "short"
-   },
-   "outro": "short",
-   "sections": 8,
-   "last_out_frac": 0.8,
-   "_tuned": {
-    "winner_t": 18.475,
-    "max_quiet": 2.06,
-    "climax_ratio": 2.26,
-    "outs": 8,
-    "lead_changes": 15,
-    "late_lead_changes": 6,
-    "saves": 2,
-    "wasted_saves": 0,
-    "margin": 0.2,
-    "unjams": 0,
-    "max_slow": 0.17
-   }
-  },
-  "sanity": {
-   "ok": true,
-   "problems": [],
-   "max_speed": 2373,
-   "winner_t": 18.475000000000666,
-   "max_quiet": 2.06,
-   "pacing_ok": true,
-   "climax_ratio": 2.26,
-   "climax_ok": true,
-   "outs": 8,
-   "max_quiet_outs": 3.13,
-   "lead_changes": 15,
-   "late_lead_changes": 6,
-   "saves": 2,
-   "max_slow": 0.17,
-   "unjams": 0,
-   "warps": 0,
-   "machine_hits": 11,
-   "stages": [
-    "hammers",
-    "tilters",
-    "pins",
-    "gate",
-    "tilters",
-    "belts",
-    "pistons",
-    "gate",
-    "final"
-   ],
-   "wasted_saves": 0,
-   "margin": 0.2
-  },
-  "layout_audit": {
-   "text_on_token": {
-    "seconds": 0.5,
-    "what": "BLUE OUT!",
-    "at": 16.47
-   }
-  },
-  "cold_open": {
-   "seconds": 1.25,
-   "from": 10.55,
-   "headline": "TINY MARBLES!",
-   "source": "twist",
-   "twist_shown": true,
-   "moment": "ko",
-   "slow_motion": true
-  },
-  "render_rules": "effects-to-end-2026-12-16"
- },
- "scheduled": true,
- "youtube": {
-  "video_id": "gH2kG-BHG2w",
-  "status": {
-   "uploadStatus": "uploaded",
-   "privacyStatus": "private",
-   "publishAt": "2026-12-18T00:47:00Z",
-   "license": "youtube",
-   "embeddable": true,
-   "publicStatsViewable": true,
-   "selfDeclaredMadeForKids": false
-  },
-  "title": "Lava race with tiny marbles (10 colors)"
- },
- "thumb_test": {
-  "kind": "short",
-  "arms": [
-   "hook",
-   "closeup"
-  ],
-  "current": "hook",
-  "log": [],
-  "hook": {
-   "headline": "TINY MARBLES!",
-   "kicker": "NEW TWIST",
-   "source": "twist"
-  },
-  "files": {
-   "hook": "thumbs/hook.jpg",
-   "action": "thumbs/action.jpg",
-   "closeup": "thumbs/closeup.jpg"
-  }
- },
- "thumbnail": {
-  "ok": true
- },
- "pending": [
-  "first_comment",
-  "playlist",
-  "social"
- ]
+  "related_video": "gS1hKlRNzyo",
+  "related_arm": "same",
+  "related_set_at": "2026-12-16T18:54:50+00:00"
 }
