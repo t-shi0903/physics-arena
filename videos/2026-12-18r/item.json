@@ -2,23 +2,22 @@
  "id": "2026-12-18r",
  "sim": "marble_race",
  "spec": {
-  "seed": 11633,
+  "seed": 38506,
   "twists": [
-   "heavy_end"
+   "tiny"
   ],
   "n": 10,
   "participants": "colors",
   "target_seconds": 20,
-  "layout": "arcade",
   "_ab": {
    "cold_open_ab": "on",
    "outro_ab": "short"
   },
   "outro": "short"
  },
- "variant_key": "variety:marble_race:heavy_end:colors:10",
+ "variant_key": "variety:marble_race:tiny:colors:10",
  "meta": {
-  "title": "Lava race and gravity doubles at the end",
+  "title": "Lava race with tiny marbles (10 colors)",
   "tags": [
    "physics",
    "simulation",
@@ -28,7 +27,7 @@
    "race",
    "colors"
   ],
-  "first_comment": "Last stretch weighs double. Like Mondays."
+  "first_comment": "Today's twist: tiny marbles. Pick fast, no refunds."
  },
  "labels": {
   "participants": "colors",
@@ -36,8 +35,8 @@
   "n": 10,
   "rule": "marble_race",
   "format": "marble_race",
-  "twist": "heavy_end",
-  "rule_detail": "HEAVY FINISH",
+  "twist": "tiny",
+  "rule_detail": "TINY MARBLES",
   "league": false,
   "title_style": "twist_suffix",
   "hook": "twist_banner",
@@ -45,12 +44,10 @@
   "source": "variety.py",
   "novelty": "twist",
   "role": "explore",
-  "layout": "arcade",
+  "rerolled": "heavy_end -> tiny: twist:heavy_end RETIRED (unreadable on one watch, owner 2026-12-16)",
   "cold_open_ab": "on",
   "outro_ab": "short",
-  "cold_open": "on",
-  "redo_of": "iTPVo-qjQJc",
-  "machines": "new-2026-12-16"
+  "cold_open": "on"
  },
- "hypothesis": "ツイスト『HEAVY FINISH』（marble_race）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
+ "hypothesis": "[early.py で差し替え] ツイスト『TINY MARBLES』（marble_race）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
 }
