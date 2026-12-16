@@ -2057,6 +2057,20 @@
 "tr": "Her top haritayı boyar: başka bir takımın karesine çarparsa geri sekip o kareyi çalar. Her birkaç saniyede en az toprağı olan takım elenir. Son iki takım finalde karşılaşır; düdükte daha çok toprağı olan kazanır. Her kare gerçek fizik koduyla hesaplanır. Hiçbir şey senaryolu ya da kurgulu değil.",
 "vi": "Mỗi quả bi tô màu lên bản đồ: chạm vào ô của đội khác thì bật lại và cướp ô đó. Cứ vài giây, đội có ít đất nhất sẽ bị loại. Hai đội cuối cùng đấu trận chung kết; khi còi kết thúc, đội nhiều đất hơn sẽ thắng. Mọi khung hình đều được tính bằng mã vật lý thực. Không có kịch bản hay chỉnh sửa."
 },
+"Event 10: ESCAPE RING – Floaty Triple (8 countries)": {
+"ar": "الحدث 10: ESCAPE RING – ثلاثي عائم (8 دول)",
+"de": "Event 10: ESCAPE RING – Schwebendes Dreifach (8 Länder)",
+"es": "Evento 10: ESCAPE RING – Triple Flotante (8 países)",
+"fr": "Événement 10 : ESCAPE RING – Triple Flottant (8 pays)",
+"hi": "इवेंट 10: ESCAPE RING – तैरता ट्रिपल (8 देश)",
+"id": "Event 10: ESCAPE RING – Tiga Melayang (8 negara)",
+"it": "Evento 10: ESCAPE RING – Triplo Fluttuante (8 paesi)",
+"ja": "イベント10: ESCAPE RING – ふわふわトリプル（8か国）",
+"ko": "이벤트 10: ESCAPE RING – 둥둥 트리플 (8개국)",
+"pt": "Evento 10: ESCAPE RING – Tripla Flutuante (8 países)",
+"tr": "Etkinlik 10: ESCAPE RING – Süzülen Üçlü (8 ülke)",
+"vi": "Sự kiện 10: ESCAPE RING – Bộ Ba Lơ Lửng (8 quốc gia)"
+},
 "Event 10: ESCAPE RING – Heavy Ring (8 countries)": {
 "ar": "الحدث 10: حلقة الهروب – الحلقة الثقيلة (8 دول)",
 "de": "Event 10: FLUCHTRING – Schwerer Ring (8 Länder)",
@@ -2113,6 +2127,34 @@
 "tr": "Etkinlik 11: HARİTAYI BOYA – Hızlı Kesimler (8 ülke)",
 "vi": "Nội dung 11: TÔ MÀU BẢN ĐỒ – Cắt nhanh (8 quốc gia)"
 },
+"Event 11: PAINT THE MAP – Paint Rush (8 countries)": {
+"ar": "الحدث 11: PAINT THE MAP – اندفاع الطلاء (8 دول)",
+"de": "Event 11: PAINT THE MAP – Farbrausch (8 Länder)",
+"es": "Evento 11: PAINT THE MAP – Pintura Frenética (8 países)",
+"fr": "Événement 11 : PAINT THE MAP – Ruée de Peinture (8 pays)",
+"hi": "इवेंट 11: PAINT THE MAP – पेंट रश (8 देश)",
+"id": "Event 11: PAINT THE MAP – Serbuan Cat (8 negara)",
+"it": "Evento 11: PAINT THE MAP – Corsa di Vernice (8 paesi)",
+"ja": "イベント11: PAINT THE MAP – ペイントラッシュ（8か国）",
+"ko": "이벤트 11: PAINT THE MAP – 페인트 러시 (8개국)",
+"pt": "Evento 11: PAINT THE MAP – Pintura Frenética (8 países)",
+"tr": "Etkinlik 11: PAINT THE MAP – Boya Akını (8 ülke)",
+"vi": "Sự kiện 11: PAINT THE MAP – Cuộc Đua Sơn (8 quốc gia)"
+},
+"Event 12: BOMB TAG – Giant Mode (8 countries)": {
+"ar": "الحدث 12: BOMB TAG – الوضع العملاق (8 دول)",
+"de": "Event 12: BOMB TAG – Riesenmodus (8 Länder)",
+"es": "Evento 12: BOMB TAG – Modo Gigante (8 países)",
+"fr": "Événement 12 : BOMB TAG – Mode Géant (8 pays)",
+"hi": "इवेंट 12: BOMB TAG – जायंट मोड (8 देश)",
+"id": "Event 12: BOMB TAG – Mode Raksasa (8 negara)",
+"it": "Evento 12: BOMB TAG – Modalità Gigante (8 paesi)",
+"ja": "イベント12: BOMB TAG – ジャイアントモード（8か国）",
+"ko": "이벤트 12: BOMB TAG – 자이언트 모드 (8개국)",
+"pt": "Evento 12: BOMB TAG – Modo Gigante (8 países)",
+"tr": "Etkinlik 12: BOMB TAG – Dev Mod (8 ülke)",
+"vi": "Sự kiện 12: BOMB TAG – Chế Độ Khổng Lồ (8 quốc gia)"
+},
 "Event 12: BOMB TAG – Laser Sweep (8 countries)": {
 "ar": "الفعالية 12: قنبلة التاغ – مسح ليزري (8 دول)",
 "de": "Event 12: BOMBEN-TAG – Laser-Scan (8 Länder)",
@@ -2154,6 +2196,20 @@
 "pt": "Evento 12: BOMB TAG – Impulsores de vórtice (8 países)",
 "tr": "Etkinlik 12: BOMB TAG – Girdap Tamponları (8 ülke)",
 "vi": "Sự kiện 12: BOMB TAG – Bumper xoáy (8 quốc gia)"
+},
+"Event 1: BOMB TAG – Vortex Bumpers (16 countries)": {
+"ar": "الحدث 1: BOMB TAG – دوّارات الدوامة (16 دولة)",
+"de": "Event 1: BOMB TAG – Vortex-Bumper (16 Länder)",
+"es": "Evento 1: BOMB TAG – Rebotadores Vórtice (16 países)",
+"fr": "Événement 1 : BOMB TAG – Rebonds Vortex (16 pays)",
+"hi": "इवेंट 1: BOMB TAG – वोर्टेक्स बंपर (16 देश)",
+"id": "Event 1: BOMB TAG – Bumper Vortex (16 negara)",
+"it": "Evento 1: BOMB TAG – Rimbalzi Vortice (16 paesi)",
+"ja": "イベント1: BOMB TAG – ボルテックスバンパー（16か国）",
+"ko": "이벤트 1: BOMB TAG – 소용돌이 범퍼 (16개국)",
+"pt": "Evento 1: BOMB TAG – Bumpers Vórtice (16 países)",
+"tr": "Etkinlik 1: BOMB TAG – Girdap Tamponları (16 ülke)",
+"vi": "Sự kiện 1: BOMB TAG – Bumper Xoáy (16 quốc gia)"
 },
 "Event 1: ESCAPE RING – Spinning Exits (16 countries)": {
 "ar": "الفعالية 1: حلقة الهروب – مخارج دوّارة (16 دولة)",
@@ -2210,6 +2266,34 @@
 "pt": "Evento 2: BOMBA NO ALVO – Ondas de choque (16 países)",
 "tr": "Etkinlik 2: BOMBA OYUNU – Şok Dalgaları (16 ülke)",
 "vi": "Vòng 2: BOM TAG – Sóng xung kích (16 quốc gia)"
+},
+"Event 2: ESCAPE RING – Spinning Exits (16 countries)": {
+"ar": "الحدث 2: ESCAPE RING – مخارج دوّارة (16 دولة)",
+"de": "Event 2: ESCAPE RING – Rotierende Ausgänge (16 Länder)",
+"es": "Evento 2: ESCAPE RING – Salidas Giratorias (16 países)",
+"fr": "Événement 2 : ESCAPE RING – Sorties Tournantes (16 pays)",
+"hi": "इवेंट 2: ESCAPE RING – घूमते निकास (16 देश)",
+"id": "Event 2: ESCAPE RING – Pintu Keluar Berputar (16 negara)",
+"it": "Evento 2: ESCAPE RING – Uscite Rotanti (16 paesi)",
+"ja": "イベント2: ESCAPE RING – 回転する出口（16か国）",
+"ko": "이벤트 2: ESCAPE RING – 회전 출구 (16개국)",
+"pt": "Evento 2: ESCAPE RING – Saídas Giratórias (16 países)",
+"tr": "Etkinlik 2: ESCAPE RING – Dönen Çıkışlar (16 ülke)",
+"vi": "Sự kiện 2: ESCAPE RING – Lối Thoát Xoay (16 quốc gia)"
+},
+"Event 3: BOMB TAG – Giant Chaos (16 countries)": {
+"ar": "الحدث 3: BOMB TAG – فوضى عملاقة (16 دولة)",
+"de": "Event 3: BOMB TAG – Riesiges Chaos (16 Länder)",
+"es": "Evento 3: BOMB TAG – Caos Gigante (16 países)",
+"fr": "Événement 3 : BOMB TAG – Chaos Géant (16 pays)",
+"hi": "इवेंट 3: BOMB TAG – विशाल कैओस (16 देश)",
+"id": "Event 3: BOMB TAG – Kekacauan Raksasa (16 negara)",
+"it": "Evento 3: BOMB TAG – Caos Gigante (16 paesi)",
+"ja": "イベント3: BOMB TAG – ジャイアント・カオス（16か国）",
+"ko": "이벤트 3: BOMB TAG – 자이언트 카오스 (16개국)",
+"pt": "Evento 3: BOMB TAG – Caos Gigante (16 países)",
+"tr": "Etkinlik 3: BOMB TAG – Dev Kaos (16 ülke)",
+"vi": "Sự kiện 3: BOMB TAG – Hỗn Loạn Khổng Lồ (16 quốc gia)"
 },
 "Event 3: ESCAPE RING – Floaty Triple (16 countries)": {
 "ar": "الفعالية 3: حلقة الهروب – ثلاثية عائمة (16 دولة)",
@@ -2281,6 +2365,34 @@
 "tr": "Etkinlik 4: BOMB TAG – Gizemli Eşyalar (16 ülke)",
 "vi": "Sự kiện 4: BOMB TAG – Vật phẩm bí ẩn (16 quốc gia)"
 },
+"Event 4: ESCAPE RING – Twin Exits (16 countries)": {
+"ar": "الحدث 4: ESCAPE RING – مخارج توأم (16 دولة)",
+"de": "Event 4: ESCAPE RING – Doppelte Ausgänge (16 Länder)",
+"es": "Evento 4: ESCAPE RING – Salidas Gemelas (16 países)",
+"fr": "Événement 4 : ESCAPE RING – Sorties Jumelles (16 pays)",
+"hi": "इवेंट 4: ESCAPE RING – जुड़वां निकास (16 देश)",
+"id": "Event 4: ESCAPE RING – Pintu Kembar (16 negara)",
+"it": "Evento 4: ESCAPE RING – Uscite Gemelle (16 paesi)",
+"ja": "イベント4: ESCAPE RING – ツインの出口（16か国）",
+"ko": "이벤트 4: ESCAPE RING – 쌍둥이 출구 (16개국)",
+"pt": "Evento 4: ESCAPE RING – Saídas Gêmeas (16 países)",
+"tr": "Etkinlik 4: ESCAPE RING – İkiz Çıkışlar (16 ülke)",
+"vi": "Sự kiện 4: ESCAPE RING – Lối Thoát Đôi (16 quốc gia)"
+},
+"Event 5: BOMB TAG – Bumper Arena (12 countries)": {
+"ar": "الحدث 5: BOMB TAG – حلبة الدوّارات (12 دولة)",
+"de": "Event 5: BOMB TAG – Bumper-Arena (12 Länder)",
+"es": "Evento 5: BOMB TAG – Arena de Rebotadores (12 países)",
+"fr": "Événement 5 : BOMB TAG – Arène à Rebonds (12 pays)",
+"hi": "इवेंट 5: BOMB TAG – बंपर अखाड़ा (12 देश)",
+"id": "Event 5: BOMB TAG – Arena Bumper (12 negara)",
+"it": "Evento 5: BOMB TAG – Arena dei Rimbalzi (12 paesi)",
+"ja": "イベント5: BOMB TAG – バンパーアリーナ（12か国）",
+"ko": "이벤트 5: BOMB TAG – 범퍼 아레나 (12개국)",
+"pt": "Evento 5: BOMB TAG – Arena de Bumpers (12 países)",
+"tr": "Etkinlik 5: BOMB TAG – Tampon Arenası (12 ülke)",
+"vi": "Sự kiện 5: BOMB TAG – Đấu Trường Bumper (12 quốc gia)"
+},
 "Event 5: ESCAPE RING – Floaty Triple (12 countries)": {
 "ar": "الحدث 5: ESCAPE RING – ثلاثي عائم (12 دولة)",
 "de": "Event 5: ESCAPE RING – Schwebendes Dreifach (12 Länder)",
@@ -2350,6 +2462,34 @@
 "pt": "Evento 6: BOMBA-PEGA – Vórtice (12 países)",
 "tr": "Etkinlik 6: BOMBA TOPACI – Girdap (12 ülke)",
 "vi": "Nội dung 6: ĐÁNH BOM ĐUỔI BẮT – Xoáy nước (12 quốc gia)"
+},
+"Event 6: ESCAPE RING – Low Gravity (12 countries)": {
+"ar": "الحدث 6: ESCAPE RING – جاذبية منخفضة (12 دولة)",
+"de": "Event 6: ESCAPE RING – Niedrige Schwerkraft (12 Länder)",
+"es": "Evento 6: ESCAPE RING – Baja Gravedad (12 países)",
+"fr": "Événement 6 : ESCAPE RING – Gravité Faible (12 pays)",
+"hi": "इवेंट 6: ESCAPE RING – कम गुरुत्वाकर्षण (12 देश)",
+"id": "Event 6: ESCAPE RING – Gravitasi Rendah (12 negara)",
+"it": "Evento 6: ESCAPE RING – Gravità Ridotta (12 paesi)",
+"ja": "イベント6: ESCAPE RING – 低重力（12か国）",
+"ko": "이벤트 6: ESCAPE RING – 저중력 (12개국)",
+"pt": "Evento 6: ESCAPE RING – Baixa Gravidade (12 países)",
+"tr": "Etkinlik 6: ESCAPE RING – Düşük Yerçekimi (12 ülke)",
+"vi": "Sự kiện 6: ESCAPE RING – Trọng Lực Thấp (12 quốc gia)"
+},
+"Event 7: BOMB TAG – Mystery Items (12 countries)": {
+"ar": "الحدث 7: BOMB TAG – عناصر غامضة (12 دولة)",
+"de": "Event 7: BOMB TAG – Mystery-Items (12 Länder)",
+"es": "Evento 7: BOMB TAG – Objetos Misteriosos (12 países)",
+"fr": "Événement 7 : BOMB TAG – Objets Mystères (12 pays)",
+"hi": "इवेंट 7: BOMB TAG – रहस्यमयी आइटम (12 देश)",
+"id": "Event 7: BOMB TAG – Item Misterius (12 negara)",
+"it": "Evento 7: BOMB TAG – Oggetti Misteriosi (12 paesi)",
+"ja": "イベント7: BOMB TAG – ミステリーアイテム（12か国）",
+"ko": "이벤트 7: BOMB TAG – 미스터리 아이템 (12개국)",
+"pt": "Evento 7: BOMB TAG – Itens Misteriosos (12 países)",
+"tr": "Etkinlik 7: BOMB TAG – Gizemli Eşyalar (12 ülke)",
+"vi": "Sự kiện 7: BOMB TAG – Vật Phẩm Bí Ẩn (12 quốc gia)"
 },
 "Event 7: ESCAPE RING – Heavy Ring (12 countries)": {
 "ar": "الحدث 7: ESCAPE RING – حلقة ثقيلة (12 دولة)",
@@ -2421,6 +2561,34 @@
 "tr": "Etkinlik 8: BOMBA OYUNU – Mıknatıs Çekirdeği (12 ülke)",
 "vi": "Vòng 8: BOM TAG – Lõi nam châm (12 quốc gia)"
 },
+"Event 8: ESCAPE RING – Speed Ring (12 countries)": {
+"ar": "الحدث 8: ESCAPE RING – حلقة السرعة (12 دولة)",
+"de": "Event 8: ESCAPE RING – Speed-Ring (12 Länder)",
+"es": "Evento 8: ESCAPE RING – Anillo Veloz (12 países)",
+"fr": "Événement 8 : ESCAPE RING – Anneau Rapide (12 pays)",
+"hi": "इवेंट 8: ESCAPE RING – स्पीड रिंग (12 देश)",
+"id": "Event 8: ESCAPE RING – Cincin Cepat (12 negara)",
+"it": "Evento 8: ESCAPE RING – Anello Veloce (12 paesi)",
+"ja": "イベント8: ESCAPE RING – スピードリング（12か国）",
+"ko": "이벤트 8: ESCAPE RING – 스피드 링 (12개국)",
+"pt": "Evento 8: ESCAPE RING – Anel Veloz (12 países)",
+"tr": "Etkinlik 8: ESCAPE RING – Hız Halkası (12 ülke)",
+"vi": "Sự kiện 8: ESCAPE RING – Vòng Tốc Độ (12 quốc gia)"
+},
+"Event 9: PAINT THE MAP – Fast Cuts (8 countries)": {
+"ar": "الحدث 9: PAINT THE MAP – قطع سريعة (8 دول)",
+"de": "Event 9: PAINT THE MAP – Schnelle Schnitte (8 Länder)",
+"es": "Evento 9: PAINT THE MAP – Cortes Rápidos (8 países)",
+"fr": "Événement 9 : PAINT THE MAP – Coupes Rapides (8 pays)",
+"hi": "इवेंट 9: PAINT THE MAP – तेज़ कट (8 देश)",
+"id": "Event 9: PAINT THE MAP – Potongan Cepat (8 negara)",
+"it": "Evento 9: PAINT THE MAP – Tagli Rapidi (8 paesi)",
+"ja": "イベント9: PAINT THE MAP – 高速カット（8か国）",
+"ko": "이벤트 9: PAINT THE MAP – 빠른 컷 (8개국)",
+"pt": "Evento 9: PAINT THE MAP – Cortes Rápidos (8 países)",
+"tr": "Etkinlik 9: PAINT THE MAP – Hızlı Kesimler (8 ülke)",
+"vi": "Sự kiện 9: PAINT THE MAP – Cắt Nhanh (8 quốc gia)"
+},
 "Event 9: PAINT THE MAP – Paint Rush (8 countries)": {
 "ar": "الحدث 9: رسم الخريطة – اندفاع الطلاء (8 دول)",
 "de": "Event 9: BEMAL DIE KARTE – Farbrausch (8 Länder)",
@@ -2490,6 +2658,20 @@
 "pt": "Final: BOMBA-PEGA – Ondas de choque (4 países)",
 "tr": "Final: BOMBA TOPACI – Şok Dalgaları (4 ülke)",
 "vi": "Chung kết: ĐÁNH BOM ĐUỔI BẮT – Sóng xung kích (4 quốc gia)"
+},
+"Final: BREAKOUT – Fast Breakout (4 countries)": {
+"ar": "النهائي: BREAKOUT – هروب سريع (4 دول)",
+"de": "Finale: BREAKOUT – Schneller Ausbruch (4 Länder)",
+"es": "Final: BREAKOUT – Escape Rápido (4 países)",
+"fr": "Finale : BREAKOUT – Évasion Rapide (4 pays)",
+"hi": "फ़ाइनल: BREAKOUT – तेज़ ब्रेकआउट (4 देश)",
+"id": "Final: BREAKOUT – Kabur Cepat (4 negara)",
+"it": "Finale: BREAKOUT – Evasione Veloce (4 paesi)",
+"ja": "決勝: BREAKOUT – 高速脱出（4か国）",
+"ko": "결승: BREAKOUT – 빠른 탈출 (4개국)",
+"pt": "Final: BREAKOUT – Fuga Rápida (4 países)",
+"tr": "Final: BREAKOUT – Hızlı Kaçış (4 ülke)",
+"vi": "Chung kết: BREAKOUT – Thoát Nhanh (4 quốc gia)"
 },
 "Final: ESCAPE RING – Heavy Ring (4 countries)": {
 "ar": "النهائي: حلقة الهروب – الحلقة الثقيلة (4 دول)",
@@ -2574,6 +2756,20 @@
 "pt": "Final: SWORD ROYALE – Espadas gigantes (4 países)",
 "tr": "Final: SWORD ROYALE – Dev Kılıçlar (4 ülke)",
 "vi": "Chung kết: SWORD ROYALE – Kiếm khổng lồ (4 quốc gia)"
+},
+"Final: SWORD ROYALE – Laser Swords (4 countries)": {
+"ar": "النهائي: SWORD ROYALE – سيوف ليزر (4 دول)",
+"de": "Finale: SWORD ROYALE – Laserschwerter (4 Länder)",
+"es": "Final: SWORD ROYALE – Espadas Láser (4 países)",
+"fr": "Finale : SWORD ROYALE – Épées Laser (4 pays)",
+"hi": "फ़ाइनल: SWORD ROYALE – लेज़र तलवारें (4 देश)",
+"id": "Final: SWORD ROYALE – Pedang Laser (4 negara)",
+"it": "Finale: SWORD ROYALE – Spade Laser (4 paesi)",
+"ja": "決勝: SWORD ROYALE – レーザーソード（4か国）",
+"ko": "결승: SWORD ROYALE – 레이저 소드 (4개국)",
+"pt": "Final: SWORD ROYALE – Espadas a Laser (4 países)",
+"tr": "Final: SWORD ROYALE – Lazer Kılıçlar (4 ülke)",
+"vi": "Chung kết: SWORD ROYALE – Kiếm Laser (4 quốc gia)"
 },
 "Final: SWORD ROYALE – Swords + Items (4 countries)": {
 "ar": "النهائي: SWORD ROYALE – سيوف + عناصر (4 دول)",
