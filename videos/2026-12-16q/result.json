@@ -302,9 +302,7 @@
  "thumbnail": {
   "ok": true
  },
- "pending": [
-  "social"
- ],
+ "pending": [],
  "first_comment": "UgyiB6Pfgg4kMpIUFv94AaABAg",
  "playlist": {
   "World League": "UExjR3g3NXZScDMtZy4zMDg5MkQ5MEVDMEM1NTg2"
@@ -320,8 +318,10 @@
  "social": {
   "facebook": {
    "video_id": "2059135368091513"
+  },
+  "instagram": {
+   "media_id": "17997843720024564"
   }
  },
- "social_error": "instagram: POST https://rupload.facebook.com/ig-api-upload/v25.0/17886081183543556 -> 400 {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
- "chore_tries": 1
+ "chore_tries": 2
 }
