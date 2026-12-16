@@ -9,7 +9,12 @@
   "n": 10,
   "participants": "colors",
   "target_seconds": 20,
-  "layout": "chutes"
+  "layout": "chutes",
+  "_ab": {
+   "cold_open_ab": "on",
+   "outro_ab": "short"
+  },
+  "outro": "short"
  },
  "variant_key": "variety:marble_race:heavy_end:colors:10",
  "meta": {
@@ -40,7 +45,10 @@
   "source": "variety.py",
   "novelty": "twist",
   "role": "explore",
-  "layout": "chutes"
+  "layout": "chutes",
+  "cold_open_ab": "on",
+  "outro_ab": "short",
+  "cold_open": "on"
  },
  "hypothesis": "ツイスト『HEAVY FINISH』（marble_race）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
 }

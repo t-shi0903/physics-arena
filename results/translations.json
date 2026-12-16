@@ -83,6 +83,20 @@
 "tr": "1. 🇮🇪 İrlanda 44 puan",
 "vi": "1. 🇮🇪 Ireland 44 điểm"
 },
+"10 colors in a marble race. Which color wins? Pick yours before the start!": {
+"ar": "10 ألوان في سباق الكرات. أي لون سيفوز؟ اختر لونك قبل الانطلاق!",
+"de": "10 Farben in einem Murmelrennen. Welche Farbe gewinnt? Wähle deine vor dem Start!",
+"es": "10 colores en una carrera de canicas. ¡Cuál gana? ¡Elige el tuyo antes de la salida!",
+"fr": "10 couleurs dans une course de billes. Quelle couleur gagne ? Choisis la tienne avant le départ !",
+"hi": "बॉल रेस में 10 रंग! कौन सा रंग जीतेगा? शुरुआत से पहले अपना रंग चुनो!",
+"id": "10 warna dalam balapan kelereng. Warna mana yang menang? Pilih warnamu sebelum mulai!",
+"it": "10 colori in una corsa di biglie. Quale colore vince? Scegli il tuo prima della partenza!",
+"ja": "ビー玉レースに10色！どの色が勝つ？スタート前に自分の色を選ぼう！",
+"ko": "구슬 레이스에 10가지 색! 어떤 색이 이길까? 출발 전에 색을 골라 봐!",
+"pt": "10 cores numa corrida de bolinhas. Qual cor vence? Escolha a sua antes da largada!",
+"tr": "Bilye yarışında 10 renk. Hangi renk kazanacak? Başlamadan önce rengini seç!",
+"vi": "10 màu trong cuộc đua bi. Màu nào sẽ thắng? Chọn màu của bạn trước khi xuất phát!"
+},
 "10. 🇧🇪 Belgium 3 pts": {
 "ar": "10. 🇧🇪 بلجيكا 3 نقاط",
 "de": "10. 🇧🇪 Belgien 3 Pkt",
@@ -3190,6 +3204,20 @@
 "pt": "Torneios eliminatórios entre países, cada partida simulada do zero. Os mais recentes primeiro.",
 "tr": "Ülkeler arasında eleme turnuvaları, her maç baştan simüle edildi. En yeniler önce.",
 "vi": "Giải đấu loại trực tiếp giữa các quốc gia, mỗi trận đấu được mô phỏng mới hoàn toàn. Mới nhất lên đầu."
+},
+"Lava race and gravity doubles at the end": {
+"ar": "سباق الحمم وتضاعف الجاذبية في النهاية",
+"de": "Lavarennen und die Schwerkraft verdoppelt sich am Ende",
+"es": "Carrera de lava y la gravedad se duplica al final",
+"fr": "Course de lave et la gravité double à la fin",
+"hi": "लावा रेस और आख़िर में गुरुत्वाकर्षण दोगुना!",
+"id": "Balapan lava dan gravitasi jadi dua kali lipat di akhir",
+"it": "Corsa nella lava e la gravità raddoppia alla fine",
+"ja": "溶岩レースとラストは重力が2倍！",
+"ko": "용암 레이스, 마지막엔 중력이 두 배!",
+"pt": "Corrida de lava e a gravidade dobra no final",
+"tr": "Lav yarışı ve sonunda yerçekimi iki katına çıkıyor",
+"vi": "Đua trong dung nham và trọng lực tăng gấp đôi ở cuối"
 },
 "Lava race but gravity switches off": {
 "ar": "سباق في الحمم لكن الجاذبية تنطفئ!",

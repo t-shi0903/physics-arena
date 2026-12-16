@@ -1,0 +1,207 @@
+{
+ "id": "2026-12-18r",
+ "posted_at": "2026-12-18T00:47:00+00:00",
+ "uploaded_at": "2026-12-16T12:55:46.262653+00:00",
+ "render": {
+  "duration": 25.82,
+  "winner": "LIME",
+  "finish_order": [
+   "LIME",
+   "YELLOW"
+  ],
+  "out_order": [
+   "WHITE",
+   "ORANGE",
+   "CYAN",
+   "PINK",
+   "GREEN",
+   "BLUE",
+   "RED",
+   "PURPLE"
+  ],
+  "saved": [
+   "GREEN",
+   "PINK"
+  ],
+  "participants": [
+   "RED",
+   "ORANGE",
+   "YELLOW",
+   "GREEN",
+   "CYAN",
+   "BLUE",
+   "PURPLE",
+   "PINK",
+   "WHITE",
+   "LIME"
+  ],
+  "sections": [
+   "lanes",
+   "mill",
+   "stairs",
+   "funnels",
+   "gate",
+   "ramps",
+   "lanes",
+   "ramps",
+   "gate",
+   "final"
+  ],
+  "theme": "violet",
+  "layout": "chutes",
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 2412
+  },
+  "pacing": {
+   "max_quiet": 2.75,
+   "pacing_ok": true,
+   "climax_ratio": 3.78,
+   "climax_ok": true,
+   "outs": 8,
+   "max_quiet_outs": 5.99,
+   "lead_changes": 15,
+   "late_lead_changes": 9,
+   "saves": 2,
+   "max_slow": 0.25,
+   "unjams": 2,
+   "warps": 0,
+   "stages": [
+    "lanes",
+    "mill",
+    "stairs",
+    "funnels",
+    "gate",
+    "ramps",
+    "lanes",
+    "ramps",
+    "gate",
+    "final"
+   ],
+   "wasted_saves": 1,
+   "margin": 0.11
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-18r.mp4.sheet.png",
+  "spec": {
+   "seed": 11636,
+   "twists": [
+    "heavy_end"
+   ],
+   "n": 10,
+   "participants": "colors",
+   "target_seconds": 20,
+   "layout": "chutes",
+   "_ab": {
+    "cold_open_ab": "on",
+    "outro_ab": "short"
+   },
+   "outro": "short",
+   "sections": 9,
+   "last_out_frac": 0.74,
+   "_tuned": {
+    "winner_t": 22.1472,
+    "max_quiet": 2.75,
+    "climax_ratio": 3.78,
+    "outs": 8,
+    "lead_changes": 15,
+    "late_lead_changes": 9,
+    "saves": 2,
+    "wasted_saves": 1,
+    "margin": 0.11,
+    "unjams": 2,
+    "max_slow": 0.25
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 2412,
+   "winner_t": 22.147222222221114,
+   "max_quiet": 2.75,
+   "pacing_ok": true,
+   "climax_ratio": 3.78,
+   "climax_ok": true,
+   "outs": 8,
+   "max_quiet_outs": 5.99,
+   "lead_changes": 15,
+   "late_lead_changes": 9,
+   "saves": 2,
+   "max_slow": 0.25,
+   "unjams": 2,
+   "warps": 0,
+   "stages": [
+    "lanes",
+    "mill",
+    "stairs",
+    "funnels",
+    "gate",
+    "ramps",
+    "lanes",
+    "ramps",
+    "gate",
+    "final"
+   ],
+   "wasted_saves": 1,
+   "margin": 0.11
+  },
+  "layout_audit": {
+   "text_on_token": {
+    "seconds": 0.55,
+    "what": "NEW LEADER!",
+    "at": 18.87
+   }
+  },
+  "cold_open": {
+   "seconds": 1.25,
+   "from": 15.43,
+   "headline": "HEAVY FINISH!",
+   "source": "twist",
+   "twist_shown": true,
+   "moment": "lead",
+   "slow_motion": true
+  },
+  "render_rules": "telegraph-layouts-2026-12-15"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "iTPVo-qjQJc",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-18T00:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "Lava race and gravity doubles at the end"
+ },
+ "thumb_test": {
+  "kind": "short",
+  "arms": [
+   "hook",
+   "closeup"
+  ],
+  "current": "hook",
+  "log": [],
+  "hook": {
+   "headline": "HEAVY FINISH!",
+   "kicker": "NEW TWIST",
+   "source": "twist"
+  },
+  "files": {
+   "hook": "thumbs/hook.jpg",
+   "action": "thumbs/action.jpg",
+   "closeup": "thumbs/closeup.jpg"
+  }
+ },
+ "thumbnail": {
+  "ok": true
+ },
+ "pending": [
+  "first_comment",
+  "playlist",
+  "social"
+ ]
+}
