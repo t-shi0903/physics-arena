@@ -51,3 +51,12 @@ in 2D ball battles and 3D physics experiments). Readers: planner (step 3), autop
 | 7 | 3D winners: "0% vs 100% softness" + an interesting container (spiral tube), scale/count ("10,000 Grass", "20,000 Cubes vs 1,000 kg Ball", "0 to 1 Billion"), question titles ("What happens at 100% softness?" 34.9M). Many copycat channels now (Softness Lab, BKS Simulation, oopsilab…). | our niche_scan + search (A) | lab early views 2-3x 2D (n=4) | lab_title (question vs pct) supported; new-format task (3D): a count/scale experiment and new containers; differentiate from copycats |
 | 8 | Shorts:long mix 25-40 % Shorts by upload count does best for long-form growth; >55 % hurts; set Related Video on every Short. | AIR 18k channels (B, correlational, promotional) | we are ~90 % Shorts; related video already set; long views ~0 | owner decision only (posting plan) — noted, not acted |
 | 9 | Shorts related video: YouTube only says "a video that complements the Short" (public/unlisted, own channel); creator guides suggest flood one long, rotate for launches, or A/B split targets for the stickiest long — no published click rates. | YouTube Help 14075157 (A); TubeBuddy blog (C) | 2nd long got 6 views in 68 h from 18 re-pointed OLD Shorts; 1st long got 139 while linked from fresh Shorts | related.py rule v2: link at publish time, league -> previous MD, A/B new vs proven long, old Shorts left alone; measured by collect related_in (2026-12-15) |
+
+## Round 2026-12-16 (thread 競合チャンネルを定期的に調べて取り入れる)
+
+| # | outside claim | source (rel.) | our data | action |
+|---|---|---|---|---|
+| 1 | A new channel in our exact niche (Boinkverse, code+AI, 2D bounce/race/collide) opened 12-16 with "Grow vs Split": two opposite growth laws (linear vs exponential) give a late reversal by construction; live % bars + goal line make it readable silently. | watched the video (A, n=1, no performance yet) | our comebacks come from twists/devices; clone_clash (1v1 + clones) is the nearest | NEW_FORMATS next candidate #1 "rule duel"; tracked daily |
+| 2 | Side-by-side course comparisons ("Straight vs Zigzag Funnel: Which Empties First?") reach 20-90k views/day from channels with <300 subs and are already being copied. | competitor_watch 12-15 (A) | our marble races are one course, many balls | NEW_FORMATS candidate #2 "twin course duel" |
+| 3 | One escalating number per event (x2 strings per bounce, power x10 per floor) + "guess" titles -> 0.3-1M views on brand-new channels. | competitor_watch 12-15 (A) | not tried | candidate #3 (3D doubling) + clone_clash knob idea |
+

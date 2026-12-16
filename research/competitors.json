@@ -1,0 +1,23 @@
+{
+  "_doc": "Tracked competitor channels (owner 2026-12-16: '競合調査は常にしていきたい'). pipeline/competitors.py reads this list. Add a channel with its id (UC...) or handle (@name); 'why' = what to learn from it; 'side' main = 2D Physics Arena, lab = Physics Lab 3D. Remove channels that stopped posting for 30+ days.",
+  "channels": [
+    {"name": "Boinkverse", "id": "UCR-ljvpI4V8OqJ2qksGOe3Q", "side": "main", "why": "owner pick 12-16: same idea as us (2D bounce/race/collide, code+AI); started 2026-12-16 with 'Grow vs Split'"},
+    {"name": "Ball Battle", "id": "UC9A9jbp78PrtGS3idi2BO7A", "side": "main", "why": "1 ball x power x10 per floor, 9 s, 300k views from a 1-month channel"},
+    {"name": "Ballistic Lab", "id": "UCQ09B6lGq9gKpThFzUhpwaw", "side": "main", "why": "'Wait for it' metronomes/explosions/marbles, many 20-80k hits"},
+    {"name": "The Ring Void", "id": "UChZqaM5gba-ec1K3tY3rGAA", "side": "main", "why": "RED vs BLUE ring/territory conquest, 10-19 s"},
+    {"name": "POPULAR BOUNCE", "id": "UCfOzfwIa6pYe-XLJvyR0TiA", "side": "main", "why": "hexagon string survival battles"},
+    {"name": "Z99", "id": "UC_YYNxAXc_38mGcWiE-1_lA", "side": "main", "why": "weapon ball battles 'Carpenter vs Vampire'"},
+    {"name": "First Ball Out", "id": "UCJ4UdfXfz4TOIeFxqc57NwQ", "side": "main", "why": "side-by-side course duel 'Straight vs Zigzag Funnel: Which Empties First?' 90k/day"},
+    {"name": "Simmerium", "id": "UCC9icXTdAeCN5r0DModaFhg", "side": "main", "why": "themed marble races 'Pick One!' 180k"},
+    {"name": "Mellometry", "id": "UCAN2JvLSeI7KMgy_BINyA8A", "side": "main", "why": "count duel '17,687 marbles that keep shattering vs one', 14k subs in 6 weeks"},
+    {"name": "Satisfying Physics Simulation", "id": "UCotJqOQEwG9OgDL2coBl9UA", "side": "main", "why": "established 2D sim channel (13.9k)"},
+    {"name": "Bounce Arena", "id": "UCxSy1jOnZvZwEgqD3X_xGAA", "side": "lab", "why": "'every bounce cuts twice as many strings, guess how many' 1M views, channel from 2026-11-28"},
+    {"name": "Bouncelegant", "id": "UCOcgdMkc4FJlcfOcyhBovXw", "side": "lab", "why": "0% vs 100% Shape x Shape soft body, 142k subs in 9 months — the lab's model"},
+    {"name": "BKS Simulation", "id": "UC1Gn9q8kREs6a-LWt3CNXxQ", "side": "lab", "why": "0% vs 100% soft cylinder / curved pipe"},
+    {"name": "StoryOfLegends", "id": "UCdiJZhCHJIVoe_mE4sLiGHA", "side": "lab", "why": "'When does a star become a monster?' threshold question, 10M"},
+    {"name": "SimOrbit 3D", "id": "UCG6B1-97Tk69n0NakaMxGCQ", "side": "lab", "why": "'When does a cube become a wheel?'"},
+    {"name": "3D Simulab", "id": "UCMgceL4poGw4XbDsVjbkNcA", "side": "lab", "why": "'Heavy Ball vs Plastic Strap' new channel breakout"},
+    {"name": "PADLOX", "id": "UCd76Dn8uJH8jq9xzhB9QbJA", "side": "lab", "why": "character vs stairs 0% to 100%"},
+    {"name": "3D Zone", "id": "UCwdETH3bAQ8FNvlZO_51ynA", "side": "lab", "why": "count/scale collapses '1,249 iPhones', 289k in 1 year"}
+  ]
+}

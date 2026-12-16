@@ -12,10 +12,20 @@ whole new formats, on both channels.
 - `pipeline/variety.py` NEW_SIMS gives every new 2D format the explore slot (`r`) first until it has NEW_TRIES (3)
   Shorts; then `performance()` decides whether it becomes an exploit format. Register a new 2D format there.
 
+## Next candidates (from competitor research, research/COMPETITORS.md — take the top one that fits the channel)
+1. 2D **rule duel** (seen: Boinkverse "Grow vs Split", 2026-12-16): each team follows a different growth law
+   (grows on wall hit / splits in two / speeds up / eats / magnet), race to fill X % of the circle; the slow-starting
+   exponential law overtakes late = built-in reversal. Live % bar per team with a goal tick. Knobs for distinct.py:
+   which pair of laws, goal %, arena shape. Our own look and rules, not their video.
+2. 2D **twin course duel** (seen: First Ball Out "Straight vs Zigzag Funnel: Which Empties First?"): two marble
+   courses side by side, same balls, which empties/finishes first; knobs = the two course families + machines.
+3. 3D **doubling** experiment (seen: Bounce Arena / Ball Battle): every bounce/hit doubles (or x10) a number shown
+   big on screen; "guess the last one".
+
 ## Procedure for one new 2D format (keep it to one session)
 1. Read FEEDBACK.md, PLAYBOOK "動画づくりの本質", research/2026-12-14_shorts_success_patterns.md and the log below
    (never repeat a mechanic). **Outside info (owner 2026-12-15)**: read research/EXTERNAL.md and
-   research/competitor_watch.md (what breaks out in our niches in the last 14 days) and do ≤3 web searches for
+   research/competitor_watch.md + research/competitor_channels.md (what breaks out in our niches in the last 14 days) and do ≤3 web searches for
    current hits of that channel's genre; build on a proven pull (e.g. 1v1 + escalating number, scale/count, a
    striking container) with our own original mechanic, never a copy. Add a row to EXTERNAL.md. Prefer: one question answerable in one line, a number/state that visibly moves on every
    collision, 1v1 or a small field, built-in comeback shown by a mark (not words), a final-stage squeeze. Original

@@ -47,10 +47,12 @@ jobs:
           if [ "$FORCE" = "yes" ]; then python pipeline/niche_scan.py run "$BUDGET" --force; else python pipeline/niche_scan.py run "$BUDGET"; fi
           # weekly competitor watch (owner 2026-12-15: outside info as reference), ~620 units, same window
           if [ "$FORCE" = "yes" ]; then python pipeline/niche_scan.py watch --force || true; else python pipeline/niche_scan.py watch || true; fi
+          # tracked competitor channels (owner 2026-12-16), daily, ~25 units, research/competitors.json
+          if [ "$FORCE" = "yes" ]; then python pipeline/competitors.py run --force || true; else python pipeline/competitors.py run || true; fi
       - name: Commit
         run: |
           git config user.name "physics-arena-bot"
           git config user.email "physics-arena-bot@users.noreply.github.com"
-          for f in results/niche_scan.json research/niche_scan_summary.md results/competitor_watch.json research/competitor_watch.md; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in results/niche_scan.json research/niche_scan_summary.md results/competitor_watch.json research/competitor_watch.md results/competitor_channels.json research/competitor_channels.md; do if [ -f "$f" ]; then git add "$f"; fi; done
           git commit -m "niche scan: genre research data" || exit 0
           for i in 1 2 3; do git pull --rebase -q -X theirs origin main && git push && break; git rebase --abort 2>/dev/null; sleep 5; done
