@@ -139,6 +139,20 @@
 "tr": "Yerçekimi %10 vs %1000: çelik toplar üzerinde jöle top",
 "vi": "Trọng lực 10% vs 1000%: quả bóng thạch trên những quả bi thép"
 },
+"10% vs 1000% Gravity: a Jelly Cube on a Blade": {
+"ar": "جاذبية 10% ضد 1000%: مكعب هلامي على شفرة",
+"de": "10% vs 1000% Schwerkraft: ein Gelee-Würfel auf einer Klinge",
+"es": "10% vs 1000% de gravedad: un cubo de gelatina sobre una cuchilla",
+"fr": "10 % vs 1000 % de gravité : un cube de gelée sur une lame",
+"hi": "10% बनाम 1000% गुरुत्वाकर्षण: ब्लेड पर जेली क्यूब",
+"id": "10% vs 1000% Gravitasi: Kubus Jeli di Atas Bilah",
+"it": "10% vs 1000% di gravità: un cubo di gelatina su una lama",
+"ja": "10% vs 1000% の重力：刃の上のゼリーキューブ",
+"ko": "10% vs 1000% 중력: 칼날 위의 젤리 큐브",
+"pt": "10% vs 1000% de gravidade: um cubo de gelatina em uma lâmina",
+"tr": "%10 vs %1000 Yerçekimi: Bıçak Üzerinde Jöle Küp",
+"vi": "Trọng lực 10% vs 1000%: khối thạch trên lưỡi dao"
+},
 "10% vs 1000% gravity: the same drop on the Moon, on Earth and far beyond. Real physics, rendered in 3D. Newest first.": {
 "ar": "جاذبية 10% ضد 1000%: السقوط نفسه على القمر، وعلى الأرض، وأبعد من ذلك بكثير. فيزياء حقيقية، بتقنية ثلاثية الأبعاد. الأحدث أولاً!",
 "de": "10 % vs. 1000 % Schwerkraft: derselbe Fall auf dem Mond, auf der Erde und weit darüber hinaus. Echte Physik, in 3D. Das Neueste zuerst.",
@@ -544,6 +558,20 @@
 "pt": "O que a gravidade realmente faz? Um cubo de gelatina encara uma cama de pregos com 10% de gravidade e, depois, vai subindo passo a passo até 1000%.",
 "tr": "Yerçekimi gerçekte ne yapar? Bir jöle küp %10 yerçekimiyle çivi yatağıyla karşılaşır, sonra adım adım %1000'e kadar çıkar.",
 "vi": "Trọng lực thực sự làm gì? Một khối thạch rung gặp giường đinh ở mức 10%, rồi tăng dần từng bước lên 1000%."
+},
+"What does gravity really do? A jelly cube meets a knife edge at 10%, then step by step up to 1000%.": {
+"ar": "ماذا تفعل الجاذبية حقًا؟ مكعب هلامي يلتقي بحافة شفرة عند 10%، ثم خطوة بخطوة حتى 1000%.",
+"de": "Was bewirkt die Schwerkraft wirklich? Ein Gelee-Würfel trifft bei 10% auf eine Messerschneide und dann Schritt für Schritt bis 1000%.",
+"es": "¿Qué hace realmente la gravedad? Un cubo de gelatina se enfrenta a un filo al 10% y luego, paso a paso, hasta el 1000%.",
+"fr": "À quoi sert vraiment la gravité ? Un cube de gelée rencontre une arête tranchante à 10 %, puis, étape par étape, jusqu'à 1000 %.",
+"hi": "गुरुत्वाकर्षण असल में क्या करता है? एक जेली क्यूब 10% पर चाकू की धार से मिलता है, फिर धीरे-धीरे 1000% तक।",
+"id": "Apa sebenarnya yang dilakukan gravitasi? Kubus jeli bertemu tepi pisau pada 10%, lalu naik selangkah demi selangkah hingga 1000%.",
+"it": "Che cosa fa davvero la gravità? Un cubo di gelatina incontra un filo di lama al 10%, poi, passo dopo passo, fino al 1000%.",
+"ja": "重力は本当は何をするの？ゼリーキューブが10%の重力で刃のエッジと出会い、そこから1000%まで少しずつ上がっていく。",
+"ko": "중력은 대체 무엇을 할까? 젤리 큐브가 10%에서 칼날 모서리를 만나고, 단계별로 1000%까지 올라간다.",
+"pt": "O que a gravidade faz de verdade? Um cubo de gelatina encontra uma lâmina a 10% e, passo a passo, chega a 1000%.",
+"tr": "Yerçekimi gerçekte ne yapar? Bir jöle küp %10'da bıçak kenarıyla buluşur, sonra adım adım %1000'e çıkar.",
+"vi": "Trọng lực thực sự làm gì? Khối thạch gặp cạnh lưỡi dao ở 10%, rồi từng bước tăng lên tới 1000%."
 },
 "What does softness really do? A jelly ball meets a bed of nails at 0%, then step by step up to 100%.": {
 "ar": "ماذا تفعل الليونة حقًا؟ كرة من الهلام تواجه سريرًا من المسامير عند 0%، ثم خطوة بخطوة حتى 100%.",

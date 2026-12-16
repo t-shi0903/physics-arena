@@ -1,8 +1,8 @@
 {
  "credit_usd": 5.0,
  "credit_since": "2026-12-08",
- "calls": 10,
- "input_tokens": 4636,
- "output_tokens": 17663,
- "spent_usd_est": 0.0093
+ "calls": 11,
+ "input_tokens": 5063,
+ "output_tokens": 18862,
+ "spent_usd_est": 0.0099
 }

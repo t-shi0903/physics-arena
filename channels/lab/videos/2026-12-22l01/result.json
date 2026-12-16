@@ -1,0 +1,138 @@
+{
+ "id": "2026-12-22l01",
+ "posted_at": "2026-12-16T13:30:00+00:00",
+ "uploaded_at": "2026-12-16T09:25:10.298085+00:00",
+ "render": {
+  "duration": 15.2,
+  "participants": [],
+  "fps": 30,
+  "sim": "lab3d",
+  "exp": "gravity",
+  "values": [
+   10,
+   25,
+   100,
+   200,
+   1000
+  ],
+  "layout_audit": {},
+  "hits": [
+   0.67,
+   1.73,
+   3.07,
+   3.87,
+   5.47,
+   8.0,
+   10.47
+  ],
+  "segments": [
+   {
+    "value": 10,
+    "start": 0.0
+   },
+   {
+    "value": 25,
+    "start": 2.6
+   },
+   {
+    "value": 100,
+    "start": 5.2
+   },
+   {
+    "value": 200,
+    "start": 7.8
+   },
+   {
+    "value": 1000,
+    "start": 10.4
+   }
+  ],
+  "sheet": "out/2026-12-22l01_sheet.jpg",
+  "spec": {
+   "exp": "gravity",
+   "obstacle": "blade",
+   "shape": "box",
+   "palette": "orange",
+   "seed": 99956,
+   "render_id": "2026-12-22l01",
+   "cold_open": false,
+   "values": [
+    10,
+    25,
+    100,
+    200,
+    1000
+   ],
+   "_ab": {},
+   "engine": "mj",
+   "drop": 6.02,
+   "tilt": [
+    -0.07,
+    -0.13,
+    -0.02
+   ],
+   "cam_yaw": -0.28
+  },
+  "sanity": {
+   "max_quiet": 3.12,
+   "pacing_ok": true,
+   "climax_ok": true,
+   "climax_ratio": 9.9,
+   "note": "climax = largest value in the last step",
+   "contrast": {
+    "steps": [
+     0.726,
+     0.656,
+     0.904,
+     0.624
+    ],
+    "total": 1.614
+   },
+   "clipping": [
+    [
+     0.0,
+     0.0059
+    ],
+    [
+     0.0,
+     0.0165
+    ],
+    [
+     0.0,
+     0.0192
+    ],
+    [
+     0.0,
+     0.0205
+    ],
+    [
+     0.0005,
+     0.0062
+    ]
+   ],
+   "engine": "mj",
+   "problems": [],
+   "ok": true
+  },
+  "render_rules": "telegraph-layouts-2026-12-15",
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/channels/lab/out/2026-12-22l01.mp4.sheet.png"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "AG0_39O15_Y",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-16T13:30:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "10% vs 1000% Gravity: a Jelly Cube on a Blade"
+ },
+ "pending": [
+  "first_comment",
+  "playlist"
+ ]
+}
