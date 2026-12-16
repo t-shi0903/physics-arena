@@ -223,6 +223,20 @@
 "tr": "Her deney gerçek fizik koduyla sıfırdan simüle edilir ve 3D olarak render edilir. Hiçbir şey kare kare elle animasyonlanmadı.",
 "vi": "Mỗi thí nghiệm đều được mô phỏng lại từ đầu bằng mã vật lý thực và dựng hình 3D. Không có gì được tạo chuyển động thủ công."
 },
+"Full-Length 3D Experiments": {
+"ar": "تجارب ثلاثية الأبعاد كاملة الطول",
+"de": "3D-Experimente in voller Länge",
+"es": "Experimentos 3D de Duración Completa",
+"fr": "Expériences 3D en Version Intégrale",
+"hi": "पूरी लंबाई के 3D प्रयोग",
+"id": "Eksperimen 3D Durasi Penuh",
+"it": "Esperimenti 3D a Lunghezza Intera",
+"ja": "フル尺の3D実験",
+"ko": "풀 길이 3D 실험",
+"pt": "Experimentos 3D de Duração Completa",
+"tr": "Tam Uzunlukta 3D Deneyler",
+"vi": "Thí nghiệm 3D Trọn Vẹn"
+},
 "Gravity Experiments": {
 "ar": "تجارب الجاذبية",
 "de": "Gravitationsexperimente",
@@ -362,6 +376,20 @@
 "pt": "Cubo de gelatina vs um tapete de bolas de aço: de 0% a 100% de quicado",
 "tr": "Jöle Küp vs Çelik Bilyeler Halısı: %0'dan %100'e Zıplama",
 "vi": "Khối thạch vs thảm bi thép: độ nảy từ 0% đến 100%"
+},
+"Long 3D physics experiments: every setting from 0% to 100% in small steps, many objects in one sitting. Real physics, rendered in 3D. Newest first.": {
+"ar": "تجارب فيزياء ثلاثية الأبعاد طويلة: كل إعداد من 0% إلى 100% بخطوات صغيرة، وأجسام كثيرة في جلسة واحدة. فيزياء حقيقية، معروضة بتقنية ثلاثية الأبعاد. الأحدث أولاً.",
+"de": "Lange 3D-Physikexperimente: jede Einstellung von 0 % bis 100 % in kleinen Schritten, viele Objekte in einer Sitzung. Echte Physik, in 3D gerendert. Neueste zuerst.",
+"es": "Experimentos de física 3D largos: cada ajuste del 0% al 100% en pequeños pasos, muchos objetos en una sola sesión. Física real, renderizada en 3D. Lo más nuevo primero.",
+"fr": "Longues expériences de physique 3D : chaque réglage de 0 % à 100 % par petits pas, de nombreux objets d'un seul coup. Vraie physique, rendue en 3D. Les plus récents en premier.",
+"hi": "लंबे 3D भौतिकी प्रयोग: हर सेटिंग 0% से 100% तक छोटे-छोटे कदमों में, एक ही बैठक में कई ऑब्जेक्ट। असली भौतिकी, 3D में रेंडर की गई। सबसे नए पहले।",
+"id": "Eksperimen fisika 3D yang panjang: setiap pengaturan dari 0% sampai 100% dalam langkah kecil, banyak objek dalam satu sesi. Fisika sungguhan, dirender dalam 3D. Terbaru dulu.",
+"it": "Lunghi esperimenti di fisica 3D: ogni impostazione dallo 0% al 100% a piccoli passi, tantissimi oggetti in un'unica sessione. Fisica reale, resa in 3D. I più recenti per primi.",
+"ja": "長時間の3D物理実験：0％から100％まで、すべての設定を小刻みに変化させ、一度に多くのオブジェクトを使用。リアルな物理演算を3Dで描画。新しい順。",
+"ko": "긴 3D 물리 실험: 0%에서 100%까지 모든 설정을 작은 단계로, 한 번에 많은 물체. 실제 물리를 3D로 렌더링. 최신순.",
+"pt": "Experimentos de física 3D longos: cada configuração de 0% a 100% em pequenos passos, muitos objetos numa só sessão. Física real, renderizada em 3D. Os mais novos primeiro.",
+"tr": "Uzun 3D fizik deneyleri: her ayar %0'dan %100'e küçük adımlarla, tek oturumda çok sayıda nesne. Gerçek fizik, 3D olarak işlenmiş. En yeniler önce.",
+"vi": "Thí nghiệm vật lý 3D dài: mọi thiết lập từ 0% đến 100% theo từng bước nhỏ, nhiều vật thể trong một lần xem. Vật lý thực, dựng hình 3D. Mới nhất lên đầu."
 },
 "One thing changes from 0% to 100% and everything else stays the same, so you see exactly what it does. Every frame is computed by real physics code and rendered in 3D. Nothing is keyframed.": {
 "ar": "يتغير شيء واحد فقط من 0% إلى 100% ويبقى كل شيء آخر كما هو، فترى بالضبط ما الذي تفعله. كل إطار يُحسب بكود فيزيائي حقيقي ويُعرض بتقنية ثلاثية الأبعاد. لا شيء مُحرَّك يدوياً.",

@@ -2250,9 +2250,16 @@
   },
   "title": "0% to MAX in 11 Steps: 13 Satisfying 3D Physics Experiments"
  },
- "pending": [
-  "first_comment",
-  "funnel",
-  "playlist"
- ]
+ "pending": [],
+ "first_comment": "UgzVICS0r2dNw_xn39l4AaABAg",
+ "funnel": {
+  "long": "3bzLN7YHFSA",
+  "updated": 7,
+  "errors": []
+ },
+ "playlist": {
+  "Physics Lab 3D": "UExRVzRFZFd3eW9HSS41MzJCQjBCNDIyRkJDN0VD",
+  "Full-Length 3D Experiments": "UExMZjhSMmxjQi04TS41NkI0NEY2RDEwNTU3Q0M2"
+ },
+ "chore_tries": 1
 }
