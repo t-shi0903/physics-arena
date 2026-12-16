@@ -669,8 +669,13 @@
    "question",
    "versus"
   ],
-  "current": "question",
-  "log": [],
+  "current": "versus",
+  "log": [
+   [
+    "2026-12-16T08:13+00:00",
+    "versus"
+   ]
+  ],
   "hook": {
    "headline": "15 EVENTS. 1 CHAMPION",
    "kicker": "16 COUNTRIES",

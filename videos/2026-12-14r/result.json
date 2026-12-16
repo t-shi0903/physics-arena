@@ -1,132 +1,136 @@
 {
-  "id": "2026-12-14r",
-  "posted_at": "2026-12-14T05:47:00+00:00",
-  "uploaded_at": "2026-12-12T02:13:26.296700+00:00",
-  "render": {
-    "duration": 15.33,
-    "winner": "SWEDEN",
-    "participants": [
-      "POLAND",
-      "FRANCE",
-      "SWEDEN",
-      "GERMANY"
-    ],
-    "ko_order": [
-      "FRANCE",
-      "POLAND",
-      "GERMANY"
-    ],
-    "world_check": {
-      "ok": true,
-      "problems": [],
-      "max_speed": 813
-    },
-    "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-14r.mp4.sheet.png",
-    "spec": {
-      "seed": 77496,
-      "twists": [
-        "bumpers"
-      ],
-      "n": 4,
-      "participants": "countries",
-      "countries": [
-        "PL",
-        "FR",
-        "SE",
-        "DE"
-      ],
-      "hook_sub": "Hits grow your sword | Twist: Bumper Arena",
-      "start": "fountain",
-      "damage": 22,
-      "damage_ramp": 0.06,
-      "_tuned": {
-        "winner_t": 11.37,
-        "max_quiet": 4.1,
-        "pacing_ok": true,
-        "max_no_hit": 0.43,
-        "climax_ratio": 1.26,
-        "climax_ok": true
-      }
-    },
-    "sanity": {
-      "ok": true,
-      "problems": [],
-      "max_speed": 813,
-      "winner_t": 11.366666666667804,
-      "max_quiet": 4.1,
-      "pacing_ok": true,
-      "max_no_hit": 0.43,
-      "climax_ratio": 1.26,
-      "climax_ok": true
-    },
-    "cold_open": {
-      "seconds": 1.2,
-      "from": 6.15,
-      "headline": "BUMPER ARENA!",
-      "source": "twist"
-    },
-    "render_rules": "starts-pace-likesub-2026-12-12"
+ "id": "2026-12-14r",
+ "posted_at": "2026-12-14T05:47:00+00:00",
+ "uploaded_at": "2026-12-12T02:13:26.296700+00:00",
+ "render": {
+  "duration": 15.33,
+  "winner": "SWEDEN",
+  "participants": [
+   "POLAND",
+   "FRANCE",
+   "SWEDEN",
+   "GERMANY"
+  ],
+  "ko_order": [
+   "FRANCE",
+   "POLAND",
+   "GERMANY"
+  ],
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 813
   },
-  "scheduled": true,
-  "youtube": {
-    "video_id": "b7J3DEp8An4",
-    "status": {
-      "uploadStatus": "uploaded",
-      "privacyStatus": "private",
-      "publishAt": "2026-12-14T05:47:00Z",
-      "license": "youtube",
-      "embeddable": true,
-      "publicStatsViewable": true,
-      "selfDeclaredMadeForKids": false
-    },
-    "title": "Sword battle with bumpers everywhere"
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-14r.mp4.sheet.png",
+  "spec": {
+   "seed": 77496,
+   "twists": [
+    "bumpers"
+   ],
+   "n": 4,
+   "participants": "countries",
+   "countries": [
+    "PL",
+    "FR",
+    "SE",
+    "DE"
+   ],
+   "hook_sub": "Hits grow your sword | Twist: Bumper Arena",
+   "start": "fountain",
+   "damage": 22,
+   "damage_ramp": 0.06,
+   "_tuned": {
+    "winner_t": 11.37,
+    "max_quiet": 4.1,
+    "pacing_ok": true,
+    "max_no_hit": 0.43,
+    "climax_ratio": 1.26,
+    "climax_ok": true
+   }
   },
-  "thumb_test": {
-    "kind": "short",
-    "arms": [
-      "hook",
-      "action"
-    ],
-    "current": "hook",
-    "log": [
-      [
-        "2026-12-14T08:07+00:00",
-        "action"
-      ],
-      [
-        "2026-12-15T08:12+00:00",
-        "hook"
-      ]
-    ],
-    "hook": {
-      "headline": "BUMPER ARENA!",
-      "kicker": "NEW TWIST",
-      "source": "twist"
-    },
-    "files": {
-      "hook": "thumbs/hook.jpg",
-      "action": "thumbs/action.jpg",
-      "closeup": "thumbs/closeup.jpg"
-    }
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 813,
+   "winner_t": 11.366666666667804,
+   "max_quiet": 4.1,
+   "pacing_ok": true,
+   "max_no_hit": 0.43,
+   "climax_ratio": 1.26,
+   "climax_ok": true
   },
-  "thumbnail": {
-    "ok": true
+  "cold_open": {
+   "seconds": 1.2,
+   "from": 6.15,
+   "headline": "BUMPER ARENA!",
+   "source": "twist"
   },
-  "pending": [],
-  "related_video": "NtK9bMopRLE",
-  "first_comment": "Ugwr4JM3Kf4vKoqPY-14AaABAg",
-  "playlist": {
-    "Sword Battles": "UExIZFMweTJoQm43RS41MzJCQjBCNDIyRkJDN0VD"
+  "render_rules": "starts-pace-likesub-2026-12-12"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "b7J3DEp8An4",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-14T05:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
   },
-  "social": {
-    "facebook": {
-      "video_id": "1977175553448287"
-    },
-    "instagram": {
-      "media_id": "17898390450437409"
-    }
+  "title": "Sword battle with bumpers everywhere"
+ },
+ "thumb_test": {
+  "kind": "short",
+  "arms": [
+   "hook",
+   "action"
+  ],
+  "current": "action",
+  "log": [
+   [
+    "2026-12-14T08:07+00:00",
+    "action"
+   ],
+   [
+    "2026-12-15T08:12+00:00",
+    "hook"
+   ],
+   [
+    "2026-12-16T08:13+00:00",
+    "action"
+   ]
+  ],
+  "hook": {
+   "headline": "BUMPER ARENA!",
+   "kicker": "NEW TWIST",
+   "source": "twist"
   },
-  "chore_tries": 3,
-  "related_arm": "new",
-  "related_set_at": "2026-12-16T07:00:37+00:00"
+  "files": {
+   "hook": "thumbs/hook.jpg",
+   "action": "thumbs/action.jpg",
+   "closeup": "thumbs/closeup.jpg"
+  }
+ },
+ "thumbnail": {
+  "ok": true
+ },
+ "pending": [],
+ "related_video": "NtK9bMopRLE",
+ "first_comment": "Ugwr4JM3Kf4vKoqPY-14AaABAg",
+ "playlist": {
+  "Sword Battles": "UExIZFMweTJoQm43RS41MzJCQjBCNDIyRkJDN0VD"
+ },
+ "social": {
+  "facebook": {
+   "video_id": "1977175553448287"
+  },
+  "instagram": {
+   "media_id": "17898390450437409"
+  }
+ },
+ "chore_tries": 3,
+ "related_arm": "new",
+ "related_set_at": "2026-12-16T07:00:37+00:00"
 }

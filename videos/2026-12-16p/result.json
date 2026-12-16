@@ -1,128 +1,133 @@
 {
-  "id": "2026-12-16p",
-  "posted_at": "2026-12-15T17:47:00+00:00",
-  "uploaded_at": "2026-12-15T15:14:51.717344+00:00",
-  "render": {
-    "duration": 17.15,
-    "winner": "BLUE",
-    "participants": [
-      "BLUE",
-      "ORANGE"
-    ],
-    "ranking": [
-      "BLUE",
-      "ORANGE"
-    ],
+ "id": "2026-12-16p",
+ "posted_at": "2026-12-15T17:47:00+00:00",
+ "uploaded_at": "2026-12-15T15:14:51.717344+00:00",
+ "render": {
+  "duration": 17.15,
+  "winner": "BLUE",
+  "participants": [
+   "BLUE",
+   "ORANGE"
+  ],
+  "ranking": [
+   "BLUE",
+   "ORANGE"
+  ],
+  "lead_changes": 11,
+  "peak": 90,
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 945
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-16p.mp4.sheet.png",
+  "spec": {
+   "seed": 99743,
+   "n": 2,
+   "participants": "colors",
+   "colors": [
+    "BLUE",
+    "ORANGE"
+   ],
+   "_ab": {
+    "cold_open_ab": "on",
+    "outro_ab": "long"
+   },
+   "outro": "long",
+   "_tuned": {
+    "winner_t": 13.72,
+    "max_quiet": 0.71,
+    "pacing_ok": true,
+    "max_no_hit": 0.71,
+    "climax_ratio": 1.93,
+    "climax_ok": true,
     "lead_changes": 11,
     "peak": 90,
-    "world_check": {
-      "ok": true,
-      "problems": [],
-      "max_speed": 945
-    },
-    "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-16p.mp4.sheet.png",
-    "spec": {
-      "seed": 99743,
-      "n": 2,
-      "participants": "colors",
-      "colors": [
-        "BLUE",
-        "ORANGE"
-      ],
-      "_ab": {
-        "cold_open_ab": "on",
-        "outro_ab": "long"
-      },
-      "outro": "long",
-      "_tuned": {
-        "winner_t": 13.72,
-        "max_quiet": 0.71,
-        "pacing_ok": true,
-        "max_no_hit": 0.71,
-        "climax_ratio": 1.93,
-        "climax_ok": true,
-        "lead_changes": 11,
-        "peak": 90,
-        "plateau_s": 0.52
-      }
-    },
-    "sanity": {
-      "ok": true,
-      "problems": [],
-      "max_speed": 945,
-      "winner_t": 13.716666666666208,
-      "max_quiet": 0.71,
-      "pacing_ok": true,
-      "max_no_hit": 0.71,
-      "climax_ratio": 1.93,
-      "climax_ok": true,
-      "lead_changes": 11,
-      "peak": 90,
-      "plateau_s": 0.52
-    },
-    "layout_audit": {},
-    "cold_open": {
-      "seconds": 1.25,
-      "from": 4.75,
-      "headline": "WHO RUNS OUT FIRST?",
-      "source": "format",
-      "twist_shown": null,
-      "moment": "save",
-      "slow_motion": true
-    },
-    "render_rules": "telegraph-layouts-2026-12-15"
+    "plateau_s": 0.52
+   }
   },
-  "scheduled": true,
-  "youtube": {
-    "video_id": "Wpw5rC5KC1k",
-    "status": {
-      "uploadStatus": "uploaded",
-      "privacyStatus": "private",
-      "publishAt": "2026-12-15T17:47:00Z",
-      "license": "youtube",
-      "embeddable": true,
-      "publicStatsViewable": true,
-      "selfDeclaredMadeForKids": false
-    },
-    "title": "BLUE vs ORANGE: every bounce makes a clone"
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 945,
+   "winner_t": 13.716666666666208,
+   "max_quiet": 0.71,
+   "pacing_ok": true,
+   "max_no_hit": 0.71,
+   "climax_ratio": 1.93,
+   "climax_ok": true,
+   "lead_changes": 11,
+   "peak": 90,
+   "plateau_s": 0.52
   },
-  "thumb_test": {
-    "kind": "short",
-    "arms": [
-      "hook",
-      "action"
-    ],
-    "current": "hook",
-    "log": [],
-    "hook": {
-      "headline": "WHO RUNS OUT FIRST?",
-      "kicker": null,
-      "source": "format"
-    },
-    "files": {
-      "hook": "thumbs/hook.jpg",
-      "action": "thumbs/action.jpg",
-      "closeup": "thumbs/closeup.jpg"
-    }
+  "layout_audit": {},
+  "cold_open": {
+   "seconds": 1.25,
+   "from": 4.75,
+   "headline": "WHO RUNS OUT FIRST?",
+   "source": "format",
+   "twist_shown": null,
+   "moment": "save",
+   "slow_motion": true
   },
-  "thumbnail": {
-    "ok": true
+  "render_rules": "telegraph-layouts-2026-12-15"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "Wpw5rC5KC1k",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-15T17:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
   },
-  "pending": [],
-  "first_comment": "UgwpT8wdlVysbnMxwYZ4AaABAg",
-  "playlist": {
-    "Clone War": "UExEWVJlV0Iwd201WS41NkI0NEY2RDEwNTU3Q0M2"
+  "title": "BLUE vs ORANGE: every bounce makes a clone"
+ },
+ "thumb_test": {
+  "kind": "short",
+  "arms": [
+   "hook",
+   "action"
+  ],
+  "current": "action",
+  "log": [
+   [
+    "2026-12-16T08:13+00:00",
+    "action"
+   ]
+  ],
+  "hook": {
+   "headline": "WHO RUNS OUT FIRST?",
+   "kicker": null,
+   "source": "format"
   },
-  "social": {
-    "facebook": {
-      "video_id": "1909685033701182"
-    },
-    "instagram": {
-      "media_id": "18170584024426730"
-    }
+  "files": {
+   "hook": "thumbs/hook.jpg",
+   "action": "thumbs/action.jpg",
+   "closeup": "thumbs/closeup.jpg"
+  }
+ },
+ "thumbnail": {
+  "ok": true
+ },
+ "pending": [],
+ "first_comment": "UgwpT8wdlVysbnMxwYZ4AaABAg",
+ "playlist": {
+  "Clone War": "UExEWVJlV0Iwd201WS41NkI0NEY2RDEwNTU3Q0M2"
+ },
+ "social": {
+  "facebook": {
+   "video_id": "1909685033701182"
   },
-  "chore_tries": 1,
-  "related_video": "NtK9bMopRLE",
-  "related_arm": "same",
-  "related_set_at": "2026-12-16T07:00:37+00:00"
+  "instagram": {
+   "media_id": "18170584024426730"
+  }
+ },
+ "chore_tries": 1,
+ "related_video": "NtK9bMopRLE",
+ "related_arm": "same",
+ "related_set_at": "2026-12-16T07:00:37+00:00"
 }
