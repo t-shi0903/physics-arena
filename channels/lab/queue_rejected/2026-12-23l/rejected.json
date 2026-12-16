@@ -1,0 +1,123 @@
+{
+ "problems": [
+  "physics sanity failed: {'max_quiet': 2.62, 'pacing_ok': True, 'climax_ok': True, 'climax_ratio': 9.9, 'note': 'climax = largest value in the last step', 'contrast': {'steps': [3.48, 1.399, 2.996, 0.509], 'total': 0.782}, 'clipping': [[0.0003, 0.0], [0.0, 0.0], [0.0, 0.0067], [0.0, 0.0173], [0.0, 0.021]], 'engine': 'mj', 'problems': ['segment 1: body left the stage', 'segment 2: body left the stage'], 'ok': False}"
+ ],
+ "render": {
+  "duration": 15.2,
+  "participants": [],
+  "fps": 30,
+  "sim": "lab3d",
+  "exp": "softness",
+  "values": [
+   0,
+   10,
+   20,
+   50,
+   100
+  ],
+  "layout_audit": {},
+  "hits": [
+   0.27,
+   2.87,
+   3.17,
+   3.4,
+   5.47,
+   5.73,
+   5.97,
+   8.07,
+   10.67
+  ],
+  "segments": [
+   {
+    "value": 0,
+    "start": 0.0
+   },
+   {
+    "value": 10,
+    "start": 2.6
+   },
+   {
+    "value": 20,
+    "start": 5.2
+   },
+   {
+    "value": 50,
+    "start": 7.8
+   },
+   {
+    "value": 100,
+    "start": 10.4
+   }
+  ],
+  "sheet": "out/2026-12-23l_sheet.jpg",
+  "spec": {
+   "exp": "softness",
+   "obstacle": "gap",
+   "shape": "box",
+   "palette": "berry",
+   "seed": 25165,
+   "render_id": "2026-12-23l",
+   "cold_open": false,
+   "values": [
+    0,
+    10,
+    20,
+    50,
+    100
+   ],
+   "_ab": {},
+   "engine": "mj",
+   "drop": 5.92,
+   "tilt": [
+    0.05,
+    -0.14,
+    0.1
+   ],
+   "cam_yaw": 0.32
+  },
+  "sanity": {
+   "max_quiet": 2.62,
+   "pacing_ok": true,
+   "climax_ok": true,
+   "climax_ratio": 9.9,
+   "note": "climax = largest value in the last step",
+   "contrast": {
+    "steps": [
+     3.48,
+     1.399,
+     2.996,
+     0.509
+    ],
+    "total": 0.782
+   },
+   "clipping": [
+    [
+     0.0003,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0067
+    ],
+    [
+     0.0,
+     0.0173
+    ],
+    [
+     0.0,
+     0.021
+    ]
+   ],
+   "engine": "mj",
+   "problems": [
+    "segment 1: body left the stage",
+    "segment 2: body left the stage"
+   ],
+   "ok": false
+  }
+ }
+}
