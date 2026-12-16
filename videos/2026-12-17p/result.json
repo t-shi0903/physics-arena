@@ -1,128 +1,131 @@
 {
- "id": "2026-12-17p",
- "posted_at": "2026-12-16T17:47:00+00:00",
- "uploaded_at": "2026-12-15T03:14:26.292392+00:00",
- "render": {
-  "duration": 24.23,
-  "winner": "LITHUANIA",
-  "elimination_order": [
-   "GERMANY",
-   "ESTONIA",
-   "NORWAY",
-   "FINLAND",
-   "ICELAND",
-   "SWEDEN",
-   "DENMARK"
+  "id": "2026-12-17p",
+  "posted_at": "2026-12-16T17:47:00+00:00",
+  "uploaded_at": "2026-12-15T03:14:26.292392+00:00",
+  "render": {
+    "duration": 24.23,
+    "winner": "LITHUANIA",
+    "elimination_order": [
+      "GERMANY",
+      "ESTONIA",
+      "NORWAY",
+      "FINLAND",
+      "ICELAND",
+      "SWEDEN",
+      "DENMARK"
+    ],
+    "participants": [
+      "SWEDEN",
+      "FINLAND",
+      "DENMARK",
+      "NORWAY",
+      "ICELAND",
+      "ESTONIA",
+      "LITHUANIA",
+      "GERMANY"
+    ],
+    "spec": {
+      "seed": 4254,
+      "participants": "countries",
+      "exits": 2,
+      "gravity": 650,
+      "spin_deg_per_s": 55,
+      "target_seconds": 22,
+      "countries": [
+        "SE",
+        "FI",
+        "DK",
+        "NO",
+        "IS",
+        "EE",
+        "LT",
+        "DE"
+      ],
+      "cta_text": "SUBSCRIBE + COMMENT YOUR COUNTRY TO ENTER",
+      "start": "charge",
+      "_ab": {
+        "cold_open_ab": "off",
+        "outro_ab": "long"
+      },
+      "cold_open": false,
+      "outro": "long",
+      "gap_deg": 11.25,
+      "_tuned": {
+        "end_t": 21.06,
+        "first_out": 2.57,
+        "max_quiet": 4.72,
+        "pacing_ok": true,
+        "climax_ratio": 1.54,
+        "climax_ok": true
+      }
+    },
+    "sanity": {
+      "ok": true,
+      "max_extra_jump_px": 0.26,
+      "pulled_back": 0,
+      "end_t": 21.06,
+      "max_quiet": 4.72,
+      "pacing_ok": true,
+      "climax_ratio": 1.54,
+      "climax_ok": true
+    },
+    "layout_audit": {
+      "text_overlap": {
+        "seconds": 0.1,
+        "what": "DENMARK / GERMANY",
+        "at": 0.27
+      },
+      "text_on_token": {
+        "seconds": 0.1,
+        "what": "NORWAY",
+        "at": 0.9
+      }
+    },
+    "render_rules": "moments-endblur-bombpass-2026-12-14",
+    "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-17p.mp4.sheet.png"
+  },
+  "scheduled": true,
+  "youtube": {
+    "video_id": "9ztYPZ_mlXI",
+    "status": {
+      "uploadStatus": "uploaded",
+      "privacyStatus": "private",
+      "publishAt": "2026-12-16T17:47:00Z",
+      "license": "youtube",
+      "embeddable": true,
+      "publicStatsViewable": true,
+      "selfDeclaredMadeForKids": false
+    },
+    "title": "8 flags, two spinning exits. Who stays inside the longest?"
+  },
+  "thumb_test": {
+    "kind": "short",
+    "arms": [
+      "closeup",
+      "hook"
+    ],
+    "current": "closeup",
+    "log": [],
+    "hook": {
+      "headline": "THE ARENA SHRINKS!",
+      "kicker": null,
+      "source": "format"
+    },
+    "files": {
+      "hook": "thumbs/hook.jpg",
+      "action": "thumbs/action.jpg",
+      "closeup": "thumbs/closeup.jpg"
+    }
+  },
+  "thumbnail": {
+    "ok": true
+  },
+  "pending": [
+    "first_comment",
+    "playlist",
+    "social"
   ],
-  "participants": [
-   "SWEDEN",
-   "FINLAND",
-   "DENMARK",
-   "NORWAY",
-   "ICELAND",
-   "ESTONIA",
-   "LITHUANIA",
-   "GERMANY"
-  ],
-  "spec": {
-   "seed": 4254,
-   "participants": "countries",
-   "exits": 2,
-   "gravity": 650,
-   "spin_deg_per_s": 55,
-   "target_seconds": 22,
-   "countries": [
-    "SE",
-    "FI",
-    "DK",
-    "NO",
-    "IS",
-    "EE",
-    "LT",
-    "DE"
-   ],
-   "cta_text": "SUBSCRIBE + COMMENT YOUR COUNTRY TO ENTER",
-   "start": "charge",
-   "_ab": {
-    "cold_open_ab": "off",
-    "outro_ab": "long"
-   },
-   "cold_open": false,
-   "outro": "long",
-   "gap_deg": 11.25,
-   "_tuned": {
-    "end_t": 21.06,
-    "first_out": 2.57,
-    "max_quiet": 4.72,
-    "pacing_ok": true,
-    "climax_ratio": 1.54,
-    "climax_ok": true
-   }
-  },
-  "sanity": {
-   "ok": true,
-   "max_extra_jump_px": 0.26,
-   "pulled_back": 0,
-   "end_t": 21.06,
-   "max_quiet": 4.72,
-   "pacing_ok": true,
-   "climax_ratio": 1.54,
-   "climax_ok": true
-  },
-  "layout_audit": {
-   "text_overlap": {
-    "seconds": 0.1,
-    "what": "DENMARK / GERMANY",
-    "at": 0.27
-   },
-   "text_on_token": {
-    "seconds": 0.1,
-    "what": "NORWAY",
-    "at": 0.9
-   }
-  },
-  "render_rules": "moments-endblur-bombpass-2026-12-14",
-  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-17p.mp4.sheet.png"
- },
- "scheduled": true,
- "youtube": {
-  "video_id": "9ztYPZ_mlXI",
-  "status": {
-   "uploadStatus": "uploaded",
-   "privacyStatus": "private",
-   "publishAt": "2026-12-16T17:47:00Z",
-   "license": "youtube",
-   "embeddable": true,
-   "publicStatsViewable": true,
-   "selfDeclaredMadeForKids": false
-  },
-  "title": "8 flags, two spinning exits. Who stays inside the longest?"
- },
- "thumb_test": {
-  "kind": "short",
-  "arms": [
-   "closeup",
-   "hook"
-  ],
-  "current": "closeup",
-  "log": [],
-  "hook": {
-   "headline": "THE ARENA SHRINKS!",
-   "kicker": null,
-   "source": "format"
-  },
-  "files": {
-   "hook": "thumbs/hook.jpg",
-   "action": "thumbs/action.jpg",
-   "closeup": "thumbs/closeup.jpg"
-  }
- },
- "thumbnail": {
-  "ok": true
- },
- "pending": [
-  "first_comment",
-  "playlist",
-  "social"
- ]
+  "related_video": "7Lp7DhtCKNg",
+  "related_arm": "proven",
+  "related_set_at": "2026-12-16T07:00:37+00:00"
 }

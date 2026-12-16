@@ -697,5 +697,6 @@
   "Physics Grand Prix": "UExOS0x1WEc3d1dYWS4yODlGNEE0NkRGMEEzMEQy",
   "Full-Length Physics Battles": "UExCOUdMeFhPS0NTOC4wMTcyMDhGQUE4NTIzM0Y5"
  },
- "chore_tries": 1
+ "chore_tries": 1,
+ "endscreen": true
 }

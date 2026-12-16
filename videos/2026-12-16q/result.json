@@ -1,327 +1,330 @@
 {
- "id": "2026-12-16q",
- "posted_at": "2026-12-16T00:47:00+00:00",
- "uploaded_at": "2026-12-14T02:09:16.519779+00:00",
- "render": {
-  "duration": 26.95,
-  "winner": "IRELAND",
-  "finish_order": [
-   "IRELAND",
-   "SWEDEN"
-  ],
-  "out_order": [
-   "USA",
-   "POLAND",
-   "BELGIUM",
-   "FRANCE",
-   "AUSTRIA",
-   "GERMANY"
-  ],
-  "saved": [
-   "FRANCE"
-  ],
-  "participants": [
-   "POLAND",
-   "USA",
-   "FRANCE",
-   "GERMANY",
-   "SWEDEN",
-   "IRELAND",
-   "BELGIUM",
-   "AUSTRIA"
-  ],
-  "sections": [
-   "ramps",
-   "belts",
-   "portals",
-   "gate",
-   "springs",
-   "ramps",
-   "gate",
-   "final"
-  ],
-  "theme": "ice",
-  "world_check": {
-   "ok": true,
-   "problems": [],
-   "max_speed": 2716
+  "id": "2026-12-16q",
+  "posted_at": "2026-12-16T00:47:00+00:00",
+  "uploaded_at": "2026-12-14T02:09:16.519779+00:00",
+  "render": {
+    "duration": 26.95,
+    "winner": "IRELAND",
+    "finish_order": [
+      "IRELAND",
+      "SWEDEN"
+    ],
+    "out_order": [
+      "USA",
+      "POLAND",
+      "BELGIUM",
+      "FRANCE",
+      "AUSTRIA",
+      "GERMANY"
+    ],
+    "saved": [
+      "FRANCE"
+    ],
+    "participants": [
+      "POLAND",
+      "USA",
+      "FRANCE",
+      "GERMANY",
+      "SWEDEN",
+      "IRELAND",
+      "BELGIUM",
+      "AUSTRIA"
+    ],
+    "sections": [
+      "ramps",
+      "belts",
+      "portals",
+      "gate",
+      "springs",
+      "ramps",
+      "gate",
+      "final"
+    ],
+    "theme": "ice",
+    "world_check": {
+      "ok": true,
+      "problems": [],
+      "max_speed": 2716
+    },
+    "pacing": {
+      "max_quiet": 2.44,
+      "pacing_ok": true,
+      "climax_ratio": 2.14,
+      "climax_ok": true,
+      "outs": 6,
+      "max_quiet_outs": 4.45,
+      "lead_changes": 11,
+      "late_lead_changes": 3,
+      "saves": 1,
+      "max_slow": 0.07,
+      "unjams": 1,
+      "warps": 3,
+      "stages": [
+        "ramps",
+        "belts",
+        "portals",
+        "gate",
+        "springs",
+        "ramps",
+        "gate",
+        "final"
+      ],
+      "wasted_saves": 0,
+      "margin": 0.61
+    },
+    "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-16q.mp4.sheet.png",
+    "spec": {
+      "seed": 57479,
+      "twists": [
+        "bouncy",
+        "heavy_end"
+      ],
+      "n": 8,
+      "participants": "countries",
+      "league": true,
+      "target_seconds": 20,
+      "matchday": 10,
+      "countries": [
+        "PL",
+        "US",
+        "FR",
+        "DE",
+        "SE",
+        "IE",
+        "BE",
+        "AT"
+      ],
+      "hook_text": "MATCHDAY 10",
+      "cta_text": "SUBSCRIBE to see who tops the table",
+      "sections": 7,
+      "last_out_frac": 0.86,
+      "_tuned": {
+        "winner_t": 19.8306,
+        "max_quiet": 2.44,
+        "climax_ratio": 2.14,
+        "outs": 6,
+        "lead_changes": 11,
+        "late_lead_changes": 3,
+        "saves": 1,
+        "wasted_saves": 0,
+        "margin": 0.61,
+        "unjams": 1,
+        "max_slow": 0.07
+      }
+    },
+    "sanity": {
+      "ok": true,
+      "problems": [],
+      "max_speed": 2716,
+      "winner_t": 19.830555555555566,
+      "max_quiet": 2.44,
+      "pacing_ok": true,
+      "climax_ratio": 2.14,
+      "climax_ok": true,
+      "outs": 6,
+      "max_quiet_outs": 4.45,
+      "lead_changes": 11,
+      "late_lead_changes": 3,
+      "saves": 1,
+      "max_slow": 0.07,
+      "unjams": 1,
+      "warps": 3,
+      "stages": [
+        "ramps",
+        "belts",
+        "portals",
+        "gate",
+        "springs",
+        "ramps",
+        "gate",
+        "final"
+      ],
+      "wasted_saves": 0,
+      "margin": 0.61
+    },
+    "league": {
+      "matchday": 10,
+      "gained": {
+        "IE": 10,
+        "SE": 6,
+        "DE": 4,
+        "AT": 2,
+        "FR": 1,
+        "BE": 0,
+        "PL": 0,
+        "US": 0
+      },
+      "card": "/home/runner/work/physics-arena/physics-arena/out/2026-12-16q.mp4.card.mp4.png",
+      "table": [
+        [
+          "IE",
+          44
+        ],
+        [
+          "DK",
+          26
+        ],
+        [
+          "GB",
+          21
+        ],
+        [
+          "SE",
+          21
+        ],
+        [
+          "NO",
+          20
+        ],
+        [
+          "FI",
+          19
+        ],
+        [
+          "FR",
+          19
+        ],
+        [
+          "AT",
+          18
+        ],
+        [
+          "PL",
+          16
+        ],
+        [
+          "US",
+          11
+        ],
+        [
+          "DE",
+          8
+        ],
+        [
+          "BE",
+          7
+        ]
+      ],
+      "table_before": [
+        [
+          "IE",
+          34
+        ],
+        [
+          "DK",
+          26
+        ],
+        [
+          "GB",
+          21
+        ],
+        [
+          "NO",
+          20
+        ],
+        [
+          "FI",
+          19
+        ],
+        [
+          "FR",
+          18
+        ],
+        [
+          "AT",
+          16
+        ],
+        [
+          "PL",
+          16
+        ],
+        [
+          "SE",
+          15
+        ],
+        [
+          "US",
+          11
+        ],
+        [
+          "BE",
+          7
+        ],
+        [
+          "DE",
+          4
+        ]
+      ],
+      "playlist": "PLcGx75vRp3-g"
+    },
+    "cold_open": {
+      "seconds": 1.2,
+      "from": 2.65,
+      "headline": "BOUNCY MARBLES + HEAVY FINISH!",
+      "source": "twist",
+      "twist_shown": true
+    },
+    "render_rules": "sword-end-coldband-2026-12-13"
   },
-  "pacing": {
-   "max_quiet": 2.44,
-   "pacing_ok": true,
-   "climax_ratio": 2.14,
-   "climax_ok": true,
-   "outs": 6,
-   "max_quiet_outs": 4.45,
-   "lead_changes": 11,
-   "late_lead_changes": 3,
-   "saves": 1,
-   "max_slow": 0.07,
-   "unjams": 1,
-   "warps": 3,
-   "stages": [
-    "ramps",
-    "belts",
-    "portals",
-    "gate",
-    "springs",
-    "ramps",
-    "gate",
-    "final"
-   ],
-   "wasted_saves": 0,
-   "margin": 0.61
+  "scheduled": true,
+  "youtube": {
+    "video_id": "50qwkuBqlbU",
+    "status": {
+      "uploadStatus": "uploaded",
+      "privacyStatus": "private",
+      "publishAt": "2026-12-16T00:47:00Z",
+      "license": "youtube",
+      "embeddable": true,
+      "publicStatsViewable": true,
+      "selfDeclaredMadeForKids": false
+    },
+    "title": "Lava race: BOUNCY MARBLES + HEAVY FINISH · Matchday 10"
   },
-  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-16q.mp4.sheet.png",
-  "spec": {
-   "seed": 57479,
-   "twists": [
-    "bouncy",
-    "heavy_end"
-   ],
-   "n": 8,
-   "participants": "countries",
-   "league": true,
-   "target_seconds": 20,
-   "matchday": 10,
-   "countries": [
-    "PL",
-    "US",
-    "FR",
-    "DE",
-    "SE",
-    "IE",
-    "BE",
-    "AT"
-   ],
-   "hook_text": "MATCHDAY 10",
-   "cta_text": "SUBSCRIBE to see who tops the table",
-   "sections": 7,
-   "last_out_frac": 0.86,
-   "_tuned": {
-    "winner_t": 19.8306,
-    "max_quiet": 2.44,
-    "climax_ratio": 2.14,
-    "outs": 6,
-    "lead_changes": 11,
-    "late_lead_changes": 3,
-    "saves": 1,
-    "wasted_saves": 0,
-    "margin": 0.61,
-    "unjams": 1,
-    "max_slow": 0.07
-   }
+  "thumb_test": {
+    "kind": "short",
+    "arms": [
+      "hook",
+      "closeup"
+    ],
+    "current": "hook",
+    "log": [],
+    "hook": {
+      "headline": "BOUNCY MARBLES + HEAVY FINISH!",
+      "kicker": "MATCHDAY 10",
+      "source": "twist"
+    },
+    "files": {
+      "hook": "thumbs/hook.jpg",
+      "action": "thumbs/action.jpg",
+      "closeup": "thumbs/closeup.jpg"
+    }
   },
-  "sanity": {
-   "ok": true,
-   "problems": [],
-   "max_speed": 2716,
-   "winner_t": 19.830555555555566,
-   "max_quiet": 2.44,
-   "pacing_ok": true,
-   "climax_ratio": 2.14,
-   "climax_ok": true,
-   "outs": 6,
-   "max_quiet_outs": 4.45,
-   "lead_changes": 11,
-   "late_lead_changes": 3,
-   "saves": 1,
-   "max_slow": 0.07,
-   "unjams": 1,
-   "warps": 3,
-   "stages": [
-    "ramps",
-    "belts",
-    "portals",
-    "gate",
-    "springs",
-    "ramps",
-    "gate",
-    "final"
-   ],
-   "wasted_saves": 0,
-   "margin": 0.61
+  "thumbnail": {
+    "ok": true
   },
-  "league": {
-   "matchday": 10,
-   "gained": {
-    "IE": 10,
-    "SE": 6,
-    "DE": 4,
-    "AT": 2,
-    "FR": 1,
-    "BE": 0,
-    "PL": 0,
-    "US": 0
-   },
-   "card": "/home/runner/work/physics-arena/physics-arena/out/2026-12-16q.mp4.card.mp4.png",
-   "table": [
-    [
-     "IE",
-     44
-    ],
-    [
-     "DK",
-     26
-    ],
-    [
-     "GB",
-     21
-    ],
-    [
-     "SE",
-     21
-    ],
-    [
-     "NO",
-     20
-    ],
-    [
-     "FI",
-     19
-    ],
-    [
-     "FR",
-     19
-    ],
-    [
-     "AT",
-     18
-    ],
-    [
-     "PL",
-     16
-    ],
-    [
-     "US",
-     11
-    ],
-    [
-     "DE",
-     8
-    ],
-    [
-     "BE",
-     7
-    ]
-   ],
-   "table_before": [
-    [
-     "IE",
-     34
-    ],
-    [
-     "DK",
-     26
-    ],
-    [
-     "GB",
-     21
-    ],
-    [
-     "NO",
-     20
-    ],
-    [
-     "FI",
-     19
-    ],
-    [
-     "FR",
-     18
-    ],
-    [
-     "AT",
-     16
-    ],
-    [
-     "PL",
-     16
-    ],
-    [
-     "SE",
-     15
-    ],
-    [
-     "US",
-     11
-    ],
-    [
-     "BE",
-     7
-    ],
-    [
-     "DE",
-     4
-    ]
-   ],
-   "playlist": "PLcGx75vRp3-g"
+  "pending": [],
+  "first_comment": "UgyiB6Pfgg4kMpIUFv94AaABAg",
+  "playlist": {
+    "World League": "UExjR3g3NXZScDMtZy4zMDg5MkQ5MEVDMEM1NTg2"
   },
-  "cold_open": {
-   "seconds": 1.2,
-   "from": 2.65,
-   "headline": "BOUNCY MARBLES + HEAVY FINISH!",
-   "source": "twist",
-   "twist_shown": true
+  "link_next": {
+    "next_on_prev": {
+      "updated": true
+    },
+    "prev_on_this": {
+      "unchanged": true
+    }
   },
-  "render_rules": "sword-end-coldband-2026-12-13"
- },
- "scheduled": true,
- "youtube": {
-  "video_id": "50qwkuBqlbU",
-  "status": {
-   "uploadStatus": "uploaded",
-   "privacyStatus": "private",
-   "publishAt": "2026-12-16T00:47:00Z",
-   "license": "youtube",
-   "embeddable": true,
-   "publicStatsViewable": true,
-   "selfDeclaredMadeForKids": false
+  "social": {
+    "facebook": {
+      "video_id": "2059135368091513"
+    },
+    "instagram": {
+      "media_id": "17997843720024564"
+    }
   },
-  "title": "Lava race: BOUNCY MARBLES + HEAVY FINISH · Matchday 10"
- },
- "thumb_test": {
-  "kind": "short",
-  "arms": [
-   "hook",
-   "closeup"
-  ],
-  "current": "hook",
-  "log": [],
-  "hook": {
-   "headline": "BOUNCY MARBLES + HEAVY FINISH!",
-   "kicker": "MATCHDAY 10",
-   "source": "twist"
-  },
-  "files": {
-   "hook": "thumbs/hook.jpg",
-   "action": "thumbs/action.jpg",
-   "closeup": "thumbs/closeup.jpg"
-  }
- },
- "thumbnail": {
-  "ok": true
- },
- "pending": [],
- "first_comment": "UgyiB6Pfgg4kMpIUFv94AaABAg",
- "playlist": {
-  "World League": "UExjR3g3NXZScDMtZy4zMDg5MkQ5MEVDMEM1NTg2"
- },
- "link_next": {
-  "next_on_prev": {
-   "updated": true
-  },
-  "prev_on_this": {
-   "unchanged": true
-  }
- },
- "social": {
-  "facebook": {
-   "video_id": "2059135368091513"
-  },
-  "instagram": {
-   "media_id": "17997843720024564"
-  }
- },
- "chore_tries": 2
+  "chore_tries": 2,
+  "related_video": "eJMoZ02VPhQ",
+  "related_arm": "series",
+  "related_set_at": "2026-12-16T07:00:37+00:00"
 }

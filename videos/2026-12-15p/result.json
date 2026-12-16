@@ -1,131 +1,134 @@
 {
- "id": "2026-12-15p",
- "posted_at": "2026-12-14T17:47:00+00:00",
- "uploaded_at": "2026-12-14T15:13:41.279681+00:00",
- "render": {
-  "duration": 16.48,
-  "winner": "GREEN",
-  "elimination_order": [
-   "BLUE",
-   "ORANGE",
-   "RED",
-   "YELLOW",
-   "PURPLE",
-   "CYAN",
-   "PINK"
-  ],
-  "participants": [
-   "RED",
-   "ORANGE",
-   "YELLOW",
-   "GREEN",
-   "CYAN",
-   "BLUE",
-   "PURPLE",
-   "PINK"
-  ],
-  "spec": {
-   "seed": 64023,
-   "participants": "colors",
-   "exits": 1,
-   "gravity": 650,
-   "spin_deg_per_s": 110,
-   "target_seconds": 22,
-   "start": "pinwheel",
-   "_ab": {
-    "cold_open_ab": "off",
-    "outro_ab": "long"
-   },
-   "cold_open": false,
-   "outro": "long",
-   "gap_deg": 13.88,
-   "_tuned": {
-    "end_t": 13.31,
-    "first_out": 2.13,
-    "max_quiet": 3.26,
-    "pacing_ok": true,
-    "climax_ratio": 1.77,
-    "climax_ok": true
-   }
+  "id": "2026-12-15p",
+  "posted_at": "2026-12-14T17:47:00+00:00",
+  "uploaded_at": "2026-12-14T15:13:41.279681+00:00",
+  "render": {
+    "duration": 16.48,
+    "winner": "GREEN",
+    "elimination_order": [
+      "BLUE",
+      "ORANGE",
+      "RED",
+      "YELLOW",
+      "PURPLE",
+      "CYAN",
+      "PINK"
+    ],
+    "participants": [
+      "RED",
+      "ORANGE",
+      "YELLOW",
+      "GREEN",
+      "CYAN",
+      "BLUE",
+      "PURPLE",
+      "PINK"
+    ],
+    "spec": {
+      "seed": 64023,
+      "participants": "colors",
+      "exits": 1,
+      "gravity": 650,
+      "spin_deg_per_s": 110,
+      "target_seconds": 22,
+      "start": "pinwheel",
+      "_ab": {
+        "cold_open_ab": "off",
+        "outro_ab": "long"
+      },
+      "cold_open": false,
+      "outro": "long",
+      "gap_deg": 13.88,
+      "_tuned": {
+        "end_t": 13.31,
+        "first_out": 2.13,
+        "max_quiet": 3.26,
+        "pacing_ok": true,
+        "climax_ratio": 1.77,
+        "climax_ok": true
+      }
+    },
+    "sanity": {
+      "ok": true,
+      "max_extra_jump_px": 0.28,
+      "pulled_back": 0,
+      "end_t": 13.31,
+      "max_quiet": 3.26,
+      "pacing_ok": true,
+      "climax_ratio": 1.77,
+      "climax_ok": true
+    },
+    "layout_audit": {
+      "text_on_token": {
+        "seconds": 0.05,
+        "what": "YELLOW OUT",
+        "at": 7.85
+      },
+      "text_overlap": {
+        "seconds": 0.03,
+        "what": "YELLOW / CYAN",
+        "at": 0.87
+      }
+    },
+    "render_rules": "moments-endblur-bombpass-2026-12-14",
+    "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-15p.mp4.sheet.png"
   },
-  "sanity": {
-   "ok": true,
-   "max_extra_jump_px": 0.28,
-   "pulled_back": 0,
-   "end_t": 13.31,
-   "max_quiet": 3.26,
-   "pacing_ok": true,
-   "climax_ratio": 1.77,
-   "climax_ok": true
+  "scheduled": true,
+  "youtube": {
+    "video_id": "UzgjuX7N37E",
+    "status": {
+      "uploadStatus": "uploaded",
+      "privacyStatus": "private",
+      "publishAt": "2026-12-14T17:47:00Z",
+      "license": "youtube",
+      "embeddable": true,
+      "publicStatsViewable": true,
+      "selfDeclaredMadeForKids": false
+    },
+    "title": "The exit spins fast. Can your pick survive? (8 colors)"
   },
-  "layout_audit": {
-   "text_on_token": {
-    "seconds": 0.05,
-    "what": "YELLOW OUT",
-    "at": 7.85
-   },
-   "text_overlap": {
-    "seconds": 0.03,
-    "what": "YELLOW / CYAN",
-    "at": 0.87
-   }
+  "thumb_test": {
+    "kind": "short",
+    "arms": [
+      "closeup",
+      "hook"
+    ],
+    "current": "hook",
+    "log": [
+      [
+        "2026-12-15T08:12+00:00",
+        "hook"
+      ]
+    ],
+    "hook": {
+      "headline": "THE ARENA SHRINKS!",
+      "kicker": null,
+      "source": "format"
+    },
+    "files": {
+      "hook": "thumbs/hook.jpg",
+      "action": "thumbs/action.jpg",
+      "closeup": "thumbs/closeup.jpg"
+    }
   },
-  "render_rules": "moments-endblur-bombpass-2026-12-14",
-  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-15p.mp4.sheet.png"
- },
- "scheduled": true,
- "youtube": {
-  "video_id": "UzgjuX7N37E",
-  "status": {
-   "uploadStatus": "uploaded",
-   "privacyStatus": "private",
-   "publishAt": "2026-12-14T17:47:00Z",
-   "license": "youtube",
-   "embeddable": true,
-   "publicStatsViewable": true,
-   "selfDeclaredMadeForKids": false
+  "thumbnail": {
+    "ok": true
   },
-  "title": "The exit spins fast. Can your pick survive? (8 colors)"
- },
- "thumb_test": {
-  "kind": "short",
-  "arms": [
-   "closeup",
-   "hook"
-  ],
-  "current": "hook",
-  "log": [
-   [
-    "2026-12-15T08:12+00:00",
-    "hook"
-   ]
-  ],
-  "hook": {
-   "headline": "THE ARENA SHRINKS!",
-   "kicker": null,
-   "source": "format"
+  "pending": [],
+  "first_comment": "UgzIBIW1XMZEVtp9nF14AaABAg",
+  "playlist": {
+    "Ring Survival": "UExOblAzMEMtLUw2WS40NzZCMERDMjVEN0RFRThB"
   },
-  "files": {
-   "hook": "thumbs/hook.jpg",
-   "action": "thumbs/action.jpg",
-   "closeup": "thumbs/closeup.jpg"
-  }
- },
- "thumbnail": {
-  "ok": true
- },
- "pending": [],
- "first_comment": "UgzIBIW1XMZEVtp9nF14AaABAg",
- "playlist": {
-  "Ring Survival": "UExOblAzMEMtLUw2WS40NzZCMERDMjVEN0RFRThB"
- },
- "social": {
-  "facebook": {
-   "video_id": "1013171988051689"
+  "social": {
+    "facebook": {
+      "video_id": "1013171988051689"
+    },
+    "instagram": {
+      "media_id": "18020351531969848"
+    }
   },
-  "instagram": {
-   "media_id": "18020351531969848"
-  }
- },
- "chore_tries": 1
+  "chore_tries": 1,
+  "related_video": "7Lp7DhtCKNg",
+  "related_arm": "proven",
+  "related_set_at": "2026-12-16T07:00:37+00:00"
 }
