@@ -38,6 +38,10 @@ if" physics experiments, relaxing long runs), and even different overall formats
 Every analysis, diagnosis and new idea (planner, autopilot task, new-format task, threads) combines our own data with
 outside information: YouTube official statements / Creator Insider / help-center changes, analytics-firm data,
 creator guides, and competitor channels in our niches (2D ball/arena battles, 3D physics experiments, long-form).
+**Competitor channels are tracked all the time (owner 2026-12-16: "競合調査は常にしていきたい", e.g. @boinkverse)**:
+`research/competitors.json` (list) -> `pipeline/competitors.py` (daily, ~25 units, ops-niche-scan.yml) ->
+`research/competitor_channels.md` (NEW OUTLIERS); the Claude task "Physics Arena 競合チェック" (Mon/Thu) follows
+`research/COMPETITORS.md` and feeds ideas into levers / NEW_FORMATS "Next candidates". Borrow ideas, never assets.
 Outside claims are hypotheses: check them against our data, note source reliability (A official/API data, B firm
 data, C blog), and turn the useful ones into a lever (`autopilot.LEVERS`, ON/OFF), a format idea, or an owner note.
 Register: `research/EXTERNAL.md` (one row per claim). Automatic feed: `research/competitor_watch.md` (weekly
