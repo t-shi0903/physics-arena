@@ -17,6 +17,7 @@
   "17944317476",
   "17944327918",
   "17944331807",
+  "17945195324",
   "20926076620",
   "20927972737",
   "20929205720",
@@ -33,7 +34,26 @@
   "20929307214",
   "20929318809"
  ],
- "status": "0 new reach reports; daily views for 0 tested videos",
- "updated": "2026-12-15T23:13+00:00",
- "videos": {}
+ "status": "1 new reach reports; daily views for 0 tested videos",
+ "updated": "2026-12-16T10:13+00:00",
+ "videos": {
+  "CzRYpUQwF4U": {
+   "2026-12-14": {
+    "ctr": 0.0,
+    "impr": 28
+   }
+  },
+  "nUm-dEyGcuI": {
+   "2026-12-14": {
+    "ctr": 0.2,
+    "impr": 10
+   }
+  },
+  "tHgEiWElRpA": {
+   "2026-12-14": {
+    "ctr": 0.0,
+    "impr": 72
+   }
+  }
+ }
 }

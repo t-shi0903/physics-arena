@@ -1,0 +1,295 @@
+{
+ "collected_at": "2026-12-16T10:13:36.046063+00:00",
+ "channel": [
+  {
+   "id": "UCVChmUI1LfpPJa4BojY2TPA",
+   "title": "Physics Lab 3D",
+   "stats": {
+    "viewCount": "6849",
+    "subscriberCount": "8",
+    "hiddenSubscriberCount": false,
+    "videoCount": "6"
+   }
+  }
+ ],
+ "videos": [
+  {
+   "id": "2026-12-14l",
+   "video_id": "tHgEiWElRpA",
+   "posted_at": "2026-12-14T13:30:00+00:00",
+   "labels": {
+    "format": "lab3d",
+    "rule": "lab3d_softness",
+    "rule_detail": "spikes/box",
+    "participants": "object",
+    "n": 1,
+    "hook": "percent_sweep",
+    "ending": "climax_max_value",
+    "role": "explore",
+    "pilot": "lab3d",
+    "pilot_n": 1,
+    "render": "blender_cycles",
+    "length_target_s": 18,
+    "cold_open": "off",
+    "source": "lab3dgen.py",
+    "novelty": "new_format"
+   },
+   "title": "0% vs 100% Softness on a Bed of Spikes",
+   "duration": 15.2,
+   "long": false,
+   "age_hours": 44.7,
+   "stats": {
+    "viewCount": "1960",
+    "likeCount": "8",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 4.08,
+    "comments_per_1k": 0.51,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {},
+   "quality": {
+    "max_quiet": 1.94,
+    "climax_ratio": 9.9
+   }
+  },
+  {
+   "id": "2026-12-15l",
+   "video_id": "CzRYpUQwF4U",
+   "posted_at": "2026-12-14T18:30:00+00:00",
+   "labels": {
+    "format": "lab3d",
+    "rule": "lab3d_bounce",
+    "rule_detail": "stairs/sphere",
+    "participants": "object",
+    "n": 1,
+    "hook": "percent_sweep",
+    "ending": "climax_max_value",
+    "role": "explore",
+    "pilot": "lab3d",
+    "pilot_n": 2,
+    "render": "blender_cycles",
+    "length_target_s": 18,
+    "cold_open": "off",
+    "source": "lab3dgen.py",
+    "novelty": "new_format"
+   },
+   "title": "0% vs 100% Bounciness Down the Stairs",
+   "duration": 15.2,
+   "long": false,
+   "age_hours": 39.7,
+   "stats": {
+    "viewCount": "1590",
+    "likeCount": "13",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 8.18,
+    "comments_per_1k": 0.63,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {},
+   "quality": {
+    "max_quiet": 1.7,
+    "climax_ratio": 9.9
+   }
+  },
+  {
+   "id": "2026-12-16l",
+   "video_id": "nUm-dEyGcuI",
+   "posted_at": "2026-12-15T00:30:00+00:00",
+   "labels": {
+    "format": "lab3d",
+    "rule": "lab3d_gravity",
+    "rule_detail": "pins/box",
+    "participants": "object",
+    "n": 1,
+    "hook": "percent_sweep",
+    "ending": "climax_max_value",
+    "role": "explore",
+    "pilot": "lab3d",
+    "pilot_n": 3,
+    "render": "blender_cycles",
+    "length_target_s": 18,
+    "cold_open": "off",
+    "source": "lab3dgen.py",
+    "novelty": "new_format"
+   },
+   "title": "10% vs 1000% Gravity on a Bed of Nails",
+   "duration": 15.2,
+   "long": false,
+   "age_hours": 33.7,
+   "stats": {
+    "viewCount": "1214",
+    "likeCount": "5",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 4.12,
+    "comments_per_1k": 0.82,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {},
+   "quality": {
+    "max_quiet": 2.1,
+    "climax_ratio": 9.9
+   }
+  },
+  {
+   "id": "2026-12-17l",
+   "video_id": "AwKT6EpMqA0",
+   "posted_at": "2026-12-15T13:30:00+00:00",
+   "labels": {
+    "format": "lab3d",
+    "rule": "lab3d_softness",
+    "rule_detail": "pole/sphere",
+    "participants": "object",
+    "n": 1,
+    "hook": "percent_sweep",
+    "ending": "climax_max_value",
+    "role": "explore",
+    "pilot": "lab3d",
+    "pilot_n": 4,
+    "render": "blender_cycles",
+    "length_target_s": 18,
+    "cold_open": "off",
+    "source": "lab3dgen.py",
+    "novelty": "new_format"
+   },
+   "title": "0% vs 100% Softness vs One Pole",
+   "duration": 15.2,
+   "long": false,
+   "age_hours": 20.7,
+   "stats": {
+    "viewCount": "1332",
+    "likeCount": "4",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 3.0,
+    "comments_per_1k": 0.75,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {},
+   "quality": {
+    "max_quiet": 2.2,
+    "climax_ratio": 9.9
+   }
+  },
+  {
+   "id": "2026-12-20l01",
+   "video_id": "h69Cdq_HzC4",
+   "posted_at": "2026-12-15T18:30:00+00:00",
+   "labels": {
+    "format": "lab3d",
+    "rule": "lab3d_gravity",
+    "rule_detail": "balls/sphere",
+    "participants": "object",
+    "physics": "mujoco",
+    "n": 1,
+    "hook": "percent_sweep",
+    "ending": "climax_max_value",
+    "role": "explore",
+    "pilot": "lab3d",
+    "pilot_n": 20,
+    "render": "blender_cycles",
+    "length_target_s": 18,
+    "cold_open": "off",
+    "source": "thread 3D physics (MuJoCo)",
+    "novelty": "new_format",
+    "rerolled": "replaces 19l/20l (legacy physics: spikes through the ball / box slid off the set)"
+   },
+   "title": "10% vs 1000% Gravity: a Jelly Ball on Steel Balls",
+   "duration": 15.2,
+   "long": false,
+   "age_hours": 15.7,
+   "stats": {
+    "viewCount": "1233",
+    "likeCount": "5",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 4.06,
+    "comments_per_1k": 0.81,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {},
+   "quality": {
+    "max_quiet": 3.11,
+    "climax_ratio": 9.9
+   }
+  },
+  {
+   "id": "2026-12-21l01",
+   "video_id": "ktoGOE857-Q",
+   "posted_at": "2026-12-16T00:30:00+00:00",
+   "labels": {
+    "format": "lab3d",
+    "rule": "lab3d_softness",
+    "rule_detail": "pins/sphere",
+    "participants": "object",
+    "n": 1,
+    "hook": "percent_sweep",
+    "ending": "climax_max_value",
+    "role": "explore",
+    "pilot": "lab3d",
+    "pilot_n": 8,
+    "render": "blender_cycles",
+    "length_target_s": 18,
+    "cold_open": "off",
+    "source": "thread 3D physics (MuJoCo)",
+    "novelty": "new_format",
+    "values_tuned": "contrast-2026-12-15",
+    "physics": "mujoco",
+    "rerolled": "re-make of 21l with MuJoCo physics (legacy render clipped pins through the ball)"
+   },
+   "title": "0% vs 100% Softness: a Jelly Ball on a Bed of Nails",
+   "duration": 15.2,
+   "long": false,
+   "age_hours": 9.7,
+   "stats": {
+    "viewCount": "1433",
+    "likeCount": "10",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 6.98,
+    "comments_per_1k": 0.7,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {},
+   "quality": {
+    "max_quiet": 2.92,
+    "climax_ratio": 9.9
+   }
+  }
+ ],
+ "by_country_28d": [],
+ "by_traffic_source_28d": [],
+ "related_in": {}
+}
