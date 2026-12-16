@@ -38,8 +38,8 @@ FPS = L.FPS
 W, H = 1920, 1080
 RES = (1280, 720)          # Blender size (same pixel count as the Shorts' 720x1280), upscaled 1.5x at compose
 INTRO_S = 2.6
-SLOMO_F = 48              # source frames of the 100 % impact replayed at half speed (3.2 s): the climax
-RECAP_S = 3.5
+SLOMO_F = 64              # source frames of the max-value impact replayed at half speed (4.3 s): the climax (was 48; 12-16 the long keeps only changing steps, so the climax gets the time)
+RECAP_S = 4.0   # 12-16: a beat longer to compare the cards (and keeps the 20-experiment long safely over 480 s)
 OPEN_S = 4.0
 OUTRO_S = 10.0
 CRF = "18"
@@ -717,7 +717,7 @@ FIRST_LONG = [   # 13 combos whose 0 % vs 100 % differ clearly in 11 steps (cont
 # result looks clearly different from the previous kept one (lab3d._dist >= LONG_STEP body sizes: the Shorts need
 # 0.2 between 5 steps; 0.08-0.15 looked identical), always ends on the max, and is dropped with fewer than MIN_STEPS.
 LONG_STEP = 0.3
-MIN_STEPS, MAX_STEPS = 4, 7
+MIN_STEPS, MAX_STEPS = 3, 7   # 3 is fine when each jump is a clear change (press sphere 0 -> 10 -> 100)
 CANDIDATES = [   # (exp, obstacle, shape); MuJoCo engine; tried in order until TARGET_S of video is filled
     ("softness", "press", "box"), ("gravity", "balls", "sphere"), ("softness", "grid", "box"),
     ("bounce", "pins", "sphere"), ("gravity", "pole", "box"), ("softness", "balls", "box"),
