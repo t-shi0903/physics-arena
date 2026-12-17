@@ -17,8 +17,20 @@ whole new formats, on both channels.
    (grows on wall hit / splits in two / speeds up / eats / magnet), race to fill X % of the circle; the slow-starting
    exponential law overtakes late = built-in reversal. Live % bar per team with a goal tick. Knobs for distinct.py:
    which pair of laws, goal %, arena shape. Our own look and rules, not their video.
+0. 2D **floor dive** (seen 2026-12-17: Ball Battle "1 Ball Falls Through 100 Glass Floors, Power ×2" = 113x its
+   median, 774k views/day; same channel's x10 version 28x): one shared shaft of stacked glass floors, 4-6 country
+   balls; breaking a floor doubles THAT ball's power (one big number on each ball), deeper floors are thicker
+   (HP x2 too) so everyone stalls on the last ones; a ball that falls through someone else's hole gets no bonus
+   (= the breaker leads, followers catch up only by breaking the next one first). First to the bottom wins.
+   Knobs for distinct.py: multiplier (x2 / x10), floor count, floor material (glass / ice / brick). Breaking glass =
+   the "something breaks" pull (EXTERNAL 2026-12-16b), number on screen = readable silently. Our look and rules.
 2. 2D **twin course duel** (seen: First Ball Out "Straight vs Zigzag Funnel: Which Empties First?"): two marble
    courses side by side, same balls, which empties/finishes first; knobs = the two course families + machines.
+4. 3D **side-count sweep** (seen 2026-12-17: StoryOfLegends "Can a spinning square cut through tungsten?" 46x,
+   "When does a hexagon become a saw?" 4.7x; SimOrbit "When Does a Triangle Become a Wheel? 3 to 360 Sides" 6x,
+   "Cube … Wheel" 10x): the variable is the number of sides (3 -> 360) instead of %, e.g. a spinning polygon
+   pressed into a jelly block / rolled down the ramp; punchline step = a 3-sided "saw" that shreds. Title
+   "When does a triangle become a wheel?". Must pass lab3d MIN_DEFORM contrast (tumbles vs rolls vs cuts).
 3. 3D **doubling** experiment (seen: Bounce Arena / Ball Battle): every bounce/hit doubles (or x10) a number shown
    big on screen; "guess the last one".
 
