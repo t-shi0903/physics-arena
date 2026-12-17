@@ -18,5 +18,14 @@
   200.0,
   700.0,
   1000.0
+ ],
+ "softness/blade/box/68470/": null,
+ "softness/blade/sphere/89291/": null,
+ "height/balls/box/9514/": [
+  1.0,
+  5.0,
+  10.0,
+  50.0,
+  200.0
  ]
 }
