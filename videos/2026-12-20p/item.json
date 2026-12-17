@@ -21,7 +21,12 @@
    "IS"
   ],
   "target_seconds": 20,
-  "layout": "hammers"
+  "layout": "hammers",
+  "_ab": {
+   "cold_open_ab": "on",
+   "outro_ab": "short"
+  },
+  "outro": "short"
  },
  "variant_key": "variety:marble_race:bouncy:west:10",
  "meta": {
@@ -54,7 +59,11 @@
   "novelty": "twist",
   "role": "explore",
   "layout": "hammers",
-  "machines": "new-2026-12-16"
+  "machines": "new-2026-12-16",
+  "cta": "daily",
+  "cold_open_ab": "on",
+  "outro_ab": "short",
+  "cold_open": "on"
  },
  "hypothesis": "ツイスト『BOUNCY MARBLES』（marble_race）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
 }

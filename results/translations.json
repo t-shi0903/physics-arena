@@ -97,6 +97,20 @@
 "tr": "Bilye yarışında 10 renk. Hangi renk kazanacak? Başlamadan önce rengini seç!",
 "vi": "10 màu trong cuộc đua bi. Màu nào sẽ thắng? Chọn màu của bạn trước khi xuất phát!"
 },
+"10 countries in a marble race. Which country wins? Pick yours before the start!": {
+"ar": "10 دول في سباق الكرات. أي دولة ستفوز؟ اختر دولتك قبل بداية السباق!",
+"de": "10 Länder in einem Murmelrennen. Welches gewinnt? Wähl dein Land, bevor es losgeht!",
+"es": "¡10 países en una carrera de canicas! ¿Cuál gana? ¡Elige el tuyo antes del inicio!",
+"fr": "10 pays dans une course de billes. Lequel va gagner ? Choisis le tien avant le départ !",
+"hi": "कंचों की रेस में 10 देश! कौन जीतेगा? शुरू होने से पहले अपना देश चुनो!",
+"id": "10 negara dalam balapan kelereng. Siapa yang menang? Pilih negaramu sebelum mulai!",
+"it": "10 paesi in una gara di biglie. Quale vincerà? Scegli il tuo prima dell'inizio!",
+"ja": "ビー玉レースに10か国参加！どの国が勝つ？スタート前に応援する国を選ぼう！",
+"ko": "구슬 레이스에 10개국 출전! 어느 나라가 우승할까요? 출발 전에 응원할 나라를 골라보세요!",
+"pt": "10 países em uma corrida de bolinhas. Qual vai ganhar? Escolha o seu antes da largada!",
+"tr": "Bilye yarışında 10 ülke! Hangisi kazanacak? Başlamadan önce ülkeni seç!",
+"vi": "10 quốc gia trong cuộc đua bi. Nước nào sẽ thắng? Chọn nước của bạn trước khi bắt đầu!"
+},
 "10. 🇧🇪 Belgium 3 pts": {
 "ar": "10. 🇧🇪 بلجيكا 3 نقاط",
 "de": "10. 🇧🇪 Belgien 3 Pkt",
@@ -3527,6 +3541,20 @@
 "tr": "Lav yarışı ama yerçekimi kapanıyor!",
 "vi": "Đua trong dung nham nhưng trọng lực tắt ngấm!"
 },
+"Lava race but the marbles are super bouncy": {
+"ar": "سباق في الحمم لكن الكرات تقفز بشكل خرافي",
+"de": "Lava-Rennen, aber die Murmeln hüpfen super hoch",
+"es": "Carrera de lava pero las canicas rebotan un montón",
+"fr": "Course dans la lave mais les billes rebondissent trop fort",
+"hi": "लावा रेस, लेकिन कंचे सुपर बाउंसी हैं",
+"id": "Balapan lava tapi kelerengnya super memantul",
+"it": "Gara nella lava ma le biglie rimbalzano un sacco",
+"ja": "溶岩レース！でもビー玉がめっちゃ跳ねる！",
+"ko": "용암 레이스인데 구슬이 엄청 튀어올라요!",
+"pt": "Corrida de lava, mas as bolinhas quicam super alto",
+"tr": "Lav yarışı ama bilyeler süper zıplıyor",
+"vi": "Đua trong dung nham nhưng bi nảy siêu cao"
+},
 "Lava race with tiny marbles (10 colors)": {
 "ar": "سباق في الحمم بكرات صغيرة جدًا (10 ألوان)",
 "de": "Lavarennen mit winzigen Murmeln (10 Farben)",
@@ -5122,6 +5150,20 @@
 "pt": "🌍 Neste: 🇬🇧 Reino Unido, 🇩🇪 Alemanha, 🇳🇴 Noruega, 🇩🇰 Dinamarca, 🇵🇱 Polônia, 🇺🇸 EUA",
 "tr": "🌍 Bu bölümde: 🇬🇧 İngiltere, 🇩🇪 Almanya, 🇳🇴 Norveç, 🇩🇰 Danimarka, 🇵🇱 Polonya, 🇺🇸 ABD",
 "vi": "🌍 Trận này có: 🇬🇧 Anh, 🇩🇪 Đức, 🇳🇴 Na Uy, 🇩🇰 Đan Mạch, 🇵🇱 Ba Lan, 🇺🇸 Mỹ"
+},
+"🌍 In this one: 🇬🇧 UK, 🇳🇱 Netherlands, 🇧🇪 Belgium, 🇫🇷 France, 🇦🇹 Austria, 🇨🇭 Switzerland, 🇺🇸 USA, 🇮🇹 Italy, 🇩🇪 Germany, 🇮🇸 Iceland": {
+"ar": "🌍 في هذا الفيديو: 🇬🇧 المملكة المتحدة، 🇳🇱 هولندا، 🇧🇪 بلجيكا، 🇫🇷 فرنسا، 🇦🇹 النمسا، 🇨🇭 سويسرا، 🇺🇸 الولايات المتحدة، 🇮🇹 إيطاليا، 🇩🇪 ألمانيا، 🇮🇸 آيسلندا",
+"de": "🌍 Dabei: 🇬🇧 Großbritannien, 🇳🇱 Niederlande, 🇧🇪 Belgien, 🇫🇷 Frankreich, 🇦🇹 Österreich, 🇨🇭 Schweiz, 🇺🇸 USA, 🇮🇹 Italien, 🇩🇪 Deutschland, 🇮🇸 Island",
+"es": "🌍 En este: 🇬🇧 Reino Unido, 🇳🇱 Países Bajos, 🇧🇪 Bélgica, 🇫🇷 Francia, 🇦🇹 Austria, 🇨🇭 Suiza, 🇺🇸 EE. UU., 🇮🇹 Italia, 🇩🇪 Alemania, 🇮🇸 Islandia",
+"fr": "🌍 Dans celle-ci : 🇬🇧 Royaume-Uni, 🇳🇱 Pays-Bas, 🇧🇪 Belgique, 🇫🇷 France, 🇦🇹 Autriche, 🇨🇭 Suisse, 🇺🇸 États-Unis, 🇮🇹 Italie, 🇩🇪 Allemagne, 🇮🇸 Islande",
+"hi": "🌍 इसमें: 🇬🇧 ब्रिटेन, 🇳🇱 नीदरलैंड, 🇧🇪 बेल्जियम, 🇫🇷 फ़्रांस, 🇦🇹 ऑस्ट्रिया, 🇨🇭 स्विट्ज़रलैंड, 🇺🇸 अमेरिका, 🇮🇹 इटली, 🇩🇪 जर्मनी, 🇮🇸 आइसलैंड",
+"id": "🌍 Di sini: 🇬🇧 Inggris, 🇳🇱 Belanda, 🇧🇪 Belgia, 🇫🇷 Prancis, 🇦🇹 Austria, 🇨🇭 Swiss, 🇺🇸 AS, 🇮🇹 Italia, 🇩🇪 Jerman, 🇮🇸 Islandia",
+"it": "🌍 In questa: 🇬🇧 Regno Unito, 🇳🇱 Paesi Bassi, 🇧🇪 Belgio, 🇫🇷 Francia, 🇦🇹 Austria, 🇨🇭 Svizzera, 🇺🇸 USA, 🇮🇹 Italia, 🇩🇪 Germania, 🇮🇸 Islanda",
+"ja": "🌍 今回の参加国：🇬🇧 イギリス、🇳🇱 オランダ、🇧🇪 ベルギー、🇫🇷 フランス、🇦🇹 オーストリア、🇨🇭 スイス、🇺🇸 アメリカ、🇮🇹 イタリア、🇩🇪 ドイツ、🇮🇸 アイスランド",
+"ko": "🌍 이번 참가국: 🇬🇧 영국, 🇳🇱 네덜란드, 🇧🇪 벨기에, 🇫🇷 프랑스, 🇦🇹 오스트리아, 🇨🇭 스위스, 🇺🇸 미국, 🇮🇹 이탈리아, 🇩🇪 독일, 🇮🇸 아이슬란드",
+"pt": "🌍 Neste: 🇬🇧 Reino Unido, 🇳🇱 Países Baixos, 🇧🇪 Bélgica, 🇫🇷 França, 🇦🇹 Áustria, 🇨🇭 Suíça, 🇺🇸 EUA, 🇮🇹 Itália, 🇩🇪 Alemanha, 🇮🇸 Islândia",
+"tr": "🌍 Bu videoda: 🇬🇧 İngiltere, 🇳🇱 Hollanda, 🇧🇪 Belçika, 🇫🇷 Fransa, 🇦🇹 Avusturya, 🇨🇭 İsviçre, 🇺🇸 ABD, 🇮🇹 İtalya, 🇩🇪 Almanya, 🇮🇸 İzlanda",
+"vi": "🌍 Trong video này: 🇬🇧 Anh, 🇳🇱 Hà Lan, 🇧🇪 Bỉ, 🇫🇷 Pháp, 🇦🇹 Áo, 🇨🇭 Thụy Sĩ, 🇺🇸 Mỹ, 🇮🇹 Ý, 🇩🇪 Đức, 🇮🇸 Iceland"
 },
 "🌍 In this one: 🇮🇪 Ireland, 🇦🇹 Austria, 🇳🇱 Netherlands, 🇧🇪 Belgium, 🇩🇪 Germany, 🇬🇧 UK, 🇨🇭 Switzerland": {
 "ar": "🌍 في هذا الفيديو: 🇮🇪 أيرلندا، 🇦🇹 النمسا، 🇳🇱 هولندا، 🇧🇪 بلجيكا، 🇩🇪 ألمانيا، 🇬🇧 المملكة المتحدة، 🇨🇭 سويسرا",
