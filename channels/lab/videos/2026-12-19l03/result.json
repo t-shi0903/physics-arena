@@ -1,0 +1,163 @@
+{
+ "id": "2026-12-19l03",
+ "posted_at": "2026-12-17T18:30:00+00:00",
+ "uploaded_at": "2026-12-17T13:48:58.223653+00:00",
+ "render": {
+  "duration": 15.2,
+  "participants": [],
+  "fps": 30,
+  "sim": "lab3d",
+  "exp": "spin",
+  "values": [
+   0.0,
+   120.0,
+   600.0,
+   1000.0,
+   5000
+  ],
+  "layout_audit": {},
+  "hits": [
+   0.27,
+   0.57,
+   2.87,
+   3.17,
+   5.47,
+   5.77,
+   8.07,
+   8.4,
+   10.67,
+   11.07
+  ],
+  "segments": [
+   {
+    "value": 0.0,
+    "start": 0.0
+   },
+   {
+    "value": 120.0,
+    "start": 2.6
+   },
+   {
+    "value": 600.0,
+    "start": 5.2
+   },
+   {
+    "value": 1000.0,
+    "start": 7.8
+   },
+   {
+    "value": 5000,
+    "start": 10.4
+   }
+  ],
+  "sheet": "out/2026-12-19l03_sheet.jpg",
+  "spec": {
+   "exp": "spin",
+   "obstacle": "grid",
+   "shape": "box",
+   "palette": "gold",
+   "seed": 71217,
+   "render_id": "2026-12-19l03",
+   "cold_open": false,
+   "values": [
+    0.0,
+    120.0,
+    600.0,
+    1000.0,
+    5000
+   ],
+   "_ab": {},
+   "engine": "mj",
+   "drop": 6.52,
+   "tilt": [
+    -0.01,
+    0.15,
+    0.01
+   ],
+   "cam_yaw": -0.21
+  },
+  "sanity": {
+   "max_quiet": 2.53,
+   "pacing_ok": true,
+   "climax_ok": true,
+   "climax_ratio": 9.9,
+   "note": "climax = largest value in the last step",
+   "contrast": {
+    "steps": [
+     0.448,
+     0.231,
+     0.335,
+     2.393
+    ],
+    "total": 2.767
+   },
+   "clipping": [
+    [
+     0.0,
+     0.0219
+    ],
+    [
+     0.0006,
+     0.02
+    ],
+    [
+     0.0025,
+     0.0149
+    ],
+    [
+     0.0059,
+     0.032
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "engine": "mj",
+   "deform": [
+    [
+     0.47,
+     0.81
+    ],
+    [
+     0.58,
+     0.84
+    ],
+    [
+     0.53,
+     1.11
+    ],
+    [
+     0.45,
+     1.64
+    ],
+    [
+     1.0,
+     6.2
+    ]
+   ],
+   "problems": [],
+   "ok": true
+  },
+  "render_rules": "effects-to-end-2026-12-16",
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/channels/lab/out/2026-12-19l03.mp4.sheet.png"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "pW2bGTjS7bI",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-17T18:30:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "What 5000 RPM Spin Does to a Cube on a Steel Grate"
+ },
+ "pending": [
+  "first_comment",
+  "playlist"
+ ]
+}

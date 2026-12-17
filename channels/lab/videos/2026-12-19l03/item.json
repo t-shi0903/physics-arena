@@ -1,27 +1,28 @@
 {
- "id": "2026-12-19l05",
+ "id": "2026-12-19l03",
  "sim": "lab3d",
  "spec": {
   "exp": "spin",
-  "obstacle": "pins",
-  "shape": "sphere",
+  "obstacle": "grid",
+  "shape": "box",
   "palette": "gold",
-  "seed": 35174,
-  "render_id": "2026-12-19l05",
+  "seed": 71217,
+  "render_id": "2026-12-19l03",
   "cold_open": false,
   "values": [
    0.0,
-   180.0,
+   120.0,
    300.0,
    600.0,
    1000.0
-  ]
+  ],
+  "_ab": {}
  },
- "variant_key": "lab3d:spin:pins:sphere",
+ "variant_key": "lab3d:spin:grid:box",
  "meta": {
-  "title": "Jelly Ball vs a Bed of Nails: 0 RPM to 5000 RPM Spin",
+  "title": "What 5000 RPM Spin Does to a Cube on a Steel Grate",
   "thumb_text": "0 RPM VS 5000 RPM SPIN",
-  "lead": "What does spin really do? A jelly ball meets a bed of nails at 0 RPM, then step by step up to 5000 RPM.",
+  "lead": "What does spin really do? A jelly cube meets a steel grate at 0 RPM, then step by step up to 5000 RPM.",
   "tags": [
    "physics",
    "simulation",
@@ -30,12 +31,12 @@
    "spin",
    "blender"
   ],
-  "first_comment": "Physics was not consulted. Physics was simply obeyed."
+  "first_comment": "No objects were harmed. Several were deeply inconvenienced."
  },
  "labels": {
   "format": "lab3d",
   "rule": "lab3d_spin",
-  "rule_detail": "pins/sphere",
+  "rule_detail": "grid/box",
   "participants": "object",
   "physics": "mujoco",
   "n": 1,
@@ -44,7 +45,7 @@
   "finale": "on",
   "role": "exploit",
   "pilot": "lab3d",
-  "pilot_n": 59,
+  "pilot_n": 48,
   "render": "blender_cycles",
   "length_target_s": 18,
   "cold_open": "off",

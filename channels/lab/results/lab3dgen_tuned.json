@@ -172,6 +172,33 @@
  "spin/posts/box/81682/contact-2026-12-17": null,
  "spin/cup/box/28079/contact-2026-12-17": null,
  "spin/edge/sphere/9634/contact-2026-12-17": null,
+ "softness/press/box/83092/contact-2026-12-17": [
+  0.0,
+  20.0,
+  70.0,
+  80.0,
+  100.0
+ ],
+ "bounce/grid/box/11715/contact-2026-12-17": null,
+ "bounce/grid/sphere/4211/contact-2026-12-17": null,
+ "softness/blade/box/68470/contact-2026-12-17": null,
+ "softness/blade/sphere/89291/contact-2026-12-17": null,
+ "softness/gap/sphere/48096/contact-2026-12-17": null,
+ "spin/blade/box/42344/contact-2026-12-17": null,
+ "spin/blade/sphere/17808/contact-2026-12-17": null,
+ "spin/gap/box/83259/contact-2026-12-17": null,
+ "spin/gap/sphere/53861/contact-2026-12-17": null,
+ "spin/balls/box/61236/contact-2026-12-17": null,
+ "spin/balls/sphere/73814/contact-2026-12-17": null,
+ "bounce/pole/box/95763/contact-2026-12-17": null,
+ "bounce/pins/sphere/95799/contact-2026-12-17": null,
+ "spin/spikes/box/80970/contact-2026-12-17": [
+  0.0,
+  180.0,
+  400.0,
+  800.0,
+  1000.0
+ ],
  "size/edge/box/16154/contact-2026-12-17": [
   4.0,
   15.0,
@@ -205,15 +232,5 @@
   40.0
  ],
  "size/pole/box/23265/contact-2026-12-17": null,
- "size/blade/box/51440/contact-2026-12-17": null,
- "softness/press/box/83092/contact-2026-12-17": [
-  0.0,
-  20.0,
-  70.0,
-  80.0,
-  100.0
- ],
- "bounce/grid/box/11715/contact-2026-12-17": null,
- "bounce/grid/sphere/4211/contact-2026-12-17": null,
- "softness/blade/box/68470/contact-2026-12-17": null
+ "size/blade/box/51440/contact-2026-12-17": null
 }

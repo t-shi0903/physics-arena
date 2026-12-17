@@ -433,6 +433,20 @@
 "tr": "Giriş",
 "vi": "Mở đầu"
 },
+"Jelly Ball vs a Bed of Nails: 0 RPM to 5000 RPM Spin": {
+"ar": "كرة الجيلي ضد سرير المسامير: دوران من 0 RPM إلى 5000 RPM",
+"de": "Gummiball vs Nagelbett: Drehung von 0 RPM bis 5000 RPM",
+"es": "Bola de gelatina vs cama de clavos: giro de 0 RPM a 5000 RPM",
+"fr": "Balle gélatineuse vs lit de clous : rotation de 0 RPM à 5000 RPM",
+"hi": "जेली बॉल vs कीलों का बिस्तर: 0 RPM से 5000 RPM तक स्पिन",
+"id": "Bola Jelly vs Kasur Paku: Putaran 0 RPM ke 5000 RPM",
+"it": "Palla di gelatina vs letto di chiodi: rotazione da 0 RPM a 5000 RPM",
+"ja": "ゼリーボール vs 釘のベッド：0 RPM から 5000 RPM のスピン",
+"ko": "젤리 볼 vs 못 침대: 0 RPM에서 5000 RPM까지 회전",
+"pt": "Bola de gelatina vs cama de pregos: rotação de 0 RPM a 5000 RPM",
+"tr": "Jöle Top vs Çivi Yatağı: 0 RPM'den 5000 RPM'e Dönüş",
+"vi": "Quả bóng thạch vs giường đinh: quay từ 0 RPM đến 5000 RPM"
+},
 "Jelly Ball vs a Carpet of Steel Balls: 0% to 1000% Softness": {
 "ar": "كرة هلام ضد سجادة من كرات فولاذية: من 0% إلى 1000% من النعومة",
 "de": "Gummiball vs. ein Teppich aus Stahlkugeln: 0 % bis 1000 % Weichheit",
@@ -741,6 +755,34 @@
 "tr": "Yumuşaklık: Jöle Küp vs Çelik Izgara",
 "vi": "Độ mềm: Khối thạch vs Lưới thép"
 },
+"What 1000% Softness Does to a Ball on a Table Edge": {
+"ar": "ماذا يفعل ليونة 1000% بكرة على حافة طاولة",
+"de": "Was 1000% Weichheit mit einem Ball an einer Tischkante macht",
+"es": "Lo que hace una suavidad del 1000% a una pelota en el borde de una mesa",
+"fr": "Ce que 1000 % de mollesse fait à une balle sur le bord d'une table",
+"hi": "मेज़ के किनारे पर गेंद को 1000% मुलायमपन देने पर क्या होता है",
+"id": "Apa yang Terjadi Jika Kelembutan 1000% pada Bola di Tepi Meja",
+"it": "Cosa fa una morbidezza del 1000% a una palla sul bordo di un tavolo",
+"ja": "テーブルの端にあるボールに柔らかさ1000%を与えると何が起こる？",
+"ko": "탁자 모서리에 있는 공에 부드러움 1000%를 주면 생기는 일",
+"pt": "O que 1000% de maciez faz com uma bola na borda de uma mesa",
+"tr": "Bir masanın kenarındaki topa %1000 yumuşaklık ne yapar",
+"vi": "Độ mềm 1000% làm gì với quả bóng ở mép bàn"
+},
+"What 5000 RPM Spin Does to a Cube on a Steel Grate": {
+"ar": "ماذا يفعل دوران 5000 دورة في الدقيقة بمكعب على شبكة فولاذية",
+"de": "Was 5000 U/min mit einem Würfel auf einem Stahlgitter macht",
+"es": "Lo que hacen 5000 RPM a un cubo sobre una rejilla de acero",
+"fr": "Ce que font 5000 tr/min à un cube sur une grille en acier",
+"hi": "स्टील की जाली पर रखे घन पर 5000 RPM का स्पिन क्या करता है",
+"id": "Apa yang Dilakukan Putaran 5000 RPM pada Kubus di Kisi Baja",
+"it": "Cosa fanno 5000 giri al minuto a un cubo su una griglia d'acciaio",
+"ja": "鋼鉄のグレーティングの上の立方体に5000 RPMの回転が与えるもの",
+"ko": "강철 격자 위의 정육면체에 5000 RPM 회전을 주면 생기는 일",
+"pt": "O que 5000 RPM fazem com um cubo numa grade de aço",
+"tr": "Çelik ızgaradaki bir küpe 5000 RPM dönüş ne yapar",
+"vi": "Vòng quay 5000 RPM làm gì với khối lập phương trên lưới thép"
+},
 "What does bounciness really do? A jelly ball meets the stairs at 0%, then step by step up to 100%.": {
 "ar": "ماذا يفعل الارتداد حقًا؟ كرة الجيلي تواجه الدرج بنسبة 0%، ثم خطوة بخطوة حتى 100%!",
 "de": "Was bringt Sprungkraft wirklich? Ein Gelee-Ball trifft die Treppe bei 0%, dann Stufe für Stufe bis zu 100%.",
@@ -853,6 +895,20 @@
 "tr": "Yumuşaklık gerçekte ne yapar? Bir jöle top %0'da çelik toplardan oluşan bir halıyla karşılaşır, sonra adım adım %1000'e kadar çıkar.",
 "vi": "Độ mềm thực sự làm được gì? Quả bóng thạch đối đầu với thảm bi thép ở 0%, rồi tăng dần từng bước lên tới 1000%!"
 },
+"What does softness really do? A jelly ball meets a table edge at 0%, then step by step up to 1000%.": {
+"ar": "ماذا تفعل الليونة حقًا؟ كرة من الجيلي تصطدم بحافة طاولة عند 0%، ثم خطوة بخطوة حتى 1000%.",
+"de": "Was bewirkt Weichheit wirklich? Ein Gummiball trifft bei 0% auf eine Tischkante, dann Schritt für Schritt bis zu 1000%.",
+"es": "¿Qué hace realmente la suavidad? Una pelota de gelatina choca contra el borde de una mesa con 0%, y luego, paso a paso, hasta 1000%.",
+"fr": "À quoi sert vraiment la mollesse ? Une balle de gelée rencontre le bord d'une table à 0 %, puis, étape par étape, jusqu'à 1000 %.",
+"hi": "मुलायमपन असल में क्या करता है? जेली की गेंद 0% से शुरू होकर धीरे-धीरे 1000% तक मेज़ के किनारे से टकराती है।",
+"id": "Apa sebenarnya yang dilakukan kelembutan? Bola jeli menabrak tepi meja mulai dari 0%, lalu naik selangkah demi selangkah hingga 1000%.",
+"it": "Cosa fa davvero la morbidezza? Una palla di gelatina incontra il bordo di un tavolo allo 0%, poi, passo dopo passo, fino al 1000%.",
+"ja": "柔らかさって実際どうなる？ゼリーのボールがテーブルの端に0%からぶつかり、1000%まで少しずつ上げていく！",
+"ko": "부드러움은 실제로 무슨 역할을 할까? 젤리 공이 0%에서 시작해 1000%까지 단계별로 탁자 모서리와 부딪힌다!",
+"pt": "O que a maciez realmente faz? Uma bola de gelatina encontra a borda de uma mesa com 0%, e depois, passo a passo, até 1000%.",
+"tr": "Yumuşaklık gerçekte ne yapar? Jöle bir top, %0'dan başlayarak adım adım %1000'e kadar masanın kenarına çarpıyor.",
+"vi": "Độ mềm thực sự làm gì? Một quả bóng thạch va vào mép bàn ở 0%, rồi từng bước tăng dần đến 1000%."
+},
 "What does softness really do? A jelly ball meets one pole at 0%, then step by step up to 100%.": {
 "ar": "ماذا تفعل النعومة فعلاً؟ كرة من الجيلي تواجه عموداً واحداً عند 0%، ثم نرفع النسبة خطوة بخطوة حتى 100%.",
 "de": "Was bewirkt die Weichheit wirklich? Ein Gummiball trifft bei 0% auf einen Pfosten, dann geht es Schritt für Schritt bis 100% hoch.",
@@ -894,6 +950,34 @@
 "pt": "O que a maciez realmente faz? Um cubo de gelatina encontra um poste com 0%, e depois sobe passo a passo até 100%.",
 "tr": "Yumuşaklık gerçekte ne yapar? Jöle küp %0'da bir direkle karşılaşır, sonra adım adım %100'e kadar çıkar.",
 "vi": "Độ mềm thật sự có tác dụng gì? Khối thạch gặp cột trụ ở 0%, rồi tăng dần từng bước lên 100%."
+},
+"What does spin really do? A jelly ball meets a bed of nails at 0 RPM, then step by step up to 5000 RPM.": {
+"ar": "ماذا يفعل الدوران فعلاً؟ كرة جيلي تواجه سرير المسامير عند 0 RPM، ثم ترتفع خطوة بخطوة حتى 5000 RPM!",
+"de": "Was bringt Drehung wirklich? Ein Gummiball trifft bei 0 RPM auf ein Nagelbett und steigert sich Schritt für Schritt bis auf 5000 RPM.",
+"es": "¿Qué hace realmente el giro? Una bola de gelatina se enfrenta a una cama de clavos desde 0 RPM, y sube paso a paso hasta 5000 RPM.",
+"fr": "À quoi sert vraiment la rotation ? Une balle gélatineuse affronte un lit de clous à 0 RPM, puis monte pas à pas jusqu'à 5000 RPM.",
+"hi": "स्पिन असल में क्या करता है? 0 RPM पर एक जेली बॉल कीलों के बिस्तर से टकराती है, और फिर कदम-दर-कदम 5000 RPM तक पहुँच जाती है!",
+"id": "Sebenarnya apa sih efek putaran? Bola jelly bertemu kasur paku di 0 RPM, lalu naik selangkah demi selangkah hingga 5000 RPM!",
+"it": "Che cosa fa davvero la rotazione? Una palla di gelatina incontra un letto di chiodi a 0 RPM, poi sale passo dopo passo fino a 5000 RPM.",
+"ja": "スピンって本当は何をするの？0 RPM のゼリーボールが釘のベッドに挑み、一歩ずつ 5000 RPM まで上がっていく！",
+"ko": "회전은 대체 무슨 역할을 할까? 0 RPM의 젤리 볼이 못 침대와 맞붙고, 한 단계씩 5000 RPM까지 올라갑니다!",
+"pt": "O que a rotação realmente faz? Uma bola de gelatina encara uma cama de pregos a 0 RPM e vai aumentando passo a passo até 5000 RPM.",
+"tr": "Dönüş gerçekten ne işe yarıyor? Bir jöle top 0 RPM'de çivi yatağıyla karşılaşıyor ve adım adım 5000 RPM'e kadar çıkıyor!",
+"vi": "Vòng quay thực sự có tác dụng gì? Quả bóng thạch đối đầu với giường đinh ở 0 RPM, rồi tăng dần từng bước lên 5000 RPM!"
+},
+"What does spin really do? A jelly cube meets a steel grate at 0 RPM, then step by step up to 5000 RPM.": {
+"ar": "ماذا يفعل الدوران فعلاً؟ مكعب من الجيلاتين يصطدم بشبكة فولاذية عند 0 دورة في الدقيقة، ثم خطوة بخطوة حتى 5000 دورة في الدقيقة.",
+"de": "Was bewirkt die Drehung wirklich? Ein Gelee-Würfel trifft bei 0 U/min auf ein Stahlgitter, dann Schritt für Schritt bis 5000 U/min.",
+"es": "¿Qué hace realmente el giro? Un cubo de gelatina choca con una rejilla de acero a 0 RPM, y luego paso a paso hasta 5000 RPM.",
+"fr": "Que fait vraiment la rotation ? Un cube de gelée rencontre une grille en acier à 0 tr/min, puis, pas à pas, jusqu'à 5000 tr/min.",
+"hi": "स्पिन असल में क्या करता है? एक जेली क्यूब 0 RPM पर स्टील की जाली से टकराता है, फिर कदम-दर-कदम 5000 RPM तक।",
+"id": "Apa sebenarnya yang dilakukan putaran? Kubus jeli bertemu kisi baja pada 0 RPM, lalu naik selangkah demi selangkah hingga 5000 RPM.",
+"it": "Cosa fa davvero la rotazione? Un cubo di gelatina incontra una griglia d'acciaio a 0 giri/min, poi passo dopo passo fino a 5000 giri/min.",
+"ja": "回転は実際に何をする？ゼリーの立方体が0 RPMで鋼鉄のグレーティングにぶつかり、そこから一段ずつ5000 RPMまで上げていく。",
+"ko": "회전은 정말 무슨 일을 할까? 젤리 큐브가 0 RPM으로 강철 격자와 만나고, 한 단계씩 5000 RPM까지 올라간다.",
+"pt": "O que o giro realmente faz? Um cubo de gelatina encontra uma grade de aço a 0 RPM e, passo a passo, chega a 5000 RPM.",
+"tr": "Dönüş gerçekte ne yapar? Bir jöle küp 0 RPM'de çelik ızgarayla buluşuyor, sonra adım adım 5000 RPM'ye kadar çıkıyor.",
+"vi": "Vòng quay thật sự làm gì? Một khối thạch gặp lưới thép ở 0 RPM, rồi từng bước tăng lên 5000 RPM."
 },
 "Which one was the most satisfying?": {
 "ar": "أيّها كان الأكثر إرضاءً؟",

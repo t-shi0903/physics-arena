@@ -1,0 +1,169 @@
+{
+ "id": "2026-12-19l04",
+ "posted_at": "2026-12-18T00:30:00+00:00",
+ "uploaded_at": "2026-12-17T15:06:49.189327+00:00",
+ "render": {
+  "duration": 15.2,
+  "participants": [],
+  "fps": 30,
+  "sim": "lab3d",
+  "exp": "softness",
+  "values": [
+   0.0,
+   10.0,
+   60.0,
+   100.0,
+   1000
+  ],
+  "layout_audit": {},
+  "hits": [
+   0.27,
+   2.87,
+   3.2,
+   3.37,
+   5.47,
+   5.87,
+   6.17,
+   6.4,
+   8.07,
+   8.37,
+   10.67,
+   10.97
+  ],
+  "segments": [
+   {
+    "value": 0.0,
+    "start": 0.0
+   },
+   {
+    "value": 10.0,
+    "start": 2.6
+   },
+   {
+    "value": 60.0,
+    "start": 5.2
+   },
+   {
+    "value": 100.0,
+    "start": 7.8
+   },
+   {
+    "value": 1000,
+    "start": 10.4
+   }
+  ],
+  "sheet": "out/2026-12-19l04_sheet.jpg",
+  "spec": {
+   "exp": "softness",
+   "obstacle": "edge",
+   "shape": "sphere",
+   "palette": "gold",
+   "seed": 89402,
+   "render_id": "2026-12-19l04",
+   "cold_open": false,
+   "values": [
+    0.0,
+    10.0,
+    60.0,
+    100.0,
+    1000
+   ],
+   "_ab": {},
+   "engine": "mj",
+   "drop": 6.47,
+   "tilt": [
+    -0.05,
+    -0.23,
+    -0.06
+   ],
+   "cam_yaw": -0.14,
+   "cam_r": 9.6,
+   "lens": 26,
+   "cam_tz": 1.5,
+   "cam_tx": 1.1
+  },
+  "sanity": {
+   "max_quiet": 2.92,
+   "pacing_ok": true,
+   "climax_ok": true,
+   "climax_ratio": 9.9,
+   "note": "climax = largest value in the last step",
+   "contrast": {
+    "steps": [
+     0.753,
+     0.645,
+     0.393,
+     1.618
+    ],
+    "total": 1.594
+   },
+   "clipping": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "engine": "mj",
+   "deform": [
+    [
+     1.0,
+     1.01
+    ],
+    [
+     0.82,
+     0.98
+    ],
+    [
+     0.67,
+     0.91
+    ],
+    [
+     0.28,
+     0.72
+    ],
+    [
+     0.51,
+     1.19
+    ]
+   ],
+   "problems": [],
+   "ok": true
+  },
+  "render_rules": "effects-to-end-2026-12-16",
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/channels/lab/out/2026-12-19l04.mp4.sheet.png"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "RqTP83LjRVc",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-18T00:30:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "What 1000% Softness Does to a Ball on a Table Edge"
+ },
+ "pending": [
+  "first_comment",
+  "playlist"
+ ]
+}
