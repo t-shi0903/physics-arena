@@ -2,39 +2,39 @@
  "id": "2026-12-19l02",
  "sim": "lab3d",
  "spec": {
-  "exp": "height",
+  "exp": "gravity",
   "obstacle": "grid",
   "shape": "box",
-  "palette": "violet",
-  "seed": 50538,
+  "palette": "cyan",
+  "seed": 8623,
   "render_id": "2026-12-19l02",
   "cold_open": false,
   "values": [
-   1.0,
-   2.0,
-   5.0,
-   50.0,
-   200.0
+   10.0,
+   75.0,
+   200.0,
+   700.0,
+   1000.0
   ]
  },
- "variant_key": "lab3d:height:grid:box",
+ "variant_key": "lab3d:gravity:grid:box",
  "meta": {
-  "title": "Jelly Cube vs a Steel Grate: 1 m to 1000 m Drop Height",
-  "thumb_text": "1 m VS 1000 m DROP HEIGHT",
-  "lead": "What does drop height really do? A jelly cube meets a steel grate at 1 m, then step by step up to 1000 m.",
+  "title": "Jelly Cube vs a Steel Grate: 10% to 5000% Gravity",
+  "thumb_text": "10% VS 5000% GRAVITY",
+  "lead": "What does gravity really do? A jelly cube meets a steel grate at 10%, then step by step up to 5000%.",
   "tags": [
    "physics",
    "simulation",
    "satisfying",
    "3d",
-   "drop height",
+   "gravity",
    "blender"
   ],
-  "first_comment": "Rate each step out of 10. The last one gets 11."
+  "first_comment": "The last step is why we can't have nice things."
  },
  "labels": {
   "format": "lab3d",
-  "rule": "lab3d_height",
+  "rule": "lab3d_gravity",
   "rule_detail": "grid/box",
   "participants": "object",
   "physics": "mujoco",
@@ -44,7 +44,7 @@
   "finale": "on",
   "role": "exploit",
   "pilot": "lab3d",
-  "pilot_n": 14,
+  "pilot_n": 20,
   "render": "blender_cycles",
   "length_target_s": 18,
   "cold_open": "off",
