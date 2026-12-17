@@ -435,9 +435,10 @@ def scene_json(spec, k, phys, seg_dir, res=RES, samples=8):
     r, h = spec.get("cam_r", 7.2), spec.get("cam_h", 2.6)
     tx = spec.get("cam_tx", 0.0)                   # edge stage: the shot is centred right of the table edge
     tz = spec.get("cam_tz", 2.0)
-    zoom = max(1.0, phys.get("size", BASE_SIZE) / 2.2)   # SIZE: a body over 22 cm -> the camera pulls back with it
+    zoom = max(1.0, phys.get("size", BASE_SIZE) / 1.8)   # SIZE: a body over 18 cm -> the camera pulls back with it
+    # (at /2.2 the falling 28-40 cm cube passed behind the value strip, preview 2026-12-17)
     if zoom > 1:
-        r, h, tz = r * zoom, h * zoom, tz * (0.5 + 0.5 * zoom)
+        r, h, tz = r * zoom, h * zoom, tz * zoom * 1.2   # aim higher: the falling body clears the value strip
     cam = (tx + r * math.sin(yaw), -r * math.cos(yaw), h)
     np.savez(os.path.join(seg_dir, "mesh.npz"), verts=phys["verts"].astype(np.float32), faces=phys["faces"])
     extra = {}
