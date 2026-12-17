@@ -13,7 +13,7 @@
  },
  "variant_key": "variety:sword_battle:giant:league:6",
  "meta": {
-  "title": "Sword battle but everyone is GIANT · Matchday {md}",
+  "title": "Sword battle but everyone is GIANT · Matchday 13",
   "tags": [
    "physics",
    "simulation",
@@ -40,7 +40,11 @@
   "source": "variety.py",
   "novelty": "twist",
   "role": "series",
-  "rerolled": "distinct: R5 retired twist vortex: unreadable on one watch -> same format, new condition"
+  "rerolled": "distinct: R5 retired twist vortex: unreadable on one watch -> same format, new condition",
+  "cold_open_ab": "on",
+  "outro_ab": "long",
+  "start": "slingshot",
+  "cold_open": "on"
  },
  "hypothesis": "ツイスト『GIANT MODE』（sword_battle）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
 }

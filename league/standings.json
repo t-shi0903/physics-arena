@@ -1,6 +1,6 @@
 {
  "season": 1,
- "matchday": 12,
+ "matchday": 13,
  "table": {
   "US": {
    "pts": 13,
@@ -13,13 +13,13 @@
    "wins": 2
   },
   "DE": {
-   "pts": 12,
-   "played": 7,
+   "pts": 14,
+   "played": 8,
    "wins": 0
   },
   "FR": {
-   "pts": 25,
-   "played": 7,
+   "pts": 26,
+   "played": 8,
    "wins": 0
   },
   "SE": {
@@ -28,8 +28,8 @@
    "wins": 1
   },
   "NO": {
-   "pts": 30,
-   "played": 7,
+   "pts": 36,
+   "played": 8,
    "wins": 2
   },
   "FI": {
@@ -38,9 +38,9 @@
    "wins": 0
   },
   "DK": {
-   "pts": 26,
-   "played": 7,
-   "wins": 2
+   "pts": 36,
+   "played": 8,
+   "wins": 3
   },
   "AT": {
    "pts": 18,
@@ -49,12 +49,12 @@
   },
   "BE": {
    "pts": 8,
-   "played": 7,
+   "played": 8,
    "wins": 0
   },
   "PL": {
-   "pts": 26,
-   "played": 7,
+   "pts": 30,
+   "played": 8,
    "wins": 2
   },
   "IE": {
@@ -310,6 +310,7 @@
   },
   {
    "matchday": 12,
+   "video": "2026-12-18q",
    "ranking": [
     "NO",
     "SE",
@@ -325,6 +326,25 @@
     "US": 2,
     "FI": 1,
     "IE": 0
+   }
+  },
+  {
+   "matchday": 13,
+   "ranking": [
+    "DK",
+    "NO",
+    "PL",
+    "DE",
+    "FR",
+    "BE"
+   ],
+   "points": {
+    "DK": 10,
+    "NO": 6,
+    "PL": 4,
+    "DE": 2,
+    "FR": 1,
+    "BE": 0
    }
   }
  ]
