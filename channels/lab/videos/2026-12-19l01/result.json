@@ -1,0 +1,162 @@
+{
+ "id": "2026-12-19l01",
+ "posted_at": "2026-12-17T13:30:00+00:00",
+ "uploaded_at": "2026-12-17T09:16:17.114708+00:00",
+ "render": {
+  "duration": 15.2,
+  "participants": [],
+  "fps": 30,
+  "sim": "lab3d",
+  "exp": "softness",
+  "values": [
+   0.0,
+   10.0,
+   70.0,
+   100.0,
+   1000
+  ],
+  "layout_audit": {},
+  "hits": [
+   0.27,
+   2.87,
+   3.27,
+   3.5,
+   5.47,
+   5.83,
+   6.07,
+   8.07,
+   10.67
+  ],
+  "segments": [
+   {
+    "value": 0.0,
+    "start": 0.0
+   },
+   {
+    "value": 10.0,
+    "start": 2.6
+   },
+   {
+    "value": 70.0,
+    "start": 5.2
+   },
+   {
+    "value": 100.0,
+    "start": 7.8
+   },
+   {
+    "value": 1000,
+    "start": 10.4
+   }
+  ],
+  "sheet": "out/2026-12-19l01_sheet.jpg",
+  "spec": {
+   "exp": "softness",
+   "obstacle": "balls",
+   "shape": "sphere",
+   "palette": "violet",
+   "seed": 52397,
+   "render_id": "2026-12-19l01",
+   "cold_open": false,
+   "values": [
+    0.0,
+    10.0,
+    70.0,
+    100.0,
+    1000
+   ],
+   "_ab": {},
+   "engine": "mj",
+   "drop": 5.19,
+   "tilt": [
+    0.29,
+    -0.27,
+    0.29
+   ],
+   "cam_yaw": 0.03
+  },
+  "sanity": {
+   "max_quiet": 2.93,
+   "pacing_ok": true,
+   "climax_ok": true,
+   "climax_ratio": 9.9,
+   "note": "climax = largest value in the last step",
+   "contrast": {
+    "steps": [
+     0.39,
+     0.397,
+     0.266,
+     0.79
+    ],
+    "total": 1.142
+   },
+   "clipping": [
+    [
+     0.0005,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "engine": "mj",
+   "deform": [
+    [
+     1.0,
+     1.03
+    ],
+    [
+     0.9,
+     1.0
+    ],
+    [
+     0.64,
+     0.94
+    ],
+    [
+     0.41,
+     0.78
+    ],
+    [
+     0.22,
+     0.37
+    ]
+   ],
+   "problems": [],
+   "ok": true
+  },
+  "render_rules": "effects-to-end-2026-12-16",
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/channels/lab/out/2026-12-19l01.mp4.sheet.png"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "Fae5PwvtAKs",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-17T13:30:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "Jelly Ball vs a Carpet of Steel Balls: 0% to 1000% Softness"
+ },
+ "pending": [
+  "first_comment",
+  "playlist"
+ ]
+}

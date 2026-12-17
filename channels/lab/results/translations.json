@@ -349,6 +349,20 @@
 "tr": "Giriş",
 "vi": "Mở đầu"
 },
+"Jelly Ball vs a Carpet of Steel Balls: 0% to 1000% Softness": {
+"ar": "كرة هلام ضد سجادة من كرات فولاذية: من 0% إلى 1000% من النعومة",
+"de": "Gummiball vs. ein Teppich aus Stahlkugeln: 0 % bis 1000 % Weichheit",
+"es": "Bola de gelatina vs. una alfombra de bolas de acero: 0% a 1000% de suavidad",
+"fr": "Balle de gelée vs un tapis de billes d'acier : 0 % à 1000 % de douceur",
+"hi": "जेली बॉल बनाम स्टील बॉल का कालीन: 0% से 1000% नरमी",
+"id": "Bola Jeli vs Karpet Bola Baja: Kelembutan 0% hingga 1000%",
+"it": "Palla di gelatina vs un tappeto di sfere d'acciaio: dallo 0% al 1000% di morbidezza",
+"ja": "ゼリーボール vs スチールボールのじゅうたん：柔らかさ 0% から 1000%",
+"ko": "젤리볼 vs 강철 볼 카펫: 부드러움 0%에서 1000%까지",
+"pt": "Bola de gelatina vs. um tapete de bolas de aço: 0% a 1000% de maciez",
+"tr": "Jöle Top vs Çelik Toplardan Halı: %0'dan %1000'e Yumuşaklık",
+"vi": "Quả bóng thạch vs thảm bi thép: Độ mềm từ 0% đến 1000%"
+},
 "Jelly Cube vs One Pole: 0% to 100% Softness": {
 "ar": "مكعب الجيلي ضد عمود واحد: من 0% إلى 100% ليونة",
 "de": "Gelee-Würfel vs. ein Pfosten: von 0% bis 100% Weichheit",
@@ -614,6 +628,20 @@
 "pt": "O que a maciez realmente faz? Uma bola de gelatina encara uma cama de pregos com 0%, depois, passo a passo, até 100%.",
 "tr": "Yumuşaklık gerçekte ne yapıyor? %0'da bir jöle top çivi yatağıyla karşılaşıyor, sonra adım adım %100'e kadar.",
 "vi": "Độ mềm thực sự có tác dụng gì? Một quả cầu thạch đối đầu với giường đinh ở mức 0%, rồi tăng dần từng bước đến 100%."
+},
+"What does softness really do? A jelly ball meets a carpet of steel balls at 0%, then step by step up to 1000%.": {
+"ar": "ماذا تفعل النعومة حقًا؟ كرة الهلام تواجه سجادة الكرات الفولاذية عند 0%، ثم ترتفع خطوة بخطوة حتى 1000%.",
+"de": "Was bewirkt Weichheit wirklich? Ein Gummiball trifft bei 0 % auf einen Teppich aus Stahlkugeln und steigert sich dann Schritt für Schritt bis 1000 %.",
+"es": "¿Qué hace realmente la suavidad? Una bola de gelatina se enfrenta a una alfombra de bolas de acero al 0%, y luego sube paso a paso hasta el 1000%.",
+"fr": "À quoi sert vraiment la douceur ? Une balle de gelée rencontre un tapis de billes d'acier à 0 %, puis monte pas à pas jusqu'à 1000 %.",
+"hi": "नरमी असल में क्या करती है? जेली बॉल 0% पर स्टील बॉल के कालीन से टकराती है, फिर कदम-दर-कदम 1000% तक जाती है।",
+"id": "Sebenarnya apa sih pengaruh kelembutan? Bola jeli bertemu karpet bola baja pada 0%, lalu naik selangkah demi selangkah sampai 1000%!",
+"it": "Che cosa fa davvero la morbidezza? Una palla di gelatina incontra un tappeto di sfere d'acciaio allo 0%, poi sale passo passo fino al 1000%.",
+"ja": "柔らかさは本当に何をするの？ゼリーボールが 0% でスチールボールのじゅうたんにぶつかり、そこから 1000% まで少しずつ上げていくよ。",
+"ko": "부드러움은 도대체 무슨 효과일까? 젤리볼이 0%에서 강철 볼 카펫과 맞붙고, 한 단계씩 1000%까지 올라가 본다!",
+"pt": "O que a maciez realmente faz? Uma bola de gelatina encontra um tapete de bolas de aço com 0%, e depois sobe passo a passo até 1000%.",
+"tr": "Yumuşaklık gerçekte ne yapar? Bir jöle top %0'da çelik toplardan oluşan bir halıyla karşılaşır, sonra adım adım %1000'e kadar çıkar.",
+"vi": "Độ mềm thực sự làm được gì? Quả bóng thạch đối đầu với thảm bi thép ở 0%, rồi tăng dần từng bước lên tới 1000%!"
 },
 "What does softness really do? A jelly ball meets one pole at 0%, then step by step up to 100%.": {
 "ar": "ماذا تفعل النعومة فعلاً؟ كرة من الجيلي تواجه عموداً واحداً عند 0%، ثم نرفع النسبة خطوة بخطوة حتى 100%.",
