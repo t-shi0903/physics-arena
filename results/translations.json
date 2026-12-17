@@ -2561,6 +2561,20 @@
 "tr": "Etkinlik 12: BOMB TAG – Gizemli Eşyalar (8 ülke)",
 "vi": "Sự kiện 12: BOMB TAG – Vật phẩm bí ẩn (8 quốc gia)"
 },
+"Event 12: BOMB TAG – Spinner Arena (8 countries)": {
+"ar": "الحدث 12: BOMB TAG – ساحة الدوّارات (8 دولة)",
+"de": "Event 12: BOMB TAG – Spinner-Arena (8 Länder)",
+"es": "Evento 12: BOMB TAG – Arena Giratoria (8 países)",
+"fr": "Événement 12 : BOMB TAG – Arène des Toupies (8 pays)",
+"hi": "इवेंट 12: BOMB TAG – स्पिनर एरीना (8 देश)",
+"id": "Event 12: BOMB TAG – Arena Gasing (8 negara)",
+"it": "Evento 12: BOMB TAG – Arena delle Trottole (8 paesi)",
+"ja": "イベント12：BOMB TAG – スピナーアリーナ（8か国）",
+"ko": "이벤트 12: BOMB TAG – 스피너 아레나 (8개국)",
+"pt": "Evento 12: BOMB TAG – Arena dos Giratórios (8 países)",
+"tr": "Etkinlik 12: BOMB TAG – Dönen Arena (8 ülke)",
+"vi": "Sự kiện 12: BOMB TAG – Đấu trường Con quay (8 quốc gia)"
+},
 "Event 12: BOMB TAG – Vortex Bumpers (8 countries)": {
 "ar": "الحدث 12: BOMB TAG – نابضات دوامية (8 دول)",
 "de": "Event 12: BOMB TAG – Wirbel-Bumper (8 Länder)",
@@ -2574,6 +2588,20 @@
 "pt": "Evento 12: BOMB TAG – Impulsores de vórtice (8 países)",
 "tr": "Etkinlik 12: BOMB TAG – Girdap Tamponları (8 ülke)",
 "vi": "Sự kiện 12: BOMB TAG – Bumper xoáy (8 quốc gia)"
+},
+"Event 1: BOMB TAG – Bumper Arena (16 countries)": {
+"ar": "الحدث 1: BOMB TAG – ساحة الدفع (16 دولة)",
+"de": "Event 1: BOMB TAG – Bumper-Arena (16 Länder)",
+"es": "Evento 1: BOMB TAG – Arena de Rebotadores (16 países)",
+"fr": "Événement 1 : BOMB TAG – Arène des Heurtoirs (16 pays)",
+"hi": "इवेंट 1: BOMB TAG – बंपर एरीना (16 देश)",
+"id": "Event 1: BOMB TAG – Arena Bumper (16 negara)",
+"it": "Evento 1: BOMB TAG – Arena dei Respingenti (16 paesi)",
+"ja": "イベント1：BOMB TAG – バンパーアリーナ（16か国）",
+"ko": "이벤트 1: BOMB TAG – 범퍼 아레나 (16개국)",
+"pt": "Evento 1: BOMB TAG – Arena dos Bumpers (16 países)",
+"tr": "Etkinlik 1: BOMB TAG – Çarpma Arenası (16 ülke)",
+"vi": "Sự kiện 1: BOMB TAG – Đấu trường Bumper (16 quốc gia)"
 },
 "Event 1: BOMB TAG – Classic Bomb (16 countries)": {
 "ar": "الحدث 1: BOMB TAG – القنبلة الكلاسيكية (16 دولة)",
@@ -2700,6 +2728,20 @@
 "pt": "Evento 2: ESCAPE RING – Saídas Giratórias (16 países)",
 "tr": "Etkinlik 2: ESCAPE RING – Dönen Çıkışlar (16 ülke)",
 "vi": "Sự kiện 2: ESCAPE RING – Lối Thoát Xoay (16 quốc gia)"
+},
+"Event 3: BOMB TAG – Fast Bomb (16 countries)": {
+"ar": "الحدث 3: BOMB TAG – قنبلة سريعة (16 دولة)",
+"de": "Event 3: BOMB TAG – Schnelle Bombe (16 Länder)",
+"es": "Evento 3: BOMB TAG – Bomba Rápida (16 países)",
+"fr": "Événement 3 : BOMB TAG – Bombe Rapide (16 pays)",
+"hi": "इवेंट 3: BOMB TAG – फास्ट बॉम्ब (16 देश)",
+"id": "Event 3: BOMB TAG – Bom Cepat (16 negara)",
+"it": "Evento 3: BOMB TAG – Bomba Veloce (16 paesi)",
+"ja": "イベント3：BOMB TAG – 高速ボム（16か国）",
+"ko": "이벤트 3: BOMB TAG – 패스트 밤 (16개국)",
+"pt": "Evento 3: BOMB TAG – Bomba Rápida (16 países)",
+"tr": "Etkinlik 3: BOMB TAG – Hızlı Bomba (16 ülke)",
+"vi": "Sự kiện 3: BOMB TAG – Bom Nhanh (16 quốc gia)"
 },
 "Event 3: BOMB TAG – Giant Chaos (16 countries)": {
 "ar": "الحدث 3: BOMB TAG – فوضى عملاقة (16 دولة)",
@@ -2855,6 +2897,20 @@
 "tr": "Etkinlik 5: BOMB TAG – Lazer Süpürme (12 ülke)",
 "vi": "Sự kiện 5: BOMB TAG – Quét laser (12 quốc gia)"
 },
+"Event 5: BOMB TAG – Orbit Arena (12 countries)": {
+"ar": "الحدث 5: BOMB TAG – ساحة المدار (12 دولة)",
+"de": "Event 5: BOMB TAG – Orbit-Arena (12 Länder)",
+"es": "Evento 5: BOMB TAG – Arena Orbital (12 países)",
+"fr": "Événement 5 : BOMB TAG – Arène en Orbite (12 pays)",
+"hi": "इवेंट 5: BOMB TAG – ऑर्बिट एरीना (12 देश)",
+"id": "Event 5: BOMB TAG – Arena Orbit (12 negara)",
+"it": "Evento 5: BOMB TAG – Arena in Orbita (12 paesi)",
+"ja": "イベント5：BOMB TAG – オービットアリーナ（12か国）",
+"ko": "이벤트 5: BOMB TAG – 궤도 아레나 (12개국)",
+"pt": "Evento 5: BOMB TAG – Arena Orbital (12 países)",
+"tr": "Etkinlik 5: BOMB TAG – Yörünge Arenası (12 ülke)",
+"vi": "Sự kiện 5: BOMB TAG – Đấu trường Quỹ đạo (12 quốc gia)"
+},
 "Event 5: ESCAPE RING – Floaty Triple (12 countries)": {
 "ar": "الحدث 5: ESCAPE RING – ثلاثي عائم (12 دولة)",
 "de": "Event 5: ESCAPE RING – Schwebendes Dreifach (12 Länder)",
@@ -2980,6 +3036,20 @@
 "pt": "Evento 7: BOMB TAG – Bomba Rápida (12 países)",
 "tr": "Etkinlik 7: BOMB TAG – Hızlı Bomba (12 ülke)",
 "vi": "Sự kiện 7: BOMB TAG – Bom Nhanh (12 quốc gia)"
+},
+"Event 7: BOMB TAG – Giant Bumpers (12 countries)": {
+"ar": "الحدث 7: BOMB TAG – دفّاعات عملاقة (12 دولة)",
+"de": "Event 7: BOMB TAG – Riesen-Bumper (12 Länder)",
+"es": "Evento 7: BOMB TAG – Rebotadores Gigantes (12 países)",
+"fr": "Événement 7 : BOMB TAG – Heurtoirs Géants (12 pays)",
+"hi": "इवेंट 7: BOMB TAG – जायंट बंपर (12 देश)",
+"id": "Event 7: BOMB TAG – Bumper Raksasa (12 negara)",
+"it": "Evento 7: BOMB TAG – Respingenti Giganti (12 paesi)",
+"ja": "イベント7：BOMB TAG – ジャイアントバンパー（12か国）",
+"ko": "이벤트 7: BOMB TAG – 자이언트 범퍼 (12개국)",
+"pt": "Evento 7: BOMB TAG – Bumpers Gigantes (12 países)",
+"tr": "Etkinlik 7: BOMB TAG – Dev Çarpıcılar (12 ülke)",
+"vi": "Sự kiện 7: BOMB TAG – Bumper Khổng lồ (12 quốc gia)"
 },
 "Event 7: BOMB TAG – Mystery Items (12 countries)": {
 "ar": "الحدث 7: BOMB TAG – عناصر غامضة (12 دولة)",
