@@ -545,6 +545,20 @@
 "tr": "3D Fizik Laboratuvarı",
 "vi": "Phòng Thí Nghiệm Vật Lý 3D"
 },
+"Same jelly, same stage, different size: a jelly cube meets a tiny gap at 4 cm, then bigger and bigger up to 1 m.": {
+"ar": "الجيلي نفسه، والمسرح نفسه، والحجم مختلف: مكعب من الجيلي يواجه فجوة صغيرة بطول 4 سم، ثم فجوات أكبر فأكبر حتى 1 م.",
+"de": "Gleicher Wackelpudding, gleiche Bühne, andere Größe: Ein Wackelpudding-Würfel trifft auf eine winzige 4-cm-Lücke, dann auf immer größere, bis zu 1 m.",
+"es": "Misma gelatina, mismo escenario, distinto tamaño: un cubo de gelatina se enfrenta a un hueco diminuto de 4 cm, y luego uno cada vez más grande hasta 1 m.",
+"fr": "Même gelée, même scène, taille différente : un cube de gelée affronte un trou de 4 cm, puis des trous de plus en plus grands, jusqu'à 1 m.",
+"hi": "वही जेली, वही मंच, अलग आकार: जेली का एक घन 4 सेमी के एक छोटे से छेद का सामना करता है, फिर धीरे-धीरे 1 मीटर तक बड़े छेदों का।",
+"id": "Jelly yang sama, panggung yang sama, ukuran berbeda: kubus jelly menghadapi celah kecil 4 cm, lalu celah yang makin besar sampai 1 m.",
+"it": "Stessa gelatina, stesso palco, dimensioni diverse: un cubo di gelatina affronta un buco minuscolo da 4 cm, poi buchi sempre più grandi fino a 1 m.",
+"ja": "同じゼリー、同じステージ、サイズだけ違う：ゼリーのキューブが4cmの小さなすき間に挑み、そこから1mまでどんどん大きくなっていく。",
+"ko": "같은 젤리, 같은 무대, 크기만 다르다: 젤리 큐브가 4cm 작은 틈에 도전하고, 1m까지 점점 더 큰 틈에 도전한다.",
+"pt": "Mesma gelatina, mesmo palco, tamanho diferente: um cubo de gelatina encara uma fresta de 4 cm e depois outras cada vez maiores, até 1 m.",
+"tr": "Aynı jöle, aynı sahne, farklı boyut: bir jöle küp önce 4 cm'lik minik bir boşlukla karşılaşır, sonra 1 m'ye kadar giderek büyüyen boşluklarla.",
+"vi": "Cùng một khối thạch, cùng một sân khấu, khác kích thước: khối thạch đối đầu khe hở nhỏ 4 cm, rồi các khe lớn dần đến 1 m."
+},
 "Softness Experiments": {
 "ar": "تجارب النعومة",
 "de": "Weichheits-Experimente",
@@ -796,6 +810,20 @@
 "pt": "O que 5000 RPM fazem com um cubo numa grade de aço",
 "tr": "Çelik ızgaradaki bir küpe 5000 RPM dönüş ne yapar",
 "vi": "Vòng quay 5000 RPM làm gì với khối lập phương trên lưới thép"
+},
+"What Size Fits Through a Tiny Gap? 4 cm vs 1 m": {
+"ar": "ما الحجم الذي يمرّ من فجوة صغيرة؟ 4 سم مقابل 1 م",
+"de": "Welche Größe passt durch eine winzige Lücke? 4 cm vs. 1 m",
+"es": "¿Qué tamaño cabe por un hueco diminuto? 4 cm vs 1 m",
+"fr": "Quelle taille passe par un minuscule trou ? 4 cm contre 1 m",
+"hi": "छोटे से छेद से कौन-सा आकार निकलेगा? 4 सेमी बनाम 1 मीटर",
+"id": "Ukuran Berapa yang Bisa Lewat Celah Kecil? 4 cm vs 1 m",
+"it": "Quale dimensione passa da un buchino minuscolo? 4 cm vs 1 m",
+"ja": "小さなすき間を通れるのはどのサイズ？ 4cm vs 1m",
+"ko": "어떤 크기가 작은 틈을 통과할까? 4cm vs 1m",
+"pt": "Qual tamanho passa por uma fresta minúscula? 4 cm vs 1 m",
+"tr": "Küçük bir boşluktan hangi boyut geçer? 4 cm vs 1 m",
+"vi": "Kích thước nào chui qua được khe hở nhỏ? 4 cm vs 1 m"
 },
 "What does bounciness really do? A jelly ball meets the stairs at 0%, then step by step up to 100%.": {
 "ar": "ماذا يفعل الارتداد حقًا؟ كرة الجيلي تواجه الدرج بنسبة 0%، ثم خطوة بخطوة حتى 100%!",

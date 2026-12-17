@@ -1,0 +1,159 @@
+{
+ "id": "2026-12-19l07",
+ "posted_at": "2026-12-19T00:30:00+00:00",
+ "uploaded_at": "2026-12-17T17:38:12.209319+00:00",
+ "render": {
+  "duration": 15.2,
+  "participants": [],
+  "fps": 30,
+  "sim": "lab3d",
+  "exp": "size",
+  "values": [
+   4.0,
+   10.0,
+   28.0,
+   40.0,
+   100
+  ],
+  "layout_audit": {},
+  "hits": [
+   0.33,
+   0.5,
+   2.87,
+   5.47,
+   8.07,
+   10.67
+  ],
+  "segments": [
+   {
+    "value": 4.0,
+    "start": 0.0
+   },
+   {
+    "value": 10.0,
+    "start": 2.6
+   },
+   {
+    "value": 28.0,
+    "start": 5.2
+   },
+   {
+    "value": 40.0,
+    "start": 7.8
+   },
+   {
+    "value": 100,
+    "start": 10.4
+   }
+  ],
+  "sheet": "out/2026-12-19l07_sheet.jpg",
+  "spec": {
+   "exp": "size",
+   "obstacle": "gap",
+   "shape": "box",
+   "palette": "orange",
+   "seed": 83619,
+   "render_id": "2026-12-19l07",
+   "cold_open": false,
+   "values": [
+    4.0,
+    10.0,
+    28.0,
+    40.0,
+    100
+   ],
+   "_ab": {},
+   "engine": "mj",
+   "drop": 6.3,
+   "tilt": [
+    0.03,
+    -0.06,
+    -0.13
+   ],
+   "cam_yaw": -0.08
+  },
+  "sanity": {
+   "max_quiet": 2.92,
+   "pacing_ok": true,
+   "climax_ok": true,
+   "climax_ratio": 9.9,
+   "note": "climax = largest value in the last step",
+   "contrast": {
+    "steps": [
+     1.103,
+     1.439,
+     1.017,
+     7.258
+    ],
+    "total": 8.72
+   },
+   "clipping": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0025
+    ],
+    [
+     0.0,
+     0.0069
+    ],
+    [
+     0.0,
+     0.0014
+    ],
+    [
+     0.0,
+     0.0012
+    ]
+   ],
+   "engine": "mj",
+   "deform": [
+    [
+     0.62,
+     0.88
+    ],
+    [
+     1.0,
+     1.26
+    ],
+    [
+     0.48,
+     0.87
+    ],
+    [
+     0.39,
+     0.74
+    ],
+    [
+     0.28,
+     0.31
+    ]
+   ],
+   "problems": [],
+   "ok": true
+  },
+  "render_rules": "effects-to-end-2026-12-16",
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/channels/lab/out/2026-12-19l07.mp4.sheet.png"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "S8KaqZkwiRI",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-19T00:30:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "What Size Fits Through a Tiny Gap? 4 cm vs 1 m"
+ },
+ "pending": [
+  "first_comment",
+  "playlist"
+ ]
+}
