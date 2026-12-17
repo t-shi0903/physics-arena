@@ -2435,6 +2435,20 @@
 "tr": "Etkinlik 12: BOMB TAG – Girdap Tamponları (8 ülke)",
 "vi": "Sự kiện 12: BOMB TAG – Bumper xoáy (8 quốc gia)"
 },
+"Event 1: BOMB TAG – Classic Bomb (16 countries)": {
+"ar": "الحدث 1: BOMB TAG – القنبلة الكلاسيكية (16 دولة)",
+"de": "Event 1: BOMB TAG – Klassische Bombe (16 Länder)",
+"es": "Evento 1: BOMB TAG – Bomba Clásica (16 países)",
+"fr": "Épreuve 1 : BOMB TAG – Bombe Classique (16 pays)",
+"hi": "इवेंट 1: BOMB TAG – क्लासिक बम (16 देश)",
+"id": "Event 1: BOMB TAG – Bom Klasik (16 negara)",
+"it": "Evento 1: BOMB TAG – Bomba Classica (16 paesi)",
+"ja": "イベント1: BOMB TAG – クラシックボム（16か国）",
+"ko": "이벤트 1: BOMB TAG – 클래식 폭탄 (16개국)",
+"pt": "Evento 1: BOMB TAG – Bomba Clássica (16 países)",
+"tr": "Etkinlik 1: BOMB TAG – Klasik Bomba (16 ülke)",
+"vi": "Sự kiện 1: BOMB TAG – Bom Cổ Điển (16 quốc gia)"
+},
 "Event 1: BOMB TAG – Vortex (16 countries)": {
 "ar": "الحدث 1: BOMB TAG – الدوامة (16 دولة)",
 "de": "Event 1: BOMB TAG – Wirbel (16 Länder)",
@@ -2574,6 +2588,20 @@
 "pt": "Evento 3: BOMB TAG – Núcleo magnético (16 países)",
 "tr": "Etkinlik 3: BOMB TAG – Mıknatıs Çekirdeği (16 ülke)",
 "vi": "Sự kiện 3: BOMB TAG – Lõi nam châm (16 quốc gia)"
+},
+"Event 3: BOMB TAG – Spinner Arena (16 countries)": {
+"ar": "الحدث 3: BOMB TAG – حلبة الدوّار (16 دولة)",
+"de": "Event 3: BOMB TAG – Spinner-Arena (16 Länder)",
+"es": "Evento 3: BOMB TAG – Arena Giratoria (16 países)",
+"fr": "Épreuve 3 : BOMB TAG – Arène Tourbillon (16 pays)",
+"hi": "इवेंट 3: BOMB TAG – स्पिनर एरेना (16 देश)",
+"id": "Event 3: BOMB TAG – Arena Berputar (16 negara)",
+"it": "Evento 3: BOMB TAG – Arena Rotante (16 paesi)",
+"ja": "イベント3: BOMB TAG – スピナーアリーナ（16か国）",
+"ko": "이벤트 3: BOMB TAG – 스피너 아레나 (16개국)",
+"pt": "Evento 3: BOMB TAG – Arena Giratória (16 países)",
+"tr": "Etkinlik 3: BOMB TAG – Dönen Arena (16 ülke)",
+"vi": "Sự kiện 3: BOMB TAG – Đấu Trường Quay (16 quốc gia)"
 },
 "Event 3: ESCAPE RING – Floaty Triple (16 countries)": {
 "ar": "الفعالية 3: حلقة الهروب – ثلاثية عائمة (16 دولة)",
@@ -2798,6 +2826,20 @@
 "pt": "Evento 7: BOMB TAG – Chutes caóticos (12 países)",
 "tr": "Etkinlik 7: BOMB TAG – Kaotik Tekmeler (12 ülke)",
 "vi": "Sự kiện 7: BOMB TAG – Cú đá hỗn loạn (12 quốc gia)"
+},
+"Event 7: BOMB TAG – Fast Bomb (12 countries)": {
+"ar": "الحدث 7: BOMB TAG – القنبلة السريعة (12 دولة)",
+"de": "Event 7: BOMB TAG – Schnelle Bombe (12 Länder)",
+"es": "Evento 7: BOMB TAG – Bomba Rápida (12 países)",
+"fr": "Épreuve 7 : BOMB TAG – Bombe Rapide (12 pays)",
+"hi": "इवेंट 7: BOMB TAG – फास्ट बम (12 देश)",
+"id": "Event 7: BOMB TAG – Bom Cepat (12 negara)",
+"it": "Evento 7: BOMB TAG – Bomba Veloce (12 paesi)",
+"ja": "イベント7: BOMB TAG – ファストボム（12か国）",
+"ko": "이벤트 7: BOMB TAG – 패스트 폭탄 (12개국)",
+"pt": "Evento 7: BOMB TAG – Bomba Rápida (12 países)",
+"tr": "Etkinlik 7: BOMB TAG – Hızlı Bomba (12 ülke)",
+"vi": "Sự kiện 7: BOMB TAG – Bom Nhanh (12 quốc gia)"
 },
 "Event 7: BOMB TAG – Mystery Items (12 countries)": {
 "ar": "الحدث 7: BOMB TAG – عناصر غامضة (12 دولة)",
@@ -3078,6 +3120,20 @@
 "pt": "Final: PINTE O MAPA – Corrida de tinta final (4 países)",
 "tr": "Final: HARİTAYI BOYA – Final Boya Koşusu (4 ülke)",
 "vi": "Chung kết: TÔ MÀU BẢN ĐỒ – Cuộc đua sơn chung kết (4 quốc gia)"
+},
+"Final: SWORD ROYALE – Bumper Swords (4 countries)": {
+"ar": "النهائي: SWORD ROYALE – سيوف الارتداد (4 دول)",
+"de": "Finale: SWORD ROYALE – Prall-Schwerter (4 Länder)",
+"es": "Final: SWORD ROYALE – Espadas Rebotadoras (4 países)",
+"fr": "Finale : SWORD ROYALE – Épées Rebondissantes (4 pays)",
+"hi": "फ़ाइनल: SWORD ROYALE – बंपर तलवारें (4 देश)",
+"id": "Final: SWORD ROYALE – Pedang Pantul (4 negara)",
+"it": "Finale: SWORD ROYALE – Spade Rimbalzanti (4 paesi)",
+"ja": "ファイナル: SWORD ROYALE – バンパーソード（4か国）",
+"ko": "파이널: SWORD ROYALE – 범퍼 소드 (4개국)",
+"pt": "Final: SWORD ROYALE – Espadas Rebatedoras (4 países)",
+"tr": "Final: SWORD ROYALE – Zıplayan Kılıçlar (4 ülke)",
+"vi": "Chung kết: SWORD ROYALE – Kiếm Nảy (4 quốc gia)"
 },
 "Final: SWORD ROYALE – Giant Swords (4 countries)": {
 "ar": "النهائي: سيف الملوك – سيوف عملاقة (4 دول)",
