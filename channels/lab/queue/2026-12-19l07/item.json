@@ -1,0 +1,55 @@
+{
+ "id": "2026-12-19l07",
+ "sim": "lab3d",
+ "spec": {
+  "exp": "softness",
+  "obstacle": "press",
+  "shape": "box",
+  "palette": "berry",
+  "seed": 83092,
+  "render_id": "2026-12-19l07",
+  "cold_open": false,
+  "values": [
+   0.0,
+   20.0,
+   70.0,
+   80.0,
+   100.0
+  ]
+ },
+ "variant_key": "lab3d:softness:press:box",
+ "meta": {
+  "title": "0% vs 1000% Softness: a Cube vs a Hydraulic Press",
+  "thumb_text": "0% VS 1000% SOFTNESS",
+  "lead": "What does softness really do? A jelly cube meets a hydraulic press at 0%, then step by step up to 1000%.",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "3d",
+   "softness",
+   "blender"
+  ],
+  "first_comment": "Physics was not consulted. Physics was simply obeyed."
+ },
+ "labels": {
+  "format": "lab3d",
+  "rule": "lab3d_softness",
+  "rule_detail": "press/box",
+  "participants": "object",
+  "physics": "mujoco",
+  "n": 1,
+  "hook": "percent_sweep",
+  "ending": "punchline_burst",
+  "finale": "on",
+  "role": "exploit",
+  "pilot": "lab3d",
+  "pilot_n": 19,
+  "render": "blender_cycles",
+  "length_target_s": 18,
+  "cold_open": "off",
+  "source": "lab3dgen.top_up",
+  "novelty": "new_format"
+ },
+ "hypothesis": "3D の1物体実験（0%→100%）は2Dの乱戦より『視聴を続けた割合』とヒット率（7日で1万回）が高い（ジャンル調査 2026-12-14）。パイロット10本で判定。"
+}
