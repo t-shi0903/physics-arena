@@ -171,5 +171,49 @@
  "softness/cup/box/2393/contact-2026-12-17": null,
  "spin/posts/box/81682/contact-2026-12-17": null,
  "spin/cup/box/28079/contact-2026-12-17": null,
- "spin/edge/sphere/9634/contact-2026-12-17": null
+ "spin/edge/sphere/9634/contact-2026-12-17": null,
+ "size/edge/box/16154/contact-2026-12-17": [
+  4.0,
+  15.0,
+  20.0,
+  28.0,
+  40.0
+ ],
+ "size/grid/box/49841/contact-2026-12-17": [
+  4.0,
+  7.0,
+  20.0,
+  28.0,
+  40.0
+ ],
+ "size/spikes/box/55162/contact-2026-12-17": null,
+ "size/gap/box/83619/contact-2026-12-17": [
+  4.0,
+  10.0,
+  15.0,
+  28.0,
+  40.0
+ ],
+ "size/cup/box/33495/contact-2026-12-17": null,
+ "size/posts/box/82346/contact-2026-12-17": null,
+ "size/pins/box/51583/contact-2026-12-17": null,
+ "size/balls/box/65516/contact-2026-12-17": [
+  4.0,
+  8.0,
+  12.0,
+  28.0,
+  40.0
+ ],
+ "size/pole/box/23265/contact-2026-12-17": null,
+ "size/blade/box/51440/contact-2026-12-17": null,
+ "softness/press/box/83092/contact-2026-12-17": [
+  0.0,
+  20.0,
+  70.0,
+  80.0,
+  100.0
+ ],
+ "bounce/grid/box/11715/contact-2026-12-17": null,
+ "bounce/grid/sphere/4211/contact-2026-12-17": null,
+ "softness/blade/box/68470/contact-2026-12-17": null
 }

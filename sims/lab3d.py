@@ -63,14 +63,37 @@ EXPERIMENTS = {
     # stayed too alike, contrast 0.18-0.58, so it was dropped.) spin: a jelly dropped while spinning about the vertical axis flattens into a wobbling disc, lands skidding;
     # the punchline spins it apart in mid-air
     "spin": {"label": "SPIN", "values": [0, 200, 400, 700, 1000], "unit": " rpm"},
+    # 2026-12-17 (thread 3Dの新しい実験変数を足す): SIZE of the same jelly, 4 cm -> 40 cm, the stage stays the same.
+    # The difference is visible in the first frame (owner's benchmark 12-17: start condition seen at a glance) and the
+    # outcome changes in kind on a stage with holes: a tiny cube drops through the grate / into the cup / between
+    # the posts, a mid one wedges, a big one sits on top and sags under its own weight (square-cube law: weight ~ L^3,
+    # stiffness ~ L). Punchline: a 1 m jelly cannot hold itself up and bursts (lab3d_burst, camera pulls back).
+    "size": {"label": "SIZE", "values": [4, 8, 12, 20, 40], "unit": " cm"},
 }
+
+
+def value_text(exp, v):
+    """On-screen value: 100 cm reads as 1 m."""
+    if exp == "size" and v >= 100:
+        return f"{v / 100:g} m"
+    return f"{v:g}{EXPERIMENTS[exp]['unit']}"
+
+
+BASE_SIZE = 2.0     # scene units (20 cm): the body of every experiment except SIZE (stairs: 1.4)
+
+
+def size_of(spec, k):
+    """Body edge / diameter in scene units for step k (SIZE: the swept value in cm; 1 unit = 10 cm)."""
+    if spec["exp"] == "size":
+        return spec["values"][k] / 10.0
+    return 1.4 if spec["obstacle"] == "stairs" else BASE_SIZE
 
 
 def body_params(spec, k):
     """Body + world settings of step k for each experiment (everything else stays the same in all 5 steps)."""
     exp, val = spec["exp"], spec["values"][k]
     base_soft = spec.get("softness", 0.6)            # body softness when softness is not the variable
-    if exp in ("gravity", "spin") and "softness" not in spec:
+    if exp in ("gravity", "spin", "size") and "softness" not in spec:
         # owner 2026-12-16 "単調になった": with an elastic 60 % body every gravity step was "a round ball bounces"
         # (peak squash 0.83 vs 0.55 at 10 % vs 1000 %). A soft 85 % jelly sags under its own weight as gravity
         # grows, so the steps go round-and-bouncy -> squat -> pancake. Needles: 60 % (85 % is impaled at 3-10 g;
@@ -191,7 +214,8 @@ MIN_TOTAL = 0.6     # first vs last step (the flat 2nd Short: 0.57 with 0.08-0.1
 GRID = {"softness": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100], "bounce": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
         "gravity": [10, 25, 50, 75, 100, 150, 200, 300, 500, 700, 1000],
         "height": [1, 2, 5, 10, 20, 30, 50, 75, 100, 150, 200],
-        "spin": [0, 60, 120, 180, 240, 300, 400, 500, 600, 800, 1000]}
+        "spin": [0, 60, 120, 180, 240, 300, 400, 500, 600, 800, 1000],
+        "size": [4, 5, 6, 7, 8, 10, 12, 15, 20, 28, 40]}
 
 
 MIN_DEFORM = 0.3   # owner 2026-12-16 "動きがなくなって単調": first vs last step must differ this much in how flat the
@@ -209,6 +233,15 @@ def deform_range(a, b):
     return max(abs(a[0] - b[0]), abs(a[1] - b[1]))
 
 
+def outcome_differs(spec, fr_a, fr_b):
+    """SIZE: the smallest and the biggest end in different places (a tiny cube drops through the gap / the grate to
+    the floor, a big one stays on top) = a change in kind, even when both squash alike relative to their own size."""
+    if spec["exp"] != "size":
+        return False
+    za, zb = fr_a.min(1)[-1, 2], fr_b.min(1)[-1, 2]   # where the body's bottom ends up
+    return abs(za - zb) >= 0.8
+
+
 def _curves(spec, k):
     fr = segment_physics(spec, k)["frames"][:SEG_FRAMES]
     return fr.mean(1), fr.max(1) - fr.min(1)
@@ -218,6 +251,11 @@ def _dist(a, b, size):
     (c1, e1), (c2, e2) = a, b
     n = min(len(c1), len(c2))
     return float((np.linalg.norm(c1[:n] - c2[:n], axis=1).mean() + np.abs(e1[:n] - e2[:n]).max(1).mean()) / size)
+
+
+def stage_limit(size):
+    """Half-width (scene units) the body may travel: the shot; it widens when the camera pulls back (SIZE > 30 cm)."""
+    return 6.0 * max(1.0, size / 3.0)
 
 
 def body_size(spec):
@@ -246,7 +284,9 @@ def tune_values(spec):
     vals, last = [grid[0]], 0
     for q in (0.25, 0.5, 0.75):
         i = int(np.argmin(np.abs(cum - q * cum[-1])))
-        i = min(max(i, last + 1), len(grid) - 1 - (3 - len(vals)))
+        # leave room for the remaining middles AND the max (was len - 1 - ...: when the visible change is all at the
+        # top of the grid, the 3rd middle could be the max itself -> two identical last steps, "flat" 2026-12-17)
+        i = min(max(i, last + 1), len(grid) - 2 - (3 - len(vals)))
         vals.append(grid[i])
         last = i
     vals.append(grid[-1])
@@ -312,6 +352,9 @@ def segment_physics(spec, k):
     if spec["obstacle"] in ("edge", "posts", "cup"):
         tilt = tilt * 0.15     # 2026-12-17: a tilted firm jelly bounced off the table / the posts and tumbled 7 units
         # toward the camera; dropped nearly flat, the outcome is decided by the material, not by the landing corner
+    if spec["exp"] == "size" and spec["obstacle"] in ("cup", "posts"):
+        tilt = tilt * 0.0      # SIZE: a 28-40 cm jelly balanced on a 15 cm cup slid off the set from a 1-degree tilt;
+        # dropped flat and centred, what happens is decided by the size alone
     if spec["obstacle"] == "press":
         tilt = tilt * 0.1      # set down flat: a tilted firm cube was squirted sideways out of the frame by the slam
     if bp.get("rigid") and spec["obstacle"] == "stairs":
@@ -320,8 +363,9 @@ def segment_physics(spec, k):
     y0 = 0.04
     if spec["obstacle"] in ("cup", "posts"):   # 2026-12-17: dropped dead centre: 1 mm off, a hard ball rolled over a
         x0 = y0 = 0.0                            # corner of the cup and away out of the shot (it sits in the well)
-    size = 1.4 if spec["obstacle"] == "stairs" else 2.0
-    body = P.Body(spec["shape"], size, 8, pos=(x0, y0, spec["drop"]), rot=tuple(tilt), vel=(bp["vx"], 0, bp["v0"]),
+    size = size_of(spec, k)
+    drop = spec["drop"] + (size - body_size(spec)) / 2   # the same gap under every size: same fall time
+    body = P.Body(spec["shape"], size, 8, pos=(x0, y0, drop), rot=tuple(tilt), vel=(bp["vx"], 0, bp["v0"]),
                   stiffness=stiffness_of(v), beta=0.85 * v, damping=0.3, friction=0.6,
                   strain=0.8 if spec["obstacle"] == "stairs" else 1.1,
                   restitution=bp["restitution"])
@@ -333,13 +377,13 @@ def segment_physics(spec, k):
         V, F = P.rounded_box_mesh(size, 22, 0.16)
     if spec.get("engine", ENGINE) == "mj":   # MuJoCo: real-size FEM jelly / multi-contact rigid (lab3d_mj.py)
         import lab3d_mj as M
-        r = M.simulate(spec["shape"], size, (x0, y0, spec["drop"]), tuple(tilt), (bp["vx"], 0, bp["v0"]),
+        r = M.simulate(spec["shape"], size, (x0, y0, drop), tuple(tilt), (bp["vx"], 0, bp["v0"]),
                        bp.get("spin", (0, 0, 0)), cols, seconds, fps=FPS, soft=v, rigid=bool(bp.get("rigid")),
                        restitution=bp["restitution"], gravity=bp["gravity"], mesh=(V, F),
                        planar=spec["obstacle"] == "stairs",
                        press=_press(bp) if spec["obstacle"] == "press" else None, boost=bp.get("boost"))
         out = {"frames": r["frames"], "events": r["events"], "verts": r["verts"], "faces": np.array(F),
-               "colliders": cols}
+               "colliders": cols, "size": size}
         if "press_z" in r:
             out["press_z"] = r["press_z"]
         if B.is_finale(spec, k) and not bp.get("rigid"):
@@ -356,7 +400,7 @@ def segment_physics(spec, k):
     if bp.get("rigid"):     # hard object: rigid-body impulses (real bounces), the mesh just moves and turns
         I = np.eye(3) * (0.1 * size ** 2 if spec["shape"] == "sphere" else size ** 2 / 6)
         pts = V[:: max(1, len(V) // 400)]
-        poses, events = P.rigid_simulate(pts, I, (x0, y0, spec["drop"]), tuple(tilt), (bp["vx"], 0, bp["v0"]),
+        poses, events = P.rigid_simulate(pts, I, (x0, y0, drop), tuple(tilt), (bp["vx"], 0, bp["v0"]),
                                          bp.get("spin", (0, 0, 0)), cols, seconds, fps=FPS,
                                          restitution=bp["restitution"], friction=0.5, gravity=bp["gravity"],
                                          planar=spec["obstacle"] == "stairs", sdf=P.body_sdf(spec["shape"], size))
@@ -390,6 +434,10 @@ def scene_json(spec, k, phys, seg_dir, res=RES, samples=8):
     yaw = spec["cam_yaw"] + (k - 2) * 0.06          # the camera drifts a little between steps
     r, h = spec.get("cam_r", 7.2), spec.get("cam_h", 2.6)
     tx = spec.get("cam_tx", 0.0)                   # edge stage: the shot is centred right of the table edge
+    tz = spec.get("cam_tz", 2.0)
+    zoom = max(1.0, phys.get("size", BASE_SIZE) / 2.2)   # SIZE: a body over 22 cm -> the camera pulls back with it
+    if zoom > 1:
+        r, h, tz = r * zoom, h * zoom, tz * (0.5 + 0.5 * zoom)
     cam = (tx + r * math.sin(yaw), -r * math.cos(yaw), h)
     np.savez(os.path.join(seg_dir, "mesh.npz"), verts=phys["verts"].astype(np.float32), faces=phys["faces"])
     extra = {}
@@ -398,18 +446,22 @@ def scene_json(spec, k, phys, seg_dir, res=RES, samples=8):
         extra["drops_npz"] = os.path.join(seg_dir, "drops.npz")
     return {**extra,
         "fps": FPS, "res": list(res), "samples": samples, "out_dir": seg_dir,
-        "stage": {"floor": pal["floor"], "back": 7.0},
+        "stage": {"floor": pal["floor"], "back": 7.0, **({"scale": zoom} if zoom > 1 else {})},
         "colliders": phys["colliders"] + press_parts(phys), "collider_rgb": (0.82, 0.84, 0.9), "collider_metal": 1.0,
         # the press plate must never be the body's colour: safety yellow, or signal blue under a warm body
         "accent_rgb": (0.1, 0.45, 1.0) if pal["body"][1] > 0.35 and pal["body"][2] < 0.3 else (1.0, 0.62, 0.05),
         "mesh_npz": os.path.join(seg_dir, "mesh.npz"),
         "body": {"rgb": pal["body"], "rough": 0.12, "coat": 1.0, "sss": 0.0},
-        "camera": {"pos": cam, "target": (tx, 0, spec.get("cam_tz", 2.0)), "lens": spec.get("lens", 30)},
+        "camera": {"pos": cam, "target": (tx, 0, tz), "lens": spec.get("lens", 30)},
         # big soft key from above-front, two coloured rims behind aimed at the object (not at the wall, which
         # made hard diagonal light bands on the backdrop)
-        "lights": [{"pos": (1.5, -4, 9), "energy": 1600, "size": 8, "target": (0, 0, 1.2)},
+        # (SIZE pull-back: the whole rig scales with the camera, energy ~ distance^2, so a 1 m jelly is lit the same)
+        "lights": [{"pos": tuple(c * zoom for c in L["pos"]), "energy": L["energy"] * zoom ** 2,
+                    "size": L["size"] * zoom, "target": tuple(c * zoom for c in L["target"]),
+                    **({"rgb": L["rgb"]} if "rgb" in L else {})} for L in (
+                   {"pos": (1.5, -4, 9), "energy": 1600, "size": 8, "target": (0, 0, 1.2)},
                    {"pos": (-4.5, 3.5, 4), "energy": 700, "rgb": pal["rim"], "size": 3, "target": (0, 0, 1.2)},
-                   {"pos": (4.5, 3.5, 4), "energy": 500, "rgb": pal["fill"], "size": 3, "target": (0, 0, 1.2)}],
+                   {"pos": (4.5, 3.5, 4), "energy": 500, "rgb": pal["fill"], "size": 3, "target": (0, 0, 1.2)})],
         "world_rgb": (0.012, 0.016, 0.028),
         "view": spec.get("view", "Standard"), "look": spec.get("look", "Medium High Contrast"),
     }
@@ -630,7 +682,7 @@ def draw_strip(ctx, E, cards, vals, unit, k, t_seg, ending):
             ctx.set_line_width(6)
             ctx.stroke()
             ctx.restore()
-            outlined(ctx, E, f"{vals[j]}{unit}", x + CARD_W / 2, CARD_Y + CARD_H + 38, 34, col, stroke=7)
+            outlined(ctx, E, unit(vals[j]) if callable(unit) else f"{vals[j]}{unit}", x + CARD_W / 2, CARD_Y + CARD_H + 38, 34, col, stroke=7)
         else:
             ctx.set_source_rgba(0, 0, 0, 0.35)
             ctx.fill_preserve()
@@ -759,7 +811,7 @@ def _compose(spec, work, out_mp4, E, cairo):
         ctx.restore()
         if not ending:
             outlined(ctx, E, exp["label"], 540, 160, 62, (1, 1, 1), stroke=8)
-            outlined(ctx, E, f"{vals[k]}{exp['unit']}", 540, 340 + 30 * (pop - 1), 160 * pop, value_rgb(frac), stroke=12)
+            outlined(ctx, E, value_text(spec["exp"], vals[k]), 540, 340 + 30 * (pop - 1), 160 * pop, value_rgb(frac), stroke=12)
             if not spec.get("strip", True):     # progress pips (the comparison strip replaces them)
                 for j in range(nseg):
                     x = 540 + (j - (nseg - 1) / 2) * 74
@@ -778,7 +830,7 @@ def _compose(spec, work, out_mp4, E, cairo):
         if bt is not None and t_seg >= bt:
             draw_punchline(ctx, E, bursts[k], t_seg - bt)
         if spec.get("strip", True):
-            draw_strip(ctx, E, cards, vals, exp["unit"], k, t_seg, ending)
+            draw_strip(ctx, E, cards, vals, lambda v: value_text(spec["exp"], v), k, t_seg, ending)
         if ending:
             E.cta(ctx, "SUBSCRIBE")
         if lf in (5, 25, 60) and not ending:
@@ -844,7 +896,7 @@ def render(spec, out_mp4, res=RES, samples=8):
 def sanity(spec):
     import engine as E
     spec = prepare(spec) if "drop" not in spec else spec
-    problems, hits, pens, defs = [], [], [], []
+    problems, hits, pens, defs, frs = [], [], [], [], []
     for k in range(len(spec["values"])):
         ph = segment_physics(spec, k)
         fr = ph["frames"]
@@ -853,7 +905,8 @@ def sanity(spec):
             continue
         if fr[:, :, 2].min() < -0.05:
             problems.append(f"segment {k}: body fell through the floor")
-        if np.abs(fr[:, :, :2]).max() > 6:
+        sz = ph.get("size", body_size(spec))
+        if np.abs(fr[:, :, :2]).max() > stage_limit(sz):
             problems.append(f"segment {k}: body left the stage")
         if not ph["events"]:
             problems.append(f"segment {k}: no impact")
@@ -866,11 +919,12 @@ def sanity(spec):
             vv = vv[:ph["burst_frame"]]
             if isinstance(cols, list) and cols and isinstance(cols[0], list):
                 cols = cols[:ph["burst_frame"]]
-        pin, pout = M.penetration(vv, ph["faces"], cols, body_size(spec), every=3)
+        pin, pout = M.penetration(vv, ph["faces"], cols, sz, every=3)
         pens.append([pin, pout])
         if max(pin, pout) > M.PEN_MAX:
             problems.append(f"segment {k}: clipping {max(pin, pout):.2f} body sizes (max {M.PEN_MAX})")
         defs.append(deform(fr))
+        frs.append(fr if ph.get("burst_frame") is None else fr[:ph["burst_frame"]])
         t0 = seg_start(spec, k) / FPS
         hits += [t0 + t for t, _, _ in ph["events"]]
         hits.append(t0)                   # every new step is itself a highlight (new value + flash)
@@ -888,7 +942,8 @@ def sanity(spec):
     # the first with the last REAL step, as lab3dgen.tuned_raw does (2026-12-17: gravity/pins passed the screen
     # 0.87 vs 0.41 and then failed here as "monotone" against the burst step's 0.71)
     last = len(defs) - 2 if len(defs) > 2 and B.is_finale(spec, len(defs) - 1) else len(defs) - 1
-    if spec["exp"] != "bounce" and len(defs) > 1 and deform_range(defs[0], defs[last]) < MIN_DEFORM:
+    if spec["exp"] != "bounce" and len(defs) > 1 and deform_range(defs[0], defs[last]) < MIN_DEFORM \
+            and not outcome_differs(spec, frs[0], frs[last]):
         problems.append(f"monotone: first and last step deform alike {defs[0]} vs {defs[last]} (need {MIN_DEFORM})")
     rep["deform"] = [[round(a, 2), round(b, 2)] for a, b in defs]
     rep["problems"] = problems

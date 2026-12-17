@@ -28,6 +28,7 @@ FINALE = {
     "height": {"value": 1000, "word": "SPLAT!"},
     "bounce": {"value": 150, "word": "BYE!"},
     "spin": {"value": 5000, "word": "BOOM!"},
+    "size": {"value": 100, "word": "SPLAT!"},   # a 1 m jelly cannot carry its own weight (square-cube law)
 }
 FILM = 0.22            # scene units: the squashed jelly film the press plate stops on after the burst
 PARK = -60.0            # scene units: under the floor, out of every camera view

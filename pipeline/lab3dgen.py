@@ -111,7 +111,10 @@ def tuned_raw(exp, obst, shape, seed):
     for k in range(len(spec["values"])):   # real physics: a hard box on a carpet of balls slides off the set
         fr = L.segment_physics(spec, k)["frames"]
         defs.append(L.deform(fr))
-        if np.abs(fr.mean(1)[:, :2]).max() > 5.0:
+        if k == 0:
+            fr0 = fr
+        frl = fr
+        if np.abs(fr.mean(1)[:, :2]).max() > 5.0 * max(1.0, L.size_of(spec, k) / 3.0):
             print(f"lab3dgen: {exp}/{obst}/{shape} leaves the stage at {spec['values'][k]}; skipped")
             return None
         if fr[:, :, 2].min() < -0.05:   # 2026-12-17: 19l02 passed here, then failed render3d sanity (10 g jelly sank
@@ -121,10 +124,10 @@ def tuned_raw(exp, obst, shape, seed):
     fin = L.prepare({"exp": exp, "obstacle": obst, "shape": shape, "seed": seed, "values": spec["values"]})
     if len(fin["values"]) > len(spec["values"]) - 1 and fin["values"][-1] != spec["values"][-1]:
         fr = L.segment_physics(fin, len(fin["values"]) - 1)["frames"]   # the punchline step (sanity checks it too)
-        if fr[:, :, 2].min() < -0.05 or np.abs(fr[:, :, :2]).max() > 6:
+        if fr[:, :, 2].min() < -0.05 or np.abs(fr[:, :, :2]).max() > L.stage_limit(L.size_of(fin, len(fin["values"]) - 1)):
             print(f"lab3dgen: {exp}/{obst}/{shape} punchline leaves the stage / sinks; skipped")
             return None
-    if exp != "bounce" and L.deform_range(defs[0], defs[-1]) < L.MIN_DEFORM:
+    if exp != "bounce" and L.deform_range(defs[0], defs[-1]) < L.MIN_DEFORM and not L.outcome_differs(spec, fr0, frl):
         # owner 2026-12-16 "単調": the body must end up clearly different at the max (flat / sagging / squeezed)
         print(f"lab3dgen: {exp}/{obst}/{shape} deforms alike at min and max {defs[0]} {defs[-1]}; skipped")
         return None
@@ -136,7 +139,7 @@ def make(item_id, entry, n, values=None):
     import zlib
     seed = zlib.crc32(f"{exp}{obst}{shape}".encode()) % 100000
     label = {"softness": "SOFTNESS", "bounce": "BOUNCINESS", "gravity": "GRAVITY", "height": "DROP HEIGHT",
-             "spin": "SPIN"}[exp]
+             "spin": "SPIN", "size": "SIZE"}[exp]
     lo, hi = LOHI.get(exp, ("0%", "100%"))
     return {
         "id": item_id,
@@ -162,7 +165,7 @@ def make(item_id, entry, n, values=None):
 
 
 # ---- Claude-free supply after the pilot (owner 2026-12-14: earn fast -> keep the channel fed, 3/day) ----
-EXPS = ("softness", "bounce", "gravity", "height", "spin")
+EXPS = ("softness", "bounce", "gravity", "height", "spin", "size")
 PALS = ("berry", "lime", "cyan", "orange", "violet", "gold")
 # combos that failed sanity locally 2026-12-14 (body leaves the stage) or looked wrong (jelly smearing up the stairs)
 BAD = {("softness", "stairs", "sphere"), ("bounce", "spikes", "sphere"), ("bounce", "pole", "sphere"),
@@ -197,6 +200,11 @@ BAD |= {(e, "press", sh) for e in ("bounce", "gravity", "height", "spin") for sh
 # a spinning body on the stairs just rolls away; bounce needs a flat landing
 BAD |= {("spin", "stairs", sh) for sh in ("box", "sphere")} | {("bounce", o, sh) for o in ("edge", "posts", "cup") for sh in ("box", "sphere")}
 
+# SIZE (2026-12-17 screen): needles and single steel parts bounce the small cubes off the set (real), a 28-40 cm jelly
+# on the cup / the four posts tips over and slides away; stairs and the press change the setup itself
+BAD |= {("size", o, sh) for o in ("spikes", "pins", "blade", "pole", "cup", "posts", "stairs", "press")
+        for sh in ("box", "sphere")}
+
 JOKES = [
     "Place your bets: which percent breaks first?",
     "Pause at every step and guess the next one. I dare you.",
@@ -211,7 +219,7 @@ JOKES = [
 
 # the top of the title = the punchline step (sims/lab3d_burst.FINALE, owner 2026-12-16 "最後はオチとして振り切って")
 LOHI = {"softness": ("0%", "1000%"), "bounce": ("0%", "150%"), "gravity": ("10%", "5000%"), "height": ("1 m", "1000 m"),
-        "spin": ("0 RPM", "5000 RPM")}
+        "spin": ("0 RPM", "5000 RPM"), "size": ("4 cm", "1 m")}
 NEW_OBST = {"blade", "gap", "balls", "press", "grid", "edge", "posts", "cup"}
 
 
@@ -255,8 +263,14 @@ def auto_entry(k, seen, before=None, nxt=None):
     pal = PALS[(len(seen) + k) % len(PALS)]
     lo, hi = LOHI.get(exp, ("0%", "100%"))
     word = {"softness": "Softness", "bounce": "Bounciness", "gravity": "Gravity", "height": "Drop Height",
-            "spin": "Spin"}[exp]
+            "spin": "Spin", "size": "Size"}[exp]
     thing = {"box": "Cube", "sphere": "Ball"}[shape]
+    if exp == "size":     # "4 cm vs 1 m Jelly Cube on a Steel Grate": the size IS the hook
+        titles = [f"{lo} vs {hi} {SHAPE[shape]} on {OBST[obst]}",
+                  f"Tiny vs Giant {SHAPE[shape]}: {OBST[obst]} ({lo} to {hi})",
+                  f"What Size Fits Through {OBST[obst]}? {lo} vs {hi}" if obst in ("grid", "gap", "posts", "cup")
+                  else f"Tiny vs Giant {SHAPE[shape]} on {OBST[obst]}"]
+        return (exp, obst, shape, pal, titles[len(seen) % 3], JOKES[len(seen) % len(JOKES)])
     titles = [f"{lo} vs {hi} {word}: a {thing} vs {OBST[obst]}",
               f"{SHAPE[shape]} vs {OBST[obst]}: {lo} to {hi} {word}",
               f"What {hi} {word} Does to a {thing} on {OBST[obst]}"]

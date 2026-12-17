@@ -70,7 +70,7 @@ def main(scene_path, f0, f1):
     # studio: a floor that curves up into a back wall (no horizon line), dark gradient world
     st = S["stage"]
     verts, faces = [], []
-    W, D, R, Hh = 40.0, 14.0, 6.0, 30.0
+    W, D, R, Hh = (v * st.get("scale", 1.0) for v in (40.0, 14.0, 6.0, 30.0))   # scale: SIZE camera pull-back
     prof = []
     for i in range(20):
         prof.append((-D + i * (D / 19), 0.0))
@@ -81,7 +81,7 @@ def main(scene_path, f0, f1):
         prof.append((R, R + i * (Hh / 5)))
     for j, (y, z) in enumerate(prof):
         for xi in (-W / 2, W / 2):
-            verts.append((xi, y + st.get("back", 6.0) - R, z))
+            verts.append((xi, y + st.get("back", 6.0) * st.get("scale", 1.0) - R, z))
     for j in range(len(prof) - 1):
         a, b = 2 * j, 2 * j + 2
         faces.append((a, a + 1, b + 1, b))

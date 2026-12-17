@@ -1,0 +1,55 @@
+{
+ "id": "2026-12-19l07",
+ "sim": "lab3d",
+ "spec": {
+  "exp": "size",
+  "obstacle": "gap",
+  "shape": "box",
+  "palette": "orange",
+  "seed": 83619,
+  "render_id": "2026-12-19l07",
+  "cold_open": false,
+  "values": [
+   4.0,
+   10.0,
+   15.0,
+   28.0,
+   40.0
+  ]
+ },
+ "variant_key": "lab3d:size:gap:box",
+ "meta": {
+  "title": "What Size Fits Through a Tiny Gap? 4 cm vs 1 m",
+  "thumb_text": "4 CM VS 1 M",
+  "lead": "Same jelly, same stage, different size: a jelly cube meets a tiny gap at 4 cm, then bigger and bigger up to 1 m.",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "3d",
+   "size",
+   "blender"
+  ],
+  "first_comment": "Small cube: slips through. Big cube: stuck. 1 m cube: has entered the chat."
+ },
+ "labels": {
+  "format": "lab3d",
+  "rule": "lab3d_size",
+  "rule_detail": "gap/box",
+  "participants": "object",
+  "physics": "mujoco",
+  "n": 1,
+  "hook": "percent_sweep",
+  "ending": "punchline_burst",
+  "finale": "on",
+  "role": "explore",
+  "pilot": "lab3d",
+  "pilot_n": 19,
+  "render": "blender_cycles",
+  "length_target_s": 18,
+  "cold_open": "off",
+  "source": "thread 3Dの新しい実験変数を足す",
+  "novelty": "new_experiment"
+ },
+ "hypothesis": "SIZE（4 cm→1 m）はスタート時点で違いがひと目でわかり、同じステージで結果が質的に変わる（すり抜け→引っかかる→上に乗ってたわむ→1 mは自重で破裂）。視聴を続けた割合が他の実験より高いか。"
+}
