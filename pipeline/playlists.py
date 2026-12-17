@@ -52,6 +52,8 @@ DESCRIPTIONS = {
                            "rendered in 3D. Newest first.",
     "Drop Height Experiments": "1 m vs 200 m: the same object dropped from higher and higher. Real physics, "
                                "rendered in 3D. Newest first.",
+    "Spin Experiments": "0 vs 5000 RPM: the same jelly spun faster and faster before it lands. Real physics, "
+                        "rendered in 3D. Newest first.",
     "Clone War": "Clone war: two sides, every bounce makes a clone, touching the other side pops both. Who runs "
                  "out first? Newest first.",
     "Ring Escape": "Ring escape races: balls break numbered bricks of three spinning rings. First one out wins. "
@@ -93,7 +95,7 @@ def videos(now=None):
 
 LAB_LONG_HUB = "Full-Length 3D Experiments"
 LAB_EXP = {"softness": "Softness Experiments", "bounce": "Bounciness Experiments", "gravity": "Gravity Experiments",
-           "height": "Drop Height Experiments"}
+           "height": "Drop Height Experiments", "spin": "Spin Experiments"}
 
 
 def targets(item):

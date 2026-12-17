@@ -21,7 +21,9 @@ OBST = {"spikes": "a Bed of Spikes", "stairs": "the Stairs", "pole": "One Pole",
         # 2026-12-15 owner: "バリエーションを常に増やしていって" -> new stages; top_up drops any that stay flat
         "blade": "a Knife Edge", "gap": "a Tiny Gap", "balls": "a Carpet of Steel Balls", "grid": "a Steel Grate",
         # 2026-12-16 owner "面白みがない": a moving machine (hydraulic press, lab3d_mj.PRESS); softness only
-        "press": "a Hydraulic Press"}
+        "press": "a Hydraulic Press",
+        # 2026-12-17 (only 3 of 19 unused combos passed): a table edge and four posts
+        "edge": "a Table Edge", "posts": "Four Posts", "cup": "a Tiny Cup"}
 SHAPE = {"box": "Jelly Cube", "sphere": "Jelly Ball"}
 
 PILOT = [
@@ -123,7 +125,8 @@ def make(item_id, entry, n, values=None):
     exp, obst, shape, pal, title, joke = entry
     import zlib
     seed = zlib.crc32(f"{exp}{obst}{shape}".encode()) % 100000
-    label = {"softness": "SOFTNESS", "bounce": "BOUNCINESS", "gravity": "GRAVITY", "height": "DROP HEIGHT"}[exp]
+    label = {"softness": "SOFTNESS", "bounce": "BOUNCINESS", "gravity": "GRAVITY", "height": "DROP HEIGHT",
+             "spin": "SPIN"}[exp]
     lo, hi = LOHI.get(exp, ("0%", "100%"))
     return {
         "id": item_id,
@@ -149,7 +152,7 @@ def make(item_id, entry, n, values=None):
 
 
 # ---- Claude-free supply after the pilot (owner 2026-12-14: earn fast -> keep the channel fed, 3/day) ----
-EXPS = ("softness", "bounce", "gravity", "height")
+EXPS = ("softness", "bounce", "gravity", "height", "spin")
 PALS = ("berry", "lime", "cyan", "orange", "violet", "gold")
 # combos that failed sanity locally 2026-12-14 (body leaves the stage) or looked wrong (jelly smearing up the stairs)
 BAD = {("softness", "stairs", "sphere"), ("bounce", "spikes", "sphere"), ("bounce", "pole", "sphere"),
@@ -180,7 +183,9 @@ BAD |= {
     ('height', 'spikes', 'sphere'),
 }
 
-BAD |= {(e, "press", sh) for e in ("bounce", "gravity", "height") for sh in ("box", "sphere")}
+BAD |= {(e, "press", sh) for e in ("bounce", "gravity", "height", "spin") for sh in ("box", "sphere")}
+# a spinning body on the stairs just rolls away; bounce needs a flat landing
+BAD |= {("spin", "stairs", sh) for sh in ("box", "sphere")} | {("bounce", o, sh) for o in ("edge", "posts", "cup") for sh in ("box", "sphere")}
 
 JOKES = [
     "Place your bets: which percent breaks first?",
@@ -195,8 +200,9 @@ JOKES = [
 
 
 # the top of the title = the punchline step (sims/lab3d_burst.FINALE, owner 2026-12-16 "最後はオチとして振り切って")
-LOHI = {"softness": ("0%", "1000%"), "bounce": ("0%", "150%"), "gravity": ("10%", "5000%"), "height": ("1 m", "1000 m")}
-NEW_OBST = {"blade", "gap", "balls", "press", "grid"}
+LOHI = {"softness": ("0%", "1000%"), "bounce": ("0%", "150%"), "gravity": ("10%", "5000%"), "height": ("1 m", "1000 m"),
+        "spin": ("0 RPM", "5000 RPM")}
+NEW_OBST = {"blade", "gap", "balls", "press", "grid", "edge", "posts", "cup"}
 
 
 def last_combo():
@@ -238,7 +244,8 @@ def auto_entry(k, seen, before=None, nxt=None):
     exp, obst, shape = combos[0]
     pal = PALS[(len(seen) + k) % len(PALS)]
     lo, hi = LOHI.get(exp, ("0%", "100%"))
-    word = {"softness": "Softness", "bounce": "Bounciness", "gravity": "Gravity", "height": "Drop Height"}[exp]
+    word = {"softness": "Softness", "bounce": "Bounciness", "gravity": "Gravity", "height": "Drop Height",
+            "spin": "Spin"}[exp]
     thing = {"box": "Cube", "sphere": "Ball"}[shape]
     titles = [f"{lo} vs {hi} {word}: a {thing} vs {OBST[obst]}",
               f"{SHAPE[shape]} vs {OBST[obst]}: {lo} to {hi} {word}",

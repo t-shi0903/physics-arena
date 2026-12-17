@@ -1,0 +1,55 @@
+{
+ "id": "2026-12-19l06",
+ "sim": "lab3d",
+ "spec": {
+  "exp": "gravity",
+  "obstacle": "edge",
+  "shape": "box",
+  "palette": "gold",
+  "seed": 1316,
+  "render_id": "2026-12-19l06",
+  "cold_open": false,
+  "values": [
+   10.0,
+   100.0,
+   200.0,
+   700.0,
+   1000.0
+  ]
+ },
+ "variant_key": "lab3d:gravity:edge:box",
+ "meta": {
+  "title": "What 5000% Gravity Does to a Cube on a Table Edge",
+  "thumb_text": "10% VS 5000% GRAVITY",
+  "lead": "What does gravity really do? A jelly cube meets a table edge at 10%, then step by step up to 5000%.",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "3d",
+   "gravity",
+   "blender"
+  ],
+  "first_comment": "Place your bets: which percent breaks first?"
+ },
+ "labels": {
+  "format": "lab3d",
+  "rule": "lab3d_gravity",
+  "rule_detail": "edge/box",
+  "participants": "object",
+  "physics": "mujoco",
+  "n": 1,
+  "hook": "percent_sweep",
+  "ending": "punchline_burst",
+  "finale": "on",
+  "role": "exploit",
+  "pilot": "lab3d",
+  "pilot_n": 33,
+  "render": "blender_cycles",
+  "length_target_s": 18,
+  "cold_open": "off",
+  "source": "lab3dgen.top_up",
+  "novelty": "new_format"
+ },
+ "hypothesis": "3D の1物体実験（0%→100%）は2Dの乱戦より『視聴を続けた割合』とヒット率（7日で1万回）が高い（ジャンル調査 2026-12-14）。パイロット10本で判定。"
+}

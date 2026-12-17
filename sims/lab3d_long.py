@@ -43,11 +43,11 @@ RECAP_S = 4.0   # 12-16: a beat longer to compare the cards (and keeps the 20-ex
 OPEN_S = 4.0
 OUTRO_S = 10.0
 CRF = "18"
-EXP_WORD = {"softness": "SOFTNESS", "bounce": "BOUNCINESS", "gravity": "GRAVITY", "height": "DROP HEIGHT"}
+EXP_WORD = {"softness": "SOFTNESS", "bounce": "BOUNCINESS", "gravity": "GRAVITY", "height": "DROP HEIGHT", "spin": "SPIN"}
 OBJ = {"box": "JELLY CUBE", "sphere": "JELLY BALL"}
 OBST = {"spikes": "BED OF SPIKES", "stairs": "STAIRS", "pole": "ONE POLE", "pins": "BED OF NAILS",
         "blade": "KNIFE EDGE", "gap": "NARROW GAP", "balls": "STEEL BALLS", "press": "HYDRAULIC PRESS",
-        "grid": "STEEL GRATE"}
+        "grid": "STEEL GRATE", "edge": "TABLE EDGE", "posts": "FOUR POSTS", "cup": "TINY CUP"}
 
 
 # ------------------------------------------------------------------ plan

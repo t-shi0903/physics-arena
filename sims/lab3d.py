@@ -59,6 +59,10 @@ EXPERIMENTS = {
     "bounce": {"label": "BOUNCINESS", "values": [0, 25, 50, 75, 100], "unit": "%"},
     "gravity": {"label": "GRAVITY", "values": [10, 50, 100, 300, 1000], "unit": "%"},
     "height": {"label": "DROP HEIGHT", "values": [1, 5, 20, 50, 200], "unit": " m"},
+    # 2026-12-17 (lab ran out of combos: 3 of 19 passed). (A press-force sweep was tried too: 2 kg vs 300 kg
+    # stayed too alike, contrast 0.18-0.58, so it was dropped.) spin: a jelly dropped while spinning about the vertical axis flattens into a wobbling disc, lands skidding;
+    # the punchline spins it apart in mid-air
+    "spin": {"label": "SPIN", "values": [0, 200, 400, 700, 1000], "unit": " rpm"},
 }
 
 
@@ -66,7 +70,7 @@ def body_params(spec, k):
     """Body + world settings of step k for each experiment (everything else stays the same in all 5 steps)."""
     exp, val = spec["exp"], spec["values"][k]
     base_soft = spec.get("softness", 0.6)            # body softness when softness is not the variable
-    if exp == "gravity" and "softness" not in spec:
+    if exp in ("gravity", "spin") and "softness" not in spec:
         # owner 2026-12-16 "単調になった": with an elastic 60 % body every gravity step was "a round ball bounces"
         # (peak squash 0.83 vs 0.55 at 10 % vs 1000 %). A soft 85 % jelly sags under its own weight as gravity
         # grows, so the steps go round-and-bouncy -> squat -> pancake. Needles: 60 % (85 % is impaled at 3-10 g;
@@ -100,6 +104,8 @@ def body_params(spec, k):
         # weak gravity: a slow, floaty fall (the "moon" step looks different); strong gravity: a slam. Only a little
         # push at low g so it still lands within ~1.2 s (2026-12-15: equal fall times made 10-100 % look identical)
         p["v0"] = -max(0.0, 2.0 - 2.0 * p["gravity"])
+    elif exp == "spin":      # rpm about the vertical axis (physics capped: the 5000 rpm punchline flies apart anyway)
+        p["spin"] = (0.0, 0.0, min(val, 1500) * 2 * math.pi / 60)
     elif exp == "height":
         h = float(min(val, 200))         # impact speed of a fall from h metres (no air); the 1 km finale bursts
         p["v0"] = -max(0.0, math.sqrt(2 * 9.81 * h) - 5.0)
@@ -147,6 +153,21 @@ def obstacle(kind, rng, wide=False):
         out += [{"type": "box", "pos": (i * pitch, 0, z), "size": (bar, 2 * half, bar)} for i in range(-n, n + 1)]
         out += [{"type": "cyl", "pos": (sx * half, sy * half, 0), "r": 0.1, "h": z, "leg": True} for sx in (-1, 1) for sy in (-1, 1)]
         return out
+    if kind == "edge":       # 2026-12-17: a table edge; the body lands with a sixth hanging over it: a hard block
+        # stays put, a jelly droops over the edge like a melting clock and the softest slides off onto the floor
+        L, W = 6.4 if wide else 4.4, 5.0 if wide else 3.2
+        return [{"type": "box", "pos": (0.75 - L / 2, 0, 0.8), "size": (L, W, 1.6)},
+                {"type": "box", "pos": (3.6, 0, 0.6), "size": (0.3, W, 1.2)}]   # end wall: what falls stays in shot
+    if kind == "posts":      # 2026-12-17: four thick posts closer together than the body: hard sits on them, a
+        # jelly sags down between them, the softest squeezes through the middle
+        return [{"type": "cyl", "pos": (sx * 0.62, sy * 0.62, 0), "r": 0.3, "h": 1.8, "leg": True}
+                for sx in (-1, 1) for sy in (-1, 1)]
+    if kind == "cup":        # 2026-12-17: a steel cup narrower than the body: a hard block sits on the rim, a jelly
+        # sinks in and fills it like a mould, the softest overflows
+        inner, wall, h = 1.3, 0.14, 1.3
+        o = inner / 2 + wall / 2
+        return [{"type": "box", "pos": (sx * o, 0, h / 2), "size": (wall, inner + 2 * wall, h)} for sx in (-1, 1)] + \
+               [{"type": "box", "pos": (0, sy * o, h / 2), "size": (inner, wall, h)} for sy in (-1, 1)]
     if kind == "press":      # a moving machine (lab3d_mj.PRESS): nothing static, the plate is simulated
         return []
     if kind == "pins":
@@ -169,7 +190,8 @@ MIN_STEP = 0.2      # adjacent steps must differ at least this much (0.08-0.15 l
 MIN_TOTAL = 0.6     # first vs last step (the flat 2nd Short: 0.57 with 0.08-0.19 steps; the best one: 1.34)
 GRID = {"softness": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100], "bounce": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
         "gravity": [10, 25, 50, 75, 100, 150, 200, 300, 500, 700, 1000],
-        "height": [1, 2, 5, 10, 20, 30, 50, 75, 100, 150, 200]}
+        "height": [1, 2, 5, 10, 20, 30, 50, 75, 100, 150, 200],
+        "spin": [0, 60, 120, 180, 240, 300, 400, 500, 600, 800, 1000]}
 
 
 MIN_DEFORM = 0.3   # owner 2026-12-16 "動きがなくなって単調": first vs last step must differ this much in how flat the
@@ -260,8 +282,19 @@ def prepare(spec):
         spec.setdefault("lens", 26)
         spec.setdefault("cam_tz", 2.0)
         spec["cam_yaw"] = max(-0.15, min(0.15, spec["cam_yaw"]))
+    if spec["obstacle"] == "edge":            # wider shot: the table edge, the drop to the floor and the end wall
+        spec.setdefault("cam_r", 9.6)
+        spec.setdefault("lens", 26)
+        spec.setdefault("cam_tz", 1.5)
+        spec.setdefault("cam_tx", 1.1)
+        spec["cam_yaw"] = max(-0.2, min(0.2, spec["cam_yaw"]))
     spec["cold_open"] = False   # the experiment starts with the object already falling; no 2D teaser
     return spec
+
+
+def _press(bp):
+    import lab3d_mj as M
+    return M.PRESS
 
 
 def segment_physics(spec, k):
@@ -272,13 +305,19 @@ def segment_physics(spec, k):
     tilt = np.array(spec["tilt"]) + rng.uniform(-0.05, 0.05, 3)
     if bp.get("rigid") and spec["exp"] == "softness" and spec.get("engine", ENGINE) == "mj":
         tilt = tilt * 0.1      # the 0 % block is dropped flat: a perfectly rigid edge hit (4-17 deg tilt) set it rocking 20-40 cm across the set
+    if spec["obstacle"] in ("edge", "posts", "cup"):
+        tilt = tilt * 0.15     # 2026-12-17: a tilted firm jelly bounced off the table / the posts and tumbled 7 units
+        # toward the camera; dropped nearly flat, the outcome is decided by the material, not by the landing corner
     if spec["obstacle"] == "press":
         tilt = tilt * 0.1      # set down flat: a tilted firm cube was squirted sideways out of the frame by the slam
     if bp.get("rigid") and spec["obstacle"] == "stairs":
         tilt = np.array([0.0, tilt[1], 0.0])         # planar motion: only a tilt about the y axis
     x0 = -1.3 if spec["obstacle"] == "stairs" else 0.08
+    y0 = 0.04
+    if spec["obstacle"] in ("cup", "posts"):   # 2026-12-17: dropped dead centre: 1 mm off, a hard ball rolled over a
+        x0 = y0 = 0.0                            # corner of the cup and away out of the shot (it sits in the well)
     size = 1.4 if spec["obstacle"] == "stairs" else 2.0
-    body = P.Body(spec["shape"], size, 8, pos=(x0, 0.04, spec["drop"]), rot=tuple(tilt), vel=(bp["vx"], 0, bp["v0"]),
+    body = P.Body(spec["shape"], size, 8, pos=(x0, y0, spec["drop"]), rot=tuple(tilt), vel=(bp["vx"], 0, bp["v0"]),
                   stiffness=stiffness_of(v), beta=0.85 * v, damping=0.3, friction=0.6,
                   strain=0.8 if spec["obstacle"] == "stairs" else 1.1,
                   restitution=bp["restitution"])
@@ -290,11 +329,11 @@ def segment_physics(spec, k):
         V, F = P.rounded_box_mesh(size, 22, 0.16)
     if spec.get("engine", ENGINE) == "mj":   # MuJoCo: real-size FEM jelly / multi-contact rigid (lab3d_mj.py)
         import lab3d_mj as M
-        r = M.simulate(spec["shape"], size, (x0, 0.04, spec["drop"]), tuple(tilt), (bp["vx"], 0, bp["v0"]),
+        r = M.simulate(spec["shape"], size, (x0, y0, spec["drop"]), tuple(tilt), (bp["vx"], 0, bp["v0"]),
                        bp.get("spin", (0, 0, 0)), cols, seconds, fps=FPS, soft=v, rigid=bool(bp.get("rigid")),
                        restitution=bp["restitution"], gravity=bp["gravity"], mesh=(V, F),
                        planar=spec["obstacle"] == "stairs",
-                       press=M.PRESS if spec["obstacle"] == "press" else None, boost=bp.get("boost"))
+                       press=_press(bp) if spec["obstacle"] == "press" else None, boost=bp.get("boost"))
         out = {"frames": r["frames"], "events": r["events"], "verts": r["verts"], "faces": np.array(F),
                "colliders": cols}
         if "press_z" in r:
@@ -303,17 +342,17 @@ def segment_physics(spec, k):
             vol = size ** 3 * (0.5236 if spec["shape"] == "sphere" else 0.93)
             g = min(spec["values"][k], 1200) / 100 if spec["exp"] == "gravity" else 1.0
             out = B.apply(out, spec, FPS, gravity=g, volume=vol, seed=spec.get("seed", 1),
-                          press=M.PRESS if spec["obstacle"] == "press" else None,
+                          press=_press(bp) if spec["obstacle"] == "press" else None,
                           speed=1.5 if spec["exp"] == "height" else 1.0)
         elif B.is_finale(spec, k):
             out.update(B.exit_info(out, spec, FPS))
         if out.get("press_z"):
-            out["moving"] = [M.press_box(M.PRESS, z) for z in out["press_z"]]
+            out["moving"] = [M.press_box(_press(bp), z) for z in out["press_z"]]
         return out
     if bp.get("rigid"):     # hard object: rigid-body impulses (real bounces), the mesh just moves and turns
         I = np.eye(3) * (0.1 * size ** 2 if spec["shape"] == "sphere" else size ** 2 / 6)
         pts = V[:: max(1, len(V) // 400)]
-        poses, events = P.rigid_simulate(pts, I, (x0, 0.04, spec["drop"]), tuple(tilt), (bp["vx"], 0, bp["v0"]),
+        poses, events = P.rigid_simulate(pts, I, (x0, y0, spec["drop"]), tuple(tilt), (bp["vx"], 0, bp["v0"]),
                                          bp.get("spin", (0, 0, 0)), cols, seconds, fps=FPS,
                                          restitution=bp["restitution"], friction=0.5, gravity=bp["gravity"],
                                          planar=spec["obstacle"] == "stairs", sdf=P.body_sdf(spec["shape"], size))
@@ -346,7 +385,8 @@ def scene_json(spec, k, phys, seg_dir, res=RES, samples=8):
     pal = PALETTES[spec["palette"]]
     yaw = spec["cam_yaw"] + (k - 2) * 0.06          # the camera drifts a little between steps
     r, h = spec.get("cam_r", 7.2), spec.get("cam_h", 2.6)
-    cam = (r * math.sin(yaw), -r * math.cos(yaw), h)
+    tx = spec.get("cam_tx", 0.0)                   # edge stage: the shot is centred right of the table edge
+    cam = (tx + r * math.sin(yaw), -r * math.cos(yaw), h)
     np.savez(os.path.join(seg_dir, "mesh.npz"), verts=phys["verts"].astype(np.float32), faces=phys["faces"])
     extra = {}
     if phys.get("drops") is not None:      # finale burst: the chunks + spray (lab3d_burst), parked until the burst
@@ -360,7 +400,7 @@ def scene_json(spec, k, phys, seg_dir, res=RES, samples=8):
         "accent_rgb": (0.1, 0.45, 1.0) if pal["body"][1] > 0.35 and pal["body"][2] < 0.3 else (1.0, 0.62, 0.05),
         "mesh_npz": os.path.join(seg_dir, "mesh.npz"),
         "body": {"rgb": pal["body"], "rough": 0.12, "coat": 1.0, "sss": 0.0},
-        "camera": {"pos": cam, "target": (0, 0, spec.get("cam_tz", 2.0)), "lens": spec.get("lens", 30)},
+        "camera": {"pos": cam, "target": (tx, 0, spec.get("cam_tz", 2.0)), "lens": spec.get("lens", 30)},
         # big soft key from above-front, two coloured rims behind aimed at the object (not at the wall, which
         # made hard diagonal light bands on the backdrop)
         "lights": [{"pos": (1.5, -4, 9), "energy": 1600, "size": 8, "target": (0, 0, 1.2)},

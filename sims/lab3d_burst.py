@@ -27,6 +27,7 @@ FINALE = {
     "gravity": {"value": 5000, "word": "SPLAT!"},
     "height": {"value": 1000, "word": "SPLAT!"},
     "bounce": {"value": 150, "word": "BYE!"},
+    "spin": {"value": 5000, "word": "BOOM!"},
 }
 FILM = 0.22            # scene units: the squashed jelly film the press plate stops on after the burst
 PARK = -60.0            # scene units: under the floor, out of every camera view
