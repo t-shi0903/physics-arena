@@ -63,7 +63,37 @@ def used():
     return seen
 
 
+TUNED_CACHE = os.path.join(ROOT, "results", "lab3dgen_tuned.json")
+
+
+def _tuned_cache():
+    try:
+        return json.load(open(TUNED_CACHE))
+    except (OSError, ValueError):
+        return {}
+
+
 def tuned(exp, obst, shape, seed):
+    """Cached tuned_raw(): each check simulates every step (~5 min on CI), and a rejected combo used to be tried again
+    in every produce-lab run, so the queue never refilled (2026-12-17). Results are kept in results/lab3dgen_tuned.json
+    (key exp/obst/shape/seed/physics version; delete the file after a physics change)."""
+    import sys as _s
+    _s.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sims"))
+    import lab3d as L
+    key = f"{exp}/{obst}/{shape}/{seed}/{getattr(L, 'PHYS_VERSION', '')}"
+    c = _tuned_cache()
+    if key in c:
+        return c[key]
+    v = tuned_raw(exp, obst, shape, seed)
+    v = [float(x) for x in v] if v else None
+    c = _tuned_cache()
+    c[key] = v
+    os.makedirs(os.path.dirname(TUNED_CACHE), exist_ok=True)
+    json.dump(c, open(TUNED_CACHE, "w"), indent=1)
+    return v
+
+
+def tuned_raw(exp, obst, shape, seed):
     """Middle values chosen so every step is a visible jump; None when the experiment stays flat anyway
     (sims/lab3d.contrast; owner 2026-12-15: every video needs clear change and escalation)."""
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sims"))
@@ -216,7 +246,7 @@ def auto_entry(k, seen, before=None, nxt=None):
     return (exp, obst, shape, pal, titles[len(seen) % 3], JOKES[len(seen) % len(JOKES)])
 
 
-def top_up(min_queued=6, today=None):
+def top_up(min_queued=6, today=None, budget_s=1200):
     """Keep >= min_queued lab3d items in the lab queue (produce-lab, Claude-free). Returns new ids."""
     import datetime as dt
     qd = os.path.join(ROOT, "queue")
@@ -228,7 +258,12 @@ def top_up(min_queued=6, today=None):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import distinct
     before = [it for _, it, _ in distinct.timeline(ROOT)]
+    import time
+    t0 = time.time()
     while len(have) + len(made) < min_queued:
+        if time.time() - t0 > budget_s:   # each check costs minutes: leave time for posting; cache carries on next run
+            print(f"lab3dgen: top-up time budget ({budget_s} s) used; continuing next run")
+            break
         e = auto_entry(k, seen, before)
         if not e:
             print("lab3dgen: no experiment x stage left that is clearly different from the last "
