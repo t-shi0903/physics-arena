@@ -1,0 +1,48 @@
+{
+ "id": "2026-12-23r",
+ "sim": "law_duel",
+ "spec": {
+  "seed": 78837,
+  "n": 2,
+  "laws": [
+   "BUILD",
+   "GROW"
+  ],
+  "goal": 0.28,
+  "participants": "colors",
+  "colors": [
+   "CYAN",
+   "RED"
+  ]
+ },
+ "variant_key": "explore:law_duel:Build vs Grow: which law fills the arena?",
+ "meta": {
+  "title": "Build vs Grow: which law fills the arena?",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "law duel",
+   "grow vs split",
+   "versus",
+   "1v1"
+  ],
+  "first_comment": "Bricks don't move. That's the whole plan.",
+  "thumb_text": "BUILD vs GROW"
+ },
+ "labels": {
+  "participants": "colors",
+  "group": "colors",
+  "n": 2,
+  "rule": "law_duel",
+  "league": false,
+  "role": "explore",
+  "format": "law_duel",
+  "source": "variety.py",
+  "novelty": "new_format",
+  "hook": "number_hook+question",
+  "ending": "winner+question",
+  "laws": "BUILD+GROW"
+ },
+ "hypothesis": "新形式 law_duel（2026-12-15）: 1つの問い＋衝突ごとに動く数字（research 2026-12-14）。初動カーブと stayed を既存形式の中央値と比べ、勝てば実績枠へ"
+}

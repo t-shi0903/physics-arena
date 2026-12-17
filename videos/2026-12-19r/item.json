@@ -16,7 +16,15 @@
    "DE",
    "DK"
   ],
-  "hook_sub": "Touch to pass it | Twist: Spinner"
+  "hook_sub": "Touch to pass it | Twist: Spinner",
+  "cta_text": "SUBSCRIBE + COMMENT YOUR COUNTRY TO ENTER",
+  "_ab": {
+   "cold_open_ab": "off",
+   "outro_ab": "short"
+  },
+  "cold_open": false,
+  "outro": "short",
+  "start": "rain"
  },
  "variant_key": "variety:bomb_tag:spinner:nordic:6",
  "meta": {
@@ -47,7 +55,12 @@
   "source": "variety.py",
   "novelty": "twist",
   "role": "explore",
-  "effect_v": "2026-12-16"
+  "effect_v": "2026-12-16",
+  "cta": "join",
+  "cold_open_ab": "off",
+  "outro_ab": "short",
+  "start": "rain",
+  "cold_open": "off"
  },
  "hypothesis": "新効果 SPINNER（中で回る棒、円と一緒に短くなり終盤ほど速い＝最後まで効く）。オーナーが好んだ『中の障害物』型の2つ目。同形式の効果なしと比べ再生・維持率（effects.py）"
 }

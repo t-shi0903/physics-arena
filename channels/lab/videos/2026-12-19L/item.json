@@ -381,7 +381,8 @@
   ],
   "render_id": "2026-12-19L",
   "cold_open": false,
-  "engine": "mj"
+  "engine": "mj",
+  "_ab": {}
  },
  "variant_key": "lab3d_long:18:softness/press/box,gravity/balls/sphere,softness/grid/box,gravity/pole/box,softness/blade/sphere,softness/balls/box,softness/grid/sphere,gravity/balls/box,gravity/grid/box,gravity/pole/sphere,softness/balls/sphere,softness/pole/box,softness/pins/sphere,softness/gap/box,bounce/grid/sphere,softness/pole/sphere,softness/press/sphere,softness/blade/box",
  "meta": {

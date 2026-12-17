@@ -2253,6 +2253,20 @@
 "tr": "Fizik arenasında Bomb Tag: bomba patladığında elinde tutma. En yeniler önce.",
 "vi": "Bomb Tag trong đấu trường vật lý: đừng cầm quả bom khi nó nổ. Mới nhất lên đầu."
 },
+"Bomb tag, but a spinning bar guards the middle": {
+"ar": "لعبة القنبلة، لكن قضيب دوّار يحرس المنتصف",
+"de": "Bomb Tag, aber eine rotierende Stange bewacht die Mitte",
+"es": "Bomb tag, pero una barra giratoria protege el centro",
+"fr": "Bomb tag, mais une barre qui tourne garde le milieu",
+"hi": "बम टैग, लेकिन बीच में एक घूमती हुई छड़ पहरा दे रही है",
+"id": "Bomb tag, tapi batang berputar menjaga bagian tengah",
+"it": "Bomb tag, ma una barra rotante sorveglia il centro",
+"ja": "ボムタグだけど、中央では回転バーが守っている",
+"ko": "폭탄 태그인데, 중앙은 회전하는 막대가 지키고 있다",
+"pt": "Bomb tag, mas uma barra giratória protege o meio",
+"tr": "Bomb tag ama ortada dönen bir çubuk nöbet tutuyor",
+"vi": "Bomb tag nhưng có thanh xoay canh giữ ở giữa"
+},
 "Bomb tag: CHAOS KICKS + GIANT MODE": {
 "ar": "كرة الإمساك: ركلات فوضوية + الوضع العملاق",
 "de": "Bomb Tag: CHAOS-TRITTE + RIESENMODUS",
@@ -5108,6 +5122,20 @@
 "pt": "🌍 Neste: 🇳🇴 Noruega, 🇫🇮 Finlândia, 🇧🇪 Bélgica, 🇵🇱 Polônia, 🇦🇹 Áustria, 🇩🇪 Alemanha, 🇩🇰 Dinamarca, 🇫🇷 França",
 "tr": "🌍 Bu videoda: 🇳🇴 Norveç, 🇫🇮 Finlandiya, 🇧🇪 Belçika, 🇵🇱 Polonya, 🇦🇹 Avusturya, 🇩🇪 Almanya, 🇩🇰 Danimarka, 🇫🇷 Fransa",
 "vi": "🌍 Trong video này: 🇳🇴 Na Uy, 🇫🇮 Phần Lan, 🇧🇪 Bỉ, 🇵🇱 Ba Lan, 🇦🇹 Áo, 🇩🇪 Đức, 🇩🇰 Đan Mạch, 🇫🇷 Pháp"
+},
+"🌍 In this one: 🇳🇴 Norway, 🇳🇱 Netherlands, 🇸🇪 Sweden, 🇫🇮 Finland, 🇩🇪 Germany, 🇩🇰 Denmark": {
+"ar": "🌍 في هذا الفيديو: 🇳🇴 النرويج، 🇳🇱 هولندا، 🇸🇪 السويد، 🇫🇮 فنلندا، 🇩🇪 ألمانيا، 🇩🇰 الدنمارك",
+"de": "🌍 Diesmal dabei: 🇳🇴 Norwegen, 🇳🇱 Niederlande, 🇸🇪 Schweden, 🇫🇮 Finnland, 🇩🇪 Deutschland, 🇩🇰 Dänemark",
+"es": "🌍 En este: 🇳🇴 Noruega, 🇳🇱 Países Bajos, 🇸🇪 Suecia, 🇫🇮 Finlandia, 🇩🇪 Alemania, 🇩🇰 Dinamarca",
+"fr": "🌍 Dans celui-ci : 🇳🇴 Norvège, 🇳🇱 Pays-Bas, 🇸🇪 Suède, 🇫🇮 Finlande, 🇩🇪 Allemagne, 🇩🇰 Danemark",
+"hi": "🌍 इसमें: 🇳🇴 नॉर्वे, 🇳🇱 नीदरलैंड, 🇸🇪 स्वीडन, 🇫🇮 फ़िनलैंड, 🇩🇪 जर्मनी, 🇩🇰 डेनमार्क",
+"id": "🌍 Di video ini: 🇳🇴 Norwegia, 🇳🇱 Belanda, 🇸🇪 Swedia, 🇫🇮 Finlandia, 🇩🇪 Jerman, 🇩🇰 Denmark",
+"it": "🌍 In questo: 🇳🇴 Norvegia, 🇳🇱 Paesi Bassi, 🇸🇪 Svezia, 🇫🇮 Finlandia, 🇩🇪 Germania, 🇩🇰 Danimarca",
+"ja": "🌍 今回の参加国：🇳🇴 ノルウェー、🇳🇱 オランダ、🇸🇪 スウェーデン、🇫🇮 フィンランド、🇩🇪 ドイツ、🇩🇰 デンマーク",
+"ko": "🌍 이번 참가국: 🇳🇴 노르웨이, 🇳🇱 네덜란드, 🇸🇪 스웨덴, 🇫🇮 핀란드, 🇩🇪 독일, 🇩🇰 덴마크",
+"pt": "🌍 Neste: 🇳🇴 Noruega, 🇳🇱 Países Baixos, 🇸🇪 Suécia, 🇫🇮 Finlândia, 🇩🇪 Alemanha, 🇩🇰 Dinamarca",
+"tr": "🌍 Bu videoda: 🇳🇴 Norveç, 🇳🇱 Hollanda, 🇸🇪 İsveç, 🇫🇮 Finlandiya, 🇩🇪 Almanya, 🇩🇰 Danimarka",
+"vi": "🌍 Trong video này: 🇳🇴 Na Uy, 🇳🇱 Hà Lan, 🇸🇪 Thụy Điển, 🇫🇮 Phần Lan, 🇩🇪 Đức, 🇩🇰 Đan Mạch"
 },
 "🌍 In this one: 🇳🇴 Norway, 🇹🇭 Thailand, 🇪🇪 Estonia, 🇦🇺 Australia, 🇮🇹 Italy, 🇺🇸 USA, 🇨🇴 Colombia, 🇬🇧 UK, 🇻🇳 Vietnam, 🇫🇷 France, 🇵🇱 Poland, 🇷🇴 Romania": {
 "ar": "🌍 في هذه: 🇳🇴 النرويج، 🇹🇭 تايلاند، 🇪🇪 إستونيا، 🇦🇺 أستراليا، 🇮🇹 إيطاليا، 🇺🇸 الولايات المتحدة، 🇨🇴 كولومبيا، 🇬🇧 المملكة المتحدة، 🇻🇳 فيتنام، 🇫🇷 فرنسا، 🇵🇱 بولندا، 🇷🇴 رومانيا",
