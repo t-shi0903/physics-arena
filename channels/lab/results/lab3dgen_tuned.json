@@ -182,5 +182,11 @@
  "bounce/grid/box/11715/contact-2026-12-17": null,
  "bounce/grid/sphere/4211/contact-2026-12-17": null,
  "softness/blade/box/68470/contact-2026-12-17": null,
- "softness/blade/sphere/89291/contact-2026-12-17": null
+ "softness/blade/sphere/89291/contact-2026-12-17": null,
+ "softness/gap/sphere/48096/contact-2026-12-17": null,
+ "spin/blade/box/42344/contact-2026-12-17": null,
+ "spin/blade/sphere/17808/contact-2026-12-17": null,
+ "spin/gap/box/83259/contact-2026-12-17": null,
+ "spin/gap/sphere/53861/contact-2026-12-17": null,
+ "spin/balls/box/61236/contact-2026-12-17": null
 }
