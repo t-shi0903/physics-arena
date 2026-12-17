@@ -201,5 +201,12 @@
  ],
  "spin/edge/box/89466/contact-2026-12-17": null,
  "spin/pole/box/3457/contact-2026-12-17": null,
- "spin/pole/sphere/6597/contact-2026-12-17": null
+ "spin/pole/sphere/6597/contact-2026-12-17": null,
+ "sides/ramp/box/13329/contact-2026-12-17": [
+  3.0,
+  4.0,
+  5.0,
+  6.0,
+  24.0
+ ]
 }

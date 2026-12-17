@@ -2,54 +2,54 @@
  "id": "2026-12-19l14",
  "sim": "lab3d",
  "spec": {
-  "exp": "softness",
-  "obstacle": "press",
+  "exp": "size",
+  "obstacle": "edge",
   "shape": "box",
-  "palette": "berry",
-  "seed": 83092,
+  "palette": "cyan",
+  "seed": 16154,
   "render_id": "2026-12-19l14",
   "cold_open": false,
   "values": [
-   0.0,
+   4.0,
+   15.0,
    20.0,
-   70.0,
-   80.0,
-   100.0
+   28.0,
+   40.0
   ]
  },
- "variant_key": "lab3d:softness:press:box",
+ "variant_key": "lab3d:size:edge:box",
  "meta": {
-  "title": "0% vs 1000% Softness: a Cube vs a Hydraulic Press",
-  "thumb_text": "0% VS 1000% SOFTNESS",
-  "lead": "What does softness really do? A jelly cube meets a hydraulic press at 0%, then step by step up to 1000%.",
+  "title": "4 cm vs 1 m Jelly Cube on a Table Edge",
+  "thumb_text": "4 CM VS 1 M",
+  "lead": "Same jelly, same stage, different size: a jelly cube meets a table edge at 4 cm, then bigger and bigger up to 1 m.",
   "tags": [
    "physics",
    "simulation",
    "satisfying",
    "3d",
-   "softness",
+   "size",
    "blender"
   ],
-  "first_comment": "Physics was not consulted. Physics was simply obeyed."
+  "first_comment": "Big enough to hang over the edge. Brave enough? We'll see."
  },
  "labels": {
   "format": "lab3d",
-  "rule": "lab3d_softness",
-  "rule_detail": "press/box",
+  "rule": "lab3d_size",
+  "rule_detail": "edge/box",
   "participants": "object",
   "physics": "mujoco",
   "n": 1,
   "hook": "percent_sweep",
   "ending": "punchline_burst",
   "finale": "on",
-  "role": "exploit",
+  "role": "explore",
   "pilot": "lab3d",
-  "pilot_n": 19,
+  "pilot_n": 25,
   "render": "blender_cycles",
   "length_target_s": 18,
   "cold_open": "off",
-  "source": "lab3dgen.top_up",
-  "novelty": "new_format"
+  "source": "thread 3Dの新しい実験変数を足す",
+  "novelty": "new_experiment"
  },
- "hypothesis": "3D の1物体実験（0%→100%）は2Dの乱戦より『視聴を続けた割合』とヒット率（7日で1万回）が高い（ジャンル調査 2026-12-14）。パイロット10本で判定。"
+ "hypothesis": "SIZE（4 cm→1 m）はスタート時点で違いがひと目でわかり、同じステージで結果が質的に変わる（すり抜け→引っかかる→上に乗ってたわむ→1 mは自重で破裂）。視聴を続けた割合が他の実験より高いか。"
 }

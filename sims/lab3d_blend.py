@@ -48,6 +48,10 @@ def add_collider(c, m):
     elif t == "box":
         bpy.ops.mesh.primitive_cube_add(size=1, location=c["pos"])
         bpy.context.object.scale = c["size"]
+        if c.get("ry") is not None:   # tilted ramp (SIDES): same convention as MuJoCo euler="0 ry 0"; scale applied
+            # first, so the bevel is even (on a 4 x 3 x 7 scaled cube the top edge looked wavy)
+            bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+            bpy.context.object.rotation_euler[1] = math.radians(c["ry"])
         bev = bpy.context.object.modifiers.new("b", "BEVEL")
         bev.width = 0.03
         bev.segments = 2
@@ -95,9 +99,11 @@ def main(scene_path, f0, f1):
     # colliders
     cm = mat("coll", S["collider_rgb"], S.get("collider_rough", 0.25), S.get("collider_metal", 1.0))
     acc = mat("accent", S.get("accent_rgb", (1.0, 0.62, 0.05)), 0.35, 0.6)    # the press plate: safety yellow, reads as a machine
+    # big furniture (the SIDES ramp): light satin grey; a wall-sized steel face mirrored the dark studio = a black slab
+    matte = mat("matte", S.get("matte_rgb", (0.62, 0.64, 0.7)), 0.45, 0.0)
     moving = []
     for c in S["colliders"]:
-        o = add_collider(c, acc if c.get("accent") else cm)
+        o = add_collider(c, acc if c.get("accent") else matte if c.get("matte") else cm)
         if c.get("anim_z"):     # moving machine part: its bottom height per frame (lab3d.press_parts)
             moving.append((o, c["anim_z"], o.location.z - c["anim_z"][0]))
     # the body: surface mesh animated by a shape key per frame would be heavy; use a frame-change handler
@@ -105,16 +111,26 @@ def main(scene_path, f0, f1):
     V = data["verts"]            # (F, Nv, 3)
     Fc = data["faces"]
     me = bpy.data.meshes.new("body")
-    me.from_pydata([tuple(v) for v in V[0]], [], [tuple(int(i) for i in f) for f in Fc])
+    b = S["body"]
+    sharp = bool(b.get("sharp"))     # SIDES polygon wheel: hard corners, flat faces (no smoothing / subdivision)
+    # quads written with a repeated corner are triangles (lab3d_phys.prism_mesh caps)
+    me.from_pydata([tuple(v) for v in V[0]], [], [tuple(dict.fromkeys(int(i) for i in f)) for f in Fc])
     body = bpy.data.objects.new("body", me)
     sc.collection.objects.link(body)
-    for p in me.polygons:
-        p.use_smooth = True
-    sm = body.modifiers.new("smooth", "SMOOTH")      # irons out lattice creases in strongly squashed frames
-    sm.factor, sm.iterations = 0.6, 4
-    sd = body.modifiers.new("sub", "SUBSURF")
-    sd.levels = sd.render_levels = 1
-    b = S["body"]
+    if sharp:
+        nside = sum(1 for p in me.polygons if len(p.vertices) == 4)
+        for p in me.polygons:
+            p.use_smooth = len(p.vertices) == 4 and nside >= 32    # a many-sided wheel's rim reads round
+        bev = body.modifiers.new("bev", "BEVEL")       # a small rounded edge catches the light on every corner
+        bev.width, bev.segments = 0.035, 3
+        bev.limit_method = "ANGLE"
+    else:
+        for p in me.polygons:
+            p.use_smooth = True
+        sm = body.modifiers.new("smooth", "SMOOTH")      # irons out lattice creases in strongly squashed frames
+        sm.factor, sm.iterations = 0.6, 4
+        sd = body.modifiers.new("sub", "SUBSURF")
+        sd.levels = sd.render_levels = 1
     body.data.materials.append(mat("body", b["rgb"], b.get("rough", 0.18), 0.0, b.get("coat", 1.0),
                                    b.get("emit", 0.0), b.get("trans", 0.0), b.get("sss", 0.0)))
 

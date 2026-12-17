@@ -2,54 +2,54 @@
  "id": "2026-12-19l09",
  "sim": "lab3d",
  "spec": {
-  "exp": "size",
-  "obstacle": "grid",
+  "exp": "sides",
+  "obstacle": "ramp",
   "shape": "box",
-  "palette": "lime",
-  "seed": 49841,
+  "palette": "cyan",
+  "seed": 13329,
   "render_id": "2026-12-19l09",
   "cold_open": false,
   "values": [
-   4.0,
-   7.0,
-   20.0,
-   28.0,
-   40.0
+   3,
+   4,
+   5,
+   6,
+   24
   ]
  },
- "variant_key": "lab3d:size:grid:box",
+ "variant_key": "lab3d:sides:ramp:box",
  "meta": {
-  "title": "4 cm vs 1 m Jelly Cube on a Steel Grate",
-  "thumb_text": "4 CM VS 1 M",
-  "lead": "Same jelly, same stage, different size: a jelly cube meets a steel grate at 4 cm, then bigger and bigger up to 1 m.",
+  "title": "When Does a Triangle Become a Wheel? 3 vs 360 Sides Down a Ramp",
+  "thumb_text": "3 VS 360 SIDES",
+  "lead": "When does a triangle become a wheel? The same hard wheel with 3 sides, then more and more corners, dropped onto a ramp, up to 360 sides.",
   "tags": [
    "physics",
    "simulation",
    "satisfying",
    "3d",
-   "size",
+   "sides",
    "blender"
   ],
-  "first_comment": "The tiny one didn't fall. It simply declined to stay."
+  "first_comment": "The triangle has chosen violence against rolling."
  },
  "labels": {
   "format": "lab3d",
-  "rule": "lab3d_size",
-  "rule_detail": "grid/box",
+  "rule": "lab3d_sides",
+  "rule_detail": "ramp/box",
   "participants": "object",
   "physics": "mujoco",
   "n": 1,
   "hook": "percent_sweep",
-  "ending": "punchline_burst",
+  "ending": "punchline_exit",
   "finale": "on",
   "role": "explore",
   "pilot": "lab3d",
-  "pilot_n": 21,
+  "pilot_n": 29,
   "render": "blender_cycles",
   "length_target_s": 18,
   "cold_open": "off",
-  "source": "thread 3Dの新しい実験変数を足す",
+  "source": "thread 3Dに角の数の実験を足す",
   "novelty": "new_experiment"
  },
- "hypothesis": "SIZE（4 cm→1 m）はスタート時点で違いがひと目でわかり、同じステージで結果が質的に変わる（すり抜け→引っかかる→上に乗ってたわむ→1 mは自重で破裂）。視聴を続けた割合が他の実験より高いか。"
+ "hypothesis": "競合で伸びている『三角形はいつ車輪になる？』型。形の違いが1コマ目でわかり、角3〜5は止まる/7は縁石で止まる/24は跳ね返る/360だけ縁石を越えて消える＝結果が段階ごとに質的に変わる。SIZE・GRAVITYより視聴維持が高いか見る。"
 }

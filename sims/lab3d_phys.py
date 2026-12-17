@@ -9,6 +9,8 @@ The rendered surface (a rounded box or a sphere) follows the lattice by trilinea
 Colliders are signed-distance shapes: floor, cones (spikes), boxes (steps, walls), cylinders (posts), spheres.
 Contacts are logged as events (time, position, impact speed) for the sound and the "something happens" pacing.
 """
+import math
+
 import numpy as np
 
 G = np.array([0.0, 0.0, -9.81])
@@ -39,7 +41,18 @@ def _cone(p, c):
     return d, n
 
 
+def _roty(deg):
+    """Rotation about +y by deg degrees (MuJoCo euler="0 deg 0" / Blender rotation_euler[1]): +x tips down to -z."""
+    a = math.radians(deg)
+    return np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]])
+
+
 def _box(p, c):
+    if c.get("ry"):        # a tilted box (the SIDES ramp, 2026-12-17): distance in the box's own frame
+        R = _roty(c["ry"])
+        q = (p - np.asarray(c["pos"], float)) @ R
+        d, n = _box(q, {"pos": (0, 0, 0), "size": c["size"]})
+        return d, n @ R.T
     x = p - np.asarray(c["pos"], float)
     hs = np.asarray(c["size"], float) / 2
     q = np.abs(x) - hs
@@ -261,6 +274,24 @@ def rounded_box_mesh(size, res=20, round_r=0.18):
     return V, faces
 
 
+def prism_mesh(sides, radius, depth):
+    """A regular polygon prism (SIDES experiment, 2026-12-17): the polygon in the x-z plane with one flat face down,
+    axis along y (the wheel's axle). Quads only (caps are fans of triangles written as quads with a repeated corner;
+    lab3d_blend drops the repeat), so penetration()/vertex_normals() work unchanged."""
+    a0 = -math.pi / 2 + math.pi / sides
+    ring = [(radius * math.cos(a0 + 2 * math.pi * i / sides), radius * math.sin(a0 + 2 * math.pi * i / sides))
+            for i in range(sides)]
+    V = [(x, y, z) for y in (-depth / 2, depth / 2) for x, z in ring] + [(0, -depth / 2, 0), (0, depth / 2, 0)]
+    F = []
+    c0, c1 = 2 * sides, 2 * sides + 1
+    for i in range(sides):
+        j = (i + 1) % sides
+        F.append((i, j, sides + j, sides + i))          # side face (outward)
+        F.append((c0, j, i, i))                         # front cap (-y)
+        F.append((c1, sides + i, sides + j, sides + j))  # back cap (+y)
+    return np.array(V, float), np.array(F, int)
+
+
 def sphere_mesh(size, res=20):
     V, F = rounded_box_mesh(size, res, 0.0)
     V = V / np.linalg.norm(V, axis=1, keepdims=True) * size / 2
@@ -330,6 +361,12 @@ def features(colliders):
         elif c["type"] == "cyl":
             out += [(x + c["r"] * np.cos(a), y + c["r"] * np.sin(a), z + c["h"]) for a in np.linspace(0, 2 * np.pi, 8, endpoint=False)]
             out.append((x, y, z + c["h"]))
+        elif c["type"] == "box" and c.get("ry"):   # tilted ramp: its top edges, rotated
+            hx, hy, hz = (v / 2 for v in c["size"])
+            R = _roty(c["ry"])
+            for sx in (-hx, hx):
+                for ey in np.linspace(-hy, hy, max(2, int(2 * hy / 0.2) + 1)):
+                    out.append(tuple(np.asarray(c["pos"], float) + R @ np.array([sx, ey, hz])))
         elif c["type"] == "box":   # top edges (knife edge, gap rims): a hard body must not slip through them
             hx, hy, hz = (v / 2 for v in c["size"])
             for ex in np.linspace(-hx, hx, max(2, int(2 * hx / 0.2) + 1)):

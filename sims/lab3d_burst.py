@@ -29,6 +29,7 @@ FINALE = {
     "bounce": {"value": 150, "word": "BYE!"},
     "spin": {"value": 5000, "word": "BOOM!"},
     "size": {"value": 100, "word": "SPLAT!"},   # a 1 m jelly cannot carry its own weight (square-cube law)
+    "sides": {"value": 360, "word": "BYE!"},    # a real wheel: no corner hits, clears the curb and rolls out of shot
 }
 FILM = 0.22            # scene units: the squashed jelly film the press plate stops on after the burst
 PARK = -60.0            # scene units: under the floor, out of every camera view
@@ -280,19 +281,22 @@ def apply(phys, spec, fps, gravity=1.0, volume=None, press=None, seed=1, speed=1
     return out
 
 
-def exit_info(phys, spec, fps, top=6.0, gone=14.0):
+def exit_info(phys, spec, fps, top=6.0, gone=14.0, axis=2):
     """Bounciness finale: every bounce goes higher (restitution > 1); the bounce that climbs past `gone` (scene units,
     well above the frame) never comes back: from there the ball is parked out of view. Returns the moment it passes
     the top of the frame on that last climb (for the outcome word) and the patched frames / verts."""
     fr, verts = phys["frames"].copy(), phys["verts"].copy()
     c = fr.mean(1)
-    hi = np.nonzero(c[:, 2] > gone)[0]
+    hi = np.nonzero(c[:, axis] > gone)[0]
     if not len(hi):
         return {"burst_t": None, "burst_frame": None}
     g = int(hi[0])
     j = g
-    while j > 0 and c[j - 1, 2] > top:
+    while j > 0 and c[j - 1, axis] > top:
         j -= 1
+    if axis != 2:     # sideways exit (SIDES wheel): it stays where it left the shot, parked high above it
+        fr[g:] = fr[g]
+        verts[g:] = verts[g]
     fr[g:, :, 2] += 400.0
     verts[g:, :, 2] += 400.0
     return {"burst_t": round(j / fps, 3), "burst_frame": j, "frames": fr, "verts": verts}

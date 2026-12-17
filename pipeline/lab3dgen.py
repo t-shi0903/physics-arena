@@ -23,7 +23,9 @@ OBST = {"spikes": "a Bed of Spikes", "stairs": "the Stairs", "pole": "One Pole",
         # 2026-12-16 owner "面白みがない": a moving machine (hydraulic press, lab3d_mj.PRESS); softness only
         "press": "a Hydraulic Press",
         # 2026-12-17 (only 3 of 19 unused combos passed): a table edge and four posts
-        "edge": "a Table Edge", "posts": "Four Posts", "cup": "a Tiny Cup"}
+        "edge": "a Table Edge", "posts": "Four Posts", "cup": "a Tiny Cup",
+        # 2026-12-17 (SIDES): a wedge ramp with a curb on the floor
+        "ramp": "a Ramp"}
 SHAPE = {"box": "Jelly Cube", "sphere": "Jelly Ball"}
 
 PILOT = [
@@ -139,7 +141,7 @@ def make(item_id, entry, n, values=None):
     import zlib
     seed = zlib.crc32(f"{exp}{obst}{shape}".encode()) % 100000
     label = {"softness": "SOFTNESS", "bounce": "BOUNCINESS", "gravity": "GRAVITY", "height": "DROP HEIGHT",
-             "spin": "SPIN", "size": "SIZE"}[exp]
+             "spin": "SPIN", "size": "SIZE", "sides": "SIDES"}[exp]
     lo, hi = LOHI.get(exp, ("0%", "100%"))
     return {
         "id": item_id,
@@ -151,12 +153,14 @@ def make(item_id, entry, n, values=None):
             "title": title,
             "thumb_text": f"{lo} VS {hi} {label}",
             "lead": f"What does {label.lower()} really do? A {SHAPE[shape].lower()} meets {OBST[obst].lower()} "
-                    f"at {lo}, then step by step up to {hi}.",
+                    f"at {lo}, then step by step up to {hi}." if exp != "sides" else
+                    f"When does a triangle become a wheel? The same hard wheel with {lo.lower()}, then more and more "
+                    f"corners, dropped onto {OBST[obst].lower()}, up to {hi.lower()}.",
             "tags": ["physics", "simulation", "satisfying", "3d", label.lower(), "blender"],
             "first_comment": joke,
         },
         "labels": {"format": "lab3d", "rule": f"lab3d_{exp}", "rule_detail": f"{obst}/{shape}", "participants": "object", "physics": "mujoco",
-                   "n": 1, "hook": "percent_sweep", "ending": "punchline_burst" if exp != "bounce" else "punchline_exit", "finale": "on", "role": "explore", "pilot": "lab3d",
+                   "n": 1, "hook": "percent_sweep", "ending": "punchline_burst" if exp not in ("bounce", "sides") else "punchline_exit", "finale": "on", "role": "explore", "pilot": "lab3d",
                    "pilot_n": n, "render": "blender_cycles", "length_target_s": 18, "cold_open": "off",
                    "source": "lab3dgen.py", "novelty": "new_format"},
         "hypothesis": "3D の1物体実験（0%→100%）は2Dの乱戦より『視聴を続けた割合』とヒット率（7日で1万回）が高い"
@@ -165,7 +169,7 @@ def make(item_id, entry, n, values=None):
 
 
 # ---- Claude-free supply after the pilot (owner 2026-12-14: earn fast -> keep the channel fed, 3/day) ----
-EXPS = ("softness", "bounce", "gravity", "height", "spin", "size")
+EXPS = ("softness", "bounce", "gravity", "height", "spin", "size", "sides")
 PALS = ("berry", "lime", "cyan", "orange", "violet", "gold")
 # combos that failed sanity locally 2026-12-14 (body leaves the stage) or looked wrong (jelly smearing up the stairs)
 BAD = {("softness", "stairs", "sphere"), ("bounce", "spikes", "sphere"), ("bounce", "pole", "sphere"),
@@ -205,6 +209,14 @@ BAD |= {("spin", "stairs", sh) for sh in ("box", "sphere")} | {("bounce", o, sh)
 BAD |= {("size", o, sh) for o in ("spikes", "pins", "blade", "pole", "cup", "posts", "stairs", "press")
         for sh in ("box", "sphere")}
 
+# SIDES (2026-12-17): a hard polygon wheel needs a slope or a push: the ramp and the stairs only; the shape field
+# does not apply (the body is the polygon), so only "box" is used. The ramp is built for SIDES (other experiments
+# would just slide a jelly down it: untested)
+BAD |= {("sides", o, sh) for o in OBST if o not in ("ramp", "stairs") for sh in ("box", "sphere")}
+BAD |= {("sides", o, "sphere") for o in ("ramp", "stairs")}
+BAD |= {("sides", "stairs", "box")}   # screen 2026-12-17: pushed down the stairs every polygon tumbles alike (0.46)
+BAD |= {(e, "ramp", sh) for e in EXPS if e != "sides" for sh in ("box", "sphere")}
+
 JOKES = [
     "Place your bets: which percent breaks first?",
     "Pause at every step and guess the next one. I dare you.",
@@ -219,8 +231,8 @@ JOKES = [
 
 # the top of the title = the punchline step (sims/lab3d_burst.FINALE, owner 2026-12-16 "最後はオチとして振り切って")
 LOHI = {"softness": ("0%", "1000%"), "bounce": ("0%", "150%"), "gravity": ("10%", "5000%"), "height": ("1 m", "1000 m"),
-        "spin": ("0 RPM", "5000 RPM"), "size": ("4 cm", "1 m")}
-NEW_OBST = {"blade", "gap", "balls", "press", "grid", "edge", "posts", "cup"}
+        "spin": ("0 RPM", "5000 RPM"), "size": ("4 cm", "1 m"), "sides": ("3 Sides", "360 Sides")}
+NEW_OBST = {"blade", "gap", "balls", "press", "grid", "edge", "posts", "cup", "ramp"}
 
 
 def last_combo():
@@ -263,7 +275,7 @@ def auto_entry(k, seen, before=None, nxt=None):
     pal = PALS[(len(seen) + k) % len(PALS)]
     lo, hi = LOHI.get(exp, ("0%", "100%"))
     word = {"softness": "Softness", "bounce": "Bounciness", "gravity": "Gravity", "height": "Drop Height",
-            "spin": "Spin", "size": "Size"}[exp]
+            "spin": "Spin", "size": "Size", "sides": "Sides"}[exp]
     thing = {"box": "Cube", "sphere": "Ball"}[shape]
     if exp == "size":     # "4 cm vs 1 m Jelly Cube on a Steel Grate": the size IS the hook
         titles = [f"{lo} vs {hi} {SHAPE[shape]} on {OBST[obst]}",
@@ -271,6 +283,15 @@ def auto_entry(k, seen, before=None, nxt=None):
                   f"What Size Fits Through {OBST[obst]}? {lo} vs {hi}" if obst in ("grid", "gap", "posts", "cup")
                   else f"Tiny vs Giant {SHAPE[shape]} on {OBST[obst]}"]
         return (exp, obst, shape, pal, titles[len(seen) % 3], JOKES[len(seen) % len(JOKES)])
+    if exp == "sides":    # competitors' "when does a triangle become a wheel?" hook; the shape is the first frame
+        where = "Down " + OBST[obst]
+        titles = [f"When Does a Triangle Become a Wheel? 3 vs 360 Sides {where}",
+                  f"3 Sides vs 360 Sides {where}",
+                  f"Triangle vs Wheel: How Many Sides Does It Take to Roll {where}?"]
+        jokes = ["The triangle has chosen violence against rolling.",
+                 "Somewhere around 6 sides it stopped being a brick.",
+                 "The square tried. The square really tried."]
+        return (exp, obst, shape, pal, titles[len(seen) % 3], jokes[len(seen) % 3])
     titles = [f"{lo} vs {hi} {word}: a {thing} vs {OBST[obst]}",
               f"{SHAPE[shape]} vs {OBST[obst]}: {lo} to {hi} {word}",
               f"What {hi} {word} Does to a {thing} on {OBST[obst]}"]

@@ -68,7 +68,8 @@ def colliders_xml(cols, s=SCALE):
             assets.append(f'<mesh name="cone{i}" vertex="{_f(_cone_mesh(c["r"] * s, c["h"] * s))}"/>')
             geoms.append(f'<geom type="mesh" mesh="cone{i}" pos="{_f((x, y, z))}"/>')
         elif c["type"] == "box":
-            geoms.append(f'<geom type="box" size="{_f([v * s / 2 for v in c["size"]])}" pos="{_f((x, y, z))}"/>')
+            eul = f' euler="0 {c["ry"]:.4f} 0"' if c.get("ry") else ""     # tilted ramp (SIDES)
+            geoms.append(f'<geom type="box" size="{_f([v * s / 2 for v in c["size"]])}" pos="{_f((x, y, z))}"{eul}/>')
         elif c["type"] == "cyl":
             geoms.append(f'<geom type="cylinder" size="{c["r"] * s:.5f} {c["h"] * s / 2:.5f}" '
                          f'pos="{_f((x, y, z + c["h"] * s / 2))}"/>')
@@ -304,7 +305,18 @@ def simulate(shape, size, pos, rot, vel, spin, cols, seconds, fps=30, soft=0.5, 
         # dead hits (e = 0): MuJoCo's own critically damped contact. The stiff spring form is only for bouncy
         # bodies (a ball): with it a hard block landing across two block edges was flung 35 cm sideways.
         sref = "0.004 1" if restitution <= 0 else f"{-kc:.0f} {-bc:.2f}"
-        if shape == "sphere":
+        if shape == "prism":     # SIDES (2026-12-17): the regular polygon prism itself as a convex mesh; mass from
+            # its real volume (area x depth), inertia computed by MuJoCo from the shape
+            Vp = np.unique(np.round(np.asarray(V, float), 7), axis=0)
+            Vp = Vp[np.hypot(Vp[:, 0], Vp[:, 2]) > 1e-6]       # the cap centres are not hull corners
+            ar = Vp[Vp[:, 1] > 0]
+            ang = np.argsort(np.arctan2(ar[:, 2], ar[:, 0]))
+            ar = ar[ang]
+            area = 0.5 * abs(np.dot(ar[:, 0], np.roll(ar[:, 2], 1)) - np.dot(ar[:, 2], np.roll(ar[:, 0], 1)))
+            m = DENSITY * area * (Vp[:, 1].max() - Vp[:, 1].min()) * s ** 3
+            assets += f'<mesh name="prism" vertex="{_f((Vp * s).ravel())}"/>'
+            body_geom = f'<geom type="mesh" mesh="prism" mass="{m:.4f}"/>'
+        elif shape == "sphere":
             body_geom = f'<geom type="sphere" size="{size * s / 2:.5f}" mass="{m:.4f}"/>'
         else:   # the drawn rounded box, built from native shapes (3 boxes + 12 edge capsules): exact and stable.
             # (as a convex mesh hull, landings on an edge chattered and a block slid 20-40 cm across the floor)

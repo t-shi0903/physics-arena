@@ -69,6 +69,13 @@ EXPERIMENTS = {
     # the posts, a mid one wedges, a big one sits on top and sags under its own weight (square-cube law: weight ~ L^3,
     # stiffness ~ L). Punchline: a 1 m jelly cannot hold itself up and bursts (lab3d_burst, camera pulls back).
     "size": {"label": "SIZE", "values": [4, 8, 12, 20, 40], "unit": " cm"},
+    # 2026-12-17 (thread 3Dに角の数の実験を足す; competitors' "when does a triangle become a wheel?" pattern): the number
+    # of SIDES of a hard polygon wheel (a prism, same circumscribed size) dropped onto the top of a ramp. Real rigid-body
+    # physics decides it: a polygon tips over its corner only when the slope beats 180/N degrees and every corner hit
+    # costs energy, so 3-5 sides stay put, ~6-8 roll down slowly and drop off the end, 10-24 roll fast enough to bang
+    # into the curb on the floor; the punchline 360-gon (a real wheel, no corner hits) clears the curb and is gone (BYE!).
+    # The shape is visible in the first frame (owner 12-17 benchmark: the start condition read at a glance).
+    "sides": {"label": "SIDES", "values": [3, 4, 6, 12, 24], "unit": ""},
 }
 
 
@@ -82,10 +89,18 @@ def value_text(exp, v):
 BASE_SIZE = 2.0     # scene units (20 cm): the body of every experiment except SIZE (stairs: 1.4)
 
 
+WHEEL_R, WHEEL_D = 0.6, 0.8   # SIDES: circumradius / thickness of the polygon wheel (scene units: a 12 cm wheel)
+# SIDES ramp (scene units): a solid wedge whose top runs from (xa, za) down at deg to xb, a wall at its top end, the
+# floor below its low end and a curb at curb_x that stops everything still rolling except a real wheel
+RAMP = {"xa": -3.2, "xb": 1.0, "za": 4.2, "deg": 12.0, "curb_x": 3.25, "curb_h": 0.5, "w": 3.0}
+
+
 def size_of(spec, k):
     """Body edge / diameter in scene units for step k (SIZE: the swept value in cm; 1 unit = 10 cm)."""
     if spec["exp"] == "size":
         return spec["values"][k] / 10.0
+    if spec["exp"] == "sides":
+        return 2 * WHEEL_R
     return 1.4 if spec["obstacle"] == "stairs" else BASE_SIZE
 
 
@@ -129,6 +144,11 @@ def body_params(spec, k):
         p["v0"] = -max(0.0, 2.0 - 2.0 * p["gravity"])
     elif exp == "spin":      # rpm about the vertical axis (physics capped: the 5000 rpm punchline flies apart anyway)
         p["spin"] = (0.0, 0.0, min(val, 1500) * 2 * math.pi / 60)
+    elif exp == "sides":       # a hard plastic polygon wheel: dead (no bounce) hits, it rolls only if it can tip
+        p["rigid"] = True
+        p["restitution"] = 0.0
+        p["spin"] = (0.0, 0.0, 0.0)
+        p["vx"] = 0.0 if spec["obstacle"] == "ramp" else p["vx"]
     elif exp == "height":
         h = float(min(val, 200))         # impact speed of a fall from h metres (no air); the 1 km finale bursts
         p["v0"] = -max(0.0, math.sqrt(2 * 9.81 * h) - 5.0)
@@ -191,6 +211,20 @@ def obstacle(kind, rng, wide=False):
         o = inner / 2 + wall / 2
         return [{"type": "box", "pos": (sx * o, 0, h / 2), "size": (wall, inner + 2 * wall, h)} for sx in (-1, 1)] + \
                [{"type": "box", "pos": (0, sy * o, h / 2), "size": (inner, wall, h)} for sy in (-1, 1)]
+    if kind == "ramp":       # 2026-12-17 (SIDES): a solid wedge (one tilted box reaching under the floor), a wall at
+        # its top end so nothing tumbles off backwards, and a curb on the floor at the right
+        R = RAMP
+        th = math.radians(R["deg"])
+        zb = R["za"] - (R["xb"] - R["xa"]) * math.tan(th)
+        L, T = (R["xb"] - R["xa"]) / math.cos(th), 7.0
+        mx, mz = (R["xa"] + R["xb"]) / 2, (R["za"] + zb) / 2
+        return [{"type": "box", "pos": (mx - T / 2 * math.sin(th), 0, mz - T / 2 * math.cos(th)),
+                 "size": (L, R["w"], T), "ry": R["deg"], "matte": True},
+                # a block under it with a vertical end face (the tilted box alone leaned back under the drop-off);
+                # widths differ a little: coplanar faces of overlapping boxes rendered pitch black in Cycles
+                {"type": "box", "pos": (mx, 0, (zb - 0.05) / 2), "size": (R["xb"] - R["xa"] - 0.02, R["w"] - 0.04, zb - 0.05), "ry": 0.0, "matte": True},
+                {"type": "box", "pos": (R["xa"] - 0.15, 0, (R["za"] + 0.7) / 2), "size": (0.3, R["w"] + 0.1, R["za"] + 0.7), "ry": 0.0, "matte": True},
+                {"type": "box", "pos": (R["curb_x"], 0, R["curb_h"] / 2), "size": (0.3, R["w"], R["curb_h"]), "ry": 0.0}]
     if kind == "press":      # a moving machine (lab3d_mj.PRESS): nothing static, the plate is simulated
         return []
     if kind == "pins":
@@ -215,7 +249,8 @@ GRID = {"softness": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100], "bounce": [0, 
         "gravity": [10, 25, 50, 75, 100, 150, 200, 300, 500, 700, 1000],
         "height": [1, 2, 5, 10, 20, 30, 50, 75, 100, 150, 200],
         "spin": [0, 60, 120, 180, 240, 300, 400, 500, 600, 800, 1000],
-        "size": [4, 5, 6, 7, 8, 10, 12, 15, 20, 28, 40]}
+        "size": [4, 5, 6, 7, 8, 10, 12, 15, 20, 28, 40],
+        "sides": [3, 4, 5, 6, 7, 8, 10, 12, 16, 20, 24]}
 
 
 MIN_DEFORM = 0.3   # owner 2026-12-16 "動きがなくなって単調": first vs last step must differ this much in how flat the
@@ -236,6 +271,9 @@ def deform_range(a, b):
 def outcome_differs(spec, fr_a, fr_b):
     """SIZE: the smallest and the biggest end in different places (a tiny cube drops through the gap / the grate to
     the floor, a big one stays on top) = a change in kind, even when both squash alike relative to their own size."""
+    if spec["exp"] == "sides":    # SIDES: where the wheel ends up (stuck at the top / down on the floor / at the curb)
+        a, b = fr_a.mean(1)[-1], fr_b.mean(1)[-1]
+        return float(np.hypot(a[0] - b[0], a[2] - b[2])) >= 1.5
     if spec["exp"] != "size":
         return False
     za, zb = fr_a.min(1)[-1, 2], fr_b.min(1)[-1, 2]   # where the body's bottom ends up
@@ -259,6 +297,8 @@ def stage_limit(size):
 
 
 def body_size(spec):
+    if spec.get("exp") == "sides":
+        return 2 * WHEEL_R
     return 1.4 if spec["obstacle"] == "stairs" else 2.0
 
 
@@ -323,6 +363,13 @@ def prepare(spec):
         spec.setdefault("lens", 26)
         spec.setdefault("cam_tz", 2.0)
         spec["cam_yaw"] = max(-0.15, min(0.15, spec["cam_yaw"]))
+    if spec["obstacle"] == "ramp":            # side-on shot of the whole run: wall, wedge, floor, curb
+        spec.setdefault("cam_r", 11.8)     # the whole 75 cm run fits the narrow 9:16 frame
+        spec.setdefault("lens", 28)
+        spec.setdefault("cam_h", 4.6)
+        spec.setdefault("cam_tz", 3.6)     # aim high: the drop starts below the HUD, the floor run fills the bottom
+        spec.setdefault("cam_tx", 0.0)
+        spec["cam_yaw"] = max(-0.12, min(0.12, spec["cam_yaw"]))
     if spec["obstacle"] == "edge":            # wider shot: the table edge, the drop to the floor and the end wall
         spec.setdefault("cam_r", 9.6)
         spec.setdefault("lens", 26)
@@ -359,6 +406,8 @@ def segment_physics(spec, k):
         tilt = tilt * 0.1      # set down flat: a tilted firm cube was squirted sideways out of the frame by the slam
     if bp.get("rigid") and spec["obstacle"] == "stairs":
         tilt = np.array([0.0, tilt[1], 0.0])         # planar motion: only a tilt about the y axis
+    if spec["exp"] == "sides":
+        return _sides_physics(spec, k, bp, cols, rng)
     x0 = -1.3 if spec["obstacle"] == "stairs" else 0.08
     y0 = 0.04
     if spec["obstacle"] in ("cup", "posts"):   # 2026-12-17: dropped dead centre: 1 mm off, a hard ball rolled over a
@@ -413,11 +462,40 @@ def segment_physics(spec, k):
     return {"frames": frames, "events": events, "verts": verts, "faces": np.array(F), "colliders": cols}
 
 
+def _sides_physics(spec, k, bp, cols, rng):
+    """SIDES: a hard N-sided wheel set down flat (one face down) at the top of the ramp / the stairs, axle along y,
+    planar motion (it rolls or it does not; nothing wanders toward the camera)."""
+    import lab3d_mj as M
+    n = int(spec["values"][k])
+    V, F = P.prism_mesh(max(3, min(n, 360)), WHEEL_R, WHEEL_D)
+    apo = WHEEL_R * math.cos(math.pi / max(3, n))           # centre to a flat face
+    if spec["obstacle"] == "ramp":
+        R = RAMP
+        th = math.radians(R["deg"])
+        x0 = R["xa"] + 0.95
+        z0 = R["za"] - (x0 - R["xa"]) * math.tan(th) + apo + 0.3 * WHEEL_R + 1.2   # a 12 cm fall
+        rot = (0.0, 0.0, 0.0)     # face down level: it lands on its downhill corner (a set-down, not a placement)
+    else:
+        x0, z0, rot = (-1.3 if spec["obstacle"] == "stairs" else 0.08), spec["drop"], (0.0, 0.0, 0.0)
+    seconds = seg_frames(spec, k) / FPS
+    r = M.simulate("prism", 2 * WHEEL_R, (x0, 0.0, z0), rot, (bp["vx"], 0, 0), (0, 0, 0), cols, seconds, fps=FPS,
+                   rigid=True, restitution=0.0, friction=0.9, gravity=1.0, mesh=(V, F), planar=True)
+    out = {"frames": r["frames"], "events": r["events"], "verts": r["verts"], "faces": np.array(F),
+           "colliders": cols, "size": 2 * WHEEL_R, "sharp": True}
+    if B.is_finale(spec, k):
+        out.update(B.exit_info(out, spec, FPS, axis=0, top=3.9, gone=4.8))
+    return out
+
+
 def key_frame(spec, phys):
     """The frame that sums the step up on its comparison card: the highest hop after the first impact (bounce),
     else the moment of strongest squash (deformation)."""
     if phys.get("burst_frame") is not None and phys.get("drops") is not None:
         return min(phys["burst_frame"] + 7, len(phys["frames"]) - 1)    # the chunks in mid-air
+    if spec["exp"] == "sides":      # where the wheel got to: the end of the step (the finale: just before it leaves)
+        if phys.get("burst_frame") is not None:
+            return max(0, phys["burst_frame"] - 4)
+        return min(SEG_FRAMES, len(phys["frames"])) - 1
     fr = phys["frames"][:SEG_FRAMES]
     c, ext = fr.mean(1), fr.max(1) - fr.min(1)
     ev = phys["events"]
@@ -452,7 +530,8 @@ def scene_json(spec, k, phys, seg_dir, res=RES, samples=8):
         # the press plate must never be the body's colour: safety yellow, or signal blue under a warm body
         "accent_rgb": (0.1, 0.45, 1.0) if pal["body"][1] > 0.35 and pal["body"][2] < 0.3 else (1.0, 0.62, 0.05),
         "mesh_npz": os.path.join(seg_dir, "mesh.npz"),
-        "body": {"rgb": pal["body"], "rough": 0.12, "coat": 1.0, "sss": 0.0},
+        "body": {"rgb": pal["body"], "rough": 0.12, "coat": 1.0, "sss": 0.0,
+                 **({"sharp": True} if phys.get("sharp") else {})},   # SIDES: corners must stay corners
         "camera": {"pos": cam, "target": (tx, 0, tz), "lens": spec.get("lens", 30)},
         # big soft key from above-front, two coloured rims behind aimed at the object (not at the wall, which
         # made hard diagonal light bands on the backdrop)
@@ -493,7 +572,7 @@ def render_segment(spec, k, work, res=RES, samples=8):
     json.dump({"key": key_frame(spec, phys)}, open(os.path.join(seg_dir, "key.json"), "w"))
     if B.is_finale(spec, k):
         json.dump({"t": phys.get("burst_t"), "word": B.FINALE[spec["exp"]]["word"], "kind": "exit" if
-                   spec["exp"] == "bounce" else "burst"}, open(os.path.join(seg_dir, "burst.json"), "w"))
+                   spec["exp"] in ("bounce", "sides") else "burst"}, open(os.path.join(seg_dir, "burst.json"), "w"))
     nf = seg_frames(spec, k)
     have = [f for f in range(1, nf + 1) if os.path.exists(os.path.join(seg_dir, f"f_{f:04d}.png"))]
     first = max(have) + 1 if have else 1

@@ -43,7 +43,7 @@ RECAP_S = 5.8   # time to compare the step cards (4.0 -> 5.8 on 12-17, < engine.
 OPEN_S = 4.0
 OUTRO_S = 10.0
 CRF = "18"
-EXP_WORD = {"softness": "SOFTNESS", "bounce": "BOUNCINESS", "gravity": "GRAVITY", "height": "DROP HEIGHT", "spin": "SPIN", "size": "SIZE"}
+EXP_WORD = {"softness": "SOFTNESS", "bounce": "BOUNCINESS", "gravity": "GRAVITY", "height": "DROP HEIGHT", "spin": "SPIN", "size": "SIZE", "sides": "SIDES"}
 OBJ = {"box": "JELLY CUBE", "sphere": "JELLY BALL"}
 OBST = {"spikes": "BED OF SPIKES", "stairs": "STAIRS", "pole": "ONE POLE", "pins": "BED OF NAILS",
         "blade": "KNIFE EDGE", "gap": "NARROW GAP", "balls": "STEEL BALLS", "press": "HYDRAULIC PRESS",
