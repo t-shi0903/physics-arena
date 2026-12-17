@@ -1,272 +1,288 @@
 {
-  "id": "2026-12-17q",
-  "posted_at": "2026-12-17T00:47:00+00:00",
-  "uploaded_at": "2026-12-14T02:54:45.535865+00:00",
-  "render": {
-    "duration": 27.17,
-    "winner": "POLAND",
-    "participants": [
-      "NORWAY",
-      "FINLAND",
-      "BELGIUM",
-      "POLAND",
-      "AUSTRIA",
-      "GERMANY",
-      "DENMARK",
-      "FRANCE"
-    ],
-    "ranking": [
-      "POLAND",
-      "FRANCE",
-      "GERMANY",
-      "FINLAND",
-      "BELGIUM",
-      "AUSTRIA",
-      "DENMARK",
-      "NORWAY"
-    ],
-    "land_share": {
-      "NORWAY": 0.0,
-      "FINLAND": 0.0,
-      "BELGIUM": 0.0,
-      "POLAND": 0.534,
-      "AUSTRIA": 0.0,
-      "GERMANY": 0.0,
-      "DENMARK": 0.0,
-      "FRANCE": 0.46
-    },
-    "cut_order": [
-      "NORWAY",
-      "DENMARK",
-      "AUSTRIA",
-      "BELGIUM",
-      "FINLAND",
-      "GERMANY"
-    ],
-    "world_check": {
-      "ok": true,
-      "problems": []
-    },
-    "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-17q.mp4.sheet.png",
-    "spec": {
-      "seed": 720,
-      "n": 8,
-      "league": true,
-      "participants": "countries",
-      "matchday": 11,
-      "countries": [
-        "NO",
-        "FI",
-        "BE",
-        "PL",
-        "AT",
-        "DE",
-        "DK",
-        "FR"
-      ],
-      "cta_text": "SUBSCRIBE to see who tops the table",
-      "start": "burst",
-      "_tuned": {
-        "end_t": 21.5,
-        "final_margin": 0.074,
-        "max_quiet": 3.84,
-        "pacing_ok": true,
-        "max_no_hit": 0.48,
-        "climax_ratio": 1.8,
-        "climax_ok": true,
-        "lead_changes": 14,
-        "escapes": 1
-      }
-    },
-    "sanity": {
-      "ok": true,
-      "problems": [],
-      "end_t": 21.502083333336962,
-      "max_step_px": 4.81,
-      "max_quiet": 3.84,
-      "pacing_ok": true,
-      "max_no_hit": 0.48,
-      "climax_ratio": 1.8,
-      "climax_ok": true,
-      "lead_changes": 14,
-      "escapes": 1
-    },
-    "layout_audit": {
-      "text_on_token": {
-        "seconds": 0.12,
-        "what": "NORWAY OUT!",
-        "at": 3.2
-      }
-    },
-    "league": {
-      "matchday": 11,
-      "gained": {
-        "PL": 10,
-        "FR": 6,
-        "DE": 4,
-        "FI": 2,
-        "BE": 1,
-        "AT": 0,
-        "DK": 0,
-        "NO": 0
-      },
-      "card": "/home/runner/work/physics-arena/physics-arena/out/2026-12-17q.mp4.card.mp4.png",
-      "table": [
-        [
-          "IE",
-          44
-        ],
-        [
-          "DK",
-          26
-        ],
-        [
-          "PL",
-          26
-        ],
-        [
-          "FR",
-          25
-        ],
-        [
-          "GB",
-          21
-        ],
-        [
-          "SE",
-          21
-        ],
-        [
-          "FI",
-          21
-        ],
-        [
-          "NO",
-          20
-        ],
-        [
-          "AT",
-          18
-        ],
-        [
-          "DE",
-          12
-        ],
-        [
-          "US",
-          11
-        ],
-        [
-          "BE",
-          8
-        ]
-      ],
-      "table_before": [
-        [
-          "IE",
-          44
-        ],
-        [
-          "DK",
-          26
-        ],
-        [
-          "GB",
-          21
-        ],
-        [
-          "SE",
-          21
-        ],
-        [
-          "NO",
-          20
-        ],
-        [
-          "FI",
-          19
-        ],
-        [
-          "FR",
-          19
-        ],
-        [
-          "AT",
-          18
-        ],
-        [
-          "PL",
-          16
-        ],
-        [
-          "US",
-          11
-        ],
-        [
-          "DE",
-          8
-        ],
-        [
-          "BE",
-          7
-        ]
-      ],
-      "playlist": "PLcGx75vRp3-g"
-    },
-    "cold_open": {
-      "seconds": 1.25,
-      "from": 13.8,
-      "headline": "PAINT THE WHOLE MAP!",
-      "source": "format",
-      "twist_shown": null,
-      "moment": "ko",
-      "slow_motion": true
-    },
-    "render_rules": "moments-endmosaic-bombpass-2026-12-14"
-  },
-  "scheduled": true,
-  "youtube": {
-    "video_id": "BssLtBCkKaQ",
-    "status": {
-      "uploadStatus": "uploaded",
-      "privacyStatus": "private",
-      "publishAt": "2026-12-17T00:47:00Z",
-      "license": "youtube",
-      "embeddable": true,
-      "publicStatsViewable": true,
-      "selfDeclaredMadeForKids": false
-    },
-    "title": "8 flags, one map, nobody shares · Matchday 11"
-  },
-  "thumb_test": {
-    "kind": "short",
-    "arms": [
-      "action",
-      "hook"
-    ],
-    "current": "action",
-    "log": [],
-    "hook": {
-      "headline": "PAINT THE WHOLE MAP!",
-      "kicker": "MATCHDAY 11",
-      "source": "format"
-    },
-    "files": {
-      "hook": "thumbs/hook.jpg",
-      "action": "thumbs/action.jpg",
-      "closeup": "thumbs/closeup.jpg"
-    }
-  },
-  "thumbnail": {
-    "ok": true
-  },
-  "pending": [
-    "first_comment",
-    "playlist",
-    "link_next",
-    "social"
+ "id": "2026-12-17q",
+ "posted_at": "2026-12-17T00:47:00+00:00",
+ "uploaded_at": "2026-12-14T02:54:45.535865+00:00",
+ "render": {
+  "duration": 27.17,
+  "winner": "POLAND",
+  "participants": [
+   "NORWAY",
+   "FINLAND",
+   "BELGIUM",
+   "POLAND",
+   "AUSTRIA",
+   "GERMANY",
+   "DENMARK",
+   "FRANCE"
   ],
-  "related_video": "50qwkuBqlbU",
-  "related_arm": "series",
-  "related_set_at": "2026-12-16T07:00:37+00:00"
+  "ranking": [
+   "POLAND",
+   "FRANCE",
+   "GERMANY",
+   "FINLAND",
+   "BELGIUM",
+   "AUSTRIA",
+   "DENMARK",
+   "NORWAY"
+  ],
+  "land_share": {
+   "NORWAY": 0.0,
+   "FINLAND": 0.0,
+   "BELGIUM": 0.0,
+   "POLAND": 0.534,
+   "AUSTRIA": 0.0,
+   "GERMANY": 0.0,
+   "DENMARK": 0.0,
+   "FRANCE": 0.46
+  },
+  "cut_order": [
+   "NORWAY",
+   "DENMARK",
+   "AUSTRIA",
+   "BELGIUM",
+   "FINLAND",
+   "GERMANY"
+  ],
+  "world_check": {
+   "ok": true,
+   "problems": []
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-17q.mp4.sheet.png",
+  "spec": {
+   "seed": 720,
+   "n": 8,
+   "league": true,
+   "participants": "countries",
+   "matchday": 11,
+   "countries": [
+    "NO",
+    "FI",
+    "BE",
+    "PL",
+    "AT",
+    "DE",
+    "DK",
+    "FR"
+   ],
+   "cta_text": "SUBSCRIBE to see who tops the table",
+   "start": "burst",
+   "_tuned": {
+    "end_t": 21.5,
+    "final_margin": 0.074,
+    "max_quiet": 3.84,
+    "pacing_ok": true,
+    "max_no_hit": 0.48,
+    "climax_ratio": 1.8,
+    "climax_ok": true,
+    "lead_changes": 14,
+    "escapes": 1
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "end_t": 21.502083333336962,
+   "max_step_px": 4.81,
+   "max_quiet": 3.84,
+   "pacing_ok": true,
+   "max_no_hit": 0.48,
+   "climax_ratio": 1.8,
+   "climax_ok": true,
+   "lead_changes": 14,
+   "escapes": 1
+  },
+  "layout_audit": {
+   "text_on_token": {
+    "seconds": 0.12,
+    "what": "NORWAY OUT!",
+    "at": 3.2
+   }
+  },
+  "league": {
+   "matchday": 11,
+   "gained": {
+    "PL": 10,
+    "FR": 6,
+    "DE": 4,
+    "FI": 2,
+    "BE": 1,
+    "AT": 0,
+    "DK": 0,
+    "NO": 0
+   },
+   "card": "/home/runner/work/physics-arena/physics-arena/out/2026-12-17q.mp4.card.mp4.png",
+   "table": [
+    [
+     "IE",
+     44
+    ],
+    [
+     "DK",
+     26
+    ],
+    [
+     "PL",
+     26
+    ],
+    [
+     "FR",
+     25
+    ],
+    [
+     "GB",
+     21
+    ],
+    [
+     "SE",
+     21
+    ],
+    [
+     "FI",
+     21
+    ],
+    [
+     "NO",
+     20
+    ],
+    [
+     "AT",
+     18
+    ],
+    [
+     "DE",
+     12
+    ],
+    [
+     "US",
+     11
+    ],
+    [
+     "BE",
+     8
+    ]
+   ],
+   "table_before": [
+    [
+     "IE",
+     44
+    ],
+    [
+     "DK",
+     26
+    ],
+    [
+     "GB",
+     21
+    ],
+    [
+     "SE",
+     21
+    ],
+    [
+     "NO",
+     20
+    ],
+    [
+     "FI",
+     19
+    ],
+    [
+     "FR",
+     19
+    ],
+    [
+     "AT",
+     18
+    ],
+    [
+     "PL",
+     16
+    ],
+    [
+     "US",
+     11
+    ],
+    [
+     "DE",
+     8
+    ],
+    [
+     "BE",
+     7
+    ]
+   ],
+   "playlist": "PLcGx75vRp3-g"
+  },
+  "cold_open": {
+   "seconds": 1.25,
+   "from": 13.8,
+   "headline": "PAINT THE WHOLE MAP!",
+   "source": "format",
+   "twist_shown": null,
+   "moment": "ko",
+   "slow_motion": true
+  },
+  "render_rules": "moments-endmosaic-bombpass-2026-12-14"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "BssLtBCkKaQ",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-17T00:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "8 flags, one map, nobody shares · Matchday 11"
+ },
+ "thumb_test": {
+  "kind": "short",
+  "arms": [
+   "action",
+   "hook"
+  ],
+  "current": "action",
+  "log": [],
+  "hook": {
+   "headline": "PAINT THE WHOLE MAP!",
+   "kicker": "MATCHDAY 11",
+   "source": "format"
+  },
+  "files": {
+   "hook": "thumbs/hook.jpg",
+   "action": "thumbs/action.jpg",
+   "closeup": "thumbs/closeup.jpg"
+  }
+ },
+ "thumbnail": {
+  "ok": true
+ },
+ "pending": [],
+ "related_video": "50qwkuBqlbU",
+ "related_arm": "series",
+ "related_set_at": "2026-12-16T07:00:37+00:00",
+ "first_comment": "Ugx4sVRx0ItZYSxtVR94AaABAg",
+ "playlist": {
+  "World League": "UExjR3g3NXZScDMtZy41Mzk2QTAxMTkzNDk4MDhF"
+ },
+ "link_next": {
+  "next_on_prev": {
+   "updated": true
+  },
+  "prev_on_this": {
+   "unchanged": true
+  }
+ },
+ "social": {
+  "facebook": {
+   "video_id": "1866749841201647"
+  },
+  "instagram": {
+   "media_id": "18121252739148790"
+  }
+ },
+ "chore_tries": 1
 }
