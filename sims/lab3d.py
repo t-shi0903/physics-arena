@@ -267,7 +267,10 @@ def prepare(spec):
 def segment_physics(spec, k):
     bp = body_params(spec, k)
     v = bp["soft"]
-    rng = np.random.default_rng(spec.get("seed", 1) * 31 + k)
+    # rng_step (long-form, 2026-12-17): every step of one experiment uses the same random tilt/obstacle, so only the
+    # variable changes AND the values picked at queue time (lab3d_long.pick_values) are exactly what gets rendered
+    # (19L failed twice: picked with step 2's random tilt, rendered with step k's -> "left the stage")
+    rng = np.random.default_rng(spec.get("seed", 1) * 31 + spec.get("rng_step", k))
     cols = obstacle(spec["obstacle"], rng, wide=spec.get("engine", ENGINE) == "mj")
     tilt = np.array(spec["tilt"]) + rng.uniform(-0.05, 0.05, 3)
     if bp.get("rigid") and spec["exp"] == "softness" and spec.get("engine", ENGINE) == "mj":

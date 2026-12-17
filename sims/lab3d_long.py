@@ -38,8 +38,8 @@ FPS = L.FPS
 W, H = 1920, 1080
 RES = (1280, 720)          # Blender size (same pixel count as the Shorts' 720x1280), upscaled 1.5x at compose
 INTRO_S = 2.6
-SLOMO_F = 64              # source frames of the max-value impact replayed at half speed (4.3 s): the climax (was 48; 12-16 the long keeps only changing steps, so the climax gets the time)
-RECAP_S = 4.0   # 12-16: a beat longer to compare the cards (and keeps the 20-experiment long safely over 480 s)
+SLOMO_F = 88              # source frames of the max-value impact replayed at half speed (5.9 s): the climax (48 -> 64 on 12-16; 88 on 12-17: the stricter 12-17 checks keep 18 experiments, and the slow-mo is the best part)
+RECAP_S = 5.8   # time to compare the step cards (4.0 -> 5.8 on 12-17, < engine.MAX_QUIET 6.0, with SLOMO_F keeps the long over 480 s)
 OPEN_S = 4.0
 OUTRO_S = 10.0
 CRF = "18"
@@ -61,6 +61,8 @@ def experiments(spec):
         # values: the steps picked at queue time (pick_values: only steps that LOOK different from the one before,
         # owner 2026-12-16 "変化がわからん部分も長尺にしちゃってて意味ない"); items before that ran all 11 grid values
         s["values"] = list(e.get("values") or L.GRID.get(s["exp"]) or s["values"])
+        if s.get("engine") == "mj":
+            s["rng_step"] = RNG_STEP     # same tilt/obstacle in every step = what pick_values simulated (12-17)
         # 16:9: Blender fits the sensor to the WIDTH, so the portrait lens would crop the drop; a shorter lens keeps
         # the same height in view and shows more of the studio left and right
         s["lens"] = round(s.get("lens", 30) * 0.85, 1)
@@ -557,27 +559,41 @@ def compose(spec, work, out_mp4):
     exps = experiments(spec)
     have = {e: {k: glob.glob(os.path.join(work, "seg*", f"e{e}_step{k}.mp4")) for k in range(len(s["values"]))}
             for e, s in enumerate(exps)}
-    avail = [e for e in have if all(have[e].values())]     # numbered on screen among the ones that rendered
+    # 2026-12-17: an experiment that fails its checks is LEFT OUT (chunk<e>/dropped.json) instead of failing the whole
+    # 2-h render (19L failed twice on 7 of 20 experiments); sanity then only needs the rest to fill >= 480 s
+    checks = {}
+    for e, s in enumerate(exps):
+        mp4 = os.path.join(work, f"chunk{e}", "chunk.mp4")
+        if not all(have[e].values()) or os.path.exists(mp4 + ".json"):
+            continue
+        problems = []
+        for c in glob.glob(os.path.join(work, "seg*", f"e{e}_part*_checks.json")):
+            for pr in json.load(open(c)).get("problems", []):
+                if pr.endswith("left the stage"):   # re-check with the current rule (renders may be older)
+                    k = int(pr.split("step ")[1].split(":")[0])
+                    problems += check_physics(L.segment_physics(s, k), f"step {k}")
+                else:
+                    problems.append(pr)
+        total = contrast_of(s)
+        if total < L.MIN_TOTAL:
+            problems.append(f"0% and 100% look alike ({total:.2f})")
+        checks[e] = (problems, total)
+        if problems:
+            os.makedirs(os.path.dirname(mp4), exist_ok=True)
+            json.dump({"problems": problems, "contrast": total}, open(os.path.join(work, f"chunk{e}", "dropped.json"), "w"))
+            print(f"experiment {e}: left out {problems}", file=sys.stderr)
+    avail = [e for e in have if all(have[e].values())         # numbered on screen among the ones that are shown
+             and not os.path.exists(os.path.join(work, f"chunk{e}", "dropped.json"))]
     for e, s in enumerate(exps):
         mp4 = os.path.join(work, f"chunk{e}", "chunk.mp4")
         steps = have[e]
-        if all(steps.values()) and not os.path.exists(mp4 + ".json"):
+        if e in avail and not os.path.exists(mp4 + ".json"):
             fr = os.path.join(work, f"chunk{e}", "frames")
-            problems = []
+            problems, total = checks[e]
             for k, (v, *_) in steps.items():
                 decode_step(v, os.path.join(fr, f"seg{k}"))
                 for f in ("events.json", "key.json"):
                     shutil.copy(v.replace(".mp4", f"_{f}"), os.path.join(fr, f"seg{k}", f))
-            for c in glob.glob(os.path.join(work, "seg*", f"e{e}_part*_checks.json")):
-                for pr in json.load(open(c)).get("problems", []):
-                    if pr.endswith("left the stage"):   # re-check with the current rule (renders may be older)
-                        k = int(pr.split("step ")[1].split(":")[0])
-                        problems += check_physics(L.segment_physics(s, k), f"step {k}")
-                    else:
-                        problems.append(pr)
-            total = contrast_of(s)
-            if total < L.MIN_TOTAL:
-                problems.append(f"0% and 100% look alike ({total:.2f})")
             json.dump({"problems": problems, "contrast": total}, open(os.path.join(fr, "checks.json"), "w"))
             compose_chunk(s, avail.index(e), len(avail), fr, mp4)
             shutil.rmtree(fr, ignore_errors=True)
@@ -674,10 +690,15 @@ def sanity(spec):
             pass
     work = os.environ.get("LAB3D_LONG_WORK")
     problems, hits, t0 = [], [], OPEN_S
+    dropped = []
     if work:     # compose job: verdicts of the chunks that were rendered
         n_ok = 0
         for e in range(len(spec["experiments"])):
             f = os.path.join(work, f"chunk{e}", "chunk.mp4.json")
+            d = os.path.join(work, f"chunk{e}", "dropped.json")
+            if os.path.exists(d):
+                dropped.append({"exp": e, **json.load(open(d))})
+                continue
             if not os.path.exists(f):
                 continue
             c = json.load(open(f))
@@ -685,8 +706,8 @@ def sanity(spec):
             problems += [f"exp {e}: {p}" for p in c.get("problems", [])]
             hits += [t0] + [t0 + h for h in c.get("hits", [])]
             t0 += c["seconds"]
-        if n_ok < max(1, len(spec["experiments"]) - 3):
-            problems.append(f"only {n_ok} of {len(spec['experiments'])} experiments rendered")
+        if n_ok < max(1, len(spec["experiments"]) // 2):
+            problems.append(f"only {n_ok} of {len(spec['experiments'])} experiments rendered and passed")
     else:        # local: simulate everything (slow, ~1 min per experiment)
         for i, s in enumerate(experiments(spec)):
             for k in range(len(s["values"])):
@@ -697,9 +718,12 @@ def sanity(spec):
             t0 += chunk_seconds(s)
     rep = E.pacing(sorted(hits), t0, None, start=1.0)
     rep.update({"climax_ok": True, "climax_ratio": 9.9, "note": "every experiment ends on its most extreme value"})
-    rep["problems"] = problems
-    rep["ok"] = not problems and rep["pacing_ok"]
     rep["seconds"] = round(t0 + OUTRO_S, 1)
+    if rep["seconds"] < MIN_LONG_S:
+        problems.append(f"only {rep['seconds']} s after leaving out failed experiments (need {MIN_LONG_S})")
+    rep["problems"] = problems
+    rep["dropped"] = dropped
+    rep["ok"] = not problems and rep["pacing_ok"]
     return rep
 
 
@@ -717,6 +741,7 @@ FIRST_LONG = [   # 13 combos whose 0 % vs 100 % differ clearly in 11 steps (cont
 # result looks clearly different from the previous kept one (lab3d._dist >= LONG_STEP body sizes: the Shorts need
 # 0.2 between 5 steps; 0.08-0.15 looked identical), always ends on the max, and is dropped with fewer than MIN_STEPS.
 LONG_STEP = 0.3
+RNG_STEP = 2       # every step of a long experiment uses step 2's random tilt/obstacle (lab3d.segment_physics rng_step)
 MIN_STEPS, MAX_STEPS = 3, 7   # 3 is fine when each jump is a clear change (press sphere 0 -> 10 -> 100)
 CANDIDATES = [   # (exp, obstacle, shape); MuJoCo engine; tried in order until TARGET_S of video is filled
     ("softness", "press", "box"), ("gravity", "balls", "sphere"), ("softness", "grid", "box"),
@@ -733,17 +758,21 @@ CANDIDATES = [   # (exp, obstacle, shape); MuJoCo engine; tried in order until T
     ("gravity", "spikes", "box"), ("softness", "blade", "box"), ("height", "blade", "sphere"),
     ("softness", "pins", "box"), ("gravity", "pole", "box"), ("height", "gap", "sphere"),
 ]
+MIN_LONG_S = 480   # produce.LIMITS["long"][0] (8 min = mid-roll ads)
 TARGET_S = 500     # content seconds (+ outro) -> ~8.5 min; the lab channel cannot post > 15 min
 
 
 def pick_values(e):
     """Grid values of experiment e (dict exp/obstacle/shape/seed, engine mj) that each look different."""
     s = L.prepare(dict(e, engine="mj"))
+    s["rng_step"] = RNG_STEP
     import lab3d_mj as M
     grid, C, D = [], [], []
     for v in L.GRID[s["exp"]]:
         s["values"] = [v] * 5
-        ph = L.segment_physics(s, 2)
+        # simulated as the LAST step (longest clip): the 12-16 picks ran step 2's shorter clip and missed bodies that
+        # leave the set later in the clip (19L "left the stage" x7)
+        ph = L.segment_physics(s, 4)
         if check_physics(ph, "") or max(M.penetration(ph["verts"], ph["faces"], ph["colliders"], L.body_size(s),
                                                      every=3)) > M.PEN_MAX:
             continue                       # a value that clips / leaves the set / never hits is never shown
@@ -756,6 +785,8 @@ def pick_values(e):
     if s["exp"] != "bounce" and L.deform_range(D[0], D[-1]) < L.MIN_DEFORM:
         return [], []                      # monotone (owner 2026-12-16): min and max end up the same shape
     sz = L.body_size(s)
+    if L._dist(C[0], C[-1], sz) < L.MIN_TOTAL:
+        return [], []                      # first and last look alike (compose rejects < MIN_TOTAL; 19L exp 19)
     keep = [0]
     for i in range(1, len(grid)):
         if L._dist(C[keep[-1]], C[i], sz) >= LONG_STEP:
@@ -772,6 +803,23 @@ def pick_values(e):
     return [grid[i] for i in keep], steps
 
 
+def verify(ex):
+    """The render-time checks (check_physics of every step + first-vs-last contrast), run on the exact steps that
+    will be rendered: queue time must reject what the render jobs would reject 2 h later."""
+    s = experiments({"experiments": [ex], "engine": "mj"})[0]
+    bad = []
+    for k in range(len(s["values"])):
+        bad += check_physics(L.segment_physics(s, k), f"step {k}")
+    if contrast_of(s) < L.MIN_TOTAL:
+        bad.append("0% and 100% look alike")
+    return bad
+
+
+def _pick_checked(b):
+    vals, steps = pick_values(b)
+    return vals, steps, (verify(dict(b, values=vals)) if len(vals) >= MIN_STEPS else [])
+
+
 def plan(combos=None, target_s=TARGET_S, log=print):
     """Experiments for one long video: candidates in order, each with its picked values, until target_s is filled."""
     import zlib
@@ -781,7 +829,7 @@ def plan(combos=None, target_s=TARGET_S, log=print):
             for (e, o, sh) in combos]
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(int(os.environ.get("LAB3D_WORKERS", os.cpu_count() or 2))) as ex_:
-        futs = [ex_.submit(pick_values, b) for b in base]
+        futs = [ex_.submit(_pick_checked, b) for b in base]
         res = []
         for f in futs:
             try:
@@ -795,12 +843,15 @@ def plan(combos=None, target_s=TARGET_S, log=print):
         if isinstance(r, Exception):
             log(f"skip {e}/{o}/{sh}: {r}")
             continue
-        vals, steps = r
+        vals, steps, bad = r
         if len(vals) < MIN_STEPS:
             log(f"skip {e}/{o}/{sh}: only {len(vals)} visibly different steps {vals}")
             continue
         ex["values"] = vals
         ex["step_contrast"] = steps
+        if bad:
+            log(f"skip {e}/{o}/{sh}: {bad}")
+            continue
         s = L.prepare(dict(ex))
         t += chunk_seconds(s)
         out.append(ex)

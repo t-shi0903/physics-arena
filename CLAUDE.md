@@ -130,7 +130,7 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   localizations, health.py [3D] checks, sister-channel lines in both descriptions, no custom-thumbnail calls on lab
   (refused pre-phone-verification; `LAB_THUMBS=1`). **3D long-form** = `sims/lab3d_long.py` (16:9, 13 experiments x 11
   steps + slow motion, ~8.6 min, <15 min because lab cannot post longer; render3d.yml one job per experiment ~2 h;
-  `python sims/lab3d_long.py make <id>` picks ~20 experiments and, per experiment, only the steps that LOOK different (`pick_values`, owner 2026-12-16: "変化がわからん部分は意味ない"; ~40 min on 4 cores)). Lab related videos:
+  `python sims/lab3d_long.py make <id>` picks ~20 experiments and, per experiment, only the steps that LOOK different (`pick_values`, owner 2026-12-16: "変化がわからん部分は意味ない"; ~40 min on 4 cores; since 2026-12-17 every step of an experiment shares one random setup (`rng_step`) and the picks pass the exact render checks, and compose leaves out an experiment that still fails instead of failing the 2-h render — 19L failed twice that way)). Lab related videos:
   `PA_DATA=channels/lab python pipeline/related.py`.
 - **Early-stall watch (owner 2026-12-13: "こういうのもしっかり分析して改善", `pipeline/early.py`)**: produce samples every
   public Short's views every ~30 min for 72 h (`results/early.json`) and compares them with the usual views at the same
