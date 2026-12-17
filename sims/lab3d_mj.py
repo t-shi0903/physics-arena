@@ -333,7 +333,12 @@ def simulate(shape, size, pos, rot, vel, spin, cols, seconds, fps=30, soft=0.5, 
         E = young_of(soft)
         # material damping: firm rubber rings a little, jelly wobbles a few times and settles (no endless jiggle)
         damp = 0.001 + 0.0025 * soft
+        # the floor and the obstacles get the SAME contact as the jelly (2026-12-17): MuJoCo averages the solref /
+        # solimp of the two sides, so the default geom contact (0.02 s) made every jelly contact ~5x softer than
+        # intended: at 12 g the jelly sank 2.4 cm into the floor and squeezed through the grate; a 200 m drop
+        # went 14 cm into the floor
         xml = f"""<mujoco><option timestep="{dt}" gravity="0 0 {-g}" integrator="discrete" solver="Newton"/>
+ <default><geom solref="{tc:.5f} 1" solimp="0.95 0.99 0.0005"/></default>
  <asset>{assets}</asset><worldbody><geom type="plane" size="5 5 .1"/>{geoms}
  <flexcomp name="b" type="direct" dim="3" radius="{r * s:.5f}" mass="{mass:.4f}" dof="full"
    point="{_f(P0.ravel())}" element="{' '.join(map(str, tets.ravel()))}">
@@ -364,15 +369,32 @@ def simulate(shape, size, pos, rot, vel, spin, cols, seconds, fps=30, soft=0.5, 
     else:
         nb = 6 if rigid else len(data.qvel)
     mujoco.mj_forward(model, data)
-    steps = max(1, int(round(1.0 / fps / dt)))
     frames, contacts, events = [], [], []
     last_touch, last_ev, prev_v = -1.0, -1.0, v0.copy()
     cur_b = None
     in_touch = False
     if rigid:
         pts = V[:: max(1, len(V) // 400)]   # NB biased sample: only for shapes/contrast, not the centre
+    base_dt, cur_tc = dt, None
     for f in range(int(round(seconds * fps))):
-        for j in range(steps):
+        t_end = (f + 1) / fps
+        while data.time < t_end - 1e-9:
+            h = base_dt
+            if not rigid:
+                # fast impacts (2026-12-17: a 200 m drop hits at 62 m/s): with a fixed 1 ms step the jelly moved 6 cm
+                # per step (3x a vertex ball) and with a fixed 2 ms contact it went 5-14 cm into the floor. While the
+                # body is fast, the step keeps any vertex to <= 0.3 ball radii per step and the contact time shrinks
+                # with the speed (same squash depth as a 5 m/s landing); both go back once it has slowed down.
+                vmax = float(np.sqrt((data.qvel[:nb].reshape(-1, 3) ** 2).sum(1).max()))
+                tcv = min(tc, tc * 5.0 / max(vmax, 1e-6))
+                tcv = max(tcv, 4e-5)
+                if cur_tc is None or abs(tcv - cur_tc) > 0.15 * cur_tc:
+                    model.geom_solref[:, 0] = tcv
+                    model.flex_solref[:, 0] = tcv
+                    cur_tc = tcv
+                h = max(2e-5, min(base_dt, cur_tc / 2, 0.3 * r * s / max(vmax, 1e-6)))
+            rem = t_end - data.time
+            model.opt.timestep = rem if rem < 1.5 * h else h     # land exactly on the frame time
             if planar and rigid:
                 data.qvel[1] = 0.0
                 data.qvel[3] = data.qvel[5] = 0.0

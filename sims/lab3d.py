@@ -196,6 +196,7 @@ GRID = {"softness": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100], "bounce": [0, 
 
 MIN_DEFORM = 0.3   # owner 2026-12-16 "動きがなくなって単調": first vs last step must differ this much in how flat the
                    # body gets (peak) or stays (end), height ratios; bounciness is judged by its hops instead
+PHYS_VERSION = "contact-2026-12-17"   # lab3dgen tuned cache key: floor/obstacle contact = jelly contact + fast-impact steps
 
 
 def deform(fr):
