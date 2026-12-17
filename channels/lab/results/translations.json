@@ -1,4 +1,18 @@
 {
+"0 vs 5000 RPM: the same jelly spun faster and faster before it lands. Real physics, rendered in 3D. Newest first.": {
+"ar": "0 vs 5000 RPM: نفس الجيلي يدور أسرع فأسرع قبل أن يهبط. فيزياء حقيقية، معروضة بتقنية ثلاثية الأبعاد. الأحدث أولاً.",
+"de": "0 vs 5000 RPM: derselbe Wackelpudding dreht sich immer schneller, bevor er landet. Echte Physik, in 3D gerendert. Neueste zuerst.",
+"es": "0 vs 5000 RPM: la misma gelatina girando cada vez más rápido antes de aterrizar. Física real, renderizada en 3D. Lo más nuevo primero.",
+"fr": "0 vs 5000 RPM : la même gelée tourne de plus en plus vite avant de se poser. De la vraie physique, rendue en 3D. Les plus récents d'abord.",
+"hi": "0 vs 5000 RPM: वही जेली उतरने से पहले लगातार तेज़ घूमती है। असली फ़िज़िक्स, 3D में रेंडर। नया पहले।",
+"id": "0 vs 5000 RPM: jelly yang sama berputar makin cepat sebelum mendarat. Fisika sungguhan, dirender dalam 3D. Terbaru dulu.",
+"it": "0 vs 5000 RPM: la stessa gelatina gira sempre più veloce prima di atterrare. Fisica reale, resa in 3D. I più recenti per primi.",
+"ja": "0 vs 5000 RPM：同じゼリーが着地する前にどんどん速く回る。本物の物理を3Dで再現。新しい順。",
+"ko": "0 vs 5000 RPM: 같은 젤리가 착지하기 전까지 점점 더 빠르게 돕니다. 진짜 물리를 3D로 구현. 최신순.",
+"pt": "0 vs 5000 RPM: a mesma gelatina girando cada vez mais rápido antes de cair. Física real, renderizada em 3D. Os mais novos primeiro.",
+"tr": "0 vs 5000 RPM: aynı jöle yere inmeden önce giderek daha hızlı dönüyor. Gerçek fizik, 3B olarak çizildi. En yeniler önce.",
+"vi": "0 vs 5000 RPM: cùng một miếng thạch quay ngày càng nhanh trước khi chạm đất. Vật lý thật, dựng hình 3D. Mới nhất lên đầu."
+},
 "0% to MAX in 11 Steps: 13 Satisfying 3D Physics Experiments": {
 "ar": "من 0% إلى الحد الأقصى في 11 خطوة: 13 تجربة فيزياء ثلاثية الأبعاد مُرضية",
 "de": "Von 0% auf MAXIMUM in 11 Schritten: 13 befriedigende 3D-Physikexperimente",
@@ -782,6 +796,20 @@
 "pt": "Maciez: Cubo de gelatina vs Grade de aço",
 "tr": "Yumuşaklık: Jöle Küp vs Çelik Izgara",
 "vi": "Độ mềm: Khối thạch vs Lưới thép"
+},
+"Spin Experiments": {
+"ar": "تجارب الدوران",
+"de": "Rotations-Experimente",
+"es": "Experimentos de giro",
+"fr": "Expériences de rotation",
+"hi": "स्पिन प्रयोग",
+"id": "Eksperimen Putaran",
+"it": "Esperimenti di rotazione",
+"ja": "回転実験",
+"ko": "회전 실험",
+"pt": "Experimentos de rotação",
+"tr": "Dönüş Deneyleri",
+"vi": "Thí nghiệm quay"
 },
 "What 1000% Softness Does to a Ball on a Table Edge": {
 "ar": "ماذا يفعل ليونة 1000% بكرة على حافة طاولة",
