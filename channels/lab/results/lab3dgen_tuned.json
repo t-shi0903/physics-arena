@@ -27,5 +27,11 @@
   10.0,
   50.0,
   200.0
- ]
+ ],
+ "softness/grid/box/69101/": null,
+ "softness/grid/sphere/84826/": null,
+ "bounce/pole/box/95763/": null,
+ "bounce/pins/sphere/95799/": null,
+ "gravity/pole/box/41599/": null,
+ "gravity/pole/sphere/60878/": null
 }
