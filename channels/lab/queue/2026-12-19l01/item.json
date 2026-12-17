@@ -1,0 +1,55 @@
+{
+ "id": "2026-12-19l01",
+ "sim": "lab3d",
+ "spec": {
+  "exp": "softness",
+  "obstacle": "balls",
+  "shape": "sphere",
+  "palette": "violet",
+  "seed": 52397,
+  "render_id": "2026-12-19l01",
+  "cold_open": false,
+  "values": [
+   0.0,
+   10.0,
+   40.0,
+   70.0,
+   100.0
+  ]
+ },
+ "variant_key": "lab3d:softness:balls:sphere",
+ "meta": {
+  "title": "Jelly Ball vs a Carpet of Steel Balls: 0% to 1000% Softness",
+  "thumb_text": "0% VS 1000% SOFTNESS",
+  "lead": "What does softness really do? A jelly ball meets a carpet of steel balls at 0%, then step by step up to 1000%.",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "3d",
+   "softness",
+   "blender"
+  ],
+  "first_comment": "Place your bets: which percent breaks first?"
+ },
+ "labels": {
+  "format": "lab3d",
+  "rule": "lab3d_softness",
+  "rule_detail": "balls/sphere",
+  "participants": "object",
+  "physics": "mujoco",
+  "n": 1,
+  "hook": "percent_sweep",
+  "ending": "punchline_burst",
+  "finale": "on",
+  "role": "exploit",
+  "pilot": "lab3d",
+  "pilot_n": 17,
+  "render": "blender_cycles",
+  "length_target_s": 18,
+  "cold_open": "off",
+  "source": "lab3dgen.top_up",
+  "novelty": "new_format"
+ },
+ "hypothesis": "3D の1物体実験（0%→100%）は2Dの乱戦より『視聴を続けた割合』とヒット率（7日で1万回）が高い（ジャンル調査 2026-12-14）。パイロット10本で判定。"
+}

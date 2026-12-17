@@ -1,0 +1,39 @@
+{
+ "softness/blade/box/68470/": null,
+ "softness/blade/sphere/89291/": null,
+ "softness/gap/sphere/48096/": null,
+ "softness/balls/box/66026/": null,
+ "softness/balls/sphere/52397/": [
+  0.0,
+  10.0,
+  40.0,
+  70.0,
+  100.0
+ ],
+ "softness/grid/box/69101/": null,
+ "softness/grid/sphere/84826/": null,
+ "softness/press/box/83092/": null,
+ "softness/press/sphere/92880/": null,
+ "bounce/pole/box/95763/": null,
+ "bounce/pins/sphere/95799/": null,
+ "bounce/grid/box/11715/": null,
+ "bounce/grid/sphere/4211/": null,
+ "height/stairs/box/81157/": null,
+ "height/stairs/sphere/14853/": null,
+ "height/pole/box/89562/": null,
+ "height/balls/box/9514/": [
+  1.0,
+  5.0,
+  10.0,
+  50.0,
+  200.0
+ ],
+ "height/grid/box/50538/": [
+  1.0,
+  2.0,
+  5.0,
+  50.0,
+  200.0
+ ],
+ "height/grid/sphere/11909/": null
+}
