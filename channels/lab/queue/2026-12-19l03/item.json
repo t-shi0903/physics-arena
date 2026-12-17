@@ -2,40 +2,40 @@
  "id": "2026-12-19l03",
  "sim": "lab3d",
  "spec": {
-  "exp": "height",
-  "obstacle": "balls",
+  "exp": "spin",
+  "obstacle": "grid",
   "shape": "box",
-  "palette": "lime",
-  "seed": 9514,
+  "palette": "gold",
+  "seed": 71217,
   "render_id": "2026-12-19l03",
   "cold_open": false,
   "values": [
-   1.0,
-   5.0,
-   10.0,
-   50.0,
-   200.0
+   0.0,
+   120.0,
+   300.0,
+   600.0,
+   1000.0
   ]
  },
- "variant_key": "lab3d:height:balls:box",
+ "variant_key": "lab3d:spin:grid:box",
  "meta": {
-  "title": "Jelly Cube vs a Carpet of Steel Balls: 1 m to 1000 m Drop Height",
-  "thumb_text": "1 m VS 1000 m DROP HEIGHT",
-  "lead": "What does drop height really do? A jelly cube meets a carpet of steel balls at 1 m, then step by step up to 1000 m.",
+  "title": "What 5000 RPM Spin Does to a Cube on a Steel Grate",
+  "thumb_text": "0 RPM VS 5000 RPM SPIN",
+  "lead": "What does spin really do? A jelly cube meets a steel grate at 0 RPM, then step by step up to 5000 RPM.",
   "tags": [
    "physics",
    "simulation",
    "satisfying",
    "3d",
-   "drop height",
+   "spin",
    "blender"
   ],
-  "first_comment": "The last step is why we can't have nice things."
+  "first_comment": "No objects were harmed. Several were deeply inconvenienced."
  },
  "labels": {
   "format": "lab3d",
-  "rule": "lab3d_height",
-  "rule_detail": "balls/box",
+  "rule": "lab3d_spin",
+  "rule_detail": "grid/box",
   "participants": "object",
   "physics": "mujoco",
   "n": 1,
@@ -44,7 +44,7 @@
   "finale": "on",
   "role": "exploit",
   "pilot": "lab3d",
-  "pilot_n": 20,
+  "pilot_n": 48,
   "render": "blender_cycles",
   "length_target_s": 18,
   "cold_open": "off",

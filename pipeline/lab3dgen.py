@@ -114,6 +114,16 @@ def tuned_raw(exp, obst, shape, seed):
         if np.abs(fr.mean(1)[:, :2]).max() > 5.0:
             print(f"lab3dgen: {exp}/{obst}/{shape} leaves the stage at {spec['values'][k]}; skipped")
             return None
+        if fr[:, :, 2].min() < -0.05:   # 2026-12-17: 19l02 passed here, then failed render3d sanity (10 g jelly sank
+            # into the floor); same test as lab3d.sanity
+            print(f"lab3dgen: {exp}/{obst}/{shape} sinks into the floor at {spec['values'][k]}; skipped")
+            return None
+    fin = L.prepare({"exp": exp, "obstacle": obst, "shape": shape, "seed": seed, "values": spec["values"]})
+    if len(fin["values"]) > len(spec["values"]) - 1 and fin["values"][-1] != spec["values"][-1]:
+        fr = L.segment_physics(fin, len(fin["values"]) - 1)["frames"]   # the punchline step (sanity checks it too)
+        if fr[:, :, 2].min() < -0.05 or np.abs(fr[:, :, :2]).max() > 6:
+            print(f"lab3dgen: {exp}/{obst}/{shape} punchline leaves the stage / sinks; skipped")
+            return None
     if exp != "bounce" and L.deform_range(defs[0], defs[-1]) < L.MIN_DEFORM:
         # owner 2026-12-16 "単調": the body must end up clearly different at the max (flat / sagging / squeezed)
         print(f"lab3dgen: {exp}/{obst}/{shape} deforms alike at min and max {defs[0]} {defs[-1]}; skipped")

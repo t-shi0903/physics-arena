@@ -26,31 +26,12 @@
   60.0,
   100.0
  ],
- "gravity/edge/sphere/29705/": [
-  10.0,
-  50.0,
-  200.0,
-  500.0,
-  1000.0
- ],
- "gravity/edge/box/1316/": [
-  10.0,
-  100.0,
-  200.0,
-  700.0,
-  1000.0
- ],
+ "gravity/edge/box/1316/": null,
  "height/edge/sphere/16229/": null,
  "height/edge/box/57665/": null,
  "softness/posts/sphere/80170/": null,
  "softness/posts/box/17420/": null,
- "gravity/posts/sphere/23517/": [
-  10.0,
-  50.0,
-  200.0,
-  300.0,
-  1000.0
- ],
+ "gravity/posts/sphere/23517/": null,
  "gravity/posts/box/17934/": null,
  "height/posts/sphere/20455/": null,
  "spin/grid/sphere/51074/": null,
@@ -67,13 +48,6 @@
  "spin/balls/box/61236/": null,
  "spin/spikes/sphere/4716/": null,
  "spin/spikes/box/80970/": null,
- "spin/pins/sphere/35174/": [
-  0.0,
-  180.0,
-  300.0,
-  600.0,
-  1000.0
- ],
  "spin/pole/sphere/6597/": null,
  "spin/pins/box/16351/": null,
  "spin/blade/sphere/17808/": null,
@@ -81,31 +55,12 @@
  "spin/gap/sphere/53861/": null,
  "spin/blade/box/42344/": null,
  "spin/posts/sphere/46801/": null,
- "spin/gap/box/83259/": [
-  0.0,
-  120.0,
-  240.0,
-  500.0,
-  1000.0
- ],
+ "spin/gap/box/83259/": null,
  "spin/edge/sphere/9634/": null,
  "spin/posts/box/81682/": null,
  "softness/cup/sphere/71325/": null,
- "spin/edge/box/89466/": [
-  0.0,
-  120.0,
-  240.0,
-  500.0,
-  1000.0
- ],
  "softness/cup/box/2393/": null,
- "gravity/cup/sphere/63004/": [
-  10.0,
-  50.0,
-  200.0,
-  300.0,
-  1000.0
- ],
+ "gravity/cup/sphere/63004/": null,
  "gravity/cup/box/69850/": null,
  "height/cup/sphere/25363/": null,
  "height/cup/box/96189/": null,
@@ -123,36 +78,20 @@
  "gravity/blade/sphere/49404/": null,
  "gravity/pins/sphere/9677/": null,
  "gravity/pole/box/41599/": null,
- "gravity/grid/sphere/98153/": [
-  10.0,
-  50.0,
-  300.0,
-  700.0,
-  1000.0
- ],
  "height/stairs/sphere/14853/": null,
  "height/stairs/box/81157/": null,
  "height/pole/box/89562/": null,
- "gravity/balls/box/70792/": [
-  10.0,
-  50.0,
-  200.0,
-  500.0,
+ "height/grid/sphere/11909/": null,
+ "height/balls/box/9514/": null,
+ "height/grid/box/50538/": null,
+ "gravity/edge/sphere/29705/": null,
+ "spin/pins/sphere/35174/": [
+  0.0,
+  180.0,
+  300.0,
+  600.0,
   1000.0
  ],
- "height/grid/sphere/11909/": null,
- "height/balls/box/9514/": [
-  1.0,
-  5.0,
-  10.0,
-  50.0,
-  200.0
- ],
- "height/grid/box/50538/": [
-  1.0,
-  2.0,
-  5.0,
-  50.0,
-  200.0
- ]
+ "spin/edge/box/89466/": null,
+ "gravity/grid/sphere/98153/": null
 }
