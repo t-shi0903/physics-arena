@@ -9,7 +9,13 @@ import json
 import os
 import sys
 
-ROOT = os.path.abspath(os.environ.get("PA_DATA") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "channels", "lab"))   # 3D items live on the lab channel
+_HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# 3D items live on the lab channel. produce-lab runs a copy of this file from channels/lab/pipeline (lab_root.sh), so
+# there the code root IS the lab data root; joining "channels/lab" again pointed at a stray channels/lab/channels/lab
+# queue that always looked full, and top_up made nothing (lab queue ran dry 2026-12-16/17).
+ROOT = os.path.abspath(os.environ.get("PA_DATA") or (
+    _HERE if (os.environ.get("PA_CHANNEL") == "lab" or _HERE.replace(os.sep, "/").endswith("channels/lab"))
+    else os.path.join(_HERE, "channels", "lab")))
 
 OBST = {"spikes": "a Bed of Spikes", "stairs": "the Stairs", "pole": "One Pole", "pins": "a Bed of Nails",
         # 2026-12-15 owner: "バリエーションを常に増やしていって" -> new stages; top_up drops any that stay flat
