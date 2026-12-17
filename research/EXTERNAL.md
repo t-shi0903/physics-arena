@@ -61,3 +61,13 @@ in 2D ball battles and 3D physics experiments). Readers: planner (step 3), autop
 | 3 | One escalating number per event (x2 strings per bounce, power x10 per floor) + "guess" titles -> 0.3-1M views on brand-new channels. | competitor_watch 12-15 (A) | not tried | candidate #3 (3D doubling) + clone_clash knob idea |
 
 | 4 | Web search 2026-12-16 for "grow vs split / linear vs exponential ball simulation" found no other channel doing growth-law duels yet (only maths explainers): the Boinkverse pattern is still fresh in our niche. | web search (C, thin) | none yet | built `law_duel` (3 laws, 3 pairs) and queued 2026-12-21r; judge on the early curve vs median |
+
+## Round 2026-12-17 (competitor check task)
+
+| # | outside claim | source (rel.) | our data | action |
+|---|---|---|---|---|
+| 1 | "One ball vs N glass floors, power x2 per floor" is the biggest 2D outlier of the week (113x the channel median, 1.26M views in ~1.6 days, 16 s) — the x10 variant from the same channel 28x. Escalating number + breaking material, one question. | competitor_channels 12-17 (A, API numbers; video not watched) | not tried; our 24 h median ~1k | NEW_FORMATS candidate #0 "floor dive" (multi-country race version) |
+| 2 | "When does shape X become Y?" (sides 3 -> 360, spinning square vs tungsten) repeats as 3D outliers across 2 channels (4.7x-46x). | competitor_channels 12-17 (A) | lab sweeps only % variables | NEW_FORMATS candidate #4 (3D side-count sweep) |
+| 3 | A themed marble race titled "... Pick One!" got 74x its channel median; prediction titles ("guess how many…") recur in outliers. | competitor_channels 12-17 (A, n=1 per channel; theme vs title not separable) | our titles are statements/questions; description already says "Pick yours" | lever `pick_title` (title-only A/B `pick_title_ab`) |
+| 4 | Web search for the glass-floors pattern found no write-ups (only generator/tool pages): the trend is visible only in YouTube data so far. | web search (C, thin) | — | none |
+

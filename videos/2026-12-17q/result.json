@@ -244,8 +244,13 @@
    "action",
    "hook"
   ],
-  "current": "action",
-  "log": [],
+  "current": "hook",
+  "log": [
+   [
+    "2026-12-17T08:15+00:00",
+    "hook"
+   ]
+  ],
   "hook": {
    "headline": "PAINT THE WHOLE MAP!",
    "kicker": "MATCHDAY 11",

@@ -18,7 +18,7 @@
     ],
     "step_contrast": [
      0.31,
-     0.456
+     0.449
     ]
    },
    {
@@ -33,49 +33,15 @@
      25,
      50,
      150,
+     700,
      1000
     ],
     "step_contrast": [
      0.514,
-     0.366,
-     0.374,
-     0.683
-    ]
-   },
-   {
-    "exp": "softness",
-    "obstacle": "balls",
-    "shape": "box",
-    "engine": "mj",
-    "seed": 2986,
-    "palette": "orange",
-    "values": [
-     0,
-     50,
-     60,
-     100
-    ],
-    "step_contrast": [
-     0.777,
-     0.685,
-     0.664
-    ]
-   },
-   {
-    "exp": "softness",
-    "obstacle": "press",
-    "shape": "sphere",
-    "engine": "mj",
-    "seed": 34741,
-    "palette": "cyan",
-    "values": [
-     0,
-     10,
-     100
-    ],
-    "step_contrast": [
-     0.369,
-     0.466
+     0.364,
+     0.355,
+     0.412,
+     0.372
     ]
    },
    {
@@ -84,36 +50,19 @@
     "shape": "box",
     "engine": "mj",
     "seed": 19308,
-    "palette": "violet",
+    "palette": "orange",
     "values": [
      0,
+     40,
      50,
      90,
      100
     ],
     "step_contrast": [
-     0.378,
-     0.44,
-     0.871
-    ]
-   },
-   {
-    "exp": "softness",
-    "obstacle": "pole",
-    "shape": "box",
-    "engine": "mj",
-    "seed": 52732,
-    "palette": "gold",
-    "values": [
-     0,
-     10,
-     80,
-     90
-    ],
-    "step_contrast": [
-     1.425,
-     1.52,
-     0.397
+     0.976,
+     1.0,
+     0.42,
+     0.864
     ]
    },
    {
@@ -122,57 +71,57 @@
     "shape": "box",
     "engine": "mj",
     "seed": 55041,
-    "palette": "berry",
+    "palette": "cyan",
     "values": [
      10,
      25,
-     50,
      300
     ],
     "step_contrast": [
-     0.991,
-     0.901,
-     1.42
+     0.995,
+     1.715
     ]
    },
    {
-    "exp": "bounce",
-    "obstacle": "grid",
+    "exp": "softness",
+    "obstacle": "blade",
     "shape": "sphere",
     "engine": "mj",
-    "seed": 47603,
-    "palette": "lime",
+    "seed": 89437,
     "values": [
-     0,
+     10,
      80,
      90,
      100
     ],
     "step_contrast": [
-     0.436,
-     0.326,
-     0.408
-    ]
+     0.867,
+     0.592,
+     0.31
+    ],
+    "palette": "violet"
    },
    {
     "exp": "softness",
-    "obstacle": "pins",
-    "shape": "sphere",
+    "obstacle": "balls",
+    "shape": "box",
     "engine": "mj",
-    "seed": 56573,
-    "palette": "orange",
+    "seed": 2986,
+    "palette": "gold",
     "values": [
      0,
      10,
-     30,
-     40,
+     50,
+     60,
+     90,
      100
     ],
     "step_contrast": [
-     1.053,
-     0.589,
-     0.39,
-     0.393
+     2.317,
+     1.735,
+     0.723,
+     0.311,
+     0.5
     ]
    },
    {
@@ -181,59 +130,19 @@
     "shape": "sphere",
     "engine": "mj",
     "seed": 43865,
-    "palette": "cyan",
+    "palette": "berry",
     "values": [
      0,
      10,
      50,
      60,
-     70,
      100
     ],
     "step_contrast": [
-     0.453,
-     0.314,
-     0.369,
-     0.315,
-     0.307
-    ]
-   },
-   {
-    "exp": "bounce",
-    "obstacle": "pole",
-    "shape": "sphere",
-    "engine": "mj",
-    "seed": 47476,
-    "palette": "violet",
-    "values": [
-     0,
-     60,
-     80,
-     90,
-     100
-    ],
-    "step_contrast": [
-     0.334,
-     0.552,
-     0.441,
-     0.528
-    ]
-   },
-   {
-    "exp": "softness",
-    "obstacle": "gap",
-    "shape": "box",
-    "engine": "mj",
-    "seed": 10579,
-    "palette": "gold",
-    "values": [
-     0,
-     40,
-     100
-    ],
-    "step_contrast": [
-     0.302,
-     0.776
+     0.426,
+     0.318,
+     0.381,
+     0.466
     ]
    },
    {
@@ -242,7 +151,7 @@
     "shape": "box",
     "engine": "mj",
     "seed": 92745,
-    "palette": "berry",
+    "palette": "lime",
     "values": [
      10,
      25,
@@ -253,33 +162,12 @@
      1000
     ],
     "step_contrast": [
-     0.706,
-     0.397,
-     0.872,
-     0.334,
-     0.425,
-     0.649
-    ]
-   },
-   {
-    "exp": "bounce",
-    "obstacle": "pins",
-    "shape": "sphere",
-    "engine": "mj",
-    "seed": 14839,
-    "palette": "lime",
-    "values": [
-     0,
-     10,
-     20,
-     40,
-     50
-    ],
-    "step_contrast": [
-     0.952,
-     0.961,
-     1.224,
-     1.487
+     0.708,
+     0.399,
+     0.864,
+     0.376,
+     0.478,
+     0.69
     ]
    },
    {
@@ -298,10 +186,33 @@
     ],
     "step_contrast": [
      0.48,
-     0.305,
-     0.32,
-     0.705
+     0.303,
+     0.323,
+     0.758
     ]
+   },
+   {
+    "exp": "gravity",
+    "obstacle": "pole",
+    "shape": "sphere",
+    "engine": "mj",
+    "seed": 55702,
+    "values": [
+     10,
+     75,
+     100,
+     200,
+     300,
+     700
+    ],
+    "step_contrast": [
+     1.793,
+     0.393,
+     0.836,
+     0.435,
+     1.123
+    ],
+    "palette": "cyan"
    },
    {
     "exp": "softness",
@@ -309,47 +220,104 @@
     "shape": "sphere",
     "engine": "mj",
     "seed": 94568,
-    "palette": "cyan",
+    "palette": "violet",
     "values": [
      0,
      10,
-     20,
      30,
      50,
      100
     ],
     "step_contrast": [
-     1.023,
-     0.315,
-     0.428,
-     0.319,
-     0.38
+     0.802,
+     0.305,
+     0.334,
+     0.374
     ]
    },
    {
-    "exp": "gravity",
-    "obstacle": "blade",
+    "exp": "softness",
+    "obstacle": "pole",
     "shape": "box",
     "engine": "mj",
-    "seed": 54613,
-    "palette": "violet",
+    "seed": 52732,
+    "palette": "gold",
     "values": [
+     0,
      10,
-     25,
-     50,
-     75,
-     100,
-     200,
-     300
+     40,
+     80,
+     90
     ],
     "step_contrast": [
-     0.974,
-     1.638,
-     0.677,
-     0.859,
-     0.527,
-     0.443
+     1.886,
+     2.101,
+     0.731,
+     0.396
     ]
+   },
+   {
+    "exp": "softness",
+    "obstacle": "pins",
+    "shape": "sphere",
+    "engine": "mj",
+    "seed": 56573,
+    "palette": "berry",
+    "values": [
+     0,
+     10,
+     30,
+     50,
+     80,
+     100
+    ],
+    "step_contrast": [
+     1.048,
+     0.518,
+     0.312,
+     0.454,
+     0.351
+    ]
+   },
+   {
+    "exp": "softness",
+    "obstacle": "gap",
+    "shape": "box",
+    "engine": "mj",
+    "seed": 10579,
+    "palette": "lime",
+    "values": [
+     0,
+     20,
+     30,
+     40,
+     100
+    ],
+    "step_contrast": [
+     1.638,
+     1.575,
+     0.357,
+     0.772
+    ]
+   },
+   {
+    "exp": "bounce",
+    "obstacle": "grid",
+    "shape": "sphere",
+    "engine": "mj",
+    "seed": 47603,
+    "values": [
+     0,
+     80,
+     90,
+     100
+    ],
+    "step_contrast": [
+     0.436,
+     0.326,
+     0.408
+    ],
+    "palette": "orange"
    },
    {
     "exp": "softness",
@@ -357,17 +325,34 @@
     "shape": "sphere",
     "engine": "mj",
     "seed": 27710,
-    "palette": "gold",
+    "palette": "cyan",
     "values": [
      0,
      10,
-     70,
-     90
+     30,
+     70
     ],
     "step_contrast": [
-     1.462,
-     0.978,
-     0.789
+     1.436,
+     0.45,
+     0.562
+    ]
+   },
+   {
+    "exp": "softness",
+    "obstacle": "press",
+    "shape": "sphere",
+    "engine": "mj",
+    "seed": 34741,
+    "palette": "violet",
+    "values": [
+     0,
+     10,
+     100
+    ],
+    "step_contrast": [
+     0.365,
+     0.496
     ]
    },
    {
@@ -376,42 +361,21 @@
     "shape": "box",
     "engine": "mj",
     "seed": 23190,
-    "palette": "berry",
-    "values": [
-     0,
-     20,
-     50,
-     60,
-     70,
-     90
-    ],
-    "step_contrast": [
-     1.393,
-     1.927,
-     0.612,
-     0.472,
-     2.155
-    ]
-   },
-   {
-    "exp": "softness",
-    "obstacle": "pins",
-    "shape": "box",
-    "engine": "mj",
-    "seed": 1218,
-    "palette": "lime",
+    "palette": "gold",
     "values": [
      0,
      10,
-     30,
      40,
-     100
+     50,
+     60,
+     70
     ],
     "step_contrast": [
-     0.8,
-     0.583,
-     0.396,
-     0.4
+     1.007,
+     1.161,
+     0.851,
+     0.828,
+     0.372
     ]
    }
   ],
@@ -419,10 +383,10 @@
   "cold_open": false,
   "engine": "mj"
  },
- "variant_key": "lab3d_long:20:softness/press/box,gravity/balls/sphere,softness/balls/box,softness/press/sphere,softness/grid/box,softness/pole/box,gravity/pole/box,bounce/grid/sphere,softness/pins/sphere,softness/grid/sphere,bounce/pole/sphere,softness/gap/box,gravity/balls/box,bounce/pins/sphere,gravity/grid/box,softness/balls/sphere,gravity/blade/box,softness/pole/sphere,softness/blade/box,softness/pins/box",
+ "variant_key": "lab3d_long:18:softness/press/box,gravity/balls/sphere,softness/grid/box,gravity/pole/box,softness/blade/sphere,softness/balls/box,softness/grid/sphere,gravity/balls/box,gravity/grid/box,gravity/pole/sphere,softness/balls/sphere,softness/pole/box,softness/pins/sphere,softness/gap/box,bounce/grid/sphere,softness/pole/sphere,softness/press/sphere,softness/blade/box",
  "meta": {
-  "title": "0% to MAX: 20 Satisfying 3D Physics Experiments",
-  "lead": "20 experiments, one object each: softness, gravity, bounciness and drop height go from 0% to the max, one big jump at a time, so every step looks different. Then the most extreme one in slow motion.",
+  "title": "0% to MAX: 18 Satisfying 3D Physics Experiments",
+  "lead": "18 experiments, one object each: softness, gravity, bounciness and drop height go from 0% to the max, one big jump at a time, so every step looks different. Then the most extreme one in slow motion.",
   "tags": [
    "physics",
    "simulation",
@@ -439,7 +403,7 @@
   "format": "lab3d_long",
   "rule": "lab3d_long_sweep",
   "participants": "object",
-  "n": 20,
+  "n": 18,
   "hook": "montage_100pct",
   "ending": "question_most_satisfying",
   "role": "long",

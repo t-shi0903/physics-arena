@@ -745,6 +745,14 @@ def post_one(item_id, publish_at=None):
     if md:
         meta["title"] = meta["title"].replace("{md}", str(md))
         item["meta"] = dict(item["meta"], title=meta["title"])
+    n_q, n_v = (item.get("labels") or {}).get("n"), len(info.get("experiments") or [])
+    if item.get("sim") == "lab3d_long" and n_q and n_v and n_v != n_q:
+        # 3D long: experiments that failed their checks are left out at compose time (2026-12-17) -> honest count
+        import re
+        for k in ("title", "lead"):
+            if meta.get(k):
+                meta[k] = re.sub(rf"\b{n_q}\b", str(n_v), meta[k])
+        item["meta"] = dict(item["meta"], title=meta["title"])
     if md:   # series navigation: the league playlist link goes into the description
         try:
             import youtube

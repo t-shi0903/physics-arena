@@ -1,0 +1,69 @@
+{
+ "asset": "https://github.com/t-shi0903/physics-arena/releases/download/lab3d-renders/2026-12-19l01.mp4",
+ "rendered_at": "2026-12-17T08:43:54+00:00",
+ "duration": 15.2,
+ "sanity": {
+  "max_quiet": 2.93,
+  "pacing_ok": true,
+  "climax_ok": true,
+  "climax_ratio": 9.9,
+  "note": "climax = largest value in the last step",
+  "contrast": {
+   "steps": [
+    0.39,
+    0.397,
+    0.266,
+    0.79
+   ],
+   "total": 1.142
+  },
+  "clipping": [
+   [
+    0.0005,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "engine": "mj",
+  "deform": [
+   [
+    1.0,
+    1.03
+   ],
+   [
+    0.9,
+    1.0
+   ],
+   [
+    0.64,
+    0.94
+   ],
+   [
+    0.41,
+    0.78
+   ],
+   [
+    0.22,
+    0.37
+   ]
+  ],
+  "problems": [],
+  "ok": true
+ },
+ "render_rules": null
+}

@@ -28,6 +28,9 @@ glance, words only for outcomes, one twist, every video clearly different, flag 
 ## Backlog of borrowed ideas (newest first)
 | date | from | idea (our version) | channel | status |
 |---|---|---|---|---|
+| 2026-12-17 | Ball Battle "100 Glass Floors, Power ×2" (113x median) | **Floor dive**: shared shaft of glass floors, breaking one doubles that ball's power (big number per ball), deeper floors thicker; first to the bottom | 2D | NEW_FORMATS next candidate #0 |
+| 2026-12-17 | StoryOfLegends / SimOrbit 3D ("spinning square vs tungsten" 46x, "triangle -> wheel, 3 to 360 sides" 6x) | **Side-count sweep** 3 -> 360 sides as the variable, "When does a triangle become a wheel/saw?" | 3D lab | NEW_FORMATS next candidate #4 |
+| 2026-12-17 | Simmerium "Arctic Marble Race... Pick One!" (74x) | title ends with "Pick One!" (a prediction = reason to watch to the end + comment) | 2D titles | lever `pick_title` (title only, `pick_title_ab`, starts when autopilot needs a lever) |
 | 2026-12-16 | Boinkverse "Grow vs Split" | **Rule duel**: two teams, two different growth laws (linear "grows on wall hit" vs exponential "splits in two") race to fill X % of the arena; the exponential side looks hopeless then overtakes = a reversal guaranteed by math, readable without words. Ours: 2-4 laws (grow, split, speed-up, magnet, eat), a live % bar per team with a goal tick, the leader's bar glows | 2D | NEW_FORMATS next candidate #1 |
 | 2026-12-16 | Boinkverse | **Live race-to-threshold HUD**: % bars with the goal line on top of the arena, so the state is readable at any second | 2D (territory_war, clone_clash, ring_escape) | idea — check which formats lack a live meter |
 | 2026-12-16 | Boinkverse | description "Pick your team in the comments before the end 👇" + end "Did you pick right?" | 2D | we already have "Pick yours before the start!" (metadata v2); end text stays LIKE+SUB only (owner 12-12) — no change |
@@ -42,9 +45,11 @@ glance, words only for outcomes, one twist, every video clearly different, flag 
   + "First to fill 40% of the circle wins" + two live % bars + one line of live commentary; orange leads 33 % vs 10 %,
   blue's splitting explodes and wins 45 % vs 33 %; end "BLUE WINS! Did you pick right? Comment your team").
   Weak points we already do better: quiet first second (one small ball), no sound design check, no cold open.
+  2026-12-17: still 1 upload, 1,137 views at 0.7 d (our 24 h median is ~900-1,200 = same level).
   Worth watching: they will iterate fast in exactly our niche; compare their views per Short with ours weekly.
 
 ## Log
 | date | what was checked | actions |
 |---|---|---|
 | 2026-12-16 | Boinkverse (1 video), competitor_watch 12-15, 18 channels listed | tracker built (pipeline/competitors.py), task scheduled, 7 backlog ideas, 2 NEW_FORMATS candidates |
+| 2026-12-17 | competitor_channels 12-17 (20 outliers), watch 12-15; no browser (titles/numbers only); 1 web search (thin) | 3 backlog rows: floor dive (2D candidate), side-count sweep (3D candidate), lever pick_title; no channel added/dropped (all 18 uploaded within 4 days; LastBallLeft / 3Ds Marble Show seen once only) |

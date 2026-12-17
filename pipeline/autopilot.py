@@ -69,6 +69,9 @@ LEVERS = {
                       sims={"bomb_tag", "sword_battle", "marble_race"}, spec={"off": {"telegraph": False}},
                       since="telegraph-layouts-2026-12-15",
                       what="ツイスト発動0.9秒前の予告（中央にマーク＋閉じる円、入れ替わる2つを点線、ロケットを受ける玉を光らせる）"),
+    "pick_title": dict(label="pick_title_ab", arms=["pick", "plain"], default="plain", channel="main",
+                       meta={"pick": "pick_title"}, source="research/EXTERNAL.md (competitors 2026-12-17)",
+                       what="タイトル末尾に「Pick One!」（競合 Simmerium 'Arctic Marble Race... Pick One!' 中央値の74倍、画面は変えない）"),
     "lab_title": dict(label="title_ab", arms=["question", "pct"], default="pct", channel="lab",
                       meta={"question": "question_title"},
                       what="タイトルの型：「0% vs 100% X」vs 問いかけ「What Happens …?」"),
@@ -84,7 +87,17 @@ def question_title(title):
     return out if len(out) <= 100 else title
 
 
-META_FN = {"question_title": question_title}
+def pick_title(title):
+    """'Lava race with tiny marbles (10 colors)' -> 'Lava race with tiny marbles (10 colors)... Pick One!'
+    (competitor 2026-12-17: invites a prediction = a reason to watch to the end and to comment)."""
+    t = title.strip()
+    if "pick" in t.lower():
+        return title
+    out = (t if t.endswith(("?", "!")) else t.rstrip(".") + "...") + " Pick One!"
+    return out if len(out) <= 100 else title
+
+
+META_FN = {"question_title": question_title, "pick_title": pick_title}
 
 
 # ------------------------------------------------------------------ state
