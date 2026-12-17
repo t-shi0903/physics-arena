@@ -1,14 +1,14 @@
 {
- "collected_at": "2026-12-17T08:14:16.384648+00:00",
+ "collected_at": "2026-12-17T20:44:23.688064+00:00",
  "channel": [
   {
    "id": "UCVChmUI1LfpPJa4BojY2TPA",
    "title": "Physics Lab 3D",
    "stats": {
-    "viewCount": "11222",
+    "viewCount": "11786",
     "subscriberCount": "8",
     "hiddenSubscriberCount": false,
-    "videoCount": "8"
+    "videoCount": "10"
    }
   }
  ],
@@ -37,9 +37,9 @@
    "title": "0% vs 100% Softness on a Bed of Spikes",
    "duration": 15.2,
    "long": false,
-   "age_hours": 66.7,
+   "age_hours": 79.2,
    "stats": {
-    "viewCount": "2040",
+    "viewCount": "2043",
     "likeCount": "8",
     "dislikeCount": "0",
     "favoriteCount": "0",
@@ -50,16 +50,16 @@
     "comments_per_1k": 0.49,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0,
-    "stayed_pct": 39.7,
+    "stayed_pct": 48.9,
     "subs_per_1k_engaged": 0.0
    },
    "privacy": "public",
    "analytics": {
-    "views": 1638,
-    "engagedViews": 809,
-    "averageViewDuration": 19,
-    "averageViewPercentage": 121.15,
-    "likes": 7,
+    "views": 1973,
+    "engagedViews": 999,
+    "averageViewDuration": 18,
+    "averageViewPercentage": 115.52,
+    "likes": 8,
     "comments": 1,
     "shares": 0,
     "subscribersGained": 0
@@ -71,103 +71,103 @@
    "retention": [
     [
      0.05,
-     1.681,
-     0.628
+     1.621,
+     0.623
     ],
     [
      0.1,
-     1.656,
-     0.603
+     1.595,
+     0.597
     ],
     [
      0.15,
-     1.639,
-     0.587
+     1.576,
+     0.581
     ],
     [
      0.2,
-     1.626,
-     0.579
+     1.566,
+     0.572
     ],
     [
      0.25,
-     1.623,
-     0.577
+     1.563,
+     0.57
     ],
     [
      0.3,
-     1.494,
-     0.577
+     1.44,
+     0.571
     ],
     [
      0.35,
-     1.392,
-     0.578
+     1.341,
+     0.572
     ],
     [
      0.4,
-     1.344,
-     0.58
+     1.298,
+     0.574
     ],
     [
      0.45,
-     1.262,
-     0.582
+     1.209,
+     0.576
     ],
     [
      0.5,
-     1.193,
-     0.584
+     1.141,
+     0.578
     ],
     [
      0.55,
-     1.168,
-     0.585
+     1.114,
+     0.58
     ],
     [
      0.6,
-     1.136,
-     0.587
+     1.079,
+     0.581
     ],
     [
      0.65,
-     1.084,
-     0.588
+     1.024,
+     0.583
     ],
     [
      0.7,
-     1.064,
-     0.589
+     1.006,
+     0.584
     ],
     [
      0.75,
-     1.042,
-     0.59
+     0.983,
+     0.585
     ],
     [
      0.8,
-     1.006,
-     0.59
+     0.945,
+     0.585
     ],
     [
      0.85,
-     0.944,
-     0.59
+     0.887,
+     0.585
     ],
     [
      0.9,
-     0.895,
-     0.59
+     0.834,
+     0.585
     ],
     [
      0.95,
-     0.72,
-     0.59
+     0.646,
+     0.585
     ],
     [
      1,
-     0.712,
-     0.589
+     0.639,
+     0.584
     ]
    ]
   },
@@ -195,7 +195,7 @@
    "title": "0% vs 100% Bounciness Down the Stairs",
    "duration": 15.2,
    "long": false,
-   "age_hours": 61.7,
+   "age_hours": 74.2,
    "stats": {
     "viewCount": "1655",
     "likeCount": "13",
@@ -208,16 +208,16 @@
     "comments_per_1k": 0.6,
     "subs_per_1k": 1.81,
     "shares_per_1k": 0.0,
-    "stayed_pct": 43.1,
-    "subs_per_1k_engaged": 4.21
+    "stayed_pct": 51.2,
+    "subs_per_1k_engaged": 3.54
    },
    "privacy": "public",
    "analytics": {
-    "views": 1388,
-    "engagedViews": 713,
+    "views": 1635,
+    "engagedViews": 847,
     "averageViewDuration": 14,
-    "averageViewPercentage": 87.55,
-    "likes": 11,
+    "averageViewPercentage": 88.19,
+    "likes": 13,
     "comments": 1,
     "shares": 0,
     "subscribersGained": 3
@@ -229,103 +229,103 @@
    "retention": [
     [
      0.05,
-     1.25,
-     0.548
+     1.259,
+     0.556
     ],
     [
      0.1,
-     1.216,
-     0.522
+     1.222,
+     0.53
     ],
     [
      0.15,
      1.179,
-     0.498
+     0.506
     ],
     [
      0.2,
      1.163,
-     0.477
+     0.485
     ],
     [
      0.25,
-     1.153,
-     0.459
+     1.151,
+     0.466
     ],
     [
      0.3,
-     1.065,
-     0.443
+     1.067,
+     0.45
     ],
     [
      0.35,
-     1.01,
-     0.429
+     1.011,
+     0.436
     ],
     [
      0.4,
-     0.976,
-     0.419
+     0.981,
+     0.425
     ],
     [
      0.45,
-     0.922,
-     0.411
+     0.932,
+     0.418
     ],
     [
      0.5,
-     0.882,
-     0.407
+     0.893,
+     0.414
     ],
     [
      0.55,
-     0.858,
-     0.406
+     0.871,
+     0.413
     ],
     [
      0.6,
-     0.833,
-     0.409
+     0.845,
+     0.416
     ],
     [
      0.65,
-     0.798,
-     0.415
+     0.809,
+     0.423
     ],
     [
      0.7,
-     0.777,
-     0.426
+     0.784,
+     0.434
     ],
     [
      0.75,
-     0.762,
-     0.44
+     0.765,
+     0.449
     ],
     [
      0.8,
-     0.745,
-     0.458
+     0.75,
+     0.467
     ],
     [
      0.85,
-     0.728,
-     0.477
+     0.734,
+     0.488
     ],
     [
      0.9,
-     0.679,
-     0.498
+     0.687,
+     0.508
     ],
     [
      0.95,
-     0.328,
-     0.516
+     0.344,
+     0.526
     ],
     [
      1,
-     0.321,
-     0.53
+     0.338,
+     0.541
     ]
    ]
   },
@@ -352,9 +352,9 @@
    "title": "0% to MAX in 11 Steps: 13 Satisfying 3D Physics Experiments",
    "duration": 514.52,
    "long": true,
-   "age_hours": 19.5,
+   "age_hours": 32.0,
    "stats": {
-    "viewCount": "22",
+    "viewCount": "30",
     "likeCount": "0",
     "dislikeCount": "0",
     "favoriteCount": "0",
@@ -362,7 +362,7 @@
    },
    "rates": {
     "likes_per_1k": 0.0,
-    "comments_per_1k": 45.45,
+    "comments_per_1k": 33.33,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
@@ -397,29 +397,29 @@
    "title": "10% vs 1000% Gravity on a Bed of Nails",
    "duration": 15.2,
    "long": false,
-   "age_hours": 55.7,
+   "age_hours": 68.2,
    "stats": {
-    "viewCount": "1283",
+    "viewCount": "1305",
     "likeCount": "5",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 3.9,
-    "comments_per_1k": 0.78,
-    "subs_per_1k": 1.56,
+    "likes_per_1k": 3.83,
+    "comments_per_1k": 0.77,
+    "subs_per_1k": 1.53,
     "shares_per_1k": 0.0,
-    "stayed_pct": 36.6,
-    "subs_per_1k_engaged": 4.26
+    "stayed_pct": 40.8,
+    "subs_per_1k_engaged": 3.75
    },
    "privacy": "public",
    "analytics": {
-    "views": 1094,
-    "engagedViews": 469,
+    "views": 1234,
+    "engagedViews": 533,
     "averageViewDuration": 12,
-    "averageViewPercentage": 80.9,
-    "likes": 3,
+    "averageViewPercentage": 81.14,
+    "likes": 5,
     "comments": 1,
     "shares": 0,
     "subscribersGained": 2
@@ -431,103 +431,103 @@
    "retention": [
     [
      0.05,
-     1.258,
-     0.531
+     1.257,
+     0.528
     ],
     [
      0.1,
-     1.237,
-     0.501
+     1.236,
+     0.498
     ],
     [
      0.15,
-     1.218,
-     0.478
+     1.22,
+     0.476
     ],
     [
      0.2,
      1.203,
-     0.463
+     0.461
     ],
     [
      0.25,
-     1.198,
-     0.455
+     1.197,
+     0.453
     ],
     [
      0.3,
-     1.038,
-     0.45
+     1.045,
+     0.448
     ],
     [
      0.35,
-     0.934,
-     0.447
+     0.948,
+     0.446
     ],
     [
      0.4,
-     0.898,
-     0.447
+     0.91,
+     0.446
     ],
     [
      0.45,
-     0.829,
+     0.841,
      0.448
     ],
     [
      0.5,
-     0.793,
+     0.799,
      0.452
     ],
     [
      0.55,
-     0.765,
+     0.773,
      0.458
     ],
     [
      0.6,
-     0.738,
+     0.745,
      0.466
     ],
     [
      0.65,
-     0.706,
+     0.713,
      0.476
     ],
     [
      0.7,
-     0.689,
-     0.489
+     0.692,
+     0.488
     ],
     [
      0.75,
-     0.661,
+     0.658,
      0.503
     ],
     [
      0.8,
-     0.599,
-     0.52
+     0.597,
+     0.518
     ],
     [
      0.85,
-     0.525,
-     0.536
+     0.522,
+     0.534
     ],
     [
      0.9,
-     0.475,
-     0.551
+     0.471,
+     0.549
     ],
     [
      0.95,
-     0.33,
-     0.563
+     0.323,
+     0.561
     ],
     [
      1,
-     0.324,
-     0.572
+     0.317,
+     0.57
     ]
    ]
   },
@@ -555,7 +555,7 @@
    "title": "0% vs 100% Softness vs One Pole",
    "duration": 15.2,
    "long": false,
-   "age_hours": 42.7,
+   "age_hours": 55.2,
    "stats": {
     "viewCount": "1402",
     "likeCount": "4",
@@ -566,13 +566,220 @@
    "rates": {
     "likes_per_1k": 2.85,
     "comments_per_1k": 0.71,
+    "subs_per_1k": 1.43,
+    "shares_per_1k": 0.0,
+    "stayed_pct": 45.4,
+    "subs_per_1k_engaged": 3.14
+   },
+   "privacy": "public",
+   "analytics": {
+    "views": 1343,
+    "engagedViews": 637,
+    "averageViewDuration": 12,
+    "averageViewPercentage": 78.44,
+    "likes": 4,
+    "comments": 1,
+    "shares": 0,
+    "subscribersGained": 2
+   },
+   "quality": {
+    "max_quiet": 2.2,
+    "climax_ratio": 9.9
+   },
+   "retention": [
+    [
+     0.05,
+     1.22,
+     0.478
+    ],
+    [
+     0.1,
+     1.192,
+     0.442
+    ],
+    [
+     0.15,
+     1.165,
+     0.414
+    ],
+    [
+     0.2,
+     1.151,
+     0.395
+    ],
+    [
+     0.25,
+     1.144,
+     0.384
+    ],
+    [
+     0.3,
+     1.02,
+     0.377
+    ],
+    [
+     0.35,
+     0.936,
+     0.373
+    ],
+    [
+     0.4,
+     0.892,
+     0.373
+    ],
+    [
+     0.45,
+     0.805,
+     0.376
+    ],
+    [
+     0.5,
+     0.766,
+     0.381
+    ],
+    [
+     0.55,
+     0.743,
+     0.388
+    ],
+    [
+     0.6,
+     0.713,
+     0.398
+    ],
+    [
+     0.65,
+     0.683,
+     0.41
+    ],
+    [
+     0.7,
+     0.666,
+     0.425
+    ],
+    [
+     0.75,
+     0.659,
+     0.441
+    ],
+    [
+     0.8,
+     0.598,
+     0.459
+    ],
+    [
+     0.85,
+     0.477,
+     0.478
+    ],
+    [
+     0.9,
+     0.424,
+     0.496
+    ],
+    [
+     0.95,
+     0.246,
+     0.511
+    ],
+    [
+     1,
+     0.243,
+     0.523
+    ]
+   ]
+  },
+  {
+   "id": "2026-12-19l01",
+   "video_id": "Fae5PwvtAKs",
+   "posted_at": "2026-12-17T13:30:00+00:00",
+   "labels": {
+    "format": "lab3d",
+    "rule": "lab3d_softness",
+    "rule_detail": "balls/sphere",
+    "participants": "object",
+    "physics": "mujoco",
+    "n": 1,
+    "hook": "percent_sweep",
+    "ending": "punchline_burst",
+    "finale": "on",
+    "role": "exploit",
+    "pilot": "lab3d",
+    "pilot_n": 17,
+    "render": "blender_cycles",
+    "length_target_s": 18,
+    "cold_open": "off",
+    "source": "lab3dgen.top_up",
+    "novelty": "new_format"
+   },
+   "title": "Jelly Ball vs a Carpet of Steel Balls: 0% to 1000% Softness",
+   "duration": 15.2,
+   "long": false,
+   "age_hours": 7.2,
+   "stats": {
+    "viewCount": "1093",
+    "likeCount": "5",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 4.57,
+    "comments_per_1k": 0.91,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
    "privacy": "public",
    "analytics": {},
    "quality": {
-    "max_quiet": 2.2,
+    "max_quiet": 2.93,
+    "climax_ratio": 9.9
+   }
+  },
+  {
+   "id": "2026-12-19l03",
+   "video_id": "pW2bGTjS7bI",
+   "posted_at": "2026-12-17T18:30:00+00:00",
+   "labels": {
+    "format": "lab3d",
+    "rule": "lab3d_spin",
+    "rule_detail": "grid/box",
+    "participants": "object",
+    "physics": "mujoco",
+    "n": 1,
+    "hook": "percent_sweep",
+    "ending": "punchline_burst",
+    "finale": "on",
+    "role": "exploit",
+    "pilot": "lab3d",
+    "pilot_n": 48,
+    "render": "blender_cycles",
+    "length_target_s": 18,
+    "cold_open": "off",
+    "source": "lab3dgen.top_up",
+    "novelty": "new_format"
+   },
+   "title": "What 5000 RPM Spin Does to a Cube on a Steel Grate",
+   "duration": 15.2,
+   "long": false,
+   "age_hours": 2.2,
+   "stats": {
+    "viewCount": "909",
+    "likeCount": "4",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 4.4,
+    "comments_per_1k": 1.1,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {},
+   "quality": {
+    "max_quiet": 2.53,
     "climax_ratio": 9.9
    }
   },
@@ -602,26 +809,139 @@
    "title": "10% vs 1000% Gravity: a Jelly Ball on Steel Balls",
    "duration": 15.2,
    "long": false,
-   "age_hours": 37.7,
+   "age_hours": 50.2,
    "stats": {
-    "viewCount": "1289",
+    "viewCount": "1439",
     "likeCount": "5",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 3.88,
-    "comments_per_1k": 0.78,
+    "likes_per_1k": 3.47,
+    "comments_per_1k": 0.69,
     "subs_per_1k": 0.0,
-    "shares_per_1k": 0.0
+    "shares_per_1k": 0.0,
+    "stayed_pct": 36.7,
+    "subs_per_1k_engaged": 0.0
    },
    "privacy": "public",
-   "analytics": {},
+   "analytics": {
+    "views": 1236,
+    "engagedViews": 528,
+    "averageViewDuration": 15,
+    "averageViewPercentage": 95.57,
+    "likes": 5,
+    "comments": 1,
+    "shares": 0,
+    "subscribersGained": 0
+   },
    "quality": {
     "max_quiet": 3.11,
     "climax_ratio": 9.9
-   }
+   },
+   "retention": [
+    [
+     0.05,
+     1.445,
+     0.628
+    ],
+    [
+     0.1,
+     1.398,
+     0.607
+    ],
+    [
+     0.15,
+     1.367,
+     0.591
+    ],
+    [
+     0.2,
+     1.354,
+     0.581
+    ],
+    [
+     0.25,
+     1.345,
+     0.575
+    ],
+    [
+     0.3,
+     1.218,
+     0.571
+    ],
+    [
+     0.35,
+     1.135,
+     0.569
+    ],
+    [
+     0.4,
+     1.061,
+     0.569
+    ],
+    [
+     0.45,
+     0.972,
+     0.57
+    ],
+    [
+     0.5,
+     0.922,
+     0.572
+    ],
+    [
+     0.55,
+     0.903,
+     0.576
+    ],
+    [
+     0.6,
+     0.835,
+     0.582
+    ],
+    [
+     0.65,
+     0.805,
+     0.589
+    ],
+    [
+     0.7,
+     0.79,
+     0.596
+    ],
+    [
+     0.75,
+     0.748,
+     0.604
+    ],
+    [
+     0.8,
+     0.727,
+     0.612
+    ],
+    [
+     0.85,
+     0.706,
+     0.618
+    ],
+    [
+     0.9,
+     0.689,
+     0.623
+    ],
+    [
+     0.95,
+     0.508,
+     0.625
+    ],
+    [
+     1,
+     0.502,
+     0.626
+    ]
+   ]
   },
   {
    "id": "2026-12-21l01",
@@ -650,26 +970,139 @@
    "title": "0% vs 100% Softness: a Jelly Ball on a Bed of Nails",
    "duration": 15.2,
    "long": false,
-   "age_hours": 31.7,
+   "age_hours": 44.2,
    "stats": {
-    "viewCount": "2337",
-    "likeCount": "13",
+    "viewCount": "2947",
+    "likeCount": "14",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 5.56,
-    "comments_per_1k": 0.43,
-    "subs_per_1k": 0.0,
-    "shares_per_1k": 0.0
+    "likes_per_1k": 4.75,
+    "comments_per_1k": 0.34,
+    "subs_per_1k": 0.34,
+    "shares_per_1k": 0.0,
+    "stayed_pct": 22.8,
+    "subs_per_1k_engaged": 1.49
    },
    "privacy": "public",
-   "analytics": {},
+   "analytics": {
+    "views": 1407,
+    "engagedViews": 672,
+    "averageViewDuration": 13,
+    "averageViewPercentage": 86.55,
+    "likes": 9,
+    "comments": 1,
+    "shares": 0,
+    "subscribersGained": 1
+   },
    "quality": {
     "max_quiet": 2.92,
     "climax_ratio": 9.9
-   }
+   },
+   "retention": [
+    [
+     0.05,
+     1.335,
+     0.629
+    ],
+    [
+     0.1,
+     1.276,
+     0.614
+    ],
+    [
+     0.15,
+     1.224,
+     0.598
+    ],
+    [
+     0.2,
+     1.203,
+     0.582
+    ],
+    [
+     0.25,
+     1.194,
+     0.566
+    ],
+    [
+     0.3,
+     1.07,
+     0.553
+    ],
+    [
+     0.35,
+     0.982,
+     0.541
+    ],
+    [
+     0.4,
+     0.937,
+     0.532
+    ],
+    [
+     0.45,
+     0.882,
+     0.526
+    ],
+    [
+     0.5,
+     0.843,
+     0.522
+    ],
+    [
+     0.55,
+     0.815,
+     0.521
+    ],
+    [
+     0.6,
+     0.782,
+     0.523
+    ],
+    [
+     0.65,
+     0.756,
+     0.528
+    ],
+    [
+     0.7,
+     0.747,
+     0.536
+    ],
+    [
+     0.75,
+     0.723,
+     0.547
+    ],
+    [
+     0.8,
+     0.683,
+     0.562
+    ],
+    [
+     0.85,
+     0.671,
+     0.578
+    ],
+    [
+     0.9,
+     0.645,
+     0.595
+    ],
+    [
+     0.95,
+     0.459,
+     0.61
+    ],
+    [
+     1,
+     0.456,
+     0.622
+    ]
+   ]
   },
   {
    "id": "2026-12-22l01",
@@ -697,17 +1130,17 @@
    "title": "10% vs 1000% Gravity: a Jelly Cube on a Blade",
    "duration": 15.2,
    "long": false,
-   "age_hours": 18.7,
+   "age_hours": 31.2,
    "stats": {
-    "viewCount": "1470",
-    "likeCount": "5",
+    "viewCount": "2550",
+    "likeCount": "8",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 3.4,
-    "comments_per_1k": 0.68,
+    "likes_per_1k": 3.14,
+    "comments_per_1k": 0.39,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
@@ -722,109 +1155,109 @@
  "by_country_28d": [
   {
    "country": "US",
-   "views": 1726,
-   "estimatedMinutesWatched": 290
+   "views": 3552,
+   "estimatedMinutesWatched": 528
   },
   {
    "country": "ID",
-   "views": 320,
-   "estimatedMinutesWatched": 45
+   "views": 579,
+   "estimatedMinutesWatched": 76
   },
   {
    "country": "IN",
-   "views": 190,
-   "estimatedMinutesWatched": 20
+   "views": 399,
+   "estimatedMinutesWatched": 43
   },
   {
    "country": "BR",
-   "views": 185,
-   "estimatedMinutesWatched": 31
-  },
-  {
-   "country": "PH",
-   "views": 125,
-   "estimatedMinutesWatched": 14
-  },
-  {
-   "country": "MX",
-   "views": 108,
-   "estimatedMinutesWatched": 13
+   "views": 352,
+   "estimatedMinutesWatched": 49
   },
   {
    "country": "BD",
-   "views": 100,
-   "estimatedMinutesWatched": 15
+   "views": 271,
+   "estimatedMinutesWatched": 36
   },
   {
-   "country": "JP",
-   "views": 91,
-   "estimatedMinutesWatched": 11
-  },
-  {
-   "country": "AR",
-   "views": 88,
-   "estimatedMinutesWatched": 9
-  },
-  {
-   "country": "IQ",
-   "views": 80,
-   "estimatedMinutesWatched": 10
+   "country": "PH",
+   "views": 262,
+   "estimatedMinutesWatched": 32
   },
   {
    "country": "VN",
-   "views": 74,
-   "estimatedMinutesWatched": 8
+   "views": 230,
+   "estimatedMinutesWatched": 29
   },
   {
-   "country": "DE",
-   "views": 48,
-   "estimatedMinutesWatched": 4
+   "country": "MX",
+   "views": 190,
+   "estimatedMinutesWatched": 24
+  },
+  {
+   "country": "IQ",
+   "views": 178,
+   "estimatedMinutesWatched": 21
+  },
+  {
+   "country": "JP",
+   "views": 173,
+   "estimatedMinutesWatched": 20
+  },
+  {
+   "country": "AR",
+   "views": 153,
+   "estimatedMinutesWatched": 17
   },
   {
    "country": "UZ",
-   "views": 45,
-   "estimatedMinutesWatched": 4
+   "views": 135,
+   "estimatedMinutesWatched": 14
+  },
+  {
+   "country": "TH",
+   "views": 112,
+   "estimatedMinutesWatched": 11
   },
   {
    "country": "TR",
-   "views": 44,
-   "estimatedMinutesWatched": 7
+   "views": 106,
+   "estimatedMinutesWatched": 14
   },
   {
-   "country": "MY",
-   "views": 36,
-   "estimatedMinutesWatched": 4
+   "country": "KG",
+   "views": 83,
+   "estimatedMinutesWatched": 9
   }
  ],
  "by_traffic_source_28d": [
   {
    "insightTrafficSourceType": "SHORTS",
-   "views": 4017,
-   "estimatedMinutesWatched": 588
+   "views": 8572,
+   "estimatedMinutesWatched": 1159
   },
   {
    "insightTrafficSourceType": "YT_SEARCH",
-   "views": 69,
-   "estimatedMinutesWatched": 8
-  },
-  {
-   "insightTrafficSourceType": "YT_OTHER_PAGE",
-   "views": 19,
-   "estimatedMinutesWatched": 2
+   "views": 176,
+   "estimatedMinutesWatched": 25
   },
   {
    "insightTrafficSourceType": "YT_CHANNEL",
-   "views": 12,
-   "estimatedMinutesWatched": 1
+   "views": 46,
+   "estimatedMinutesWatched": 6
+  },
+  {
+   "insightTrafficSourceType": "YT_OTHER_PAGE",
+   "views": 27,
+   "estimatedMinutesWatched": 2
   },
   {
    "insightTrafficSourceType": "EXT_URL",
-   "views": 2,
+   "views": 4,
    "estimatedMinutesWatched": 0
   },
   {
    "insightTrafficSourceType": "SUBSCRIBER",
-   "views": 1,
+   "views": 3,
    "estimatedMinutesWatched": 0
   },
   {
