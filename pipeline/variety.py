@@ -248,10 +248,10 @@ def plan(ids, seed=None, last_sim=None, prefer_new=None, state=None, league=True
 
 # ------------------------------------------------------------------ explore / exploit
 ROLE_BY_SLOT = {"p": "exploit", "q": "series", "r": "explore", "s": "exploit"}
-SERIES_SIMS = ("marble_race", "bomb_tag", "sword_battle", "territory_war", "shrinking_arena", "ring_escape")   # league-capable sims this file can build (territory_war:
+SERIES_SIMS = ("marble_race", "bomb_tag", "sword_battle", "territory_war", "shrinking_arena", "ring_escape", "floor_dive")   # league-capable sims this file can build (territory_war:
 # the planner queues it by hand); n >= 6 so most of the 12-country roster plays each matchday
 EXPLOIT_SIMS = ("sword_battle", "shrinking_arena", "bomb_tag", "marble_race", "territory_war",
-                "clone_clash", "ring_escape", "law_duel")   # sims this file can re-make
+                "clone_clash", "ring_escape", "law_duel", "floor_dive")   # sims this file can re-make
 COLOR_PAIRS = [("GREEN", "PURPLE"), ("ORANGE", "CYAN"), ("YELLOW", "PINK"), ("RED", "GREEN"), ("BLUE", "ORANGE"),
                ("PURPLE", "YELLOW"), ("CYAN", "RED"), ("PINK", "LIME")]
 EXPLOIT_JOKES = {
@@ -306,7 +306,18 @@ NEW_SIMS = {
                   "Big ball energy versus a hundred tiny opinions.", "Nobody asked the arena if it wanted roommates."],
         "tags": ["law duel", "grow vs split", "versus", "1v1"],
     },
+    "floor_dive": {   # 2026-12-17: glass tower, every pane broken = power xM, deep glass thicker, first out wins
+        "titles_c": ["{F} glass floors. Every break = power x{m}", "{n} colors vs {F} glass floors: power x{m}",
+                     "Power x{m} per floor. Who breaks out first?", "{F} glass floors, {n} colors, 1 way out"],
+        "titles_f": ["{n} flags vs {F} glass floors: power x{m}", "{F} glass floors. Every break = power x{m}",
+                     "Power x{m} per floor. Which flag breaks out first?", "{F} glass floors, {n} flags, 1 way out"],
+        "jokes": ["Glass is just a suggestion with extra steps.", "The last hit takes the bonus. Rude, but legal.",
+                  "Deep glass is thick. So is the leader, apparently.", "Somebody did all the work. Somebody else got x{m}.",
+                  "Window cleaners hate this one trick.", "Power doubles. Patience does not."],
+        "tags": ["glass floors", "power x2", "race"],
+    },
 }
+FLOOR_CONDS = [(2, 8), (10, 6), (2, 10), (10, 8), (2, 6)]   # (mult, floors) = the condition (distinct.py)
 LAW_VERB = {"GROW": ("grows", "grow"), "SPLIT": ("splits", "split"), "BUILD": ("builds", "build")}
 LAW_PAIRS = [("GROW", "SPLIT"), ("GROW", "BUILD"), ("SPLIT", "BUILD")]
 
@@ -327,6 +338,12 @@ def make_new(item_id, sim, rng, titles, comments, role="explore"):
     n = 2 if sim in ("clone_clash", "law_duel") else rng.choice([4, 5, 6])
     spec = {"seed": seed, "n": n}
     law = {}
+    if sim == "floor_dive":   # (mult, floors) not used lately first
+        used = [(int(it.get("spec", {}).get("mult", 2)), int(it.get("spec", {}).get("floors", 8)))
+                for _, it in _items() if it.get("sim") == "floor_dive"]
+        m, F = sorted(FLOOR_CONDS, key=lambda c: (used.count(c), FLOOR_CONDS.index(c)))[0]
+        spec.update(mult=m, floors=F, panes=rng.choice([4, 5]) if n <= 5 else 5)
+        law = {"m": m, "F": F}
     if sim == "law_duel":   # the pair of laws is the condition (distinct.py); a pair not used lately comes first
         used = [tuple(sorted(it.get("spec", {}).get("laws") or ())) for _, it in _items() if it.get("sim") == "law_duel"]
         pairs = sorted(LAW_PAIRS, key=lambda p: (used.count(tuple(sorted(p))), rng.random()))
@@ -348,22 +365,25 @@ def make_new(item_id, sim, rng, titles, comments, role="explore"):
         spec["n"] = n = len(spec["countries"])
         pool = cfg["titles_f"]
     fmt = {"n": n, "a": (spec.get("colors") or ["", ""])[0], "b": (spec.get("colors") or ["", ""])[-1], **law}
-    if law:
+    if "A" in law:
         fmt["a"], fmt["b"] = fmt["a"].title(), fmt["b"].title()
     opts = [t.format(**fmt) for t in pool if t.format(**fmt) not in titles]
-    jokes = [j for j in cfg["jokes"] if j not in comments]
+    jokes = [j.format(**fmt) if "{" in j else j for j in cfg["jokes"]]
+    jokes = [j for j in jokes if j not in comments]
     if not opts or not jokes:
         return None
     title = rng.choice(opts)
     it = {"id": item_id, "sim": sim, "spec": spec, "variant_key": f"{role}:{sim}:{title}",
           "meta": {"title": title, "tags": ["physics", "simulation", "satisfying"] + cfg["tags"],
                    "first_comment": rng.choice(jokes),
-                   **({"thumb_text": f"{law['A'].upper()} vs {law['B'].upper()}"} if law else {})},
+                   **({"thumb_text": f"{law['A'].upper()} vs {law['B'].upper()}"} if "A" in law else {}),
+                   **({"thumb_text": f"POWER x{law['m']} PER FLOOR"} if "m" in law else {})},
           "labels": {"participants": spec["participants"], "group": grp, "n": n, "rule": sim, "league": False,
                      "role": role, "format": sim, "source": "variety.py",
                      "novelty": "new_format" if role == "explore" else "exploit",
                      "hook": "number_hook+question", "ending": "winner+question",
-                     **({"laws": "+".join(spec["laws"])} if law else {})},
+                     **({"laws": "+".join(spec["laws"])} if "A" in law else {}),
+                     **({"mult": law["m"], "floors": law["F"]} if "m" in law else {})},
           "hypothesis": (f"新形式 {sim}（2026-12-15）: 1つの問い＋衝突ごとに動く数字（research 2026-12-14）。"
                          "初動カーブと stayed を既存形式の中央値と比べ、勝てば実績枠へ")}
     comments.add(it["meta"]["first_comment"])
@@ -510,7 +530,7 @@ def _tired():
         return set()
 
 
-LEAGUE_EXTRA = ("territory_war", "shrinking_arena", "ring_escape")   # league via _leagueify (2026-12-15: more
+LEAGUE_EXTRA = ("territory_war", "shrinking_arena", "ring_escape", "floor_dive")   # league via _leagueify (2026-12-15: more
 # formats in the series slot, so the matchday is not always bomb/marble -> "また来た")
 
 

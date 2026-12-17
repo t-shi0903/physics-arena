@@ -70,6 +70,8 @@ def cond(item):
         for k, base in (("cut_every", 2.7), ("speed", None)):
             if s.get(k) is not None and base:
                 t.add(f"{k}:" + _bucket(s[k], base))
+    elif sim == "floor_dive":   # power multiplier per break and tower height change the race (2026-12-17)
+        t |= {f"mult:{int(s.get('mult', 2))}", f"floors:{int(s.get('floors', 8))}"}
     elif sim == "law_duel":
         t.add("laws:" + "+".join(sorted(s.get("laws") or ["GROW", "SPLIT"])))   # which pair of laws; sides/goal do not count
     elif sim == "marble_race":

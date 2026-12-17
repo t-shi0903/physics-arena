@@ -181,6 +181,7 @@ SIM_HOOK = {
     "clone_clash": ["1 BOUNCE = 1 CLONE", "WHO RUNS OUT FIRST?", "CLONE WAR!"],
     "ring_escape": ["FIRST ONE OUT WINS!", "BREAK OUT OF 3 RINGS!", "WHO ESCAPES FIRST?"],
     "law_duel": ["WHICH RULE WINS?", "WHO FILLS IT FIRST?", "BIG VS MANY!"],
+    "floor_dive": ["EVERY BREAK = POWER x2", "WHO BREAKS OUT FIRST?", "SMASH THROUGH THE GLASS!"],
     "grand_prix_long": ["15 EVENTS. 1 CHAMPION", "EVERY COUNTRY. EVERY EVENT.", "WHO SURVIVES THE CUTS?"],
     "tournament_long": ["KNOCKOUT TOURNAMENT", "LOSE ONCE = OUT", "WHO TAKES THE CROWN?"],
 }

@@ -62,6 +62,8 @@ DESCRIPTIONS = {
                  "out first? Newest first.",
     "Ring Escape": "Ring escape races: balls break numbered bricks of three spinning rings. First one out wins. "
                    "Newest first.",
+    "Floor Dive": "Floor dives: balls smash down a tower of numbered glass floors; every pane broken doubles the "
+                  "breaker's power. First one out of the bottom wins. Newest first.",
     "Law Duel": "Law duels: two sides, two different rules (grow, split or build on every bounce). First to fill "
                 "its share of the arena wins. Newest first.",
     "Bomb Tag": "Bomb tag in a physics arena: don't hold the bomb when it explodes. Newest first.",

@@ -54,6 +54,12 @@ FORMAT["law_duel"] = {   # new format 2026-12-16
     "tags": ["#physics", "#simulation", "#growvssplit", "#satisfying", "#shorts"],
     "series": "Law Duel",
 }
+FORMAT["floor_dive"] = {   # new format 2026-12-17
+    "phrase": "glass floor dive",
+    "rule": "Balls start at the top of a glass tower. Every hit takes the ball's power off the glass pane it lands on; the ball that breaks a pane doubles its power (or x10) and drops through, anyone else on it drops too with no bonus. Deeper glass is thicker, so the leader stalls and the pack catches up. First ball through the gold bottom floor wins.",
+    "tags": ["#physics", "#simulation", "#glassfloors", "#satisfying", "#shorts"],
+    "series": "Floor Dive",
+}
 FORMAT["tournament_long"] = {
     "phrase": "knockout physics tournament",
     "rule": "Every match is a brand-new physics simulation (sword duels and marble races), best of 3, so any match can turn around.",
