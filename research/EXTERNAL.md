@@ -71,3 +71,9 @@ in 2D ball battles and 3D physics experiments). Readers: planner (step 3), autop
 | 3 | A themed marble race titled "... Pick One!" got 74x its channel median; prediction titles ("guess how many…") recur in outliers. | competitor_channels 12-17 (A, n=1 per channel; theme vs title not separable) | our titles are statements/questions; description already says "Pick yours" | lever `pick_title` (title-only A/B `pick_title_ab`) |
 | 4 | Web search for the glass-floors pattern found no write-ups (only generator/tool pages): the trend is visible only in YouTube data so far. | web search (C, thin) | — | none |
 
+
+## Round 2026-12-17b (planner)
+
+| # | outside claim | source (rel.) | our data | action |
+|---|---|---|---|---|
+| 1 | Shorts guides (2026) favour 15-30 s; shorter = higher completion. Competitor outliers this week are 9-25 s. | piktochart / opus.pro / metricool guides (C); competitor_channels 12-17 (A) | 12/17r (18 s, KO at 2.9 s) = 3.97x at 2 h, our first >1.5x in 20 | remake 12/22r; record seconds in comparisons |

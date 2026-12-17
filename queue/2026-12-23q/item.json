@@ -1,0 +1,45 @@
+{
+ "id": "2026-12-23q",
+ "sim": "sword_battle",
+ "spec": {
+  "seed": 64475,
+  "twists": [
+   "spinner"
+  ],
+  "n": 6,
+  "participants": "countries",
+  "league": true,
+  "hook_sub": "Hits grow your sword | Twist: Spinner"
+ },
+ "variant_key": "variety:sword_battle:spinner:league:6",
+ "meta": {
+  "title": "Sword battle but a spinning bar guards the middle · Matchday {md}",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "sword battle",
+   "battle",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "Somebody please oil the spinner. Or don't."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "league",
+  "n": 6,
+  "rule": "sword_battle",
+  "format": "sword_battle",
+  "twist": "spinner",
+  "rule_detail": "SPINNER",
+  "league": true,
+  "title_style": "twist+matchday_suffix",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "variety.py",
+  "novelty": "twist",
+  "role": "series"
+ },
+ "hypothesis": "シリーズ枠（ワールドリーグ第N節、形式は毎回ローテーション）。単発と比べて subs_per_1k と完走率が上がるか（labels.league / role=series）"
+}

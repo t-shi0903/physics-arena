@@ -1,0 +1,47 @@
+{
+ "id": "2026-12-22q",
+ "sim": "marble_race",
+ "spec": {
+  "seed": 22471,
+  "twists": [
+   "rocket"
+  ],
+  "n": 8,
+  "participants": "countries",
+  "league": true,
+  "target_seconds": 20,
+  "layout": "seesaw"
+ },
+ "variant_key": "variety:marble_race:rocket:league:8",
+ "meta": {
+  "title": "Lava race, but last place gets a rocket · Matchday {md}",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "marble race",
+   "lava",
+   "race"
+  ],
+  "first_comment": "Last place gets a rocket. First place gets nervous."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "league",
+  "n": 8,
+  "rule": "marble_race",
+  "format": "marble_race",
+  "twist": "rocket",
+  "rule_detail": "LAST-PLACE ROCKET",
+  "league": true,
+  "title_style": "twist+matchday_suffix",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "planner-2026-12-17",
+  "novelty": "twist",
+  "role": "series",
+  "layout": "seesaw",
+  "machines": "new-2026-12-16"
+ },
+ "hypothesis": "未投稿の効果 ROCKET（最下位に見える逆転装置）をリーグ節で。逆転が見えると維持率が上がるか"
+}

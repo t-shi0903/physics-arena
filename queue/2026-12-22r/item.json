@@ -1,0 +1,56 @@
+{
+ "id": "2026-12-22r",
+ "sim": "bomb_tag",
+ "spec": {
+  "seed": 22917,
+  "twists": [
+   "giant"
+  ],
+  "n": 7,
+  "participants": "countries",
+  "countries": [
+   "US",
+   "GB",
+   "CA",
+   "AU",
+   "DE",
+   "NL",
+   "SE"
+  ],
+  "hook_sub": "Touch to pass it | Twist: Giant Mode"
+ },
+ "variant_key": "remake:bomb_tag:giant:17r:A",
+ "meta": {
+  "title": "Bomb tag, but every ball is GIANT (7 flags)",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "hot potato",
+   "bomb",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "Seven giants, one bomb, zero personal space. Choose wisely."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "anglo",
+  "n": 7,
+  "rule": "bomb_tag",
+  "format": "bomb_tag",
+  "twist": "giant",
+  "rule_detail": "GIANT MODE",
+  "league": false,
+  "title_style": "twist_suffix",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "planner-2026-12-17",
+  "novelty": "remake",
+  "role": "exploit",
+  "remake_of": "2026-12-17r",
+  "remake_change": "countries (US+SE in, IE+FR out), seed, title wording",
+  "distinct_ok": "remake test of 2026-12-17r breakout (3.97x at 2 h; CLAUDE.md 4: re-make what beats ~1,400/24h, one factor at a time)"
+ },
+ "hypothesis": "17r（爆弾+GIANT、7か国、約18秒）の急伸が再現するか。国の入れ替えだけで再現すれば『形式×GIANT×短さ』が理由、しなければ配信の運"
+}

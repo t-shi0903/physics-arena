@@ -1,6 +1,8 @@
 {
  "_doc": "pipeline/early.py: samples = [age_h, views] per Short (produce, every ~30 min); studio = numbers typed from YouTube Studio (stayed = 'kept watching' %), earlier than the API; allow = twists to never block",
- "allow": [],
+ "allow": [
+  "bumpers"
+ ],
  "samples": {
   "2026-12-10r": [
    [
