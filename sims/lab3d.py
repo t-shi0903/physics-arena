@@ -884,8 +884,12 @@ def sanity(spec):
     rep["engine"] = spec.get("engine", "legacy")
     if total < MIN_TOTAL or min(adj) < MIN_STEP:
         problems.append(f"flat: steps look alike (adjacent {adj}, first-vs-last {total}; need >= {MIN_STEP} / {MIN_TOTAL})")
-    if spec["exp"] != "bounce" and len(defs) > 1 and deform_range(defs[0], defs[-1]) < MIN_DEFORM:
-        problems.append(f"monotone: first and last step deform alike {defs[0]} vs {defs[-1]} (need {MIN_DEFORM})")
+    # the punchline step (burst / flies out) is different by construction and its frames end at the burst: compare
+    # the first with the last REAL step, as lab3dgen.tuned_raw does (2026-12-17: gravity/pins passed the screen
+    # 0.87 vs 0.41 and then failed here as "monotone" against the burst step's 0.71)
+    last = len(defs) - 2 if len(defs) > 2 and B.is_finale(spec, len(defs) - 1) else len(defs) - 1
+    if spec["exp"] != "bounce" and len(defs) > 1 and deform_range(defs[0], defs[last]) < MIN_DEFORM:
+        problems.append(f"monotone: first and last step deform alike {defs[0]} vs {defs[last]} (need {MIN_DEFORM})")
     rep["deform"] = [[round(a, 2), round(b, 2)] for a, b in defs]
     rep["problems"] = problems
     rep["ok"] = not problems and rep["pacing_ok"]

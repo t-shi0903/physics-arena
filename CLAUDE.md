@@ -113,7 +113,7 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   real toy size (1 unit = 10 cm), FEM jelly (Young's modulus from softness) with vertex balls that cannot be pierced,
   native-shape rigid bodies, restitution from the contact spring; `spec.engine` "mj" (default) / "legacy"
   (`sims/lab3d_phys.py`, kept for 2026-12-16L); sanity rejects visible clipping > 6 % of the body size
-  (`lab3d_mj.penetration`); `labels.physics` = mujoco to compare views/stayed with the legacy videos (14l-19l). Blender renders (`sims/lab3d_blend.py`, pip `bpy` on
+  (`lab3d_mj.penetration`; floor/obstacle geoms share the jelly's contact, else MuJoCo averages in its 0.02 s default and high-g / high-drop jelly sank into the floor, and fast impacts use a smaller step, 2026-12-17); `labels.physics` = mujoco to compare views/stayed with the legacy videos (14l-19l). Blender renders (`sims/lab3d_blend.py`, pip `bpy` on
   Python 3.11, Cycles CPU ~6 s/frame at 720x1280). **Data lives in `channels/lab/`** (queue, videos, results...):
   `produce-lab.yml` (ticker-dispatched) copies the code in (`pipeline/lab_root.sh`, code folders git-ignored) and runs
   `produce.py` with `PA_CHANNEL=lab` (3 slots/day 00:30, 13:30, 18:30 UTC `LAB_SLOTS_UTC`, no 4/day trial, no long-form supply, never
