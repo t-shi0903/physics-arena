@@ -188,5 +188,15 @@
  "spin/blade/sphere/17808/contact-2026-12-17": null,
  "spin/gap/box/83259/contact-2026-12-17": null,
  "spin/gap/sphere/53861/contact-2026-12-17": null,
- "spin/balls/box/61236/contact-2026-12-17": null
+ "spin/balls/box/61236/contact-2026-12-17": null,
+ "spin/balls/sphere/73814/contact-2026-12-17": null,
+ "bounce/pole/box/95763/contact-2026-12-17": null,
+ "bounce/pins/sphere/95799/contact-2026-12-17": null,
+ "spin/spikes/box/80970/contact-2026-12-17": [
+  0.0,
+  180.0,
+  400.0,
+  800.0,
+  1000.0
+ ]
 }
