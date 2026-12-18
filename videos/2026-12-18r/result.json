@@ -217,6 +217,6 @@
    "video_id": "1710800310716201"
   }
  },
- "social_error": "instagram: POST https://rupload.facebook.com/ig-api-upload/v25.0/17886463815543556 -> 400 {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
- "chore_tries": 2
+ "social_error": "instagram: POST https://rupload.facebook.com/ig-api-upload/v25.0/17886464277543556 -> 400 {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+ "chore_tries": 3
 }
