@@ -153,6 +153,20 @@
 "tr": "10. 🇩🇪 Almanya 12 puan",
 "vi": "10. 🇩🇪 Đức 12 điểm"
 },
+"10. 🇩🇪 Germany 14 pts": {
+"ar": "10. 🇩🇪 ألمانيا 14 نقطة",
+"de": "10. 🇩🇪 Deutschland 14 Pkt.",
+"es": "10. 🇩🇪 Alemania 14 pts",
+"fr": "10. 🇩🇪 Allemagne 14 pts",
+"hi": "10. 🇩🇪 जर्मनी 14 अंक",
+"id": "10. 🇩🇪 Jerman 14 poin",
+"it": "10. 🇩🇪 Germania 14 pt",
+"ja": "10. 🇩🇪 ドイツ 14pt",
+"ko": "10. 🇩🇪 독일 14점",
+"pt": "10. 🇩🇪 Alemanha 14 pts",
+"tr": "10. 🇩🇪 Almanya 14 puan",
+"vi": "10. 🇩🇪 Đức 14 điểm"
+},
 "10. 🇫🇷 France 0 pts": {
 "ar": "10. 🇫🇷 فرنسا 0 نقطة",
 "de": "10. 🇫🇷 Frankreich 0 Pkt.",
@@ -362,6 +376,20 @@
 "pt": "11. 🇺🇸 EUA 11 pts",
 "tr": "11. 🇺🇸 ABD 11 puan",
 "vi": "11. 🇺🇸 Mỹ 11 điểm"
+},
+"11. 🇺🇸 USA 13 pts": {
+"ar": "11. 🇺🇸 الولايات المتحدة 13 نقطة",
+"de": "11. 🇺🇸 USA 13 Pkt.",
+"es": "11. 🇺🇸 EE. UU. 13 pts",
+"fr": "11. 🇺🇸 États-Unis 13 pts",
+"hi": "11. 🇺🇸 अमेरिका 13 अंक",
+"id": "11. 🇺🇸 AS 13 poin",
+"it": "11. 🇺🇸 USA 13 pt",
+"ja": "11. 🇺🇸 アメリカ 13pt",
+"ko": "11. 🇺🇸 미국 13점",
+"pt": "11. 🇺🇸 EUA 13 pts",
+"tr": "11. 🇺🇸 ABD 13 puan",
+"vi": "11. 🇺🇸 Mỹ 13 điểm"
 },
 "11. 🇺🇸 USA 2 pts": {
 "ar": "11. 🇺🇸 الولايات المتحدة 2 نقطة",
@@ -629,6 +657,20 @@
 "tr": "2. 🇩🇰 Danimarka 26 puan",
 "vi": "2. 🇩🇰 Đan Mạch 26 điểm"
 },
+"2. 🇩🇰 Denmark 36 pts": {
+"ar": "2. 🇩🇰 الدنمارك 36 نقطة",
+"de": "2. 🇩🇰 Dänemark 36 Pkt.",
+"es": "2. 🇩🇰 Dinamarca 36 pts",
+"fr": "2. 🇩🇰 Danemark 36 pts",
+"hi": "2. 🇩🇰 डेनमार्क 36 अंक",
+"id": "2. 🇩🇰 Denmark 36 poin",
+"it": "2. 🇩🇰 Danimarca 36 pt",
+"ja": "2. 🇩🇰 デンマーク 36pt",
+"ko": "2. 🇩🇰 덴마크 36점",
+"pt": "2. 🇩🇰 Dinamarca 36 pts",
+"tr": "2. 🇩🇰 Danimarka 36 puan",
+"vi": "2. 🇩🇰 Đan Mạch 36 điểm"
+},
 "2. 🇫🇮 Finland 6 pts": {
 "ar": "2. 🇫🇮 فنلندا 6 نقاط",
 "de": "2. 🇫🇮 Finnland 6 Pkt",
@@ -839,6 +881,20 @@
 "tr": "3. 🇳🇴 Norveç 20 puan",
 "vi": "3. 🇳🇴 Na Uy 20 điểm"
 },
+"3. 🇳🇴 Norway 36 pts": {
+"ar": "3. 🇳🇴 النرويج 36 نقطة",
+"de": "3. 🇳🇴 Norwegen 36 Pkt.",
+"es": "3. 🇳🇴 Noruega 36 pts",
+"fr": "3. 🇳🇴 Norvège 36 pts",
+"hi": "3. 🇳🇴 नॉर्वे 36 अंक",
+"id": "3. 🇳🇴 Norwegia 36 poin",
+"it": "3. 🇳🇴 Norvegia 36 pt",
+"ja": "3. 🇳🇴 ノルウェー 36pt",
+"ko": "3. 🇳🇴 노르웨이 36점",
+"pt": "3. 🇳🇴 Noruega 36 pts",
+"tr": "3. 🇳🇴 Norveç 36 puan",
+"vi": "3. 🇳🇴 Na Uy 36 điểm"
+},
 "3. 🇳🇴 Norway 4 pts": {
 "ar": "3. 🇳🇴 النرويج 4 نقاط",
 "de": "3. 🇳🇴 Norwegen 4 Pkt",
@@ -1020,6 +1076,20 @@
 "pt": "4. 🇵🇱 Polônia 16 pts",
 "tr": "4. 🇵🇱 Polonya 16 puan",
 "vi": "4. 🇵🇱 Ba Lan 16 điểm"
+},
+"4. 🇵🇱 Poland 30 pts": {
+"ar": "4. 🇵🇱 بولندا 30 نقطة",
+"de": "4. 🇵🇱 Polen 30 Pkt.",
+"es": "4. 🇵🇱 Polonia 30 pts",
+"fr": "4. 🇵🇱 Pologne 30 pts",
+"hi": "4. 🇵🇱 पोलैंड 30 अंक",
+"id": "4. 🇵🇱 Polandia 30 poin",
+"it": "4. 🇵🇱 Polonia 30 pt",
+"ja": "4. 🇵🇱 ポーランド 30pt",
+"ko": "4. 🇵🇱 폴란드 30점",
+"pt": "4. 🇵🇱 Polônia 30 pts",
+"tr": "4. 🇵🇱 Polonya 30 puan",
+"vi": "4. 🇵🇱 Ba Lan 30 điểm"
 },
 "4. 🇵🇱 Poland 4 pts": {
 "ar": "4. 🇵🇱 بولندا 4 نقاط",
@@ -1217,6 +1287,20 @@
 "tr": "5. 🇵🇱 Polonya 26 puan",
 "vi": "5. 🇵🇱 Ba Lan 26 điểm"
 },
+"5. 🇸🇪 Sweden 27 pts": {
+"ar": "5. 🇸🇪 السويد 27 نقطة",
+"de": "5. 🇸🇪 Schweden 27 Pkt.",
+"es": "5. 🇸🇪 Suecia 27 pts",
+"fr": "5. 🇸🇪 Suède 27 pts",
+"hi": "5. 🇸🇪 स्वीडन 27 अंक",
+"id": "5. 🇸🇪 Swedia 27 poin",
+"it": "5. 🇸🇪 Svezia 27 pt",
+"ja": "5. 🇸🇪 スウェーデン 27pt",
+"ko": "5. 🇸🇪 스웨덴 27점",
+"pt": "5. 🇸🇪 Suécia 27 pts",
+"tr": "5. 🇸🇪 İsveç 27 puan",
+"vi": "5. 🇸🇪 Thụy Điển 27 điểm"
+},
 "6 colors in a sword battle. Which color wins? Pick yours before the start!": {
 "ar": "6 ألوان في معركة سيوف. أي لون سيفوز؟ اختر لونك قبل البداية!",
 "de": "6 Farben in einem Schwertkampf. Welche Farbe gewinnt? Wähle deine vor dem Start!",
@@ -1384,6 +1468,20 @@
 "pt": "6. 🇫🇷 França 18 pts",
 "tr": "6. 🇫🇷 Fransa 18 puan",
 "vi": "6. 🇫🇷 Pháp 18 điểm"
+},
+"6. 🇫🇷 France 26 pts": {
+"ar": "6. 🇫🇷 فرنسا 26 نقطة",
+"de": "6. 🇫🇷 Frankreich 26 Pkt.",
+"es": "6. 🇫🇷 Francia 26 pts",
+"fr": "6. 🇫🇷 France 26 pts",
+"hi": "6. 🇫🇷 फ़्रांस 26 अंक",
+"id": "6. 🇫🇷 Prancis 26 poin",
+"it": "6. 🇫🇷 Francia 26 pt",
+"ja": "6. 🇫🇷 フランス 26pt",
+"ko": "6. 🇫🇷 프랑스 26점",
+"pt": "6. 🇫🇷 França 26 pts",
+"tr": "6. 🇫🇷 Fransa 26 puan",
+"vi": "6. 🇫🇷 Pháp 26 điểm"
 },
 "6. 🇬🇧 UK 10 pts": {
 "ar": "6. 🇬🇧 المملكة المتحدة 10 نقاط",
@@ -1622,6 +1720,20 @@
 "pt": "7. 🇫🇷 França 8 pts",
 "tr": "7. 🇫🇷 Fransa 8 puan",
 "vi": "7. 🇫🇷 Pháp 8 điểm"
+},
+"7. 🇬🇧 UK 25 pts": {
+"ar": "7. 🇬🇧 المملكة المتحدة 25 نقطة",
+"de": "7. 🇬🇧 Großbritannien 25 Pkt.",
+"es": "7. 🇬🇧 Reino Unido 25 pts",
+"fr": "7. 🇬🇧 Royaume-Uni 25 pts",
+"hi": "7. 🇬🇧 यूके 25 अंक",
+"id": "7. 🇬🇧 Inggris 25 poin",
+"it": "7. 🇬🇧 Regno Unito 25 pt",
+"ja": "7. 🇬🇧 イギリス 25pt",
+"ko": "7. 🇬🇧 영국 25점",
+"pt": "7. 🇬🇧 Reino Unido 25 pts",
+"tr": "7. 🇬🇧 İngiltere 25 puan",
+"vi": "7. 🇬🇧 Anh 25 điểm"
 },
 "7. 🇳🇴 Norway 14 pts": {
 "ar": "7. 🇳🇴 النرويج 14 نقطة",
@@ -4255,6 +4367,20 @@
 "tr": "Her yerde tamponlu kılıç savaşı!",
 "vi": "Trận đấu kiếm với những cú va chạm khắp nơi!"
 },
+"Swords in a pinball arena · Matchday 14": {
+"ar": "سيوف في ساحة البينبول · الجولة 14",
+"de": "Schwerter in einer Flipper-Arena · Spieltag 14",
+"es": "Espadas en una arena de pinball · Jornada 14",
+"fr": "Épées dans une arène de flipper · Journée 14",
+"hi": "पिनबॉल अखाड़े में तलवारें · मैचडे 14",
+"id": "Pedang di arena pinball · Pertandingan 14",
+"it": "Spade in un'arena da flipper · Giornata 14",
+"ja": "ピンボールアリーナでの剣の戦い · 第14節",
+"ko": "핀볼 아레나의 검 싸움 · 14라운드",
+"pt": "Espadas em uma arena de pinball · Rodada 14",
+"tr": "Pinball arenasında kılıç dövüşü · 14. Maç Günü",
+"vi": "Kiếm đấu trong đấu trường pinball · Vòng 14"
+},
 "Swords with random chaos kicks · Matchday 9": {
 "ar": "سيوف مع ركلات فوضوية عشوائية · الجولة 9",
 "de": "Schwerter mit zufälligen Chaos-Tritten · Spieltag 9",
@@ -4324,6 +4450,20 @@
 "pt": "Tabela antes da Rodada 13:",
 "tr": "13. Haftadan önceki tablo:",
 "vi": "Bảng xếp hạng trước Vòng 13:"
+},
+"Table before Matchday 14:": {
+"ar": "الترتيب قبل الجولة 14:",
+"de": "Tabelle vor Spieltag 14:",
+"es": "Tabla antes de la Jornada 14:",
+"fr": "Classement avant la Journée 14 :",
+"hi": "मैचडे 14 से पहले की तालिका:",
+"id": "Klasemen sebelum Pertandingan 14:",
+"it": "Classifica prima della Giornata 14:",
+"ja": "第14節前の順位表:",
+"ko": "14라운드 전 순위표:",
+"pt": "Tabela antes da Rodada 14:",
+"tr": "14. Maç Günü öncesi puan durumu:",
+"vi": "Bảng xếp hạng trước Vòng 14:"
 },
 "Table before Matchday 2:": {
 "ar": "الترتيب قبل الجولة 2:",
@@ -4800,6 +4940,20 @@
 "pt": "⏮ Anterior: Rodada 12 →",
 "tr": "⏮ Önceki: 12. Hafta →",
 "vi": "⏮ Trước đó: Vòng 12 →"
+},
+"⏮ Previous: Matchday 13 →": {
+"ar": "⏮ السابق: الجولة 13 →",
+"de": "⏮ Vorher: Spieltag 13 →",
+"es": "⏮ Anterior: Jornada 13 →",
+"fr": "⏮ Précédent : Journée 13 →",
+"hi": "⏮ पिछला: मैचडे 13 →",
+"id": "⏮ Sebelumnya: Pertandingan 13 →",
+"it": "⏮ Precedente: Giornata 13 →",
+"ja": "⏮ 前回: 第13節 →",
+"ko": "⏮ 이전: 13라운드 →",
+"pt": "⏮ Anterior: Rodada 13 →",
+"tr": "⏮ Önceki: 13. Maç Günü →",
+"vi": "⏮ Trước đó: Vòng 13 →"
 },
 "⏮ Previous: Matchday 2 →": {
 "ar": "⏮ السابق: الجولة 2 ←",
@@ -5403,6 +5557,20 @@
 "tr": "🌍 Bu videoda: 🇺🇸 ABD, 🇬🇧 İngiltere, 🇩🇪 Almanya, 🇫🇷 Fransa, 🇸🇪 İsveç, 🇨🇦 Kanada, 🇳🇴 Norveç",
 "vi": "🌍 Trong video này: 🇺🇸 Mỹ, 🇬🇧 Anh, 🇩🇪 Đức, 🇫🇷 Pháp, 🇸🇪 Thụy Điển, 🇨🇦 Canada, 🇳🇴 Na Uy"
 },
+"🌍 In this one: 🇺🇸 USA, 🇮🇪 Ireland, 🇸🇪 Sweden, 🇬🇧 UK, 🇫🇮 Finland, 🇦🇹 Austria": {
+"ar": "🌍 في هذه الحلقة: 🇺🇸 الولايات المتحدة، 🇮🇪 أيرلندا، 🇸🇪 السويد، 🇬🇧 المملكة المتحدة، 🇫🇮 فنلندا، 🇦🇹 النمسا",
+"de": "🌍 Diesmal dabei: 🇺🇸 USA, 🇮🇪 Irland, 🇸🇪 Schweden, 🇬🇧 Großbritannien, 🇫🇮 Finnland, 🇦🇹 Österreich",
+"es": "🌍 En este: 🇺🇸 EE. UU., 🇮🇪 Irlanda, 🇸🇪 Suecia, 🇬🇧 Reino Unido, 🇫🇮 Finlandia, 🇦🇹 Austria",
+"fr": "🌍 Dans celle-ci : 🇺🇸 États-Unis, 🇮🇪 Irlande, 🇸🇪 Suède, 🇬🇧 Royaume-Uni, 🇫🇮 Finlande, 🇦🇹 Autriche",
+"hi": "🌍 इस बार: 🇺🇸 अमेरिका, 🇮🇪 आयरलैंड, 🇸🇪 स्वीडन, 🇬🇧 यूके, 🇫🇮 फ़िनलैंड, 🇦🇹 ऑस्ट्रिया",
+"id": "🌍 Di sini: 🇺🇸 AS, 🇮🇪 Irlandia, 🇸🇪 Swedia, 🇬🇧 Inggris, 🇫🇮 Finlandia, 🇦🇹 Austria",
+"it": "🌍 In questo: 🇺🇸 USA, 🇮🇪 Irlanda, 🇸🇪 Svezia, 🇬🇧 Regno Unito, 🇫🇮 Finlandia, 🇦🇹 Austria",
+"ja": "🌍 今回の参加国: 🇺🇸 アメリカ、🇮🇪 アイルランド、🇸🇪 スウェーデン、🇬🇧 イギリス、🇫🇮 フィンランド、🇦🇹 オーストリア",
+"ko": "🌍 이번 참가국: 🇺🇸 미국, 🇮🇪 아일랜드, 🇸🇪 스웨덴, 🇬🇧 영국, 🇫🇮 핀란드, 🇦🇹 오스트리아",
+"pt": "🌍 Neste: 🇺🇸 EUA, 🇮🇪 Irlanda, 🇸🇪 Suécia, 🇬🇧 Reino Unido, 🇫🇮 Finlândia, 🇦🇹 Áustria",
+"tr": "🌍 Bu sefer: 🇺🇸 ABD, 🇮🇪 İrlanda, 🇸🇪 İsveç, 🇬🇧 İngiltere, 🇫🇮 Finlandiya, 🇦🇹 Avusturya",
+"vi": "🌍 Trận này có: 🇺🇸 Mỹ, 🇮🇪 Ireland, 🇸🇪 Thụy Điển, 🇬🇧 Anh, 🇫🇮 Phần Lan, 🇦🇹 Áo"
+},
 "🌍 In this one: 🇺🇸 USA, 🇳🇱 Netherlands, 🇸🇪 Sweden, 🇬🇧 UK, 🇮🇹 Italy, 🇵🇱 Poland, 🇩🇪 Germany": {
 "ar": "🌍 في هذا الفيديو: 🇺🇸 الولايات المتحدة، 🇳🇱 هولندا، 🇸🇪 السويد، 🇬🇧 المملكة المتحدة، 🇮🇹 إيطاليا، 🇵🇱 بولندا، 🇩🇪 ألمانيا",
 "de": "🌍 Dabei: 🇺🇸 USA, 🇳🇱 Niederlande, 🇸🇪 Schweden, 🇬🇧 Großbritannien, 🇮🇹 Italien, 🇵🇱 Polen, 🇩🇪 Deutschland",
@@ -5556,6 +5724,20 @@
 "pt": "🏆 Physics Arena World League, Rodada 13 de 20. Pontos: 10/6/4/2/1 para as posições 1-5. A nova tabela está no final do vídeo.",
 "tr": "🏆 Physics Arena World League, 20 haftanın 13. haftası. Puanlar: 1-5. sıralar için 10/6/4/2/1. Yeni tablo videonun sonunda.",
 "vi": "🏆 Physics Arena World League, Vòng 13 trên 20. Điểm: 10/6/4/2/1 cho các vị trí 1-5. Bảng xếp hạng mới ở cuối video."
+},
+"🏆 Physics Arena World League, Matchday 14 of 20. Points: 10/6/4/2/1 for places 1-5. The new table is at the end of the video.": {
+"ar": "🏆 Physics Arena World League، الجولة 14 من 20. النقاط: 10/6/4/2/1 للمراكز 1-5. الترتيب الجديد في نهاية الفيديو.",
+"de": "🏆 Physics Arena World League, Spieltag 14 von 20. Punkte: 10/6/4/2/1 für Platz 1-5. Die neue Tabelle steht am Ende des Videos.",
+"es": "🏆 Physics Arena World League, Jornada 14 de 20. Puntos: 10/6/4/2/1 para los puestos 1-5. La nueva tabla está al final del video.",
+"fr": "🏆 Physics Arena World League, Journée 14 sur 20. Points : 10/6/4/2/1 pour les places 1 à 5. Le nouveau classement est à la fin de la vidéo.",
+"hi": "🏆 Physics Arena World League, मैचडे 14 (कुल 20 में से)। अंक: स्थान 1-5 के लिए 10/6/4/2/1। नई तालिका वीडियो के अंत में है।",
+"id": "🏆 Physics Arena World League, Pertandingan 14 dari 20. Poin: 10/6/4/2/1 untuk posisi 1-5. Klasemen terbaru ada di akhir video.",
+"it": "🏆 Physics Arena World League, Giornata 14 di 20. Punti: 10/6/4/2/1 per i posti 1-5. La nuova classifica è alla fine del video.",
+"ja": "🏆 Physics Arena World League、第14節（全20節）。ポイント: 1〜5位は10/6/4/2/1。新しい順位表は動画の最後にあります。",
+"ko": "🏆 Physics Arena World League, 20라운드 중 14라운드. 점수: 1~5위는 10/6/4/2/1점. 새 순위표는 영상 끝에 있습니다.",
+"pt": "🏆 Physics Arena World League, Rodada 14 de 20. Pontos: 10/6/4/2/1 para os lugares 1-5. A nova tabela está no final do vídeo.",
+"tr": "🏆 Physics Arena World League, 20 maç gününün 14.'sü. Puanlar: 1-5. sıralar için 10/6/4/2/1. Yeni puan durumu videonun sonunda.",
+"vi": "🏆 Physics Arena World League, Vòng 14 trên 20. Điểm: 10/6/4/2/1 cho các vị trí 1-5. Bảng xếp hạng mới ở cuối video."
 },
 "🏆 Physics Arena World League, Matchday 2 of 20. Points: 10/6/4/2/1 for places 1-5. The new table is at the end of the video.": {
 "ar": "🏆 Physics Arena World League، الجولة 2 من 20. النقاط: 10/6/4/2/1 للمراكز 1-5. الترتيب الجديد في نهاية الفيديو.",

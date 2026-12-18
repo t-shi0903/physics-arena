@@ -1,0 +1,49 @@
+{
+ "id": "2026-12-21p",
+ "sim": "floor_dive",
+ "spec": {
+  "seed": 44653,
+  "n": 4,
+  "mult": 10,
+  "floors": 6,
+  "panes": 4,
+  "participants": "colors",
+  "colors": [
+   "ORANGE",
+   "PURPLE",
+   "YELLOW",
+   "BLUE"
+  ]
+ },
+ "variant_key": "exploit:floor_dive:Power x10 per floor. Who breaks out first?",
+ "meta": {
+  "title": "Power x10 per floor. Who breaks out first?",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "glass floors",
+   "power x2",
+   "race"
+  ],
+  "first_comment": "Glass is just a suggestion with extra steps.",
+  "thumb_text": "POWER x10 PER FLOOR"
+ },
+ "labels": {
+  "participants": "colors",
+  "group": "colors",
+  "n": 4,
+  "rule": "floor_dive",
+  "league": false,
+  "role": "explore",
+  "format": "floor_dive",
+  "source": "variety.py",
+  "novelty": "exploit",
+  "hook": "number_hook+question",
+  "ending": "winner+question",
+  "mult": 10,
+  "floors": 6,
+  "rerolled": "distinct: R3 same format 3 videos ago (2026-12-19r, bomb_tag): 'また来た'"
+ },
+ "hypothesis": "実績枠：再生が良かった新形式 floor_dive の作り直し"
+}

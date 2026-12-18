@@ -13,7 +13,7 @@
  },
  "variant_key": "variety:sword_battle:bumpers:league:6",
  "meta": {
-  "title": "Swords in a pinball arena · Matchday {md}",
+  "title": "Swords in a pinball arena · Matchday 14",
   "tags": [
    "physics",
    "simulation",
@@ -40,7 +40,11 @@
   "source": "variety.py",
   "novelty": "twist",
   "role": "series",
-  "rerolled": "R5 retired twist laser -> bumpers (owner 2026-12-16: unreadable effects dropped)"
+  "rerolled": "R5 retired twist laser -> bumpers (owner 2026-12-16: unreadable effects dropped)",
+  "cold_open_ab": "on",
+  "outro_ab": "long",
+  "start": "crash",
+  "cold_open": "on"
  },
  "hypothesis": "ツイスト『BUMPER ARENA』（sword_battle）。毎回ルールが変わることで同形式の過去動画より再生・維持率が上がるか（labels.twist で比較）"
 }
