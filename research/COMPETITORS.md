@@ -28,6 +28,8 @@ glance, words only for outcomes, one twist, every video clearly different, flag 
 ## Backlog of borrowed ideas (newest first)
 | date | from | idea (our version) | channel | status |
 |---|---|---|---|---|
+| 2026-12-18 | sanbonmatsu lab "Which color escapes first?" x5 (same title daily; 1,066 -> 776) | nothing new to copy for 2D (escape race / league / country battle royale = ours); lesson = same title + same format daily decays -> keeps our distinct rule | 2D | noted, no change |
+| 2026-12-18 | sanbonmatsu lab "How to build a parachute that won't kill you" (1,834, their best of 25) | **"build it so it survives"** framing for lab: sweep a design variable (canopy size, boat width, padding) until the payload survives, verdict at the end | 3D lab | idea, low priority (their n=1) |
 | 2026-12-17 | Ball Battle "100 Glass Floors, Power ×2" (113x median) | **Floor dive**: shared shaft of glass floors, breaking one doubles that ball's power (big number per ball), deeper floors thicker; first to the bottom | 2D | NEW_FORMATS next candidate #0 |
 | 2026-12-17 | StoryOfLegends / SimOrbit 3D ("spinning square vs tungsten" 46x, "triangle -> wheel, 3 to 360 sides" 6x) | **Side-count sweep** 3 -> 360 sides as the variable, "When does a triangle become a wheel/saw?" | 3D lab | NEW_FORMATS next candidate #4 |
 | 2026-12-17 | Simmerium "Arctic Marble Race... Pick One!" (74x) | title ends with "Pick One!" (a prediction = reason to watch to the end + comment) | 2D titles | lever `pick_title` (title only, `pick_title_ab`, starts when autopilot needs a lever) |
@@ -53,3 +55,4 @@ glance, words only for outcomes, one twist, every video clearly different, flag 
 |---|---|---|
 | 2026-12-16 | Boinkverse (1 video), competitor_watch 12-15, 18 channels listed | tracker built (pipeline/competitors.py), task scheduled, 7 backlog ideas, 2 NEW_FORMATS candidates |
 | 2026-12-17 | competitor_channels 12-17 (20 outliers), watch 12-15; no browser (titles/numbers only); 1 web search (thin) | 3 backlog rows: floor dive (2D candidate), side-count sweep (3D candidate), lever pick_title; no channel added/dropped (all 18 uploaded within 4 days; LastBallLeft / 3Ds Marble Show seen once only) |
+| 2026-12-18 | sanbonmatsu lab (owner pick; added to competitors.json, 25 uploads via API, no browser) | 2 backlog rows, EXTERNAL round 2026-12-18 |

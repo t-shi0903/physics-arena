@@ -9,6 +9,12 @@ B = analytics firms with stated data, C = creator blogs (no data shown, often ma
 Automatic input: `research/competitor_watch.md` (weekly, `niche_scan.py watch`: what breaks out in the last 14 days
 in 2D ball battles and 3D physics experiments). Readers: planner (step 3), autopilot Claude task, new-format task.
 
+## Round 2026-12-18 (thread sanbonmatsulabの2D動画を参考にする; owner pick)
+| # | outside claim | source (rel.) | our data | action |
+|---|---|---|---|---|
+| 1 | sanbonmatsu lab (created 2026-11-14, 22 subs, 56 uploads, 2/day at 01:07 + 03:37 UTC, fully automated look) moved its 03:37 slot from 3D myth tests to 2D colour races on 12-12: "Escape League race 1/2 Pick your color" (1,032 / 1,004), "Battle Royale #1 Is your country in it?" (1,015), then "Which color escapes first?" 5 days running with the SAME title: 1,045 / 1,066 / 1,028 / 776 / 250 (young). 24 of 25 recent uploads sit at 900-1,100 = the same new-channel floor as ours; only outlier = 3D "How to build a parachute that won't kill you" 1,834. ~0 comments despite "comment a myth" CTA. | API data (A) | our Shorts median ~900-1,200 = same floor; ring_escape/league/country loop already ours | no copy needed: their 2D does not break the floor. Confirms (a) identical repeats decay (1,066 -> 776, our distinct rule), (b) "Pick your color" title = our `pick_title` lever. Watch daily via competitors.json |
+| 2 | Their 3D "How to build X that won't kill/sink you" (dummy test + verdict) is their best line (919-1,834) | API data (A), n small | lab has no "useful object" framing yet | lab idea in COMPETITORS backlog (low priority) |
+
 ## Round 2026-12-16b (thread 特殊効果を最後まで効かせて増やす)
 
 | # | outside claim | source (rel.) | our data | action |
