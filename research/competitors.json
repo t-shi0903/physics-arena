@@ -1,6 +1,7 @@
 {
   "_doc": "Tracked competitor channels (owner 2026-12-16: '競合調査は常にしていきたい'). pipeline/competitors.py reads this list. Add a channel with its id (UC...) or handle (@name); 'why' = what to learn from it; 'side' main = 2D Physics Arena, lab = Physics Lab 3D. Remove channels that stopped posting for 30+ days.",
   "channels": [
+    {"name": "sanbonmatsulab", "id": "UCWAmMhcrsYpTDYHrLvx7kBQ", "side": "main", "why": "owner pick 12-18: recent videos look like our 2D ones; channel text: daily myth tests in 3D (a myth, a crash-test dummy, a verdict; viewers comment a myth)"},
     {"name": "Boinkverse", "id": "UCR-ljvpI4V8OqJ2qksGOe3Q", "side": "main", "why": "owner pick 12-16: same idea as us (2D bounce/race/collide, code+AI); started 2026-12-16 with 'Grow vs Split'"},
     {"name": "Ball Battle", "id": "UC9A9jbp78PrtGS3idi2BO7A", "side": "main", "why": "1 ball x power x10 per floor, 9 s, 300k views from a 1-month channel"},
     {"name": "Ballistic Lab", "id": "UCQ09B6lGq9gKpThFzUhpwaw", "side": "main", "why": "'Wait for it' metronomes/explosions/marbles, many 20-80k hits"},
