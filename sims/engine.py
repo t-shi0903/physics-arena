@@ -1702,6 +1702,97 @@ def finish_slots(ctx, finished, n, y=410, ages=None, last=None):
         _slot_num(ctx, str(k + 1), x, y + r + 20, 22, (0.06, 0.06, 0.1, 1.0))
 
 
+def slot_xy(k, n, y=410):
+    """Centre of finish slot k (0 = 1st) in the row drawn by finish_slots()."""
+    gap = min(124, (W - 140) / max(1, n - 1)) if n > 1 else 0
+    return W / 2 - gap * (n - 1) / 2 + k * gap, y
+
+
+FLY_S = 0.45     # a finisher flies from where it got out into its numbered slot (exit = place, owner 2026-12-18)
+
+
+def draw_flyers(ctx, flyers, tv, n, y=410):
+    """flyers: [(part, x0, y0, tv0, k)]. Draws the ones still in the air (arc + shrinking trail) and returns the
+    number of slots already reached, so finish_slots() fills a slot only when its ball lands in it."""
+    landed = 0
+    for part, x0, y0, t0, k in flyers:
+        f = (tv - t0) / FLY_S
+        if f >= 1:
+            landed += 1
+            continue
+        f = max(0.0, f)
+        e = 1 - (1 - f) ** 3
+        x1, y1 = slot_xy(k, n, y)
+        x = x0 + (x1 - x0) * e
+        yy = y0 + (y1 - y0) * e - math.sin(math.pi * e) * 120
+        col = MEDAL[k] if k < 3 else (0.8, 0.84, 0.95)
+        for q in range(1, 6):   # trail
+            e2 = max(0.0, e - q * 0.05)
+            tx = x0 + (x1 - x0) * e2
+            ty = y0 + (y1 - y0) * e2 - math.sin(math.pi * e2) * 120
+            ctx.new_path(); ctx.set_source_rgba(*col, 0.35 * (1 - q / 6)); ctx.arc(tx, ty, 26 * (1 - q / 8), 0, 2 * math.pi)
+            ctx.fill()
+        ctx.new_path(); ctx.set_source_rgba(*col, 1.0); ctx.arc(x, yy, 37, 0, 2 * math.pi); ctx.fill()
+        disc(ctx, part, x, yy, 32, 0.85, 0.0)
+    return landed
+
+
+def podium(ctx, top, age, y_base=1290):
+    """Award podium (owner 2026-12-18: "一位から三位くらいまで決まって表彰台に乗る演出"): the scene dims, three numbered
+    steps rise (2nd left, 1st centre and tallest, 3rd right) and the flags drop onto them 3rd -> 2nd -> 1st with a
+    bounce; the winner gets a gold halo. `top` = up to 3 participants (1st first), `age` = seconds since it began."""
+    if age < 0 or not top:
+        return
+    a = min(1.0, age / 0.25)
+    ctx.new_path(); ctx.set_source_rgba(0.02, 0.03, 0.07, 0.72 * a); ctx.rectangle(0, 520, W, y_base + 60 - 520); ctx.fill()
+    steps = [(0, 0, 300), (1, -250, 210), (2, 250, 150)]     # (place index, x offset, height)
+    sw = 230
+    rise = min(1.0, age / 0.3)
+    for k, dx, h in steps:
+        if k >= len(top):
+            continue
+        hh = h * (1 - (1 - rise) ** 3)
+        x0, y0 = W / 2 + dx - sw / 2, y_base - hh
+        col = MEDAL[k]
+        ctx.new_path(); ctx.set_source_rgba(*col, 0.95); ctx.rectangle(x0, y0, sw, hh); ctx.fill()
+        ctx.new_path(); ctx.set_source_rgba(1, 1, 1, 0.35); ctx.rectangle(x0, y0, sw, 8); ctx.fill()
+        if hh > 70:
+            _slot_num(ctx, str(k + 1), W / 2 + dx, y0 + min(hh / 2, 90), 84, (0.06, 0.06, 0.1, 0.9))
+    for j, k in enumerate((2, 1, 0)):            # 3rd lands first, the winner last
+        if k >= len(top):
+            continue
+        dx, h = {0: (0, 300), 1: (-250, 210), 2: (250, 150)}[k]
+        t = age - 0.3 - 0.28 * j
+        if t < 0:
+            continue
+        r = 74 if k == 0 else 64
+        yl = y_base - h - r
+        f = min(1.0, t / 0.32)
+        y = 640 + (yl - 640) * f * f
+        if f >= 1:   # small bounce
+            y = yl - abs(math.sin(min(1.0, (t - 0.32) / 0.3) * math.pi)) * 26 * max(0.0, 1 - (t - 0.32) / 0.3)
+        if k == 0 and f >= 1:
+            g = 0.5 + 0.5 * math.sin(age * 8)
+            ctx.new_path(); ctx.set_source_rgba(*MEDAL[0], 0.35 + 0.25 * g); ctx.arc(W / 2 + dx, y, r + 22, 0, 2 * math.pi)
+            ctx.fill()
+        ctx.new_path(); ctx.set_source_rgba(*MEDAL[k], 1.0); ctx.arc(W / 2 + dx, y, r + 6, 0, 2 * math.pi); ctx.fill()
+        disc(ctx, top[k], W / 2 + dx, y, r, 0.85, 0.0)
+
+
+PODIUM_S = 1.5   # extra seconds the ending holds for the podium before LIKE/SUBSCRIBE
+
+
+def finish_line(ctx, x0, x1, y, h=18, alpha=0.9):
+    """Chequered finish band = "getting out here is the goal", readable without words."""
+    n = max(4, int((x1 - x0) / h))
+    cw = (x1 - x0) / n
+    for row in range(2):
+        for i in range(n):
+            c = 1.0 if (i + row) % 2 == 0 else 0.08
+            ctx.new_path(); ctx.set_source_rgba(c, c, c, alpha)
+            ctx.rectangle(x0 + i * cw, y + row * h / 2, cw, h / 2); ctx.fill()
+
+
 def _slot_num(ctx, s, x, y, size, rgba):
     ctx.select_font_face("DejaVu Sans", 0, 1)
     ctx.set_font_size(size)

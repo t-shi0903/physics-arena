@@ -37,6 +37,9 @@ BRICKS = [9, 15, 21]             # bricks per ring
 TH = 26                          # ring thickness
 OMEGA = [0.75, -0.55, 0.42]      # rad/s (counter-rotating)
 BR = 21                          # ball radius
+GOAL_R = RINGS[-1] + 50          # chequered finish circle outside the last ring (the way out = the goal)
+SLOT_Y = 372                     # numbered finish slots under the headline
+PODIUM_AT = 0.5
 HP_COL = {1: (1.0, 0.35, 0.3), 2: (1.0, 0.65, 0.2), 3: (1.0, 0.9, 0.3), 4: (0.45, 0.9, 0.5), 5: (0.35, 0.75, 1.0)}
 
 
@@ -315,6 +318,17 @@ def num(ctx, s, x, y, size, rgb=(1, 1, 1)):
     ctx.new_path()
 
 
+def goal_circle(ctx, tv):
+    """Chequered circle just outside the last ring: crossing it = finishing (readable without words)."""
+    N = 72
+    for i in range(N):
+        a0, a1 = i * 2 * math.pi / N, (i + 1) * 2 * math.pi / N
+        for row, rr in enumerate((GOAL_R - 4, GOAL_R + 4)):
+            c = 1.0 if (i + row) % 2 == 0 else 0.1
+            ctx.new_path(); ctx.set_source_rgba(c, c, c, 0.85); ctx.set_line_width(8)
+            ctx.arc(CX, CY, rr, a0, a1); ctx.stroke()
+
+
 def draw_rings(ctx, st, tv, final):
     for k, ring in enumerate(st["rings"]):
         N, R = ring["N"], ring["R"]
@@ -343,11 +357,16 @@ def render(spec, out_path):
     ctx = vw.ctx
     fx = E.FX(spec.get("seed", 0))
     md = spec.get("matchday")
+    # the rule must be on screen in the first second (owner 12-18: "出たら勝ちなんか。それがわからんかった"): when the
+    # headline is taken (league "MATCHDAY N", a twist), the rule moves to the sub line
     hook = spec.get("hook_text") or "FIRST ONE OUT WINS"
-    sub = spec.get("hook_sub", "3 rings. Every hit breaks a brick.")
-    if md:
+    if hook == "FIRST ONE OUT WINS":
+        sub = spec.get("hook_sub", "3 rings. Every hit breaks a brick.")
+    else:
+        sub = "First one out wins!"
+    if md and f"MATCHDAY {md}" not in hook.upper():
         sub = f"Matchday {md} · {sub}"
-    S = {"ev": 0, "win_tv": None, "snaps": [0.3, 2.0, 4.0], "trails": {}, "slot_tv": []}
+    S = {"ev": 0, "win_tv": None, "snaps": [0.3, 2.0, 4.0], "trails": {}, "fly": []}
 
     def draw(w, st):
         tv = vw.frames / E.FPS
@@ -393,13 +412,13 @@ def render(spec, out_path):
                 fx.ring(p.x, p.y, (1, 1, 1), r1=220, life=0.3, width=8)
                 fx.confetti(p.x, p.y, E.flag_colors(V["part"]) + [(1, 0.84, 0.2)], n=80)
                 fx.shake(16, 0.35)
-                S["slot_tv"].append(tv)
+                S["fly"].append((V["part"], p.x, p.y, tv, lab - 1))
             elif kind == "place":
                 p = V["body"].position
                 col = E.MEDAL[lab - 1] if lab <= 3 else (0.7, 0.74, 0.85)
                 fx.ring(p.x, p.y, col, r1=200, life=0.4, width=9)
                 fx.shake(7, 0.18)
-                S["slot_tv"].append(tv)
+                S["fly"].append((V["part"], p.x, p.y, tv, lab - 1))
             elif kind == "collapse":
                 fx.ring(CX, CY, (1, 1, 1), r0=60, r1=520, life=0.5, width=10)
                 fx.shake(10, 0.35)
@@ -408,8 +427,9 @@ def render(spec, out_path):
         ctx.set_source_rgb(*E.BG); ctx.paint()
         ctx.save(); ctx.translate(dx, dy)
         final = st["final"] and st["winner"] is None
+        goal_circle(ctx, tv)
         draw_rings(ctx, st, tv, final)
-        live = [b for b in w.balls if not b["done"]]
+        live = [b for b in w.balls if not b["done"] and not b.get("escaped")]   # finishers fly to their slot
         after = st["winner"] is not None
         for b in live:   # trails; turbo balls get a long flame trail
             p = b["body"].position
@@ -432,13 +452,15 @@ def render(spec, out_path):
         ctx.restore()
         # HUD: numbered finish slots (every place is seen being decided) + roster with rings passed (3 pips each)
         n = len(w.balls)
+        landed = E.draw_flyers(ctx, S["fly"], tv, n, y=SLOT_Y) if S["fly"] else 0
         if tv >= 2.2 or after:
             last = None
-            if st["end_t"] is not None:
+            if st["end_t"] is not None and landed == len(st["finish"]):
                 rest = [b for b in w.balls if not b.get("escaped")]
                 last = rest[0]["part"] if rest else None
-            E.finish_slots(ctx, [w.balls[i]["part"] for _, i in st["finish"]], n, y=372,
-                           ages=[tv - t_ for t_ in S["slot_tv"]], last=last)
+            E.finish_line(ctx, 150, 200, SLOT_Y - 14, h=28)   # small chequered flag: these slots = the finish order
+            E.finish_slots(ctx, [w.balls[i]["part"] for _, i in st["finish"]][:landed], n, y=SLOT_Y,
+                           ages=[tv - (f_[3] + E.FLY_S) for f_ in S["fly"]], last=last)
         per = min(n, 3)
         for i, b in enumerate(w.balls):
             row, col = divmod(i, per)
@@ -455,9 +477,10 @@ def render(spec, out_path):
         if st["end_t"] is not None:
             nm = st["winner"]["part"]["name"]
             E.text(ctx, f"{nm} WINS!", E.W / 2, 270, 88 if len(nm) <= 9 else 66, (1, 0.84, 0.2))
-            if tv > S["win_tv"] + E.outro(spec, 2.2, 0.7, 0.9)[1]:
+            E.podium(ctx, [w.balls[i]["part"] for _, i in st["finish"]][:3], tv - S["win_tv"] - PODIUM_AT)
+            if tv > S["win_tv"] + E.outro(spec, 2.2, 0.7, 0.9)[1] + E.PODIUM_S:
                 E.text(ctx, "Did you call it?", E.W / 2, 1640, 50, (0.85, 0.88, 1.0), bold=False)
-            if tv > S["win_tv"] + E.outro(spec, 2.2, 0.7, 0.9)[2]:
+            if tv > S["win_tv"] + E.outro(spec, 2.2, 0.7, 0.9)[2] + E.PODIUM_S:
                 E.cta(ctx, spec.get("cta_text", "SUBSCRIBE to see who tops the table" if md
                                     else "SUBSCRIBE for a new battle every day"))
         elif after:
@@ -484,7 +507,7 @@ def render(spec, out_path):
         S["win_tv"] = vw.frames / E.FPS
     win_tv = S["win_tv"]
     S["snaps"] += [win_tv + 0.5, win_tv + 1.8]
-    for _ in range(int(E.outro(spec, 2.2, 0.7, 0.9)[0] * E.FPS)):   # the world freezes on the final order
+    for _ in range(int((E.outro(spec, 2.2, 0.7, 0.9)[0] + E.PODIUM_S) * E.FPS)):   # freeze -> podium -> CTA
         draw(w, st)
     dur = vw.frames / E.FPS
     au = E.Audio(dur)

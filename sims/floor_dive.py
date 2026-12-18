@@ -37,6 +37,10 @@ import engine as E  # noqa: E402
 XL, XR = 110, 970                 # tower inner walls
 TOP, Y0, YLAST = 520, 650, 1540   # ceiling, first floor, last floor (top surfaces)
 EXIT_Y = 1700                     # a ball below this has left the tower (winner)
+GOAL_Y = 1600                     # chequered finish band under the gold floor
+FLY_Y = 1580                      # finishers fly up to their slot from here (visible part of the frame)
+SLOT_Y = 420                      # numbered finish slots under the headline
+PODIUM_AT = 0.5                   # s after the last place is decided: the podium starts
 BR = 30                           # ball radius
 G = 3000.0                        # gravity
 GLASS = (0.55, 0.88, 1.0)
@@ -367,11 +371,16 @@ def render(spec, out_path):
     fx = E.FX(spec.get("seed", 0))
     md = spec.get("matchday")
     F, P, mult, _ = layout(spec)
-    hook = spec.get("hook_text") or f"{F} GLASS FLOORS"
-    sub = spec.get("hook_sub", f"Every break = power x{mult}. First one out wins.")
-    if md:
+    # the rule must be on screen in the first second (owner 12-18: "出たら勝ちなんか。それがわからんかった"): when the
+    # headline is taken (league "MATCHDAY N", a twist), the rule moves to the sub line
+    hook = spec.get("hook_text") or "FIRST ONE OUT WINS"
+    if hook == "FIRST ONE OUT WINS":
+        sub = spec.get("hook_sub", f"{F} glass floors. Every break = power x{mult}.")
+    else:
+        sub = "First one out wins!"
+    if md and f"MATCHDAY {md}" not in hook.upper():
         sub = f"Matchday {md} · {sub}"
-    S = {"ev": 0, "win_tv": None, "snaps": [0.3, 2.0, 4.5], "trails": {}, "slot_tv": [], "first_tv": None}
+    S = {"ev": 0, "win_tv": None, "snaps": [0.3, 2.0, 4.5], "trails": {}, "slot_tv": [], "first_tv": None, "fly": []}
 
     def draw(T_, st):
         w = T_.w
@@ -413,18 +422,18 @@ def render(spec, out_path):
                 fx.ring(p.x, EXIT_Y - 120, (1, 0.84, 0.2), r1=420, life=0.6, width=14)
                 fx.confetti(p.x, EXIT_Y - 160, E.flag_colors(V["part"]) + [(1, 0.84, 0.2)], n=80)
                 fx.shake(16, 0.35)
-                S["slot_tv"].append(tv)
+                S["fly"].append((V["part"], p.x, min(p.y, FLY_Y), tv, lab - 1))
             elif kind == "place":
                 p = V["body"].position
                 col = E.MEDAL[lab - 1] if lab <= 3 else (0.7, 0.74, 0.85)
                 fx.ring(p.x, EXIT_Y - 120, col, r1=240, life=0.45, width=10)
                 fx.shake(8, 0.2)
-                S["slot_tv"].append(tv)
+                S["fly"].append((V["part"], p.x, min(p.y, FLY_Y), tv, lab - 1))
             elif kind == "collapse":
                 fx.shake(12, 0.4)
                 fx.ring((XL + XR) / 2, (Y0 + YLAST) / 2, (1, 1, 1), r0=80, r1=620, life=0.5, width=10)
             elif kind == "end":
-                fx.confetti(E.W / 2, 420, E.flag_colors(st["winner"]["part"]) + [(1, 0.84, 0.2)], n=110)
+                fx.confetti(E.W / 2, 760, E.flag_colors(st["winner"]["part"]) + [(1, 0.84, 0.2)], n=110)
         fx.update(1 / E.FPS)
         dx, dy = fx.offset()
         ctx.set_source_rgb(*E.BG); ctx.paint()
@@ -434,6 +443,7 @@ def render(spec, out_path):
         ctx.move_to(XL - 8, YLAST + 90); ctx.line_to(XL - 8, TOP - 8); ctx.line_to(XR + 8, TOP - 8); ctx.line_to(XR + 8, YLAST + 90)
         ctx.stroke()
         draw_floors(ctx, T_, st, tv)
+        E.finish_line(ctx, XL, XR, GOAL_Y)       # the way out = the goal
         live = T_.live()
         if not live:
             live = []
@@ -467,18 +477,21 @@ def render(spec, out_path):
         ctx.restore()
         # HUD: headline + numbered finish slots (every place is seen being decided)
         n = len(w.balls)
-        fin = [w.balls[i]["part"] for _, i in st["finish"]]
-        ages = [tv - t_ for t_ in S["slot_tv"]]
+        landed = E.draw_flyers(ctx, S["fly"], tv, n, y=SLOT_Y) if S["fly"] else 0
+        fin = [w.balls[i]["part"] for _, i in st["finish"]][:landed]
+        ages = [tv - (f_[3] + E.FLY_S) for f_ in S["fly"]]
         last = None
-        if st["end_t"] is not None:
+        if st["end_t"] is not None and landed == len(st["finish"]):
             rest = [b for b in w.balls if not b.get("finished")]
             last = rest[0]["part"] if rest else None
         if tv >= 2.2 or st["winner"] is not None:
-            E.finish_slots(ctx, fin, n, y=420, ages=ages, last=last)
+            E.finish_line(ctx, 150, 200, SLOT_Y - 14, h=28)   # small chequered flag: these slots = the finish order
+            E.finish_slots(ctx, fin, n, y=SLOT_Y, ages=ages, last=last)
         if st["end_t"] is not None:
             nm = st["winner"]["part"]["name"]
             E.text(ctx, f"{nm} WINS!", E.W / 2, 310, 84 if len(nm) <= 9 else 62, (1, 0.84, 0.2))
-            if tv > S["win_tv"] + E.outro(spec, 2.2, 0.7, 0.9)[2]:
+            E.podium(ctx, [w.balls[i]["part"] for _, i in st["finish"]][:3], tv - S["win_tv"] - PODIUM_AT)
+            if tv > S["win_tv"] + E.outro(spec, 2.2, 0.7, 0.9)[2] + E.PODIUM_S:
                 E.cta(ctx, spec.get("cta_text", "SUBSCRIBE to see who tops the table" if md
                                     else "SUBSCRIBE for a new battle every day"))
         elif st["winner"] is not None:
@@ -507,7 +520,7 @@ def render(spec, out_path):
         S["win_tv"] = vw.frames / E.FPS
     win_tv = S["win_tv"]
     S["snaps"] += [win_tv + 0.5, win_tv + 1.8]
-    for _ in range(int(E.outro(spec, 2.2, 0.7, 0.9)[0] * E.FPS)):   # the world freezes on the final order
+    for _ in range(int((E.outro(spec, 2.2, 0.7, 0.9)[0] + E.PODIUM_S) * E.FPS)):   # freeze -> podium -> CTA
         draw(T_, st)
     dur = vw.frames / E.FPS
     au = E.Audio(dur)
