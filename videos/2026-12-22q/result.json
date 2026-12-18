@@ -1,0 +1,318 @@
+{
+ "id": "2026-12-22q",
+ "posted_at": "2026-12-20T10:47:00+00:00",
+ "uploaded_at": "2026-12-18T23:10:48.197709+00:00",
+ "render": {
+  "duration": 25.18,
+  "winner": "GERMANY",
+  "finish_order": [
+   "GERMANY",
+   "AUSTRIA"
+  ],
+  "out_order": [
+   "IRELAND",
+   "SWEDEN",
+   "POLAND",
+   "NORWAY"
+  ],
+  "places_visible": 6,
+  "saved": [
+   "NORWAY"
+  ],
+  "participants": [
+   "GERMANY",
+   "POLAND",
+   "IRELAND",
+   "AUSTRIA",
+   "SWEDEN",
+   "NORWAY"
+  ],
+  "sections": [
+   "ramps",
+   "pins",
+   "belts",
+   "gate",
+   "spinners",
+   "springs",
+   "tilters",
+   "gate",
+   "final"
+  ],
+  "theme": "ice",
+  "layout": "classic",
+  "machines": [
+   "tilter"
+  ],
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 2462
+  },
+  "pacing": {
+   "max_quiet": 3.34,
+   "pacing_ok": true,
+   "climax_ratio": 1.28,
+   "climax_ok": true,
+   "outs": 4,
+   "max_quiet_outs": 6.24,
+   "lead_changes": 5,
+   "late_lead_changes": 2,
+   "saves": 1,
+   "max_slow": 0.17,
+   "unjams": 1,
+   "warps": 0,
+   "machine_hits": 0,
+   "stages": [
+    "ramps",
+    "pins",
+    "belts",
+    "gate",
+    "spinners",
+    "springs",
+    "tilters",
+    "gate",
+    "final"
+   ],
+   "wasted_saves": 0,
+   "margin": 0.78
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-22q.mp4.sheet.png",
+  "spec": {
+   "seed": 16769,
+   "twists": [
+    "bumpers"
+   ],
+   "n": 6,
+   "participants": "countries",
+   "league": true,
+   "hook_sub": "Touch to pass it | Twist: Bumper Arena",
+   "matchday": 15,
+   "countries": [
+    "DE",
+    "PL",
+    "IE",
+    "AT",
+    "SE",
+    "NO"
+   ],
+   "cta_text": "SUBSCRIBE to see who tops the table",
+   "_ab": {
+    "cold_open_ab": "off",
+    "outro_ab": "short"
+   },
+   "cold_open": false,
+   "outro": "short",
+   "start": "fountain",
+   "sections": 8,
+   "last_out_frac": 0.8,
+   "_tuned": {
+    "winner_t": 21.1889,
+    "max_quiet": 3.34,
+    "climax_ratio": 1.28,
+    "outs": 4,
+    "lead_changes": 5,
+    "late_lead_changes": 2,
+    "saves": 1,
+    "wasted_saves": 0,
+    "margin": 0.78,
+    "unjams": 1,
+    "max_slow": 0.17
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 2462,
+   "winner_t": 21.188888888888243,
+   "max_quiet": 3.34,
+   "pacing_ok": true,
+   "climax_ratio": 1.28,
+   "climax_ok": true,
+   "outs": 4,
+   "max_quiet_outs": 6.24,
+   "lead_changes": 5,
+   "late_lead_changes": 2,
+   "saves": 1,
+   "max_slow": 0.17,
+   "unjams": 1,
+   "warps": 0,
+   "machine_hits": 0,
+   "stages": [
+    "ramps",
+    "pins",
+    "belts",
+    "gate",
+    "spinners",
+    "springs",
+    "tilters",
+    "gate",
+    "final"
+   ],
+   "wasted_saves": 0,
+   "margin": 0.78
+  },
+  "layout_audit": {
+   "text_on_token": {
+    "seconds": 0.35,
+    "what": "5 LEFT",
+    "at": 4.87
+   }
+  },
+  "league": {
+   "matchday": 15,
+   "gained": {
+    "DE": 10,
+    "AT": 6,
+    "NO": 4,
+    "PL": 2,
+    "SE": 1,
+    "IE": 0
+   },
+   "card": "/home/runner/work/physics-arena/physics-arena/out/2026-12-22q.mp4.card.mp4.png",
+   "table": [
+    [
+     "IE",
+     50
+    ],
+    [
+     "NO",
+     40
+    ],
+    [
+     "DK",
+     36
+    ],
+    [
+     "GB",
+     35
+    ],
+    [
+     "PL",
+     32
+    ],
+    [
+     "SE",
+     29
+    ],
+    [
+     "AT",
+     26
+    ],
+    [
+     "FI",
+     26
+    ],
+    [
+     "FR",
+     26
+    ],
+    [
+     "DE",
+     24
+    ],
+    [
+     "US",
+     13
+    ],
+    [
+     "BE",
+     8
+    ]
+   ],
+   "table_before": [
+    [
+     "IE",
+     50
+    ],
+    [
+     "DK",
+     36
+    ],
+    [
+     "NO",
+     36
+    ],
+    [
+     "GB",
+     35
+    ],
+    [
+     "PL",
+     30
+    ],
+    [
+     "SE",
+     28
+    ],
+    [
+     "FI",
+     26
+    ],
+    [
+     "FR",
+     26
+    ],
+    [
+     "AT",
+     20
+    ],
+    [
+     "DE",
+     14
+    ],
+    [
+     "US",
+     13
+    ],
+    [
+     "BE",
+     8
+    ]
+   ],
+   "playlist": "PLcGx75vRp3-g"
+  },
+  "render_rules": "places-shown-2026-12-18"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "PDj6hszs_DU",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-20T10:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "Bomb tag with bumpers everywhere · Matchday 15"
+ },
+ "thumb_test": {
+  "kind": "short",
+  "arms": [
+   "action",
+   "hook"
+  ],
+  "current": "action",
+  "log": [],
+  "hook": {
+   "headline": "BUMPER ARENA!",
+   "kicker": "MATCHDAY 15",
+   "source": "twist"
+  },
+  "files": {
+   "hook": "thumbs/hook.jpg",
+   "action": "thumbs/action.jpg",
+   "closeup": "thumbs/closeup.jpg"
+  }
+ },
+ "thumbnail": {
+  "ok": true
+ },
+ "pending": [
+  "first_comment",
+  "playlist",
+  "link_next",
+  "social"
+ ]
+}

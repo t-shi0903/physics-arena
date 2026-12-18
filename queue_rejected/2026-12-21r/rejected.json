@@ -1,0 +1,72 @@
+{
+ "problems": [
+  "duration 11.73s outside 12-59s"
+ ],
+ "render": {
+  "duration": 11.73,
+  "winner": "RED",
+  "participants": [
+   "RED",
+   "GREEN"
+  ],
+  "ranking": [
+   "RED",
+   "GREEN"
+  ],
+  "laws": [
+   "GROW",
+   "SPLIT"
+  ],
+  "lead_changes": 3,
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 840
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-21r.mp4.sheet.png",
+  "spec": {
+   "seed": 69646,
+   "n": 2,
+   "laws": [
+    "GROW",
+    "SPLIT"
+   ],
+   "goal": 0.28,
+   "participants": "colors",
+   "colors": [
+    "RED",
+    "GREEN"
+   ],
+   "_ab": {
+    "cold_open_ab": "off",
+    "outro_ab": "short"
+   },
+   "cold_open": false,
+   "outro": "short",
+   "_tuned": {
+    "winner_t": 10.63,
+    "max_quiet": 1.25,
+    "pacing_ok": true,
+    "max_no_hit": 0.37,
+    "climax_ratio": 1.25,
+    "climax_ok": true,
+    "lead_changes": 3,
+    "loser_frac": 0.9
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 840,
+   "winner_t": 10.63333333333305,
+   "max_quiet": 1.25,
+   "pacing_ok": true,
+   "max_no_hit": 0.37,
+   "climax_ratio": 1.25,
+   "climax_ok": true,
+   "lead_changes": 3,
+   "loser_frac": 0.9
+  },
+  "layout_audit": {}
+ }
+}

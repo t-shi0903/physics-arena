@@ -1,0 +1,50 @@
+{
+ "id": "2026-12-22q",
+ "sim": "bomb_tag",
+ "spec": {
+  "seed": 16764,
+  "twists": [
+   "bumpers"
+  ],
+  "n": 6,
+  "participants": "countries",
+  "league": true,
+  "hook_sub": "Touch to pass it | Twist: Bumper Arena"
+ },
+ "variant_key": "variety:bomb_tag:bumpers:league:6",
+ "meta": {
+  "title": "Bomb tag with bumpers everywhere · Matchday 15",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "hot potato",
+   "bomb",
+   "countries",
+   "flags"
+  ],
+  "first_comment": "The bumpers are neutral. Allegedly."
+ },
+ "labels": {
+  "participants": "countries",
+  "group": "league",
+  "n": 6,
+  "rule": "bomb_tag",
+  "format": "bomb_tag",
+  "twist": "bumpers",
+  "rule_detail": "BUMPER ARENA",
+  "league": true,
+  "title_style": "twist+matchday_suffix",
+  "hook": "twist_banner",
+  "ending": "winner+question",
+  "source": "variety.py",
+  "novelty": "twist",
+  "role": "series",
+  "rerolled": "format marble_race -> bomb_tag: marble_race REST until 2026-12-21 (2026-12-13r=bad, 2026-12-16q=weak, 2026-12-18r=bad)",
+  "cold_open_ab": "off",
+  "outro_ab": "short",
+  "start": "fountain",
+  "cold_open": "off"
+ },
+ "hypothesis": "[early.py 形式の休み] シリーズ枠（ワールドリーグ第N節、形式は毎回ローテーション）。単発と比べて subs_per_1k と完走率が上がるか（labels.league / role=series）"
+}

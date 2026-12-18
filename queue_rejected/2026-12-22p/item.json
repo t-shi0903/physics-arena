@@ -1,0 +1,49 @@
+{
+ "id": "2026-12-22p",
+ "sim": "law_duel",
+ "spec": {
+  "seed": 98778,
+  "n": 2,
+  "laws": [
+   "BUILD",
+   "SPLIT"
+  ],
+  "goal": 0.28,
+  "participants": "colors",
+  "colors": [
+   "CYAN",
+   "RED"
+  ]
+ },
+ "variant_key": "exploit:law_duel:Build or Split? First to 28% wins",
+ "meta": {
+  "title": "Build or Split? First to 28% wins",
+  "tags": [
+   "physics",
+   "simulation",
+   "satisfying",
+   "law duel",
+   "grow vs split",
+   "versus",
+   "1v1"
+  ],
+  "first_comment": "Being behind triples your law. Plot armour.",
+  "thumb_text": "BUILD vs SPLIT"
+ },
+ "labels": {
+  "participants": "colors",
+  "group": "colors",
+  "n": 2,
+  "rule": "law_duel",
+  "league": false,
+  "role": "exploit",
+  "format": "law_duel",
+  "source": "variety.py",
+  "novelty": "exploit",
+  "hook": "number_hook+question",
+  "ending": "winner+question",
+  "laws": "BUILD+SPLIT",
+  "rerolled": "distinct: R2 same conditions as 2026-12-17q (territory_war[plain]) within the last 12"
+ },
+ "hypothesis": "実績枠：再生が良かった新形式 law_duel の作り直し"
+}

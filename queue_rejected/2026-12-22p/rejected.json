@@ -1,0 +1,79 @@
+{
+ "problems": [
+  "duration 6.12s outside 12-59s"
+ ],
+ "render": {
+  "duration": 6.12,
+  "winner": "CYAN",
+  "participants": [
+   "CYAN",
+   "RED"
+  ],
+  "ranking": [
+   "CYAN",
+   "RED"
+  ],
+  "land_share": {
+   "CYAN": 0.5,
+   "RED": 0.5
+  },
+  "cut_order": [],
+  "places_visible": 2,
+  "world_check": {
+   "ok": true,
+   "problems": []
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-22p.mp4.sheet.png",
+  "spec": {
+   "seed": 98781,
+   "n": 2,
+   "laws": [
+    "BUILD",
+    "SPLIT"
+   ],
+   "goal": 0.28,
+   "participants": "colors",
+   "colors": [
+    "CYAN",
+    "RED"
+   ],
+   "_ab": {
+    "cold_open_ab": "off",
+    "outro_ab": "short"
+   },
+   "cold_open": false,
+   "outro": "short",
+   "_tuned": {
+    "end_t": 5.0,
+    "final_margin": 0.0,
+    "max_quiet": 1.66,
+    "pacing_ok": true,
+    "max_no_hit": 0.85,
+    "climax_ratio": 1.75,
+    "climax_ok": true,
+    "lead_changes": 2,
+    "escapes": 0
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "end_t": 5.004166666666543,
+   "max_step_px": 2.44,
+   "max_quiet": 1.66,
+   "pacing_ok": true,
+   "max_no_hit": 0.85,
+   "climax_ratio": 1.75,
+   "climax_ok": true,
+   "lead_changes": 2,
+   "escapes": 0
+  },
+  "layout_audit": {
+   "text_on_token": {
+    "seconds": 0.02,
+    "what": "NEW LEADER!",
+    "at": 3.8
+   }
+  }
+ }
+}
