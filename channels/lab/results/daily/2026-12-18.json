@@ -1,0 +1,1317 @@
+{
+ "collected_at": "2026-12-18T07:44:36.036633+00:00",
+ "channel": [
+  {
+   "id": "UCVChmUI1LfpPJa4BojY2TPA",
+   "title": "Physics Lab 3D",
+   "stats": {
+    "viewCount": "16011",
+    "subscriberCount": "9",
+    "hiddenSubscriberCount": false,
+    "videoCount": "11"
+   }
+  }
+ ],
+ "videos": [
+  {
+   "id": "2026-12-14l",
+   "video_id": "tHgEiWElRpA",
+   "posted_at": "2026-12-14T13:30:00+00:00",
+   "labels": {
+    "format": "lab3d",
+    "rule": "lab3d_softness",
+    "rule_detail": "spikes/box",
+    "participants": "object",
+    "n": 1,
+    "hook": "percent_sweep",
+    "ending": "climax_max_value",
+    "role": "explore",
+    "pilot": "lab3d",
+    "pilot_n": 1,
+    "render": "blender_cycles",
+    "length_target_s": 18,
+    "cold_open": "off",
+    "source": "lab3dgen.py",
+    "novelty": "new_format"
+   },
+   "title": "0% vs 100% Softness on a Bed of Spikes",
+   "duration": 15.2,
+   "long": false,
+   "age_hours": 90.2,
+   "stats": {
+    "viewCount": "2048",
+    "likeCount": "8",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 3.91,
+    "comments_per_1k": 0.49,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0,
+    "stayed_pct": 48.8,
+    "subs_per_1k_engaged": 0.0
+   },
+   "privacy": "public",
+   "analytics": {
+    "views": 1973,
+    "engagedViews": 999,
+    "averageViewDuration": 18,
+    "averageViewPercentage": 115.52,
+    "likes": 8,
+    "comments": 1,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "quality": {
+    "max_quiet": 1.94,
+    "climax_ratio": 9.9
+   },
+   "retention": [
+    [
+     0.05,
+     1.622,
+     0.624
+    ],
+    [
+     0.1,
+     1.596,
+     0.598
+    ],
+    [
+     0.15,
+     1.577,
+     0.581
+    ],
+    [
+     0.2,
+     1.567,
+     0.573
+    ],
+    [
+     0.25,
+     1.564,
+     0.571
+    ],
+    [
+     0.3,
+     1.441,
+     0.572
+    ],
+    [
+     0.35,
+     1.341,
+     0.573
+    ],
+    [
+     0.4,
+     1.298,
+     0.575
+    ],
+    [
+     0.45,
+     1.209,
+     0.577
+    ],
+    [
+     0.5,
+     1.142,
+     0.579
+    ],
+    [
+     0.55,
+     1.115,
+     0.58
+    ],
+    [
+     0.6,
+     1.08,
+     0.582
+    ],
+    [
+     0.65,
+     1.025,
+     0.583
+    ],
+    [
+     0.7,
+     1.007,
+     0.585
+    ],
+    [
+     0.75,
+     0.984,
+     0.585
+    ],
+    [
+     0.8,
+     0.946,
+     0.586
+    ],
+    [
+     0.85,
+     0.888,
+     0.586
+    ],
+    [
+     0.9,
+     0.835,
+     0.586
+    ],
+    [
+     0.95,
+     0.647,
+     0.585
+    ],
+    [
+     1,
+     0.64,
+     0.585
+    ]
+   ]
+  },
+  {
+   "id": "2026-12-15l",
+   "video_id": "CzRYpUQwF4U",
+   "posted_at": "2026-12-14T18:30:00+00:00",
+   "labels": {
+    "format": "lab3d",
+    "rule": "lab3d_bounce",
+    "rule_detail": "stairs/sphere",
+    "participants": "object",
+    "n": 1,
+    "hook": "percent_sweep",
+    "ending": "climax_max_value",
+    "role": "explore",
+    "pilot": "lab3d",
+    "pilot_n": 2,
+    "render": "blender_cycles",
+    "length_target_s": 18,
+    "cold_open": "off",
+    "source": "lab3dgen.py",
+    "novelty": "new_format"
+   },
+   "title": "0% vs 100% Bounciness Down the Stairs",
+   "duration": 15.2,
+   "long": false,
+   "age_hours": 85.2,
+   "stats": {
+    "viewCount": "1656",
+    "likeCount": "13",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 7.85,
+    "comments_per_1k": 0.6,
+    "subs_per_1k": 1.81,
+    "shares_per_1k": 0.0,
+    "stayed_pct": 51.1,
+    "subs_per_1k_engaged": 3.54
+   },
+   "privacy": "public",
+   "analytics": {
+    "views": 1635,
+    "engagedViews": 847,
+    "averageViewDuration": 14,
+    "averageViewPercentage": 88.19,
+    "likes": 13,
+    "comments": 1,
+    "shares": 0,
+    "subscribersGained": 3
+   },
+   "quality": {
+    "max_quiet": 1.7,
+    "climax_ratio": 9.9
+   },
+   "retention": [
+    [
+     0.05,
+     1.261,
+     0.557
+    ],
+    [
+     0.1,
+     1.224,
+     0.532
+    ],
+    [
+     0.15,
+     1.181,
+     0.508
+    ],
+    [
+     0.2,
+     1.164,
+     0.487
+    ],
+    [
+     0.25,
+     1.152,
+     0.468
+    ],
+    [
+     0.3,
+     1.068,
+     0.452
+    ],
+    [
+     0.35,
+     1.012,
+     0.438
+    ],
+    [
+     0.4,
+     0.982,
+     0.427
+    ],
+    [
+     0.45,
+     0.932,
+     0.419
+    ],
+    [
+     0.5,
+     0.893,
+     0.415
+    ],
+    [
+     0.55,
+     0.871,
+     0.415
+    ],
+    [
+     0.6,
+     0.846,
+     0.418
+    ],
+    [
+     0.65,
+     0.809,
+     0.425
+    ],
+    [
+     0.7,
+     0.786,
+     0.436
+    ],
+    [
+     0.75,
+     0.767,
+     0.451
+    ],
+    [
+     0.8,
+     0.751,
+     0.469
+    ],
+    [
+     0.85,
+     0.736,
+     0.489
+    ],
+    [
+     0.9,
+     0.689,
+     0.509
+    ],
+    [
+     0.95,
+     0.344,
+     0.528
+    ],
+    [
+     1,
+     0.338,
+     0.542
+    ]
+   ]
+  },
+  {
+   "id": "2026-12-16L",
+   "video_id": "3bzLN7YHFSA",
+   "posted_at": "2026-12-16T12:47:00+00:00",
+   "labels": {
+    "format": "lab3d_long",
+    "rule": "lab3d_long_sweep",
+    "participants": "object",
+    "n": 13,
+    "hook": "montage_100pct",
+    "ending": "question_most_satisfying",
+    "role": "long",
+    "render": "blender_cycles",
+    "length_target_s": 510,
+    "steps": 11,
+    "slowmo": true,
+    "source": "lab3d_long.make_item",
+    "novelty": "first_lab_long",
+    "redo_of": "7ZjblmTEfEc"
+   },
+   "title": "0% to MAX in 11 Steps: 13 Satisfying 3D Physics Experiments",
+   "duration": 514.52,
+   "long": true,
+   "age_hours": 43.0,
+   "stats": {
+    "viewCount": "49",
+    "likeCount": "0",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 0.0,
+    "comments_per_1k": 20.41,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {},
+   "quality": {
+    "max_quiet": 3.5,
+    "climax_ratio": 9.9
+   }
+  },
+  {
+   "id": "2026-12-16l",
+   "video_id": "nUm-dEyGcuI",
+   "posted_at": "2026-12-15T00:30:00+00:00",
+   "labels": {
+    "format": "lab3d",
+    "rule": "lab3d_gravity",
+    "rule_detail": "pins/box",
+    "participants": "object",
+    "n": 1,
+    "hook": "percent_sweep",
+    "ending": "climax_max_value",
+    "role": "explore",
+    "pilot": "lab3d",
+    "pilot_n": 3,
+    "render": "blender_cycles",
+    "length_target_s": 18,
+    "cold_open": "off",
+    "source": "lab3dgen.py",
+    "novelty": "new_format"
+   },
+   "title": "10% vs 1000% Gravity on a Bed of Nails",
+   "duration": 15.2,
+   "long": false,
+   "age_hours": 79.2,
+   "stats": {
+    "viewCount": "1313",
+    "likeCount": "5",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 3.81,
+    "comments_per_1k": 0.76,
+    "subs_per_1k": 1.52,
+    "shares_per_1k": 0.0,
+    "stayed_pct": 40.6,
+    "subs_per_1k_engaged": 3.75
+   },
+   "privacy": "public",
+   "analytics": {
+    "views": 1234,
+    "engagedViews": 533,
+    "averageViewDuration": 12,
+    "averageViewPercentage": 81.14,
+    "likes": 5,
+    "comments": 1,
+    "shares": 0,
+    "subscribersGained": 2
+   },
+   "quality": {
+    "max_quiet": 2.1,
+    "climax_ratio": 9.9
+   },
+   "retention": [
+    [
+     0.05,
+     1.258,
+     0.529
+    ],
+    [
+     0.1,
+     1.237,
+     0.499
+    ],
+    [
+     0.15,
+     1.22,
+     0.476
+    ],
+    [
+     0.2,
+     1.203,
+     0.462
+    ],
+    [
+     0.25,
+     1.197,
+     0.453
+    ],
+    [
+     0.3,
+     1.045,
+     0.448
+    ],
+    [
+     0.35,
+     0.947,
+     0.446
+    ],
+    [
+     0.4,
+     0.91,
+     0.446
+    ],
+    [
+     0.45,
+     0.84,
+     0.448
+    ],
+    [
+     0.5,
+     0.799,
+     0.452
+    ],
+    [
+     0.55,
+     0.773,
+     0.458
+    ],
+    [
+     0.6,
+     0.744,
+     0.466
+    ],
+    [
+     0.65,
+     0.714,
+     0.476
+    ],
+    [
+     0.7,
+     0.694,
+     0.489
+    ],
+    [
+     0.75,
+     0.66,
+     0.503
+    ],
+    [
+     0.8,
+     0.598,
+     0.519
+    ],
+    [
+     0.85,
+     0.523,
+     0.535
+    ],
+    [
+     0.9,
+     0.472,
+     0.549
+    ],
+    [
+     0.95,
+     0.323,
+     0.561
+    ],
+    [
+     1,
+     0.318,
+     0.57
+    ]
+   ]
+  },
+  {
+   "id": "2026-12-17l",
+   "video_id": "AwKT6EpMqA0",
+   "posted_at": "2026-12-15T13:30:00+00:00",
+   "labels": {
+    "format": "lab3d",
+    "rule": "lab3d_softness",
+    "rule_detail": "pole/sphere",
+    "participants": "object",
+    "n": 1,
+    "hook": "percent_sweep",
+    "ending": "climax_max_value",
+    "role": "explore",
+    "pilot": "lab3d",
+    "pilot_n": 4,
+    "render": "blender_cycles",
+    "length_target_s": 18,
+    "cold_open": "off",
+    "source": "lab3dgen.py",
+    "novelty": "new_format"
+   },
+   "title": "0% vs 100% Softness vs One Pole",
+   "duration": 15.2,
+   "long": false,
+   "age_hours": 66.2,
+   "stats": {
+    "viewCount": "1408",
+    "likeCount": "4",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 2.84,
+    "comments_per_1k": 0.71,
+    "subs_per_1k": 1.42,
+    "shares_per_1k": 0.0,
+    "stayed_pct": 45.2,
+    "subs_per_1k_engaged": 3.14
+   },
+   "privacy": "public",
+   "analytics": {
+    "views": 1343,
+    "engagedViews": 637,
+    "averageViewDuration": 12,
+    "averageViewPercentage": 78.44,
+    "likes": 4,
+    "comments": 1,
+    "shares": 0,
+    "subscribersGained": 2
+   },
+   "quality": {
+    "max_quiet": 2.2,
+    "climax_ratio": 9.9
+   },
+   "retention": [
+    [
+     0.05,
+     1.22,
+     0.478
+    ],
+    [
+     0.1,
+     1.192,
+     0.442
+    ],
+    [
+     0.15,
+     1.165,
+     0.414
+    ],
+    [
+     0.2,
+     1.151,
+     0.395
+    ],
+    [
+     0.25,
+     1.144,
+     0.384
+    ],
+    [
+     0.3,
+     1.02,
+     0.377
+    ],
+    [
+     0.35,
+     0.936,
+     0.373
+    ],
+    [
+     0.4,
+     0.892,
+     0.373
+    ],
+    [
+     0.45,
+     0.805,
+     0.376
+    ],
+    [
+     0.5,
+     0.766,
+     0.381
+    ],
+    [
+     0.55,
+     0.743,
+     0.388
+    ],
+    [
+     0.6,
+     0.713,
+     0.398
+    ],
+    [
+     0.65,
+     0.683,
+     0.41
+    ],
+    [
+     0.7,
+     0.666,
+     0.425
+    ],
+    [
+     0.75,
+     0.659,
+     0.441
+    ],
+    [
+     0.8,
+     0.598,
+     0.459
+    ],
+    [
+     0.85,
+     0.477,
+     0.478
+    ],
+    [
+     0.9,
+     0.424,
+     0.496
+    ],
+    [
+     0.95,
+     0.246,
+     0.511
+    ],
+    [
+     1,
+     0.243,
+     0.523
+    ]
+   ]
+  },
+  {
+   "id": "2026-12-19l01",
+   "video_id": "Fae5PwvtAKs",
+   "posted_at": "2026-12-17T13:30:00+00:00",
+   "labels": {
+    "format": "lab3d",
+    "rule": "lab3d_softness",
+    "rule_detail": "balls/sphere",
+    "participants": "object",
+    "physics": "mujoco",
+    "n": 1,
+    "hook": "percent_sweep",
+    "ending": "punchline_burst",
+    "finale": "on",
+    "role": "exploit",
+    "pilot": "lab3d",
+    "pilot_n": 17,
+    "render": "blender_cycles",
+    "length_target_s": 18,
+    "cold_open": "off",
+    "source": "lab3dgen.top_up",
+    "novelty": "new_format"
+   },
+   "title": "Jelly Ball vs a Carpet of Steel Balls: 0% to 1000% Softness",
+   "duration": 15.2,
+   "long": false,
+   "age_hours": 18.2,
+   "stats": {
+    "viewCount": "1133",
+    "likeCount": "5",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 4.41,
+    "comments_per_1k": 0.88,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {},
+   "quality": {
+    "max_quiet": 2.93,
+    "climax_ratio": 9.9
+   }
+  },
+  {
+   "id": "2026-12-19l03",
+   "video_id": "pW2bGTjS7bI",
+   "posted_at": "2026-12-17T18:30:00+00:00",
+   "labels": {
+    "format": "lab3d",
+    "rule": "lab3d_spin",
+    "rule_detail": "grid/box",
+    "participants": "object",
+    "physics": "mujoco",
+    "n": 1,
+    "hook": "percent_sweep",
+    "ending": "punchline_burst",
+    "finale": "on",
+    "role": "exploit",
+    "pilot": "lab3d",
+    "pilot_n": 48,
+    "render": "blender_cycles",
+    "length_target_s": 18,
+    "cold_open": "off",
+    "source": "lab3dgen.top_up",
+    "novelty": "new_format"
+   },
+   "title": "What 5000 RPM Spin Does to a Cube on a Steel Grate",
+   "duration": 15.2,
+   "long": false,
+   "age_hours": 13.2,
+   "stats": {
+    "viewCount": "1219",
+    "likeCount": "5",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 4.1,
+    "comments_per_1k": 0.82,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {},
+   "quality": {
+    "max_quiet": 2.53,
+    "climax_ratio": 9.9
+   }
+  },
+  {
+   "id": "2026-12-19l04",
+   "video_id": "RqTP83LjRVc",
+   "posted_at": "2026-12-18T00:30:00+00:00",
+   "labels": {
+    "format": "lab3d",
+    "rule": "lab3d_softness",
+    "rule_detail": "edge/sphere",
+    "participants": "object",
+    "physics": "mujoco",
+    "n": 1,
+    "hook": "percent_sweep",
+    "ending": "punchline_burst",
+    "finale": "on",
+    "role": "exploit",
+    "pilot": "lab3d",
+    "pilot_n": 24,
+    "render": "blender_cycles",
+    "length_target_s": 18,
+    "cold_open": "off",
+    "source": "lab3dgen.top_up",
+    "novelty": "new_format"
+   },
+   "title": "What 1000% Softness Does to a Ball on a Table Edge",
+   "duration": 15.2,
+   "long": false,
+   "age_hours": 7.2,
+   "stats": {
+    "viewCount": "1098",
+    "likeCount": "5",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 4.55,
+    "comments_per_1k": 0.91,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {},
+   "quality": {
+    "max_quiet": 2.92,
+    "climax_ratio": 9.9
+   }
+  },
+  {
+   "id": "2026-12-20l01",
+   "video_id": "h69Cdq_HzC4",
+   "posted_at": "2026-12-15T18:30:00+00:00",
+   "labels": {
+    "format": "lab3d",
+    "rule": "lab3d_gravity",
+    "rule_detail": "balls/sphere",
+    "participants": "object",
+    "physics": "mujoco",
+    "n": 1,
+    "hook": "percent_sweep",
+    "ending": "climax_max_value",
+    "role": "explore",
+    "pilot": "lab3d",
+    "pilot_n": 20,
+    "render": "blender_cycles",
+    "length_target_s": 18,
+    "cold_open": "off",
+    "source": "thread 3D physics (MuJoCo)",
+    "novelty": "new_format",
+    "rerolled": "replaces 19l/20l (legacy physics: spikes through the ball / box slid off the set)"
+   },
+   "title": "10% vs 1000% Gravity: a Jelly Ball on Steel Balls",
+   "duration": 15.2,
+   "long": false,
+   "age_hours": 61.2,
+   "stats": {
+    "viewCount": "1447",
+    "likeCount": "5",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 3.46,
+    "comments_per_1k": 0.69,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0,
+    "stayed_pct": 36.5,
+    "subs_per_1k_engaged": 0.0
+   },
+   "privacy": "public",
+   "analytics": {
+    "views": 1236,
+    "engagedViews": 528,
+    "averageViewDuration": 15,
+    "averageViewPercentage": 95.57,
+    "likes": 5,
+    "comments": 1,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "quality": {
+    "max_quiet": 3.11,
+    "climax_ratio": 9.9
+   },
+   "retention": [
+    [
+     0.05,
+     1.445,
+     0.628
+    ],
+    [
+     0.1,
+     1.398,
+     0.607
+    ],
+    [
+     0.15,
+     1.367,
+     0.591
+    ],
+    [
+     0.2,
+     1.354,
+     0.581
+    ],
+    [
+     0.25,
+     1.345,
+     0.575
+    ],
+    [
+     0.3,
+     1.218,
+     0.571
+    ],
+    [
+     0.35,
+     1.135,
+     0.569
+    ],
+    [
+     0.4,
+     1.061,
+     0.569
+    ],
+    [
+     0.45,
+     0.972,
+     0.57
+    ],
+    [
+     0.5,
+     0.922,
+     0.572
+    ],
+    [
+     0.55,
+     0.903,
+     0.576
+    ],
+    [
+     0.6,
+     0.835,
+     0.582
+    ],
+    [
+     0.65,
+     0.805,
+     0.589
+    ],
+    [
+     0.7,
+     0.79,
+     0.596
+    ],
+    [
+     0.75,
+     0.748,
+     0.604
+    ],
+    [
+     0.8,
+     0.727,
+     0.612
+    ],
+    [
+     0.85,
+     0.706,
+     0.618
+    ],
+    [
+     0.9,
+     0.689,
+     0.623
+    ],
+    [
+     0.95,
+     0.508,
+     0.625
+    ],
+    [
+     1,
+     0.502,
+     0.626
+    ]
+   ]
+  },
+  {
+   "id": "2026-12-21l01",
+   "video_id": "ktoGOE857-Q",
+   "posted_at": "2026-12-16T00:30:00+00:00",
+   "labels": {
+    "format": "lab3d",
+    "rule": "lab3d_softness",
+    "rule_detail": "pins/sphere",
+    "participants": "object",
+    "n": 1,
+    "hook": "percent_sweep",
+    "ending": "climax_max_value",
+    "role": "explore",
+    "pilot": "lab3d",
+    "pilot_n": 8,
+    "render": "blender_cycles",
+    "length_target_s": 18,
+    "cold_open": "off",
+    "source": "thread 3D physics (MuJoCo)",
+    "novelty": "new_format",
+    "values_tuned": "contrast-2026-12-15",
+    "physics": "mujoco",
+    "rerolled": "re-make of 21l with MuJoCo physics (legacy render clipped pins through the ball)"
+   },
+   "title": "0% vs 100% Softness: a Jelly Ball on a Bed of Nails",
+   "duration": 15.2,
+   "long": false,
+   "age_hours": 55.2,
+   "stats": {
+    "viewCount": "3004",
+    "likeCount": "14",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 4.66,
+    "comments_per_1k": 0.33,
+    "subs_per_1k": 0.33,
+    "shares_per_1k": 0.0,
+    "stayed_pct": 22.4,
+    "subs_per_1k_engaged": 1.49
+   },
+   "privacy": "public",
+   "analytics": {
+    "views": 1407,
+    "engagedViews": 672,
+    "averageViewDuration": 13,
+    "averageViewPercentage": 86.55,
+    "likes": 9,
+    "comments": 1,
+    "shares": 0,
+    "subscribersGained": 1
+   },
+   "quality": {
+    "max_quiet": 2.92,
+    "climax_ratio": 9.9
+   },
+   "retention": [
+    [
+     0.05,
+     1.335,
+     0.629
+    ],
+    [
+     0.1,
+     1.276,
+     0.614
+    ],
+    [
+     0.15,
+     1.224,
+     0.598
+    ],
+    [
+     0.2,
+     1.203,
+     0.582
+    ],
+    [
+     0.25,
+     1.194,
+     0.566
+    ],
+    [
+     0.3,
+     1.07,
+     0.553
+    ],
+    [
+     0.35,
+     0.982,
+     0.541
+    ],
+    [
+     0.4,
+     0.937,
+     0.532
+    ],
+    [
+     0.45,
+     0.882,
+     0.526
+    ],
+    [
+     0.5,
+     0.843,
+     0.522
+    ],
+    [
+     0.55,
+     0.815,
+     0.521
+    ],
+    [
+     0.6,
+     0.782,
+     0.523
+    ],
+    [
+     0.65,
+     0.756,
+     0.528
+    ],
+    [
+     0.7,
+     0.747,
+     0.536
+    ],
+    [
+     0.75,
+     0.723,
+     0.547
+    ],
+    [
+     0.8,
+     0.683,
+     0.562
+    ],
+    [
+     0.85,
+     0.671,
+     0.578
+    ],
+    [
+     0.9,
+     0.645,
+     0.595
+    ],
+    [
+     0.95,
+     0.459,
+     0.61
+    ],
+    [
+     1,
+     0.456,
+     0.622
+    ]
+   ]
+  },
+  {
+   "id": "2026-12-22l01",
+   "video_id": "AG0_39O15_Y",
+   "posted_at": "2026-12-16T13:30:00+00:00",
+   "labels": {
+    "format": "lab3d",
+    "rule": "lab3d_gravity",
+    "rule_detail": "blade/box",
+    "participants": "object",
+    "physics": "mujoco",
+    "n": 1,
+    "hook": "percent_sweep",
+    "ending": "climax_max_value",
+    "role": "explore",
+    "pilot": "lab3d",
+    "pilot_n": 20,
+    "render": "blender_cycles",
+    "length_target_s": 18,
+    "cold_open": "off",
+    "source": "thread 3D physics (MuJoCo)",
+    "novelty": "new_format",
+    "rerolled": "replaces 22l (flat under MuJoCo physics)"
+   },
+   "title": "10% vs 1000% Gravity: a Jelly Cube on a Blade",
+   "duration": 15.2,
+   "long": false,
+   "age_hours": 42.2,
+   "stats": {
+    "viewCount": "2971",
+    "likeCount": "9",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 3.03,
+    "comments_per_1k": 0.34,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {},
+   "quality": {
+    "max_quiet": 3.12,
+    "climax_ratio": 9.9
+   }
+  }
+ ],
+ "by_country_28d": [
+  {
+   "country": "US",
+   "views": 3552,
+   "estimatedMinutesWatched": 528
+  },
+  {
+   "country": "ID",
+   "views": 579,
+   "estimatedMinutesWatched": 76
+  },
+  {
+   "country": "IN",
+   "views": 399,
+   "estimatedMinutesWatched": 43
+  },
+  {
+   "country": "BR",
+   "views": 352,
+   "estimatedMinutesWatched": 49
+  },
+  {
+   "country": "BD",
+   "views": 271,
+   "estimatedMinutesWatched": 36
+  },
+  {
+   "country": "PH",
+   "views": 262,
+   "estimatedMinutesWatched": 32
+  },
+  {
+   "country": "VN",
+   "views": 230,
+   "estimatedMinutesWatched": 29
+  },
+  {
+   "country": "MX",
+   "views": 190,
+   "estimatedMinutesWatched": 24
+  },
+  {
+   "country": "IQ",
+   "views": 178,
+   "estimatedMinutesWatched": 21
+  },
+  {
+   "country": "JP",
+   "views": 173,
+   "estimatedMinutesWatched": 20
+  },
+  {
+   "country": "AR",
+   "views": 153,
+   "estimatedMinutesWatched": 17
+  },
+  {
+   "country": "UZ",
+   "views": 135,
+   "estimatedMinutesWatched": 14
+  },
+  {
+   "country": "TH",
+   "views": 112,
+   "estimatedMinutesWatched": 11
+  },
+  {
+   "country": "TR",
+   "views": 106,
+   "estimatedMinutesWatched": 14
+  },
+  {
+   "country": "KG",
+   "views": 83,
+   "estimatedMinutesWatched": 9
+  }
+ ],
+ "by_traffic_source_28d": [
+  {
+   "insightTrafficSourceType": "SHORTS",
+   "views": 8541,
+   "estimatedMinutesWatched": 1157
+  },
+  {
+   "insightTrafficSourceType": "YT_SEARCH",
+   "views": 180,
+   "estimatedMinutesWatched": 26
+  },
+  {
+   "insightTrafficSourceType": "YT_CHANNEL",
+   "views": 46,
+   "estimatedMinutesWatched": 6
+  },
+  {
+   "insightTrafficSourceType": "YT_OTHER_PAGE",
+   "views": 23,
+   "estimatedMinutesWatched": 1
+  },
+  {
+   "insightTrafficSourceType": "EXT_URL",
+   "views": 4,
+   "estimatedMinutesWatched": 0
+  },
+  {
+   "insightTrafficSourceType": "SUBSCRIBER",
+   "views": 2,
+   "estimatedMinutesWatched": 0
+  },
+  {
+   "insightTrafficSourceType": "NO_LINK_OTHER",
+   "views": 0,
+   "estimatedMinutesWatched": 0
+  }
+ ],
+ "related_in": {}
+}

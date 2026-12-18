@@ -1,14 +1,14 @@
 {
- "collected_at": "2026-12-17T20:44:23.688064+00:00",
+ "collected_at": "2026-12-18T07:44:36.036633+00:00",
  "channel": [
   {
    "id": "UCVChmUI1LfpPJa4BojY2TPA",
    "title": "Physics Lab 3D",
    "stats": {
-    "viewCount": "11786",
-    "subscriberCount": "8",
+    "viewCount": "16011",
+    "subscriberCount": "9",
     "hiddenSubscriberCount": false,
-    "videoCount": "10"
+    "videoCount": "11"
    }
   }
  ],
@@ -37,20 +37,20 @@
    "title": "0% vs 100% Softness on a Bed of Spikes",
    "duration": 15.2,
    "long": false,
-   "age_hours": 79.2,
+   "age_hours": 90.2,
    "stats": {
-    "viewCount": "2043",
+    "viewCount": "2048",
     "likeCount": "8",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 3.92,
+    "likes_per_1k": 3.91,
     "comments_per_1k": 0.49,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0,
-    "stayed_pct": 48.9,
+    "stayed_pct": 48.8,
     "subs_per_1k_engaged": 0.0
    },
    "privacy": "public",
@@ -71,103 +71,103 @@
    "retention": [
     [
      0.05,
-     1.621,
-     0.623
+     1.622,
+     0.624
     ],
     [
      0.1,
-     1.595,
-     0.597
+     1.596,
+     0.598
     ],
     [
      0.15,
-     1.576,
+     1.577,
      0.581
     ],
     [
      0.2,
-     1.566,
-     0.572
+     1.567,
+     0.573
     ],
     [
      0.25,
-     1.563,
-     0.57
+     1.564,
+     0.571
     ],
     [
      0.3,
-     1.44,
-     0.571
+     1.441,
+     0.572
     ],
     [
      0.35,
      1.341,
-     0.572
+     0.573
     ],
     [
      0.4,
      1.298,
-     0.574
+     0.575
     ],
     [
      0.45,
      1.209,
-     0.576
+     0.577
     ],
     [
      0.5,
-     1.141,
-     0.578
+     1.142,
+     0.579
     ],
     [
      0.55,
-     1.114,
+     1.115,
      0.58
     ],
     [
      0.6,
-     1.079,
-     0.581
+     1.08,
+     0.582
     ],
     [
      0.65,
-     1.024,
+     1.025,
      0.583
     ],
     [
      0.7,
-     1.006,
-     0.584
+     1.007,
+     0.585
     ],
     [
      0.75,
-     0.983,
+     0.984,
      0.585
     ],
     [
      0.8,
-     0.945,
-     0.585
+     0.946,
+     0.586
     ],
     [
      0.85,
-     0.887,
-     0.585
+     0.888,
+     0.586
     ],
     [
      0.9,
-     0.834,
-     0.585
+     0.835,
+     0.586
     ],
     [
      0.95,
-     0.646,
+     0.647,
      0.585
     ],
     [
      1,
-     0.639,
-     0.584
+     0.64,
+     0.585
     ]
    ]
   },
@@ -195,9 +195,9 @@
    "title": "0% vs 100% Bounciness Down the Stairs",
    "duration": 15.2,
    "long": false,
-   "age_hours": 74.2,
+   "age_hours": 85.2,
    "stats": {
-    "viewCount": "1655",
+    "viewCount": "1656",
     "likeCount": "13",
     "dislikeCount": "0",
     "favoriteCount": "0",
@@ -208,7 +208,7 @@
     "comments_per_1k": 0.6,
     "subs_per_1k": 1.81,
     "shares_per_1k": 0.0,
-    "stayed_pct": 51.2,
+    "stayed_pct": 51.1,
     "subs_per_1k_engaged": 3.54
    },
    "privacy": "public",
@@ -229,103 +229,103 @@
    "retention": [
     [
      0.05,
-     1.259,
-     0.556
+     1.261,
+     0.557
     ],
     [
      0.1,
-     1.222,
-     0.53
+     1.224,
+     0.532
     ],
     [
      0.15,
-     1.179,
-     0.506
+     1.181,
+     0.508
     ],
     [
      0.2,
-     1.163,
-     0.485
+     1.164,
+     0.487
     ],
     [
      0.25,
-     1.151,
-     0.466
+     1.152,
+     0.468
     ],
     [
      0.3,
-     1.067,
-     0.45
+     1.068,
+     0.452
     ],
     [
      0.35,
-     1.011,
-     0.436
+     1.012,
+     0.438
     ],
     [
      0.4,
-     0.981,
-     0.425
+     0.982,
+     0.427
     ],
     [
      0.45,
      0.932,
-     0.418
+     0.419
     ],
     [
      0.5,
      0.893,
-     0.414
+     0.415
     ],
     [
      0.55,
      0.871,
-     0.413
+     0.415
     ],
     [
      0.6,
-     0.845,
-     0.416
+     0.846,
+     0.418
     ],
     [
      0.65,
      0.809,
-     0.423
+     0.425
     ],
     [
      0.7,
-     0.784,
-     0.434
+     0.786,
+     0.436
     ],
     [
      0.75,
-     0.765,
-     0.449
+     0.767,
+     0.451
     ],
     [
      0.8,
-     0.75,
-     0.467
+     0.751,
+     0.469
     ],
     [
      0.85,
-     0.734,
-     0.488
+     0.736,
+     0.489
     ],
     [
      0.9,
-     0.687,
-     0.508
+     0.689,
+     0.509
     ],
     [
      0.95,
      0.344,
-     0.526
+     0.528
     ],
     [
      1,
      0.338,
-     0.541
+     0.542
     ]
    ]
   },
@@ -352,9 +352,9 @@
    "title": "0% to MAX in 11 Steps: 13 Satisfying 3D Physics Experiments",
    "duration": 514.52,
    "long": true,
-   "age_hours": 32.0,
+   "age_hours": 43.0,
    "stats": {
-    "viewCount": "30",
+    "viewCount": "49",
     "likeCount": "0",
     "dislikeCount": "0",
     "favoriteCount": "0",
@@ -362,7 +362,7 @@
    },
    "rates": {
     "likes_per_1k": 0.0,
-    "comments_per_1k": 33.33,
+    "comments_per_1k": 20.41,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
@@ -397,20 +397,20 @@
    "title": "10% vs 1000% Gravity on a Bed of Nails",
    "duration": 15.2,
    "long": false,
-   "age_hours": 68.2,
+   "age_hours": 79.2,
    "stats": {
-    "viewCount": "1305",
+    "viewCount": "1313",
     "likeCount": "5",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 3.83,
-    "comments_per_1k": 0.77,
-    "subs_per_1k": 1.53,
+    "likes_per_1k": 3.81,
+    "comments_per_1k": 0.76,
+    "subs_per_1k": 1.52,
     "shares_per_1k": 0.0,
-    "stayed_pct": 40.8,
+    "stayed_pct": 40.6,
     "subs_per_1k_engaged": 3.75
    },
    "privacy": "public",
@@ -431,13 +431,13 @@
    "retention": [
     [
      0.05,
-     1.257,
-     0.528
+     1.258,
+     0.529
     ],
     [
      0.1,
-     1.236,
-     0.498
+     1.237,
+     0.499
     ],
     [
      0.15,
@@ -447,7 +447,7 @@
     [
      0.2,
      1.203,
-     0.461
+     0.462
     ],
     [
      0.25,
@@ -461,7 +461,7 @@
     ],
     [
      0.35,
-     0.948,
+     0.947,
      0.446
     ],
     [
@@ -471,7 +471,7 @@
     ],
     [
      0.45,
-     0.841,
+     0.84,
      0.448
     ],
     [
@@ -486,37 +486,37 @@
     ],
     [
      0.6,
-     0.745,
+     0.744,
      0.466
     ],
     [
      0.65,
-     0.713,
+     0.714,
      0.476
     ],
     [
      0.7,
-     0.692,
-     0.488
+     0.694,
+     0.489
     ],
     [
      0.75,
-     0.658,
+     0.66,
      0.503
     ],
     [
      0.8,
-     0.597,
-     0.518
+     0.598,
+     0.519
     ],
     [
      0.85,
-     0.522,
-     0.534
+     0.523,
+     0.535
     ],
     [
      0.9,
-     0.471,
+     0.472,
      0.549
     ],
     [
@@ -526,7 +526,7 @@
     ],
     [
      1,
-     0.317,
+     0.318,
      0.57
     ]
    ]
@@ -555,20 +555,20 @@
    "title": "0% vs 100% Softness vs One Pole",
    "duration": 15.2,
    "long": false,
-   "age_hours": 55.2,
+   "age_hours": 66.2,
    "stats": {
-    "viewCount": "1402",
+    "viewCount": "1408",
     "likeCount": "4",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 2.85,
+    "likes_per_1k": 2.84,
     "comments_per_1k": 0.71,
-    "subs_per_1k": 1.43,
+    "subs_per_1k": 1.42,
     "shares_per_1k": 0.0,
-    "stayed_pct": 45.4,
+    "stayed_pct": 45.2,
     "subs_per_1k_engaged": 3.14
    },
    "privacy": "public",
@@ -715,17 +715,17 @@
    "title": "Jelly Ball vs a Carpet of Steel Balls: 0% to 1000% Softness",
    "duration": 15.2,
    "long": false,
-   "age_hours": 7.2,
+   "age_hours": 18.2,
    "stats": {
-    "viewCount": "1093",
+    "viewCount": "1133",
     "likeCount": "5",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 4.57,
-    "comments_per_1k": 0.91,
+    "likes_per_1k": 4.41,
+    "comments_per_1k": 0.88,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
@@ -762,17 +762,17 @@
    "title": "What 5000 RPM Spin Does to a Cube on a Steel Grate",
    "duration": 15.2,
    "long": false,
-   "age_hours": 2.2,
+   "age_hours": 13.2,
    "stats": {
-    "viewCount": "909",
-    "likeCount": "4",
+    "viewCount": "1219",
+    "likeCount": "5",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 4.4,
-    "comments_per_1k": 1.1,
+    "likes_per_1k": 4.1,
+    "comments_per_1k": 0.82,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
@@ -780,6 +780,53 @@
    "analytics": {},
    "quality": {
     "max_quiet": 2.53,
+    "climax_ratio": 9.9
+   }
+  },
+  {
+   "id": "2026-12-19l04",
+   "video_id": "RqTP83LjRVc",
+   "posted_at": "2026-12-18T00:30:00+00:00",
+   "labels": {
+    "format": "lab3d",
+    "rule": "lab3d_softness",
+    "rule_detail": "edge/sphere",
+    "participants": "object",
+    "physics": "mujoco",
+    "n": 1,
+    "hook": "percent_sweep",
+    "ending": "punchline_burst",
+    "finale": "on",
+    "role": "exploit",
+    "pilot": "lab3d",
+    "pilot_n": 24,
+    "render": "blender_cycles",
+    "length_target_s": 18,
+    "cold_open": "off",
+    "source": "lab3dgen.top_up",
+    "novelty": "new_format"
+   },
+   "title": "What 1000% Softness Does to a Ball on a Table Edge",
+   "duration": 15.2,
+   "long": false,
+   "age_hours": 7.2,
+   "stats": {
+    "viewCount": "1098",
+    "likeCount": "5",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   },
+   "rates": {
+    "likes_per_1k": 4.55,
+    "comments_per_1k": 0.91,
+    "subs_per_1k": 0.0,
+    "shares_per_1k": 0.0
+   },
+   "privacy": "public",
+   "analytics": {},
+   "quality": {
+    "max_quiet": 2.92,
     "climax_ratio": 9.9
    }
   },
@@ -809,20 +856,20 @@
    "title": "10% vs 1000% Gravity: a Jelly Ball on Steel Balls",
    "duration": 15.2,
    "long": false,
-   "age_hours": 50.2,
+   "age_hours": 61.2,
    "stats": {
-    "viewCount": "1439",
+    "viewCount": "1447",
     "likeCount": "5",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 3.47,
+    "likes_per_1k": 3.46,
     "comments_per_1k": 0.69,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0,
-    "stayed_pct": 36.7,
+    "stayed_pct": 36.5,
     "subs_per_1k_engaged": 0.0
    },
    "privacy": "public",
@@ -970,20 +1017,20 @@
    "title": "0% vs 100% Softness: a Jelly Ball on a Bed of Nails",
    "duration": 15.2,
    "long": false,
-   "age_hours": 44.2,
+   "age_hours": 55.2,
    "stats": {
-    "viewCount": "2947",
+    "viewCount": "3004",
     "likeCount": "14",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 4.75,
-    "comments_per_1k": 0.34,
-    "subs_per_1k": 0.34,
+    "likes_per_1k": 4.66,
+    "comments_per_1k": 0.33,
+    "subs_per_1k": 0.33,
     "shares_per_1k": 0.0,
-    "stayed_pct": 22.8,
+    "stayed_pct": 22.4,
     "subs_per_1k_engaged": 1.49
    },
    "privacy": "public",
@@ -1130,17 +1177,17 @@
    "title": "10% vs 1000% Gravity: a Jelly Cube on a Blade",
    "duration": 15.2,
    "long": false,
-   "age_hours": 31.2,
+   "age_hours": 42.2,
    "stats": {
-    "viewCount": "2550",
-    "likeCount": "8",
+    "viewCount": "2971",
+    "likeCount": "9",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "1"
    },
    "rates": {
-    "likes_per_1k": 3.14,
-    "comments_per_1k": 0.39,
+    "likes_per_1k": 3.03,
+    "comments_per_1k": 0.34,
     "subs_per_1k": 0.0,
     "shares_per_1k": 0.0
    },
@@ -1232,13 +1279,13 @@
  "by_traffic_source_28d": [
   {
    "insightTrafficSourceType": "SHORTS",
-   "views": 8572,
-   "estimatedMinutesWatched": 1159
+   "views": 8541,
+   "estimatedMinutesWatched": 1157
   },
   {
    "insightTrafficSourceType": "YT_SEARCH",
-   "views": 176,
-   "estimatedMinutesWatched": 25
+   "views": 180,
+   "estimatedMinutesWatched": 26
   },
   {
    "insightTrafficSourceType": "YT_CHANNEL",
@@ -1247,8 +1294,8 @@
   },
   {
    "insightTrafficSourceType": "YT_OTHER_PAGE",
-   "views": 27,
-   "estimatedMinutesWatched": 2
+   "views": 23,
+   "estimatedMinutesWatched": 1
   },
   {
    "insightTrafficSourceType": "EXT_URL",
@@ -1257,7 +1304,7 @@
   },
   {
    "insightTrafficSourceType": "SUBSCRIBER",
-   "views": 3,
+   "views": 2,
    "estimatedMinutesWatched": 0
   },
   {
