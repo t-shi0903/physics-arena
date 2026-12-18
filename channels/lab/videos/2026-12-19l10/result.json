@@ -1,0 +1,161 @@
+{
+ "id": "2026-12-19l10",
+ "posted_at": "2026-12-20T00:30:00+00:00",
+ "uploaded_at": "2026-12-18T13:57:30.189885+00:00",
+ "render": {
+  "duration": 15.2,
+  "participants": [],
+  "fps": 30,
+  "sim": "lab3d",
+  "exp": "size",
+  "values": [
+   4.0,
+   7.0,
+   28.0,
+   40.0,
+   100
+  ],
+  "layout_audit": {},
+  "hits": [
+   0.27,
+   0.57,
+   0.73,
+   2.87,
+   3.1,
+   5.47,
+   8.07,
+   10.6
+  ],
+  "segments": [
+   {
+    "value": 4.0,
+    "start": 0.0
+   },
+   {
+    "value": 7.0,
+    "start": 2.6
+   },
+   {
+    "value": 28.0,
+    "start": 5.2
+   },
+   {
+    "value": 40.0,
+    "start": 7.8
+   },
+   {
+    "value": 100,
+    "start": 10.4
+   }
+  ],
+  "sheet": "out/2026-12-19l10_sheet.jpg",
+  "spec": {
+   "exp": "size",
+   "obstacle": "grid",
+   "shape": "box",
+   "palette": "lime",
+   "seed": 49841,
+   "render_id": "2026-12-19l10",
+   "cold_open": false,
+   "values": [
+    4.0,
+    7.0,
+    28.0,
+    40.0,
+    100
+   ],
+   "_ab": {},
+   "engine": "mj",
+   "drop": 6.3,
+   "tilt": [
+    -0.17,
+    0.25,
+    0.13
+   ],
+   "cam_yaw": 0.11
+  },
+  "sanity": {
+   "max_quiet": 2.98,
+   "pacing_ok": true,
+   "climax_ok": true,
+   "climax_ratio": 9.9,
+   "note": "climax = largest value in the last step",
+   "contrast": {
+    "steps": [
+     0.921,
+     1.76,
+     1.167,
+     6.371
+    ],
+    "total": 8.313
+   },
+   "clipping": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0023
+    ],
+    [
+     0.0,
+     0.0021
+    ],
+    [
+     0.0,
+     0.0014
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "engine": "mj",
+   "deform": [
+    [
+     0.75,
+     0.75
+    ],
+    [
+     0.78,
+     1.11
+    ],
+    [
+     0.36,
+     0.65
+    ],
+    [
+     0.33,
+     0.59
+    ],
+    [
+     0.25,
+     0.26
+    ]
+   ],
+   "problems": [],
+   "ok": true
+  },
+  "render_rules": "places-shown-2026-12-18",
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/channels/lab/out/2026-12-19l10.mp4.sheet.png"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "RKOZqikGGWc",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-20T00:30:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "4 cm vs 1 m Jelly Cube on a Steel Grate"
+ },
+ "pending": [
+  "first_comment",
+  "playlist"
+ ]
+}

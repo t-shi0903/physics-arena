@@ -251,6 +251,20 @@
 "tr": "3D fizik deneyleri: bir ayar %0'dan %100'e çıkıyor (yumuşaklık, yerçekimi, zıplama...) ve ne olduğunu izliyorsun. Gerçek fizik, 3D olarak çizildi. En yeniler önce.",
 "vi": "Thí nghiệm vật lý 3D: một thiết lập chạy từ 0% đến 100% (độ mềm, trọng lực, độ nảy...) và bạn sẽ thấy chuyện gì xảy ra. Vật lý thật, dựng hình 3D. Mới nhất lên đầu."
 },
+"4 cm vs 1 m Jelly Cube on a Steel Grate": {
+"ar": "4 سم ضد 1 م: مكعب هلام على شبكة فولاذية",
+"de": "4 cm vs 1 m: Gelatinewürfel auf einem Stahlgitter",
+"es": "4 cm vs 1 m: Cubo de gelatina sobre una rejilla de acero",
+"fr": "4 cm vs 1 m : Cube de gelée sur une grille en acier",
+"hi": "4 cm vs 1 m: स्टील ग्रेट पर जेली क्यूब",
+"id": "4 cm vs 1 m: Kubus Jeli di Kisi Baja",
+"it": "4 cm vs 1 m: Cubo di gelatina su una griglia d'acciaio",
+"ja": "4 cm vs 1 m：鉄格子の上のゼリーキューブ",
+"ko": "4 cm vs 1 m: 강철 격자 위의 젤리 큐브",
+"pt": "4 cm vs 1 m: Cubo de gelatina numa grade de aço",
+"tr": "4 cm vs 1 m: Çelik Izgarada Jöle Küp",
+"vi": "4 cm vs 1 m: Khối thạch trên lưới thép"
+},
 "Bounciness: Jelly Ball vs Steel Grate": {
 "ar": "الارتداد: كرة الجيلي ضد شبكة الفولاذ",
 "de": "Sprungkraft: Gelee-Kugel vs. Stahlgitter",
@@ -572,6 +586,20 @@
 "pt": "Laboratório de Física 3D",
 "tr": "3D Fizik Laboratuvarı",
 "vi": "Phòng Thí Nghiệm Vật Lý 3D"
+},
+"Same jelly, same stage, different size: a jelly cube meets a steel grate at 4 cm, then bigger and bigger up to 1 m.": {
+"ar": "نفس الهلام، نفس المسرح، حجم مختلف: مكعب هلام بطول 4 سم يصطدم بشبكة فولاذية، ثم يكبر أكثر فأكثر حتى يصل إلى 1 م.",
+"de": "Gleiche Gelatine, gleiche Bühne, andere Größe: Ein Gelatinewürfel trifft mit 4 cm auf ein Stahlgitter, dann wird er immer größer, bis zu 1 m.",
+"es": "Misma gelatina, mismo escenario, distinto tamaño: un cubo de gelatina choca contra una rejilla de acero, primero de 4 cm y luego cada vez más grande, hasta 1 m.",
+"fr": "Même gelée, même scène, taille différente : un cube de gelée rencontre une grille en acier à 4 cm, puis de plus en plus grand, jusqu'à 1 m.",
+"hi": "वही जेली, वही मंच, अलग आकार: 4 cm का जेली क्यूब स्टील ग्रेट से टकराता है, फिर धीरे-धीरे बड़ा होते-होते 1 m तक पहुँच जाता है।",
+"id": "Jeli yang sama, panggung yang sama, ukuran berbeda: kubus jeli 4 cm menghantam kisi baja, lalu makin besar sampai 1 m.",
+"it": "Stessa gelatina, stesso palco, dimensioni diverse: un cubo di gelatina incontra una griglia d'acciaio a 4 cm, poi sempre più grande, fino a 1 m.",
+"ja": "同じゼリー、同じステージ、サイズだけ違う：4 cmのゼリーキューブが鉄格子にぶつかり、そこから1 mまでどんどん大きくなっていく。",
+"ko": "같은 젤리, 같은 무대, 크기만 다르다: 4 cm 젤리 큐브가 강철 격자에 부딪히고, 점점 커져서 1 m까지 간다.",
+"pt": "Mesma gelatina, mesmo palco, tamanho diferente: um cubo de gelatina encontra uma grade de aço com 4 cm e depois vai ficando maior, até 1 m.",
+"tr": "Aynı jöle, aynı sahne, farklı boyut: 4 cm'lik bir jöle küp çelik ızgaraya çarpar, sonra giderek büyür ve 1 m'ye kadar çıkar.",
+"vi": "Cùng một loại thạch, cùng một sân khấu, khác kích thước: khối thạch 4 cm va vào lưới thép, rồi lớn dần lên tới 1 m."
 },
 "Same jelly, same stage, different size: a jelly cube meets a tiny gap at 4 cm, then bigger and bigger up to 1 m.": {
 "ar": "الجيلي نفسه، والمسرح نفسه، والحجم مختلف: مكعب من الجيلي يواجه فجوة صغيرة بطول 4 سم، ثم فجوات أكبر فأكبر حتى 1 م.",
