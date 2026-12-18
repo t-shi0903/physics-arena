@@ -1,0 +1,167 @@
+{
+ "id": "2026-12-19l09",
+ "posted_at": "2026-12-19T18:30:00+00:00",
+ "uploaded_at": "2026-12-18T13:15:53.889012+00:00",
+ "render": {
+  "duration": 15.2,
+  "participants": [],
+  "fps": 30,
+  "sim": "lab3d",
+  "exp": "sides",
+  "values": [
+   3,
+   4,
+   6,
+   24,
+   360
+  ],
+  "layout_audit": {},
+  "hits": [
+   0.17,
+   2.77,
+   5.37,
+   6.53,
+   7.97,
+   8.87,
+   10.57,
+   11.37,
+   11.5
+  ],
+  "segments": [
+   {
+    "value": 3,
+    "start": 0.0
+   },
+   {
+    "value": 4,
+    "start": 2.6
+   },
+   {
+    "value": 6,
+    "start": 5.2
+   },
+   {
+    "value": 24,
+    "start": 7.8
+   },
+   {
+    "value": 360,
+    "start": 10.4
+   }
+  ],
+  "sheet": "out/2026-12-19l09_sheet.jpg",
+  "spec": {
+   "exp": "sides",
+   "obstacle": "ramp",
+   "shape": "box",
+   "palette": "cyan",
+   "seed": 13329,
+   "render_id": "2026-12-19l09",
+   "cold_open": false,
+   "values": [
+    3,
+    4,
+    6,
+    24,
+    360
+   ],
+   "_ab": {},
+   "engine": "mj",
+   "drop": 9.13,
+   "tilt": [
+    0.23,
+    0.02,
+    0.1
+   ],
+   "cam_yaw": -0.12,
+   "cam_r": 11.8,
+   "lens": 28,
+   "cam_h": 4.6,
+   "cam_tz": 3.6,
+   "cam_tx": 0.0
+  },
+  "sanity": {
+   "max_quiet": 2.44,
+   "pacing_ok": true,
+   "climax_ok": true,
+   "climax_ratio": 9.9,
+   "note": "climax = largest value in the last step",
+   "contrast": {
+    "steps": [
+     0.686,
+     2.969,
+     0.815,
+     192.557
+    ],
+    "total": 191.687
+   },
+   "clipping": [
+    [
+     0.0001,
+     0.0
+    ],
+    [
+     0.0002,
+     0.0
+    ],
+    [
+     0.027,
+     0.0
+    ],
+    [
+     0.0015,
+     0.0
+    ],
+    [
+     0.0001,
+     0.0
+    ]
+   ],
+   "engine": "mj",
+   "deform": [
+    [
+     1.0,
+     1.1
+    ],
+    [
+     1.0,
+     1.19
+    ],
+    [
+     1.0,
+     1.04
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "problems": [],
+   "ok": true
+  },
+  "render_rules": "places-shown-2026-12-18",
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/channels/lab/out/2026-12-19l09.mp4.sheet.png"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "RydPf80jbf0",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-19T18:30:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "When Does a Triangle Become a Wheel? 3 vs 360 Sides Down a Ramp"
+ },
+ "pending": [
+  "first_comment",
+  "playlist"
+ ]
+}

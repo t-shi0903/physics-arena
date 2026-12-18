@@ -1091,6 +1091,34 @@
 "tr": "Dönüş gerçekte ne yapar? Bir jöle küp 0 RPM'de çelik ızgarayla buluşuyor, sonra adım adım 5000 RPM'ye kadar çıkıyor.",
 "vi": "Vòng quay thật sự làm gì? Một khối thạch gặp lưới thép ở 0 RPM, rồi từng bước tăng lên 5000 RPM."
 },
+"When Does a Triangle Become a Wheel? 3 vs 360 Sides Down a Ramp": {
+"ar": "متى يتحول المثلث إلى عجلة؟ 3 أضلاع ضد 360 ضلعًا تنحدر على منحدر",
+"de": "Wann wird ein Dreieck zum Rad? 3 vs. 360 Seiten die Rampe hinunter",
+"es": "¿Cuándo un triángulo se convierte en una rueda? 3 vs 360 lados bajando una rampa",
+"fr": "Quand un triangle devient-il une roue ? 3 contre 360 côtés qui dévalent une rampe",
+"hi": "त्रिभुज कब पहिया बन जाता है? ढलान पर लुढ़कते 3 बनाम 360 भुजाएँ",
+"id": "Kapan Segitiga Jadi Roda? 3 vs 360 Sisi Meluncur di Lereng",
+"it": "Quando un triangolo diventa una ruota? 3 vs 360 lati giù per una rampa",
+"ja": "三角形はいつ車輪になる？3角形 vs 360角形 がスロープを転がり落ちる！",
+"ko": "삼각형은 언제 바퀴가 될까? 3각형 vs 360각형 경사로 굴러 내려가기",
+"pt": "Quando um triângulo vira uma roda? 3 vs 360 lados descendo uma rampa",
+"tr": "Üçgen ne zaman tekerleğe dönüşür? Rampadan aşağı 3'e karşı 360 kenar",
+"vi": "Khi nào tam giác thành bánh xe? 3 cạnh vs 360 cạnh lăn xuống dốc"
+},
+"When does a triangle become a wheel? The same hard wheel with 3 sides, then more and more corners, dropped onto a ramp, up to 360 sides.": {
+"ar": "متى يتحول المثلث إلى عجلة؟ العجلة الصلبة نفسها بثلاثة أضلاع، ثم زوايا أكثر فأكثر، تُسقط على منحدر، حتى 360 ضلعًا.",
+"de": "Wann wird ein Dreieck zum Rad? Das gleiche harte Rad mit 3 Seiten, dann immer mehr Ecken, auf eine Rampe fallen gelassen, bis zu 360 Seiten.",
+"es": "¿Cuándo un triángulo se convierte en una rueda? La misma rueda dura con 3 lados, luego más y más esquinas, soltada en una rampa, hasta 360 lados.",
+"fr": "Quand un triangle devient-il une roue ? La même roue rigide avec 3 côtés, puis de plus en plus de coins, lâchée sur une rampe, jusqu'à 360 côtés.",
+"hi": "त्रिभुज कब पहिया बन जाता है? वही कड़ा पहिया 3 भुजाओं के साथ, फिर और-और कोने, ढलान पर गिराया गया, 360 भुजाओं तक।",
+"id": "Kapan segitiga jadi roda? Roda keras yang sama dengan 3 sisi, lalu makin banyak sudut, dijatuhkan ke lereng, sampai 360 sisi.",
+"it": "Quando un triangolo diventa una ruota? La stessa ruota rigida con 3 lati, poi sempre più angoli, lasciata cadere su una rampa, fino a 360 lati.",
+"ja": "三角形はいつ車輪になる？同じ硬い車輪が3角から始まり、どんどん角が増えて、最大360角まで、スロープに落とされる！",
+"ko": "삼각형은 언제 바퀴가 될까? 변이 3개인 똑같은 단단한 바퀴가 점점 더 많은 모서리를 가지며, 360개의 변까지 경사로에 떨어진다!",
+"pt": "Quando um triângulo vira uma roda? A mesma roda dura com 3 lados, depois mais e mais cantos, solta numa rampa, até 360 lados.",
+"tr": "Üçgen ne zaman tekerleğe dönüşür? Aynı sert tekerlek 3 kenarla başlar, sonra giderek daha fazla köşe kazanır, bir rampadan bırakılır, 360 kenara kadar.",
+"vi": "Khi nào tam giác thành bánh xe? Cùng một bánh xe cứng với 3 cạnh, rồi ngày càng nhiều góc, thả xuống dốc, đến tận 360 cạnh."
+},
 "Which one was the most satisfying?": {
 "ar": "أيّها كان الأكثر إرضاءً؟",
 "de": "Welches war das befriedigendste?",
