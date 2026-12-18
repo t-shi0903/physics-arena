@@ -8,7 +8,13 @@
   "colors": [
    "RED",
    "GREEN"
-  ]
+  ],
+  "_ab": {
+   "cold_open_ab": "off",
+   "outro_ab": "long"
+  },
+  "cold_open": false,
+  "outro": "long"
  },
  "variant_key": "explore:clone_clash:Clone war: RED vs GREEN",
  "meta": {
@@ -34,7 +40,10 @@
   "source": "variety.py",
   "novelty": "new_format",
   "hook": "number_hook+question",
-  "ending": "winner+question"
+  "ending": "winner+question",
+  "cold_open_ab": "off",
+  "outro_ab": "long",
+  "cold_open": "off"
  },
  "hypothesis": "新形式 clone_clash（2026-12-15）: 1つの問い＋衝突ごとに動く数字（research 2026-12-14）。初動カーブと stayed を既存形式の中央値と比べ、勝てば実績枠へ"
 }

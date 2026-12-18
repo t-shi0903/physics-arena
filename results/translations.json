@@ -2337,6 +2337,20 @@
 "tr": "Klon Savaşı",
 "vi": "Chiến Tranh Nhân Bản"
 },
+"Clone war: RED vs GREEN": {
+"ar": "حرب النسخ: الأحمر ضد الأخضر",
+"de": "Klonkrieg: ROT vs GRÜN",
+"es": "Guerra de clones: ROJO vs VERDE",
+"fr": "Guerre de clones : ROUGE vs VERT",
+"hi": "क्लोन युद्ध: लाल बनाम हरा",
+"id": "Perang klon: MERAH vs HIJAU",
+"it": "Guerra dei cloni: ROSSO vs VERDE",
+"ja": "クローン戦争：赤 vs 緑",
+"ko": "클론 전쟁: 빨강 vs 초록",
+"pt": "Guerra de clones: VERMELHO vs VERDE",
+"tr": "Klon savaşı: KIRMIZI vs YEŞİL",
+"vi": "Chiến tranh bản sao: ĐỎ vs XANH LÁ"
+},
 "Clone war: two sides, every bounce makes a clone, touching the other side pops both. Who runs out first? Newest first.": {
 "ar": "حرب الاستنساخ: طرفان، كل ارتداد يصنع نسخة، ولمس الطرف الآخر يفجّر الاثنين. من سينفد أولاً؟ الأحدث أولاً!",
 "de": "Klon-Krieg: zwei Seiten, jeder Abprall erzeugt einen Klon, und wer die andere Seite berührt, lässt beide platzen. Wer geht zuerst die Klone aus? Die neuesten zuerst.",
@@ -3974,6 +3988,20 @@
 "pt": "Vermelho vs Azul numa batalha de espadas. Qual cor vence? Escolha a sua antes do início!",
 "tr": "Kırmızı ile mavinin kılıç savaşı. Hangi renk kazanacak? Başlamadan önce rengini seç!",
 "vi": "Đỏ đấu Xanh trong trận kiếm. Màu nào thắng? Chọn màu của bạn trước khi bắt đầu!"
+},
+"Red vs Green in a clone war. Which color wins? Pick yours before the start!": {
+"ar": "الأحمر ضد الأخضر في حرب النسخ. أي لون سينتصر؟ اختر لونك قبل البداية!",
+"de": "Rot gegen Grün in einem Klonkrieg. Welche Farbe gewinnt? Wähle deine, bevor es losgeht!",
+"es": "Rojo vs Verde en una guerra de clones. ¿Qué color gana? ¡Elige el tuyo antes de que empiece!",
+"fr": "Rouge contre Vert dans une guerre de clones. Quelle couleur va gagner ? Choisis la tienne avant le départ !",
+"hi": "क्लोन युद्ध में लाल बनाम हरा। कौन सा रंग जीतेगा? शुरू होने से पहले अपना रंग चुनो!",
+"id": "Merah vs Hijau dalam perang klon. Warna mana yang menang? Pilih warnamu sebelum mulai!",
+"it": "Rosso contro Verde in una guerra di cloni. Quale colore vince? Scegli il tuo prima dell'inizio!",
+"ja": "クローン戦争で赤 vs 緑！どっちの色が勝つ？スタート前に自分の色を選ぼう！",
+"ko": "클론 전쟁에서 빨강 vs 초록! 어떤 색이 이길까? 시작 전에 색깔을 골라 보세요!",
+"pt": "Vermelho vs Verde numa guerra de clones. Qual cor vence? Escolha a sua antes de começar!",
+"tr": "Klon savaşında Kırmızı vs Yeşil. Hangi renk kazanacak? Başlamadan önce rengini seç!",
+"vi": "Đỏ đấu với Xanh lá trong cuộc chiến bản sao. Màu nào sẽ thắng? Chọn màu của bạn trước khi bắt đầu!"
 },
 "Red vs Green in a sword battle. Which color wins? Pick yours before the start!": {
 "ar": "الأحمر ضد الأخضر في معركة السيوف. أي لون سيفوز؟ اختر لونك قبل البداية!",

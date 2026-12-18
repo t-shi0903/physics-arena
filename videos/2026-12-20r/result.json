@@ -1,0 +1,108 @@
+{
+ "id": "2026-12-20r",
+ "posted_at": "2026-12-19T17:47:00+00:00",
+ "uploaded_at": "2026-12-18T06:21:55.373088+00:00",
+ "render": {
+  "duration": 17.8,
+  "winner": "RED",
+  "participants": [
+   "RED",
+   "GREEN"
+  ],
+  "ranking": [
+   "RED",
+   "GREEN"
+  ],
+  "lead_changes": 25,
+  "peak": 90,
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 945
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-20r.mp4.sheet.png",
+  "spec": {
+   "seed": 80287,
+   "n": 2,
+   "participants": "colors",
+   "colors": [
+    "RED",
+    "GREEN"
+   ],
+   "_ab": {
+    "cold_open_ab": "off",
+    "outro_ab": "long"
+   },
+   "cold_open": false,
+   "outro": "long",
+   "_tuned": {
+    "winner_t": 15.62,
+    "max_quiet": 1.1,
+    "pacing_ok": true,
+    "max_no_hit": 1.1,
+    "climax_ratio": 1.33,
+    "climax_ok": true,
+    "lead_changes": 25,
+    "peak": 90,
+    "plateau_s": 0.7
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 945,
+   "winner_t": 15.6166666666661,
+   "max_quiet": 1.1,
+   "pacing_ok": true,
+   "max_no_hit": 1.1,
+   "climax_ratio": 1.33,
+   "climax_ok": true,
+   "lead_changes": 25,
+   "peak": 90,
+   "plateau_s": 0.7
+  },
+  "layout_audit": {},
+  "render_rules": "places-shown-2026-12-18"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "TTsQdR72Yew",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-19T17:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "Clone war: RED vs GREEN"
+ },
+ "thumb_test": {
+  "kind": "short",
+  "arms": [
+   "action",
+   "hook"
+  ],
+  "current": "action",
+  "log": [],
+  "hook": {
+   "headline": "WHO RUNS OUT FIRST?",
+   "kicker": null,
+   "source": "format"
+  },
+  "files": {
+   "hook": "thumbs/hook.jpg",
+   "action": "thumbs/action.jpg",
+   "closeup": "thumbs/closeup.jpg"
+  }
+ },
+ "thumbnail": {
+  "ok": true
+ },
+ "pending": [
+  "first_comment",
+  "playlist",
+  "social"
+ ]
+}
