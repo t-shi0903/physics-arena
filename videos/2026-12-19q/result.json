@@ -1,243 +1,246 @@
 {
- "id": "2026-12-19q",
- "posted_at": "2026-12-18T17:47:00+00:00",
- "uploaded_at": "2026-12-17T06:20:59.399535+00:00",
- "render": {
-  "duration": 20.63,
-  "winner": "DENMARK",
-  "participants": [
-   "DENMARK",
-   "NORWAY",
-   "GERMANY",
-   "POLAND",
-   "BELGIUM",
-   "FRANCE"
+  "id": "2026-12-19q",
+  "posted_at": "2026-12-18T17:47:00+00:00",
+  "uploaded_at": "2026-12-17T06:20:59.399535+00:00",
+  "render": {
+    "duration": 20.63,
+    "winner": "DENMARK",
+    "participants": [
+      "DENMARK",
+      "NORWAY",
+      "GERMANY",
+      "POLAND",
+      "BELGIUM",
+      "FRANCE"
+    ],
+    "ko_order": [
+      "BELGIUM",
+      "FRANCE",
+      "GERMANY",
+      "POLAND",
+      "NORWAY"
+    ],
+    "world_check": {
+      "ok": true,
+      "problems": [],
+      "max_speed": 813
+    },
+    "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-19q.mp4.sheet.png",
+    "spec": {
+      "seed": 14907,
+      "twists": [
+        "giant"
+      ],
+      "n": 6,
+      "participants": "countries",
+      "league": true,
+      "hook_sub": "Matchday 13 · Hits grow your sword | Twist: Giant Mode",
+      "matchday": 13,
+      "countries": [
+        "DK",
+        "NO",
+        "DE",
+        "PL",
+        "BE",
+        "FR"
+      ],
+      "cta_text": "SUBSCRIBE to see who tops the table",
+      "_ab": {
+        "cold_open_ab": "on",
+        "outro_ab": "long"
+      },
+      "outro": "long",
+      "start": "slingshot",
+      "damage": 12,
+      "damage_ramp": 0.06,
+      "_tuned": {
+        "winner_t": 14.39,
+        "max_quiet": 3.63,
+        "pacing_ok": true,
+        "max_no_hit": 0.46,
+        "climax_ratio": 1.2,
+        "climax_ok": true
+      }
+    },
+    "sanity": {
+      "ok": true,
+      "problems": [],
+      "max_speed": 813,
+      "winner_t": 14.388888888890499,
+      "max_quiet": 3.63,
+      "pacing_ok": true,
+      "max_no_hit": 0.46,
+      "climax_ratio": 1.2,
+      "climax_ok": true
+    },
+    "layout_audit": {},
+    "league": {
+      "matchday": 13,
+      "gained": {
+        "DK": 10,
+        "NO": 6,
+        "PL": 4,
+        "DE": 2,
+        "FR": 1,
+        "BE": 0
+      },
+      "card": "/home/runner/work/physics-arena/physics-arena/out/2026-12-19q.mp4.card.mp4.png",
+      "table": [
+        [
+          "IE",
+          44
+        ],
+        [
+          "DK",
+          36
+        ],
+        [
+          "NO",
+          36
+        ],
+        [
+          "PL",
+          30
+        ],
+        [
+          "SE",
+          27
+        ],
+        [
+          "FR",
+          26
+        ],
+        [
+          "GB",
+          25
+        ],
+        [
+          "FI",
+          22
+        ],
+        [
+          "AT",
+          18
+        ],
+        [
+          "DE",
+          14
+        ],
+        [
+          "US",
+          13
+        ],
+        [
+          "BE",
+          8
+        ]
+      ],
+      "table_before": [
+        [
+          "IE",
+          44
+        ],
+        [
+          "NO",
+          30
+        ],
+        [
+          "SE",
+          27
+        ],
+        [
+          "DK",
+          26
+        ],
+        [
+          "PL",
+          26
+        ],
+        [
+          "GB",
+          25
+        ],
+        [
+          "FR",
+          25
+        ],
+        [
+          "FI",
+          22
+        ],
+        [
+          "AT",
+          18
+        ],
+        [
+          "US",
+          13
+        ],
+        [
+          "DE",
+          12
+        ],
+        [
+          "BE",
+          8
+        ]
+      ],
+      "playlist": "PLcGx75vRp3-g"
+    },
+    "cold_open": {
+      "seconds": 1.25,
+      "from": 5.32,
+      "headline": "GIANT MODE!",
+      "source": "twist",
+      "twist_shown": true,
+      "moment": "ko",
+      "slow_motion": true
+    },
+    "render_rules": "effects-to-end-2026-12-16"
+  },
+  "scheduled": true,
+  "youtube": {
+    "video_id": "yNAtDuBcIsg",
+    "status": {
+      "uploadStatus": "uploaded",
+      "privacyStatus": "private",
+      "publishAt": "2026-12-18T17:47:00Z",
+      "license": "youtube",
+      "embeddable": true,
+      "publicStatsViewable": true,
+      "selfDeclaredMadeForKids": false
+    },
+    "title": "Sword battle but everyone is GIANT · Matchday 13"
+  },
+  "thumb_test": {
+    "kind": "short",
+    "arms": [
+      "hook",
+      "closeup"
+    ],
+    "current": "hook",
+    "log": [],
+    "hook": {
+      "headline": "GIANT MODE!",
+      "kicker": "MATCHDAY 13",
+      "source": "twist"
+    },
+    "files": {
+      "hook": "thumbs/hook.jpg",
+      "action": "thumbs/action.jpg",
+      "closeup": "thumbs/closeup.jpg"
+    }
+  },
+  "thumbnail": {
+    "ok": true
+  },
+  "pending": [
+    "first_comment",
+    "playlist",
+    "link_next",
+    "social"
   ],
-  "ko_order": [
-   "BELGIUM",
-   "FRANCE",
-   "GERMANY",
-   "POLAND",
-   "NORWAY"
-  ],
-  "world_check": {
-   "ok": true,
-   "problems": [],
-   "max_speed": 813
-  },
-  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-19q.mp4.sheet.png",
-  "spec": {
-   "seed": 14907,
-   "twists": [
-    "giant"
-   ],
-   "n": 6,
-   "participants": "countries",
-   "league": true,
-   "hook_sub": "Matchday 13 · Hits grow your sword | Twist: Giant Mode",
-   "matchday": 13,
-   "countries": [
-    "DK",
-    "NO",
-    "DE",
-    "PL",
-    "BE",
-    "FR"
-   ],
-   "cta_text": "SUBSCRIBE to see who tops the table",
-   "_ab": {
-    "cold_open_ab": "on",
-    "outro_ab": "long"
-   },
-   "outro": "long",
-   "start": "slingshot",
-   "damage": 12,
-   "damage_ramp": 0.06,
-   "_tuned": {
-    "winner_t": 14.39,
-    "max_quiet": 3.63,
-    "pacing_ok": true,
-    "max_no_hit": 0.46,
-    "climax_ratio": 1.2,
-    "climax_ok": true
-   }
-  },
-  "sanity": {
-   "ok": true,
-   "problems": [],
-   "max_speed": 813,
-   "winner_t": 14.388888888890499,
-   "max_quiet": 3.63,
-   "pacing_ok": true,
-   "max_no_hit": 0.46,
-   "climax_ratio": 1.2,
-   "climax_ok": true
-  },
-  "layout_audit": {},
-  "league": {
-   "matchday": 13,
-   "gained": {
-    "DK": 10,
-    "NO": 6,
-    "PL": 4,
-    "DE": 2,
-    "FR": 1,
-    "BE": 0
-   },
-   "card": "/home/runner/work/physics-arena/physics-arena/out/2026-12-19q.mp4.card.mp4.png",
-   "table": [
-    [
-     "IE",
-     44
-    ],
-    [
-     "DK",
-     36
-    ],
-    [
-     "NO",
-     36
-    ],
-    [
-     "PL",
-     30
-    ],
-    [
-     "SE",
-     27
-    ],
-    [
-     "FR",
-     26
-    ],
-    [
-     "GB",
-     25
-    ],
-    [
-     "FI",
-     22
-    ],
-    [
-     "AT",
-     18
-    ],
-    [
-     "DE",
-     14
-    ],
-    [
-     "US",
-     13
-    ],
-    [
-     "BE",
-     8
-    ]
-   ],
-   "table_before": [
-    [
-     "IE",
-     44
-    ],
-    [
-     "NO",
-     30
-    ],
-    [
-     "SE",
-     27
-    ],
-    [
-     "DK",
-     26
-    ],
-    [
-     "PL",
-     26
-    ],
-    [
-     "GB",
-     25
-    ],
-    [
-     "FR",
-     25
-    ],
-    [
-     "FI",
-     22
-    ],
-    [
-     "AT",
-     18
-    ],
-    [
-     "US",
-     13
-    ],
-    [
-     "DE",
-     12
-    ],
-    [
-     "BE",
-     8
-    ]
-   ],
-   "playlist": "PLcGx75vRp3-g"
-  },
-  "cold_open": {
-   "seconds": 1.25,
-   "from": 5.32,
-   "headline": "GIANT MODE!",
-   "source": "twist",
-   "twist_shown": true,
-   "moment": "ko",
-   "slow_motion": true
-  },
-  "render_rules": "effects-to-end-2026-12-16"
- },
- "scheduled": true,
- "youtube": {
-  "video_id": "yNAtDuBcIsg",
-  "status": {
-   "uploadStatus": "uploaded",
-   "privacyStatus": "private",
-   "publishAt": "2026-12-18T17:47:00Z",
-   "license": "youtube",
-   "embeddable": true,
-   "publicStatsViewable": true,
-   "selfDeclaredMadeForKids": false
-  },
-  "title": "Sword battle but everyone is GIANT · Matchday 13"
- },
- "thumb_test": {
-  "kind": "short",
-  "arms": [
-   "hook",
-   "closeup"
-  ],
-  "current": "hook",
-  "log": [],
-  "hook": {
-   "headline": "GIANT MODE!",
-   "kicker": "MATCHDAY 13",
-   "source": "twist"
-  },
-  "files": {
-   "hook": "thumbs/hook.jpg",
-   "action": "thumbs/action.jpg",
-   "closeup": "thumbs/closeup.jpg"
-  }
- },
- "thumbnail": {
-  "ok": true
- },
- "pending": [
-  "first_comment",
-  "playlist",
-  "link_next",
-  "social"
- ]
+  "related_video": "TIsWxEgLjWU",
+  "related_arm": "series",
+  "related_set_at": "2026-12-18T06:56:53+00:00"
 }

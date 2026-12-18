@@ -1,224 +1,227 @@
 {
- "id": "2026-12-20p",
- "posted_at": "2026-12-19T10:47:00+00:00",
- "uploaded_at": "2026-12-17T23:16:20.528711+00:00",
- "render": {
-  "duration": 22.37,
-  "winner": "UK",
-  "finish_order": [
-   "UK",
-   "ICELAND"
+  "id": "2026-12-20p",
+  "posted_at": "2026-12-19T10:47:00+00:00",
+  "uploaded_at": "2026-12-17T23:16:20.528711+00:00",
+  "render": {
+    "duration": 22.37,
+    "winner": "UK",
+    "finish_order": [
+      "UK",
+      "ICELAND"
+    ],
+    "out_order": [
+      "USA",
+      "BELGIUM",
+      "NETHERLANDS",
+      "ITALY",
+      "GERMANY",
+      "FRANCE",
+      "SWITZERLAND",
+      "AUSTRIA"
+    ],
+    "saved": [
+      "SWITZERLAND",
+      "UK"
+    ],
+    "participants": [
+      "UK",
+      "NETHERLANDS",
+      "BELGIUM",
+      "FRANCE",
+      "AUSTRIA",
+      "SWITZERLAND",
+      "USA",
+      "ITALY",
+      "GERMANY",
+      "ICELAND"
+    ],
+    "sections": [
+      "hammers",
+      "tilters",
+      "hammers",
+      "gate",
+      "pins",
+      "belts",
+      "gate",
+      "final"
+    ],
+    "theme": "neon",
+    "layout": "hammers",
+    "machines": [
+      "hammer",
+      "tilter"
+    ],
+    "world_check": {
+      "ok": true,
+      "problems": [],
+      "max_speed": 2485
+    },
+    "pacing": {
+      "max_quiet": 1.79,
+      "pacing_ok": true,
+      "climax_ratio": 2.07,
+      "climax_ok": true,
+      "outs": 8,
+      "max_quiet_outs": 4.06,
+      "lead_changes": 11,
+      "late_lead_changes": 3,
+      "saves": 2,
+      "max_slow": 0.1,
+      "unjams": 1,
+      "warps": 0,
+      "machine_hits": 7,
+      "stages": [
+        "hammers",
+        "tilters",
+        "hammers",
+        "gate",
+        "pins",
+        "belts",
+        "gate",
+        "final"
+      ],
+      "wasted_saves": 0,
+      "margin": 0.29
+    },
+    "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-20p.mp4.sheet.png",
+    "spec": {
+      "seed": 21354,
+      "twists": [
+        "bouncy"
+      ],
+      "n": 10,
+      "participants": "countries",
+      "countries": [
+        "GB",
+        "NL",
+        "BE",
+        "FR",
+        "AT",
+        "CH",
+        "US",
+        "IT",
+        "DE",
+        "IS"
+      ],
+      "target_seconds": 20,
+      "layout": "hammers",
+      "_ab": {
+        "cold_open_ab": "on",
+        "outro_ab": "short"
+      },
+      "outro": "short",
+      "sections": 7,
+      "last_out_frac": 0.8,
+      "_tuned": {
+        "winner_t": 18.7,
+        "max_quiet": 1.79,
+        "climax_ratio": 2.07,
+        "outs": 8,
+        "lead_changes": 11,
+        "late_lead_changes": 3,
+        "saves": 2,
+        "wasted_saves": 0,
+        "margin": 0.29,
+        "unjams": 1,
+        "max_slow": 0.1
+      }
+    },
+    "sanity": {
+      "ok": true,
+      "problems": [],
+      "max_speed": 2485,
+      "winner_t": 18.700000000000557,
+      "max_quiet": 1.79,
+      "pacing_ok": true,
+      "climax_ratio": 2.07,
+      "climax_ok": true,
+      "outs": 8,
+      "max_quiet_outs": 4.06,
+      "lead_changes": 11,
+      "late_lead_changes": 3,
+      "saves": 2,
+      "max_slow": 0.1,
+      "unjams": 1,
+      "warps": 0,
+      "machine_hits": 7,
+      "stages": [
+        "hammers",
+        "tilters",
+        "hammers",
+        "gate",
+        "pins",
+        "belts",
+        "gate",
+        "final"
+      ],
+      "wasted_saves": 0,
+      "margin": 0.29
+    },
+    "layout_audit": {
+      "text_on_token": {
+        "seconds": 0.18,
+        "what": "ITALY OUT!",
+        "at": 11.78
+      },
+      "text_offscreen": {
+        "seconds": 0.12,
+        "what": "NETHERLANDS OUT!",
+        "at": 7.13
+      }
+    },
+    "cold_open": {
+      "seconds": 1.25,
+      "from": 3.03,
+      "headline": "BOUNCY MARBLES!",
+      "source": "twist",
+      "twist_shown": true,
+      "moment": "ko",
+      "slow_motion": true
+    },
+    "render_rules": "effects-to-end-2026-12-16"
+  },
+  "scheduled": true,
+  "youtube": {
+    "video_id": "GE-IbT6DhKU",
+    "status": {
+      "uploadStatus": "uploaded",
+      "privacyStatus": "private",
+      "publishAt": "2026-12-19T10:47:00Z",
+      "license": "youtube",
+      "embeddable": true,
+      "publicStatsViewable": true,
+      "selfDeclaredMadeForKids": false
+    },
+    "title": "Lava race but the marbles are super bouncy"
+  },
+  "thumb_test": {
+    "kind": "short",
+    "arms": [
+      "hook",
+      "closeup"
+    ],
+    "current": "hook",
+    "log": [],
+    "hook": {
+      "headline": "BOUNCY MARBLES!",
+      "kicker": "NEW TWIST",
+      "source": "twist"
+    },
+    "files": {
+      "hook": "thumbs/hook.jpg",
+      "action": "thumbs/action.jpg",
+      "closeup": "thumbs/closeup.jpg"
+    }
+  },
+  "thumbnail": {
+    "ok": true
+  },
+  "pending": [
+    "first_comment",
+    "playlist",
+    "social"
   ],
-  "out_order": [
-   "USA",
-   "BELGIUM",
-   "NETHERLANDS",
-   "ITALY",
-   "GERMANY",
-   "FRANCE",
-   "SWITZERLAND",
-   "AUSTRIA"
-  ],
-  "saved": [
-   "SWITZERLAND",
-   "UK"
-  ],
-  "participants": [
-   "UK",
-   "NETHERLANDS",
-   "BELGIUM",
-   "FRANCE",
-   "AUSTRIA",
-   "SWITZERLAND",
-   "USA",
-   "ITALY",
-   "GERMANY",
-   "ICELAND"
-  ],
-  "sections": [
-   "hammers",
-   "tilters",
-   "hammers",
-   "gate",
-   "pins",
-   "belts",
-   "gate",
-   "final"
-  ],
-  "theme": "neon",
-  "layout": "hammers",
-  "machines": [
-   "hammer",
-   "tilter"
-  ],
-  "world_check": {
-   "ok": true,
-   "problems": [],
-   "max_speed": 2485
-  },
-  "pacing": {
-   "max_quiet": 1.79,
-   "pacing_ok": true,
-   "climax_ratio": 2.07,
-   "climax_ok": true,
-   "outs": 8,
-   "max_quiet_outs": 4.06,
-   "lead_changes": 11,
-   "late_lead_changes": 3,
-   "saves": 2,
-   "max_slow": 0.1,
-   "unjams": 1,
-   "warps": 0,
-   "machine_hits": 7,
-   "stages": [
-    "hammers",
-    "tilters",
-    "hammers",
-    "gate",
-    "pins",
-    "belts",
-    "gate",
-    "final"
-   ],
-   "wasted_saves": 0,
-   "margin": 0.29
-  },
-  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-20p.mp4.sheet.png",
-  "spec": {
-   "seed": 21354,
-   "twists": [
-    "bouncy"
-   ],
-   "n": 10,
-   "participants": "countries",
-   "countries": [
-    "GB",
-    "NL",
-    "BE",
-    "FR",
-    "AT",
-    "CH",
-    "US",
-    "IT",
-    "DE",
-    "IS"
-   ],
-   "target_seconds": 20,
-   "layout": "hammers",
-   "_ab": {
-    "cold_open_ab": "on",
-    "outro_ab": "short"
-   },
-   "outro": "short",
-   "sections": 7,
-   "last_out_frac": 0.8,
-   "_tuned": {
-    "winner_t": 18.7,
-    "max_quiet": 1.79,
-    "climax_ratio": 2.07,
-    "outs": 8,
-    "lead_changes": 11,
-    "late_lead_changes": 3,
-    "saves": 2,
-    "wasted_saves": 0,
-    "margin": 0.29,
-    "unjams": 1,
-    "max_slow": 0.1
-   }
-  },
-  "sanity": {
-   "ok": true,
-   "problems": [],
-   "max_speed": 2485,
-   "winner_t": 18.700000000000557,
-   "max_quiet": 1.79,
-   "pacing_ok": true,
-   "climax_ratio": 2.07,
-   "climax_ok": true,
-   "outs": 8,
-   "max_quiet_outs": 4.06,
-   "lead_changes": 11,
-   "late_lead_changes": 3,
-   "saves": 2,
-   "max_slow": 0.1,
-   "unjams": 1,
-   "warps": 0,
-   "machine_hits": 7,
-   "stages": [
-    "hammers",
-    "tilters",
-    "hammers",
-    "gate",
-    "pins",
-    "belts",
-    "gate",
-    "final"
-   ],
-   "wasted_saves": 0,
-   "margin": 0.29
-  },
-  "layout_audit": {
-   "text_on_token": {
-    "seconds": 0.18,
-    "what": "ITALY OUT!",
-    "at": 11.78
-   },
-   "text_offscreen": {
-    "seconds": 0.12,
-    "what": "NETHERLANDS OUT!",
-    "at": 7.13
-   }
-  },
-  "cold_open": {
-   "seconds": 1.25,
-   "from": 3.03,
-   "headline": "BOUNCY MARBLES!",
-   "source": "twist",
-   "twist_shown": true,
-   "moment": "ko",
-   "slow_motion": true
-  },
-  "render_rules": "effects-to-end-2026-12-16"
- },
- "scheduled": true,
- "youtube": {
-  "video_id": "GE-IbT6DhKU",
-  "status": {
-   "uploadStatus": "uploaded",
-   "privacyStatus": "private",
-   "publishAt": "2026-12-19T10:47:00Z",
-   "license": "youtube",
-   "embeddable": true,
-   "publicStatsViewable": true,
-   "selfDeclaredMadeForKids": false
-  },
-  "title": "Lava race but the marbles are super bouncy"
- },
- "thumb_test": {
-  "kind": "short",
-  "arms": [
-   "hook",
-   "closeup"
-  ],
-  "current": "hook",
-  "log": [],
-  "hook": {
-   "headline": "BOUNCY MARBLES!",
-   "kicker": "NEW TWIST",
-   "source": "twist"
-  },
-  "files": {
-   "hook": "thumbs/hook.jpg",
-   "action": "thumbs/action.jpg",
-   "closeup": "thumbs/closeup.jpg"
-  }
- },
- "thumbnail": {
-  "ok": true
- },
- "pending": [
-  "first_comment",
-  "playlist",
-  "social"
- ]
+  "related_video": "gS1hKlRNzyo",
+  "related_arm": "same",
+  "related_set_at": "2026-12-18T06:56:53+00:00"
 }
