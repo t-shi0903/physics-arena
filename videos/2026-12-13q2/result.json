@@ -233,7 +233,9 @@
   "files": {
    "hook": "thumbs/hook.jpg",
    "action": "thumbs/action.jpg"
-  }
+  },
+  "done": true,
+  "final": "hook"
  },
  "thumbnail": {
   "ok": true

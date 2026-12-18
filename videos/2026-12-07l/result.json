@@ -927,7 +927,7 @@
    "question",
    "versus"
   ],
-  "current": "versus",
+  "current": "question",
   "log": [
    [
     "2026-12-10T02:30+00:00",
@@ -964,6 +964,10 @@
    [
     "2026-12-17T08:15+00:00",
     "versus"
+   ],
+   [
+    "2026-12-18T08:15+00:00",
+    "question"
    ]
   ],
   "files": {
@@ -972,7 +976,9 @@
    "big_number": "thumbs/big_number.jpg"
   },
   "since": "2026-12-10",
-  "note": "retrofitted 2026-12-10 (posted before thumbs.py); launch days excluded"
+  "note": "retrofitted 2026-12-10 (posted before thumbs.py); launch days excluded",
+  "done": true,
+  "final": "question"
  },
  "endscreen": true
 }

@@ -117,11 +117,15 @@
    "hook",
    "closeup"
   ],
-  "current": "closeup",
+  "current": "hook",
   "log": [
    [
     "2026-12-17T08:15+00:00",
     "closeup"
+   ],
+   [
+    "2026-12-18T08:15+00:00",
+    "hook"
    ]
   ],
   "hook": {
