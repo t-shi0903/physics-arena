@@ -43,8 +43,9 @@ whole new formats, on both channels.
    collision, 1v1 or a small field, built-in comeback shown by a mark (not words), a final-stage squeeze. Original
    mechanics only (no recreation of an existing game), flag respect rule.
 2. Build `sims/<name>.py` on engine.py (prepare/sanity/render; WorldMonitor + engine.pacing + engine.climax;
-   engine.moment() highlights for the cold open; E.cta at the end; `ranking`). Copy the structure of
-   sims/clone_clash.py or sims/ring_escape.py.
+   engine.moment() highlights for the cold open; E.cta at the end; `ranking` + `places_visible`/`decided_t`:
+   every place decided on screen, a race runs until all places are decided — SIM_GUIDE "Ranking + ending rule",
+   checked by pipeline/endcheck.py). Copy the structure of sims/clone_clash.py or sims/ring_escape.py.
 3. Tune with simulate() over ~12 seeds (pacing_ok in most, lead changes >= 2, 12-17 s battle). Render one, look at
    the contact sheet and 6+ extracted frames (start, middle, end). Fix what looks odd. Run the produce gate + cold
    open on it (see the 2026-12-15 thread: prepare -> render -> produce.gate -> coldopen.apply).

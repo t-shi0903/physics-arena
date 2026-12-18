@@ -95,6 +95,17 @@ domino chain reactions · tournaments (bracket of 1v1 duels, long-form) · plane
   heartbeat). Never let the end be "two small dots drifting in a big empty space".
 - After the winner: celebration + CTA, hold ~2 s, then end (no long static tail).
 
+## Ranking + ending rule (mandatory, owner 2026-12-18: "初めて脱落で終わってる。順位とかわからんのに順位表が動いてる")
+- Every place the video ranks must be decided ON SCREEN: an elimination, a finish/escape into a numbered slot
+  (`engine.finish_slots`, see floor_dive / ring_escape), or a live order with numbers (territory %, marble roster).
+  Never rank by an invisible value (depth, distance, hidden HP) at the moment the video stops.
+- "First one out wins" races go on after the winner: a final-stage device (floor_dive: the tower collapses; ring_escape:
+  the rings crumble) brings the others out one by one within ~2-4 s; the video ends when all but one are out.
+- `render()` returns `places_visible` (places from 1st down a viewer saw decided; the one left inside = LAST counts),
+  `decided_t` (the moment the last place was decided) and `place_times`. `pipeline/endcheck.py` (in produce.gate)
+  rejects: places_visible < scoring league places (stand-alone: < 3), a sim that reports nothing, > 5 s of video
+  after decided_t or < 0.8 s (cut off). Audit posted videos: `python pipeline/endcheck.py`.
+
 ## League-ready output (2026-12-07)
 - `render()` should return `ranking` (all participant names, 1st first) so produce.py/league code can award points,
   and accept `spec["matchday"]` (shows "MATCHDAY N" in the hook and the league CTA). territory_war and bomb_tag do.

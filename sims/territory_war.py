@@ -526,6 +526,8 @@ def render(spec, out_path):
             "ranking": [s.parts[k]["name"] for k in rank],
             "land_share": {s.parts[k]["name"]: round(float(ar[k]) / total, 3) for k in range(s.n)},
             "cut_order": [s.parts[k]["name"] for k in s.cut_order],
+            # every place is on screen: cut-off countries go OUT in order, the rest show their land % live
+            "places_visible": s.n,
             "world_check": {"ok": not s.problems, "problems": s.problems[:10]}, "contact_sheet": sheet}
 
 

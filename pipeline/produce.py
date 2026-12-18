@@ -97,6 +97,12 @@ def gate(mod, spec, info, fmt="short"):
             problems += engine.audit_problems(info["layout_audit"])
     except Exception as e:
         print("layout audit skipped:", e)
+    try:  # ending + ranking a viewer can follow (owner 2026-12-18, pipeline/endcheck.py): no race that ends at the
+        # first one out, no league table moving by places nobody saw, no dead tail after the result
+        import endcheck
+        problems += endcheck.problems(spec, info, fmt)
+    except Exception as e:  # noqa: BLE001
+        print("end check skipped:", e)
     if not (MIN_S <= info["duration"] <= MAX_S):
         problems.append(f"duration {info['duration']}s outside {MIN_S}-{MAX_S}s")
     return problems
@@ -544,7 +550,7 @@ def apply_entries(item, spec):
 
 # Bump when on-screen rules change so renders kept in actions/cache are made again (flag respect rule 2026-12-10:
 # flags upright and whole, no flag-coloured debris, no X over a flag).
-RENDER_RULES = "effects-to-end-2026-12-16"   # bumpers merge + spinner/orbit (EFFECTS.md)
+RENDER_RULES = "places-shown-2026-12-18"   # races go on until every place is decided (endcheck.py); before: effects-to-end-2026-12-16
 
 
 START_SIMS = {"bomb_tag", "sword_battle", "shrinking_arena", "survival_ring", "territory_war"}

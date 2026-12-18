@@ -8,7 +8,10 @@ Comeback devices (shown, not told):
 - the further behind a ball is (rings left), the faster it flies (flame trail + TURBO mark when it kicks in);
 - balls on the far side of a ring can be knocked back through a gap (lead changes).
 Climax: when someone reaches the last ring it turns red, spins faster and everyone speeds up; the escape itself
-flies off with a shock ring + slow-motion stop.
+flies off with a shock ring.
+The race goes on for the other places (owner 2026-12-18: "初めて脱落で終わってる。順位とかわからんのに順位表が動いてる"):
+once the winner is out every brick counts down to 0 on its own (inner rings first), the others fly out one by one
+and drop into numbered finish slots under the headline; the video ends when every place is decided.
 
 Research basis (research/2026-12-14_shorts_success_patterns.md): "Will the ball escape?" is the genre that grew
 CodeCraftedPhysics / satisfying.ba11s; a race of several flags through it adds "who do I root for" and numbers that
@@ -76,11 +79,41 @@ def simulate(spec, render_cb=None, max_t=45):
     w, parts, rings, speed0, rng = build(spec)
     n = len(parts)
     st = {"rings": rings, "winner": None, "winner_t": None, "speed": speed0, "final": False, "breaks": [],
-          "brick_hits": [], "escapes": [], "lead": None, "lead_changes": [], "turbo": set(), "out_t": None, "hit_ring": []}
+          "brick_hits": [], "escapes": [], "lead": None, "lead_changes": [], "turbo": set(), "out_t": None, "hit_ring": [],
+          "finish": [], "end_t": None, "collapse_t": None}
+    need = max(1, n - 1)          # places decided on screen: all but the last one
+
+    def collapse(world):
+        st["collapse_t"] = world.t
+        world.events.append((world.t, "collapse", -1, 0))
+        for k, ring in enumerate(rings):
+            ring["dead"] = [world.t + 0.3 + 0.6 * k + float(rng.uniform(0.0, 0.7)) for _ in range(ring["N"])]
+            ring["hp_c"] = list(ring["hp"])
+
+    def decay(world):
+        t0 = st["collapse_t"]
+        if t0 is None:
+            return
+        for k, ring in enumerate(rings):
+            for s in range(ring["N"]):
+                if ring["hp"][s] <= 0:
+                    continue
+                f = (world.t - t0) / max(1e-6, ring["dead"][s] - t0)
+                v = int(math.ceil(ring["hp_c"][s] * max(0.0, 1 - f)))
+                if v < ring["hp"][s]:
+                    ring["hp"][s] = v
+                    ring["flash"][s] = 1.0
+                    if v == 0:
+                        st["breaks"].append(world.t)
+                        world.events.append((world.t, "break", -1, (k, s)))
 
     def rings_and_bricks(world):
         for b in world.balls:
-            if b["done"] or b.get("escaped"):
+            if b["done"]:
+                continue
+            if b.get("escaped"):   # flies on out of the picture, then leaves the world
+                if (b["body"].position - (CX, CY)).length > RINGS[-1] + 110:
+                    world.remove_ball(b)
                 continue
             body = b["body"]
             dx, dy = body.position.x - CX, body.position.y - CY
@@ -104,9 +137,19 @@ def simulate(spec, render_cb=None, max_t=45):
                         world.events.append((world.t, "through", b["idx"], L + 1))
                         if L + 1 == len(rings):
                             b["escaped"] = True
-                            st["winner"], st["winner_t"] = b, world.t
-                            world.events.append((world.t, "win", b["idx"], 1.0))
-                            return
+                            st["finish"].append((world.t, b["idx"]))
+                            place = len(st["finish"])
+                            if st["winner"] is None:
+                                st["winner"], st["winner_t"] = b, world.t
+                                world.events.append((world.t, "win", b["idx"], place))
+                                collapse(world)
+                            else:
+                                world.events.append((world.t, "place", b["idx"], place))
+                            if place >= need:
+                                st["end_t"] = world.t
+                                world.events.append((world.t, "end", b["idx"], place))
+                                return
+                            continue
                         if L + 1 == len(rings) - 1 and not st["final"]:
                             st["final"] = True
                             st["speed"] *= 1.15
@@ -149,20 +192,23 @@ def simulate(spec, render_cb=None, max_t=45):
 
     mon = E.WorldMonitor(vmax=5000, stuck_secs=5.0)
     dt = 1 / E.FPS
-    while st["winner"] is None and w.t < max_t:
+    while st["end_t"] is None and w.t < max_t:
         for _ in range(5):
             w.step(dt / 5, substeps=1)
             for ring in rings:
                 ring["rot"] += ring["om"] * dt / 5
             rings_and_bricks(w)
-            if st["winner"] is not None:
+            if st["end_t"] is not None:
                 break
-        live = [b for b in w.balls if not b["done"]]
+        decay(w)
+        live = [b for b in w.balls if not b["done"] and not b.get("escaped")] or [b for b in w.balls if not b["done"]]
+        if not live:
+            break
         top = max(b["layer"] for b in live)
         # leader = a ball in the furthest band; the current leader keeps it until someone passes it (no flicker)
         cur = w.balls[st["lead"]] if st["lead"] is not None else None
         lead = cur["idx"] if cur is not None and cur["layer"] == top else max(live, key=progress)["idx"]
-        if st["lead"] is not None and lead != st["lead"] and w.t > 1.5:
+        if st["lead"] is not None and lead != st["lead"] and w.t > 1.5 and st["winner"] is None:
             st["lead_changes"].append(w.t)
             w.events.append((w.t, "lead", lead, 0))
         st["lead"] = lead
@@ -184,33 +230,35 @@ def simulate(spec, render_cb=None, max_t=45):
                 b["body"].velocity = v * (st["speed"] * b["boost"] / s)
         for ring in rings:
             ring["flash"] = [max(0.0, f - 5 * dt) for f in ring["flash"]]
-        if st["winner"] is None:
+        if st["end_t"] is None:
             mon.check(w)
         if render_cb:
             render_cb(w, st)
-    rep = mon.report(finished=st["winner"] is not None)
+    rep = mon.report(finished=st["end_t"] is not None)
     return {"world": w, "st": st, "parts": parts, "report": rep, "n": n}
 
 
 def ranking(w, st):
-    live = [b for b in w.balls if not b["done"]]
-    others = sorted((b for b in live if b is not st["winner"]),
-                    key=lambda b: -(b["layer"] * 1000 + (b["body"].position - (CX, CY)).length))
-    return ([st["winner"]] if st["winner"] else []) + others
+    """Escape order (what the finish slots show), then whoever is still inside (the LAST one)."""
+    out = [w.balls[i] for _, i in st["finish"]]
+    rest = sorted((b for b in w.balls if not b.get("escaped")),
+                  key=lambda b: -(b["layer"] * 1000 + (b["body"].position - (CX, CY)).length))
+    return out + rest
 
 
 def pace(r):
     st = r["st"]
-    end = st["winner_t"] or 99
+    end = st["end_t"] or 99
     events = sorted(st["breaks"] + [t for t, _, _ in st["escapes"]])
-    rep = E.pacing(events, end, st["brick_hits"])
+    rep = E.pacing(events, end, st["brick_hits"] + st["breaks"])
     # later rings weigh more: a brick on the last ring is closer to the exit than one on the first
     wts = {}
-    ev = [(t, 1 + k) for t, k in st["hit_ring"]]
+    ev = [(t, 1 + k) for t, k in st["hit_ring"]] + [(t, 3.0) for t in st["breaks"]] + [(t, 4.0) for t, _ in st["finish"]]
     rep.update(E.climax([t for t, _ in ev], end, weights=[x for _, x in ev]))
     rep["lead_changes"] = len(st["lead_changes"])
     rep["breaks"] = len(st["breaks"])
-    rep["pacing_ok"] = rep["pacing_ok"] and rep["climax_ok"] and st["winner"] is not None and rep["lead_changes"] >= 2
+    rep["places_decided"] = len(st["finish"]) + (1 if st["end_t"] is not None else 0)
+    rep["pacing_ok"] = rep["pacing_ok"] and rep["climax_ok"] and st["end_t"] is not None and rep["lead_changes"] >= 2
     return rep
 
 
@@ -218,24 +266,27 @@ def prepare(spec):
     spec = dict(spec)
     if "_tuned" in spec:
         return spec
-    T = float(spec.get("target_seconds", 17))
+    T = float(spec.get("target_seconds", 18))
     best = None
     for k in range(18):
         sp = {**spec, "seed": spec["seed"] + k}
         r = simulate(sp)
-        if not r["report"]["ok"] or r["st"]["winner"] is None:
+        if not r["report"]["ok"] or r["st"]["end_t"] is None:
             continue
         pc = pace(r)
-        end = r["st"]["winner_t"]
-        score = (0 if pc["pacing_ok"] else 10) - min(pc["lead_changes"], 6) * 0.7 + abs(end - T) * 0.5 + pc["max_quiet"] * 0.5
+        end = r["st"]["end_t"]
+        ft = [t for t, _ in r["st"]["finish"]]
+        crowd = sum(max(0.0, 0.3 - (b_ - a_)) for a_, b_ in zip(ft, ft[1:]))   # places a viewer can tell apart
+        score = (0 if pc["pacing_ok"] else 10) - min(pc["lead_changes"], 6) * 0.7 + abs(end - T) * 0.5 + pc["max_quiet"] * 0.5 \
+            + crowd * 12
         if best is None or score < best[0]:
             best = (score, sp, pc, end)
-        if pc["pacing_ok"] and pc["lead_changes"] >= 4 and abs(end - T) < 3:
+        if pc["pacing_ok"] and pc["lead_changes"] >= 4 and abs(end - T) < 3 and crowd == 0:
             break
     if best is None:
         raise RuntimeError("no valid ring escape found")
     spec = best[1]
-    spec["_tuned"] = {"winner_t": round(best[3], 2), **best[2]}
+    spec["_tuned"] = {"end_t": round(best[3], 2), **best[2]}
     return spec
 
 
@@ -243,6 +294,7 @@ def sanity(spec):
     r = simulate(spec)
     rep = dict(r["report"])
     rep["winner_t"] = r["st"]["winner_t"]
+    rep["end_t"] = r["st"]["end_t"]
     pc = pace(r)
     rep.update(pc)
     if not pc["pacing_ok"]:
@@ -295,12 +347,12 @@ def render(spec, out_path):
     sub = spec.get("hook_sub", "3 rings. Every hit breaks a brick.")
     if md:
         sub = f"Matchday {md} · {sub}"
-    S = {"ev": 0, "win_tv": None, "snaps": [0.3, 2.0, 4.0], "trails": {}}
+    S = {"ev": 0, "win_tv": None, "snaps": [0.3, 2.0, 4.0], "trails": {}, "slot_tv": []}
 
     def draw(w, st):
         tv = vw.frames / E.FPS
         rings = st["rings"]
-        if st["winner"] is not None and S["win_tv"] is None:
+        if st["end_t"] is not None and S["win_tv"] is None:
             S["win_tv"] = tv
         while S["ev"] < len(w.events):
             t, kind, idx, lab = w.events[S["ev"]]
@@ -311,9 +363,9 @@ def render(spec, out_path):
                 ring = rings[k]
                 am = ring["rot"] + (s + 0.5) * 2 * math.pi / ring["N"]
                 x, y = CX + math.cos(am) * ring["R"], CY + math.sin(am) * ring["R"]
-                fx.burst(x, y, [HP_COL[1], (1, 1, 1), (1, 0.85, 0.35)], n=16, speed=(200, 650), life=(0.2, 0.5),
-                         size=(4, 9), gravity=0)
-                fx.shake(5, 0.1)
+                fx.burst(x, y, [HP_COL[1], (1, 1, 1), (1, 0.85, 0.35)], n=16 if V is not None else 10,
+                         speed=(200, 650), life=(0.2, 0.5), size=(4, 9), gravity=0)
+                fx.shake(5 if V is not None else 2.5, 0.1)
             elif kind == "brick":
                 pass
             elif kind == "through":
@@ -339,8 +391,18 @@ def render(spec, out_path):
                 p = V["body"].position
                 fx.ring(p.x, p.y, (1, 0.84, 0.2), r1=420, life=0.6, width=14)
                 fx.ring(p.x, p.y, (1, 1, 1), r1=220, life=0.3, width=8)
-                fx.confetti(p.x, p.y, E.flag_colors(V["part"]) + [(1, 0.84, 0.2)], n=110)
+                fx.confetti(p.x, p.y, E.flag_colors(V["part"]) + [(1, 0.84, 0.2)], n=80)
                 fx.shake(16, 0.35)
+                S["slot_tv"].append(tv)
+            elif kind == "place":
+                p = V["body"].position
+                col = E.MEDAL[lab - 1] if lab <= 3 else (0.7, 0.74, 0.85)
+                fx.ring(p.x, p.y, col, r1=200, life=0.4, width=9)
+                fx.shake(7, 0.18)
+                S["slot_tv"].append(tv)
+            elif kind == "collapse":
+                fx.ring(CX, CY, (1, 1, 1), r0=60, r1=520, life=0.5, width=10)
+                fx.shake(10, 0.35)
         fx.update(1 / E.FPS)
         dx, dy = fx.offset()
         ctx.set_source_rgb(*E.BG); ctx.paint()
@@ -348,13 +410,14 @@ def render(spec, out_path):
         final = st["final"] and st["winner"] is None
         draw_rings(ctx, st, tv, final)
         live = [b for b in w.balls if not b["done"]]
+        after = st["winner"] is not None
         for b in live:   # trails; turbo balls get a long flame trail
             p = b["body"].position
             tr = S["trails"].setdefault(b["idx"], [])
             tr.append((p.x, p.y))
             if len(tr) > 9:
                 tr.pop(0)
-            turbo = b["idx"] in st["turbo"] and st["winner"] is None
+            turbo = b["idx"] in st["turbo"] and not after
             for q, (x, y) in enumerate(tr[:-1]):
                 fr = q / len(tr)
                 if turbo:
@@ -364,20 +427,24 @@ def render(spec, out_path):
                 ctx.arc(x, y, b["r"] * (0.4 + 0.5 * fr), 0, 2 * math.pi); ctx.fill()
         for b in live:
             p = b["body"].position
-            rr = b["r"]
-            if st["winner"] is b:
-                rr *= 1 + min(1.0, (tv - (S["win_tv"] or tv)) * 3) * 0.9
-            E.disc(ctx, b["part"], p.x, p.y, rr, 1.0, b["body"].angle)
+            E.disc(ctx, b["part"], p.x, p.y, b["r"], 1.0, b["body"].angle)
         fx.draw(ctx)
         ctx.restore()
-        # HUD: roster with rings left per ball (3 pips each)
+        # HUD: numbered finish slots (every place is seen being decided) + roster with rings passed (3 pips each)
         n = len(w.balls)
+        if tv >= 2.2 or after:
+            last = None
+            if st["end_t"] is not None:
+                rest = [b for b in w.balls if not b.get("escaped")]
+                last = rest[0]["part"] if rest else None
+            E.finish_slots(ctx, [w.balls[i]["part"] for _, i in st["finish"]], n, y=372,
+                           ages=[tv - t_ for t_ in S["slot_tv"]], last=last)
         per = min(n, 3)
         for i, b in enumerate(w.balls):
             row, col = divmod(i, per)
             x = E.W / 2 + (col - (per - 1) / 2) * 320
-            y = 420 + row * 84
-            lead = st["lead"] == b["idx"] and st["winner"] is None
+            y = 482 + row * 76
+            lead = st["lead"] == b["idx"] and not after
             E.disc(ctx, b["part"], x - 110, y, 26)
             nm = b["part"]["name"]
             E.text(ctx, nm if len(nm) <= 8 else nm[:7] + ".", x - 74, y - 6, 24, (1, 0.84, 0.2) if lead else (1, 1, 1), anchor="l")
@@ -385,21 +452,25 @@ def render(spec, out_path):
                 done = b["layer"] > k
                 ctx.new_path(); ctx.set_source_rgba(*(b["part"]["rgb"] if done else (1, 1, 1)), 1.0 if done else 0.25)
                 ctx.arc(x - 66 + k * 30, y + 22, 9, 0, 2 * math.pi); ctx.fill()
-        if st["winner"] is not None:
+        if st["end_t"] is not None:
             nm = st["winner"]["part"]["name"]
-            E.text(ctx, f"{nm} ESCAPES!", E.W / 2, 290, 88 if len(nm) <= 7 else 66, (1, 0.84, 0.2))
+            E.text(ctx, f"{nm} WINS!", E.W / 2, 270, 88 if len(nm) <= 9 else 66, (1, 0.84, 0.2))
             if tv > S["win_tv"] + E.outro(spec, 2.2, 0.7, 0.9)[1]:
                 E.text(ctx, "Did you call it?", E.W / 2, 1640, 50, (0.85, 0.88, 1.0), bold=False)
             if tv > S["win_tv"] + E.outro(spec, 2.2, 0.7, 0.9)[2]:
                 E.cta(ctx, spec.get("cta_text", "SUBSCRIBE to see who tops the table" if md
                                     else "SUBSCRIBE for a new battle every day"))
+        elif after:
+            k = len(st["finish"]) + 1
+            head = f"RACE FOR {k}{'ST' if k == 1 else 'ND' if k == 2 else 'RD' if k == 3 else 'TH'}!"
+            E.text(ctx, head, E.W / 2, 270, 80, (1, 0.6, 0.3))
         elif tv < 2.2:
             E.text(ctx, hook, E.W / 2, 250, 84 if len(hook) <= 20 else 64)
             E.text(ctx, sub, E.W / 2, 322, 40, (0.8, 0.85, 1.0), bold=False)
         else:
             left = len(rings) - max(b["layer"] for b in live)
             head = "LAST RING!" if final else f"{left} RINGS TO GO"
-            E.text(ctx, head, E.W / 2, 290, 80, (1, 0.5, 0.4) if final else (1, 1, 1))
+            E.text(ctx, head, E.W / 2, 270, 80, (1, 0.5, 0.4) if final else (1, 1, 1))
         for s_ in sorted(S["snaps"]):
             if s_ not in vw.snapshots and tv >= s_:
                 vw.write(snapshot_key=s_)
@@ -413,14 +484,7 @@ def render(spec, out_path):
         S["win_tv"] = vw.frames / E.FPS
     win_tv = S["win_tv"]
     S["snaps"] += [win_tv + 0.5, win_tv + 1.8]
-    # the winner keeps flying out a little while everything else freezes
-    W_ = st["winner"]
-    for _ in range(int(E.outro(spec, 2.2, 0.7, 0.9)[0] * E.FPS)):
-        if W_ is not None:
-            p = W_["body"].position
-            v = W_["body"].velocity
-            if (p - (CX, CY)).length < RINGS[-1] + 120:
-                W_["body"].position = p + v * (0.25 / E.FPS)
+    for _ in range(int(E.outro(spec, 2.2, 0.7, 0.9)[0] * E.FPS)):   # the world freezes on the final order
         draw(w, st)
     dur = vw.frames / E.FPS
     au = E.Audio(dur)
@@ -447,7 +511,13 @@ def render(spec, out_path):
         elif kind == "win":
             nz = np.random.default_rng(7).normal(0, 1, int(E.SR * 0.5)).astype(np.float32)
             au.add(t, nz * np.exp(-8 * np.arange(len(nz)) / E.SR) * 0.4)
-    end = st["winner_t"] or dur
+        elif kind == "place":
+            au.add(t, E.tone(E.midi(max(60, 79 - 3 * lab)), 0.25, 0.25, 10, True))
+        elif kind == "collapse":
+            nz = np.random.default_rng(11).normal(0, 1, int(E.SR * 1.0)).astype(np.float32)
+            au.add(t, nz * np.exp(-3.5 * np.arange(len(nz)) / E.SR) * 0.22)
+            au.add(t, E.tone(40, 0.9, 0.5, 3))
+    end = st["end_t"] or dur
     t = 0.0
     while t < end:   # driving beat that speeds up
         au.add(t, E.tone(70, 0.09, 0.28, 28))
@@ -459,8 +529,12 @@ def render(spec, out_path):
     dur = vw.finish(wav)
     sheet = E.contact_sheet(vw.snapshots, out_path + ".sheet.png")
     order = [b["part"]["name"] for b in ranking(w, st)]
+    places = len(st["finish"]) + (1 if st["end_t"] is not None and len(st["finish"]) < len(order) else 0)
     return {"duration": round(dur, 2), "winner": order[0] if st["winner"] else None,
             "participants": [p["name"] for p in res["parts"]], "ranking": order,
+            # what the viewer saw being decided (pipeline/endcheck.py): finish slots filled + the LAST one
+            "places_visible": places, "place_times": [round(t_, 2) for t_, _ in st["finish"]],
+            "decided_t": round(st["end_t"], 2) if st["end_t"] else None,
             "lead_changes": len(st["lead_changes"]), "breaks": len(st["breaks"]),
             "world_check": res["report"], "contact_sheet": sheet}
 

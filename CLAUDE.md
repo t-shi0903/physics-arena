@@ -104,7 +104,10 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   the league standings card follows it. **Teaser = one readable event (2026-12-14)**: sims record highlights with
   `engine.moment()`; coldopen picks the best (KO > rescue > close call > escape > pass > hit), closes a target ring on
   it and plays it in slow motion. **Layout audit**: overlapping texts / text off-frame / text over a token reject a
-  Short in produce.gate (PLAYBOOK 28-31).
+  Short in produce.gate (PLAYBOOK 28-31). **Ending/ranking check (owner 2026-12-18: "初めて脱落で終わってる。順位とかわからんのに
+  順位表が動いてる")**: `pipeline/endcheck.py` in produce.gate rejects a Short whose places were not decided on screen
+  (`places_visible` < league scoring places / podium 3; races run until all places are decided into numbered finish
+  slots, `engine.finish_slots`) or that ends > 5 s / < 0.8 s after the result (PLAYBOOK 34, SIM_GUIDE).
 - **3D lab = second channel "Physics Lab 3D" (@physicslab3dshorts; owner 2026-12-14: keep 2D here, attack from
   another direction with the same machine; sample v3 OK'd "改良・工夫していけばいい")**: `sims/lab3d.py` = single-object
   3D experiments swept 0 % -> 100 % ("0% vs 100% SOFTNESS"), the genre that grew new channels in 2025-26 (2D ball

@@ -1800,6 +1800,8 @@ def render(spec, out_path):
     return {"duration": round(dur, 2), "winner": names[race.finishers[0]] if race.finishers else None,
             "finish_order": [names[i] for i in race.finishers],
             "out_order": [names[i] for (_, i, _) in race.outs],
+            # the live roster under the headline shows every marble's place all race long (finishers first)
+            "places_visible": len(names),
             "saved": [names[i] for (_, i) in race.saves],
             "participants": names, "sections": race.order, "theme": theme_of(spec),
             "layout": layout_of(spec), "machines": sorted({m["kind"] for m in race.c.motors}),

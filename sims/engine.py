@@ -1669,6 +1669,49 @@ def _cta_buttons(ctx, s, y=130, size=48):
     ctx.restore()
 
 
+MEDAL = [(1.0, 0.84, 0.2), (0.82, 0.86, 0.92), (0.85, 0.55, 0.3)]
+
+
+def finish_slots(ctx, finished, n, y=410, ages=None, last=None):
+    """Numbered finish slots for race formats (owner 2026-12-18: "順位とかわからんのに順位表が動いてる"): one empty
+    circle per place with its number; a flag drops into the next slot the moment it finishes (pop), the one left
+    inside goes into the last slot, dimmed. Every place the league table later scores is therefore seen being
+    decided. Drawn without text() on purpose (stage graphics, not captions)."""
+    gap = min(124, (W - 140) / max(1, n - 1)) if n > 1 else 0
+    r = 32 if n <= 6 else 26
+    x0 = W / 2 - gap * (n - 1) / 2
+    for k in range(n):
+        x = x0 + k * gap
+        part = finished[k] if k < len(finished) else (last if (k == n - 1 and last is not None) else None)
+        col = MEDAL[k] if k < 3 else (0.7, 0.74, 0.85)
+        if part is None:
+            ctx.new_path(); ctx.set_source_rgba(1, 1, 1, 0.08); ctx.arc(x, y, r, 0, 2 * math.pi); ctx.fill()
+            ctx.new_path(); ctx.set_source_rgba(*col, 0.7); ctx.set_line_width(3); ctx.arc(x, y, r, 0, 2 * math.pi)
+            ctx.stroke()
+            _slot_num(ctx, str(k + 1), x, y, r * 1.0, (*col, 0.85))
+            continue
+        a = (ages[k] if ages and k < len(ages) else 9.0)
+        pop = max(0.0, 1 - a / 0.35)
+        rr = r * (1 + 0.45 * pop)
+        dim = k == n - 1 and part is last and len(finished) < n
+        ctx.new_path(); ctx.set_source_rgba(*col, 0.35 if dim else 1.0); ctx.arc(x, y, rr + 5, 0, 2 * math.pi); ctx.fill()
+        disc(ctx, part, x, y, rr, 0.45 if dim else 1.0, 0.0)
+        ctx.new_path(); ctx.set_source_rgba(*col, 0.95)
+        _pill(ctx, x - 22, y + r + 20, 44, 28)
+        ctx.fill()
+        _slot_num(ctx, str(k + 1), x, y + r + 20, 22, (0.06, 0.06, 0.1, 1.0))
+
+
+def _slot_num(ctx, s, x, y, size, rgba):
+    ctx.select_font_face("DejaVu Sans", 0, 1)
+    ctx.set_font_size(size)
+    ext = ctx.text_extents(s)
+    ctx.move_to(x - ext.width / 2 - ext.x_bearing, y - ext.height / 2 - ext.y_bearing)
+    ctx.set_source_rgba(*rgba)
+    ctx.show_text(s)
+    ctx.new_path()
+
+
 def disc(ctx, part, x, y, r, alpha=1.0, angle=0.0):
     if alpha >= 0.9:
         try:
