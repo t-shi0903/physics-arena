@@ -15,7 +15,8 @@
    75.0,
    200.0,
    1000.0
-  ]
+  ],
+  "_ab": {}
  },
  "variant_key": "lab3d:gravity:edge:sphere",
  "meta": {

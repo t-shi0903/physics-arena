@@ -489,6 +489,20 @@
 "tr": "Jöle Top vs Çelik Toplardan Halı: %0'dan %1000'e Yumuşaklık",
 "vi": "Quả bóng thạch vs thảm bi thép: Độ mềm từ 0% đến 1000%"
 },
+"Jelly Ball vs a Table Edge: 10% to 5000% Gravity": {
+"ar": "كرة الجيلي ضد حافة الطاولة: من 10% إلى 5000% من الجاذبية",
+"de": "Gummiball vs. Tischkante: 10 % bis 5000 % Schwerkraft",
+"es": "Bola de gelatina vs. borde de mesa: de 10% a 5000% de gravedad",
+"fr": "Balle gélatineuse vs bord de table : de 10 % à 5000 % de gravité",
+"hi": "जेली बॉल बनाम टेबल का किनारा: 10% से 5000% गुरुत्वाकर्षण",
+"id": "Bola Jelly vs Ujung Meja: Gravitasi 10% sampai 5000%",
+"it": "Palla di gelatina vs spigolo del tavolo: dal 10% al 5000% di gravità",
+"ja": "ゼリーボール vs テーブルの角：重力 10% から 5000%",
+"ko": "젤리 공 vs 테이블 모서리: 중력 10%에서 5000%까지",
+"pt": "Bola de gelatina vs. quina da mesa: de 10% a 5000% de gravidade",
+"tr": "Jöle Top vs Masa Kenarı: %10'dan %5000 Yerçekimine",
+"vi": "Quả bóng thạch vs cạnh bàn: trọng lực từ 10% đến 5000%"
+},
 "Jelly Cube vs One Pole: 0% to 100% Softness": {
 "ar": "مكعب الجيلي ضد عمود واحد: من 0% إلى 100% ليونة",
 "de": "Gelee-Würfel vs. ein Pfosten: von 0% bis 100% Weichheit",
@@ -922,6 +936,20 @@
 "pt": "O que a gravidade realmente faz? Uma bola de gelatina encara uma grade de aço com 10%, e depois, passo a passo, até 5000%.",
 "tr": "Yerçekimi gerçekte ne yapar? Jöle top %10 yerçekiminde çelik ızgarayla karşılaşır, sonra adım adım %5000'e kadar!",
 "vi": "Trọng lực thực sự làm gì? Quả bóng thạch gặp lưới thép ở 10%, rồi tăng dần từng bước lên tới 5000%!"
+},
+"What does gravity really do? A jelly ball meets a table edge at 10%, then step by step up to 5000%.": {
+"ar": "ماذا تفعل الجاذبية حقًا؟ كرة جيلي تصطدم بحافة طاولة عند 10%، ثم ترتفع خطوة بخطوة حتى 5000%.",
+"de": "Was macht die Schwerkraft wirklich? Ein Gummiball trifft bei 10 % auf eine Tischkante und steigt dann Schritt für Schritt bis auf 5000 % an.",
+"es": "¿Qué hace la gravedad de verdad? Una bola de gelatina choca contra el borde de una mesa con un 10%, y luego, paso a paso, sube hasta un 5000%.",
+"fr": "Que fait vraiment la gravité ? Une balle gélatineuse rencontre le bord d'une table à 10 %, puis, étape par étape, jusqu'à 5000 %.",
+"hi": "गुरुत्वाकर्षण असल में क्या करता है? एक जेली बॉल 10% पर टेबल के किनारे से टकराती है, फिर धीरे-धीरे 5000% तक बढ़ती है।",
+"id": "Sebenarnya apa yang dilakukan gravitasi? Bola jelly bertemu ujung meja pada 10%, lalu naik selangkah demi selangkah hingga 5000%.",
+"it": "Che cosa fa davvero la gravità? Una palla di gelatina incontra lo spigolo di un tavolo al 10%, poi, passo dopo passo, fino al 5000%.",
+"ja": "重力って本当は何をするの？ゼリーボールが10%の重力でテーブルの角にぶつかり、そこから少しずつ5000%まで上がっていく。",
+"ko": "중력은 대체 무엇을 할까? 젤리 공이 10%에서 테이블 모서리와 부딪힌 뒤, 단계별로 5000%까지 올라갑니다.",
+"pt": "O que a gravidade realmente faz? Uma bola de gelatina encontra a quina da mesa com 10% e, passo a passo, sobe até 5000%.",
+"tr": "Yerçekimi gerçekte ne yapar? Bir jöle top %10'da masanın kenarına çarpar, sonra adım adım %5000'e kadar çıkar.",
+"vi": "Trọng lực thực sự làm gì? Một quả bóng thạch va vào cạnh bàn ở mức 10%, rồi tăng dần từng bước lên tới 5000%."
 },
 "What does gravity really do? A jelly cube meets a bed of nails at 10%, then step by step up to 1000%.": {
 "ar": "ماذا تفعل الجاذبية حقًا؟ مكعب من الجيلي يواجه سريرًا من المسامير بجاذبية 10%، ثم نرفعها خطوة بخطوة حتى 1000%.",
