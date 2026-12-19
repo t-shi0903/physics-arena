@@ -44,11 +44,11 @@
    "key": "batch:effects-to-end-2026-12-16",
    "kind": "batch",
    "rr": "effects-to-end-2026-12-16",
-   "evidence": "描画版 effects-to-end-2026-12-16 で不調 2/3（それ以前は 3/39）→ この版で入った変更を疑う（git log -S 'effects-to-end-2026-12-16' で中身を確認し、1要素ずつ ON/OFF の A/B で確かめる）",
+   "evidence": "描画版 effects-to-end-2026-12-16 で不調 2/4（それ以前は 3/39）→ この版で入った変更を疑う（git log -S 'effects-to-end-2026-12-16' で中身を確認し、1要素ずつ ON/OFF の A/B で確かめる）",
    "state": "open",
    "first_seen": "2026-12-18T19:45:21.970793+00:00",
    "tests": [],
-   "last_seen": "2026-12-19T01:15:42.177028+00:00"
+   "last_seen": "2026-12-19T01:46:28.940644+00:00"
   }
  },
  "tests": {
