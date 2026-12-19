@@ -149,6 +149,22 @@ def main(scene_path, f0, f1):
         dob.data.materials.append(body.data.materials[0])
         drops = (dme, DV)
 
+    goo = None
+    if S.get("goo_npz"):      # finale melt / sag / flatten (sims/lab3d_burst.simulate_goo): metaballs merge the
+        gd = np.load(S["goo_npz"])     # particles into one smooth liquid surface, same jelly material
+        GC, d0 = gd["centre"], float(gd["d0"])
+        mb = bpy.data.metaballs.new("goo")
+        mb.resolution = mb.render_resolution = d0 * 0.32
+        mb.threshold = S.get("goo_threshold", 1.4)
+        for c in GC[0]:
+            e = mb.elements.new()
+            e.co = tuple(float(a) for a in c)
+            e.radius = d0 * S.get("goo_radius", 2.1)
+        gob = bpy.data.objects.new("goo", mb)
+        sc.collection.objects.link(gob)
+        gob.data.materials.append(body.data.materials[0])
+        goo = (mb, GC)
+
     def set_frame(scene, *_):
         f = min(max(scene.frame_current - 1, 0), len(V) - 1)
         me.vertices.foreach_set("co", V[f].astype(np.float32).ravel())
@@ -156,6 +172,10 @@ def main(scene_path, f0, f1):
         if drops:
             drops[0].vertices.foreach_set("co", drops[1][min(f, len(drops[1]) - 1)].astype(np.float32).ravel())
             drops[0].update()
+        if goo:
+            P = goo[1][min(f, len(goo[1]) - 1)]
+            for e, c in zip(goo[0].elements, P):
+                e.co = (float(c[0]), float(c[1]), float(c[2]))
         for o, zs, off in moving:
             o.location.z = zs[min(f, len(zs) - 1)] + off
 

@@ -137,7 +137,7 @@ def body_params(spec, k):
         # step and the video looked the same for 10 s); bounciness then shows as hop height and ricochets
         p["vx"] = 2.5 if exp == "bounce" else 1.1
     if exp == "gravity":      # (was an elif of the stairs branch: gravity never changed on the stairs, 2026-12-15)
-        p["gravity"] = min(val, 1200) / 100   # finale 5000 %: the solid part runs at 12 g, then it bursts
+        p["gravity"] = min(val, 1200) / 100   # finale 5000 %: the solid part runs at 12 g, then it is slammed flat (lab3d_burst kind "flatten")
         # same fall time on screen: start faster in weak gravity, so every step hits at ~0.7 s
         # weak gravity: a slow, floaty fall (the "moon" step looks different); strong gravity: a slam. Only a little
         # push at low g so it still lands within ~1.2 s (2026-12-15: equal fall times made 10-100 % look identical)
@@ -435,7 +435,15 @@ def segment_physics(spec, k):
                "colliders": cols, "size": size}
         if "press_z" in r:
             out["press_z"] = r["press_z"]
-        if B.is_finale(spec, k) and not bp.get("rigid"):
+        fin = B.finale_of(spec) if B.is_finale(spec, k) else None
+        if fin and fin["kind"] in B.GOO and not bp.get("rigid"):
+            # melt / sag / flatten (owner 2026-12-19: the punchline fits the variable, not always an explosion)
+            vol = size ** 3 * (0.5236 if spec["shape"] == "sphere" else 0.93)
+            g = min(spec["values"][k], 5000) / 100 if spec["exp"] == "gravity" else 1.0
+            out = B.apply_goo(out, spec, FPS, fin["kind"], gravity=g, volume=vol,
+                              press=_press(bp) if spec["obstacle"] == "press" else None,
+                              limit=stage_limit(size) * 0.8)
+        elif B.is_finale(spec, k) and not bp.get("rigid"):
             vol = size ** 3 * (0.5236 if spec["shape"] == "sphere" else 0.93)
             g = min(spec["values"][k], 1200) / 100 if spec["exp"] == "gravity" else 1.0
             out = B.apply(out, spec, FPS, gravity=g, volume=vol, seed=spec.get("seed", 1),
@@ -492,6 +500,8 @@ def key_frame(spec, phys):
     else the moment of strongest squash (deformation)."""
     if phys.get("burst_frame") is not None and phys.get("drops") is not None:
         return min(phys["burst_frame"] + 7, len(phys["frames"]) - 1)    # the chunks in mid-air
+    if phys.get("goo") is not None:      # melt / sag / flatten: the shape it ended up in
+        return len(phys["frames"]) - 1
     if spec["exp"] == "sides":      # where the wheel got to: the end of the step (the finale: just before it leaves)
         if phys.get("burst_frame") is not None:
             return max(0, phys["burst_frame"] - 4)
@@ -523,6 +533,9 @@ def scene_json(spec, k, phys, seg_dir, res=RES, samples=8):
     if phys.get("drops") is not None:      # finale burst: the chunks + spray (lab3d_burst), parked until the burst
         np.savez(os.path.join(seg_dir, "drops.npz"), verts=phys["drops"], faces=phys["drop_faces"])
         extra["drops_npz"] = os.path.join(seg_dir, "drops.npz")
+    if phys.get("goo") is not None:        # finale melt / sag / flatten: particles drawn as one merged blob (metaballs)
+        np.savez(os.path.join(seg_dir, "goo.npz"), centre=phys["goo"], d0=phys["goo_r"])
+        extra["goo_npz"] = os.path.join(seg_dir, "goo.npz")
     return {**extra,
         "fps": FPS, "res": list(res), "samples": samples, "out_dir": seg_dir,
         "stage": {"floor": pal["floor"], "back": 7.0, **({"scale": zoom} if zoom > 1 else {})},
@@ -571,8 +584,9 @@ def render_segment(spec, k, work, res=RES, samples=8):
     json.dump(phys["events"], open(os.path.join(seg_dir, "events.json"), "w"))
     json.dump({"key": key_frame(spec, phys)}, open(os.path.join(seg_dir, "key.json"), "w"))
     if B.is_finale(spec, k):
-        json.dump({"t": phys.get("burst_t"), "word": B.FINALE[spec["exp"]]["word"], "kind": "exit" if
-                   spec["exp"] in ("bounce", "sides") else "burst"}, open(os.path.join(seg_dir, "burst.json"), "w"))
+        fin = B.finale_of(spec)
+        json.dump({"t": phys.get("burst_t"), "word": fin["word"], "kind": fin["kind"]},
+                  open(os.path.join(seg_dir, "burst.json"), "w"))
     nf = seg_frames(spec, k)
     have = [f for f in range(1, nf + 1) if os.path.exists(os.path.join(seg_dir, f"f_{f:04d}.png"))]
     first = max(have) + 1 if have else 1
@@ -642,6 +656,24 @@ def burst_sound(rng, kind):
     if kind == "exit":            # a rising zip as the ball leaves through the top
         f = 300 + 2400 * (t / t[-1]) ** 1.5
         return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-2.5 * t) * 0.6).astype(np.float32)
+    noise0 = rng.uniform(-1, 1, n)
+    if kind == "melt":            # it lets go: a falling gloop, then wet drips
+        f = 420 * np.exp(-2.2 * t) + 90
+        x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-2.0 * t) * 0.7
+        for j, td in enumerate((0.28, 0.45, 0.6, 0.74)):
+            i0 = int(td * SR)
+            tt = t[: n - i0]
+            x[i0:] += np.sin(2 * np.pi * np.cumsum(900 - 500 * tt / 0.1) / SR) * np.exp(-40 * tt) * (0.5 - 0.08 * j)
+        return (x * 1.1).astype(np.float32)
+    if kind == "sag":             # a big heavy "flomp": low, slow, wet
+        f = 110 * np.exp(-1.5 * t) + 45
+        body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(t / 0.06, 1) * np.exp(-3.0 * t)
+        wet = np.convolve(noise0, np.ones(40) / 40, mode="same") * np.exp(-4 * t) * 4.0
+        return ((body * 1.3 + wet) * 0.9).astype(np.float32)
+    if kind == "flatten":         # a slam: a hard low thud and a wide wet slap
+        thud = np.sin(2 * np.pi * np.cumsum(70 + 160 * np.exp(-30 * t)) / SR) * np.exp(-9 * t)
+        slap = np.convolve(noise0, np.ones(6) / 6, mode="same") * np.exp(-14 * t) * 2.5
+        return ((thud * 1.5 + slap) * 0.9).astype(np.float32)
     pop = np.sin(2 * np.pi * np.cumsum(180 + 900 * np.exp(-40 * t)) / SR) * np.exp(-18 * t)
     noise = rng.uniform(-1, 1, n)
     wet = np.convolve(noise, np.ones(14) / 14, mode="same") * np.exp(-5 * t) * 3.0
@@ -796,8 +828,9 @@ def draw_guess(ctx, E, spec, vals, k, t_seg):
 
 
 def draw_punchline(ctx, E, b, age):
-    """The finale's outcome (owner 2026-12-16 "オチ"): a white flash + a burst ring on the frame, then the outcome word
-    (POP! / SPLAT! / BYE!) slams in under the comparison strip. Words only for outcomes (owner 2026-12-14)."""
+    """The finale's outcome (owner 2026-12-16 "オチ"): a white flash (+ a ring for a burst) on the frame, then the outcome
+    word (MELT! / FLOP! / FLAT! / SPLAT! / BOOM! / BYE!, lab3d_burst.FINALE) slams in under the comparison strip.
+    Words only for outcomes (owner 2026-12-14)."""
     if age < 0.12:
         ctx.save()
         ctx.set_source_rgba(1, 1, 1, 0.55 * (1 - age / 0.12))

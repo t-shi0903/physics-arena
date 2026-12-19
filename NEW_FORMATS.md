@@ -58,6 +58,9 @@ whole new formats, on both channels.
 Same idea on the lab channel: a new experiment (parameter swept 0 % -> 100 %), a new obstacle or a new body shape in
 `sims/lab3d_phys.py` / `sims/lab3d_blend.py` / `pipeline/lab3dgen.py` (EXPS / OBST / SHAPE + auto_entry). Render a
 short local test (low spp is fine), look at frames, then let lab3dgen top_up queue it. Log it below.
+**Punchline (owner 2026-12-19)**: give the new experiment its own last-step outcome in `sims/lab3d_burst.FINALE` that
+fits what THIS variable does when pushed too far (melt / sag / flatten / burst / exit, or a new kind), with a stage
+override (`by_stage`) where the stage makes another outcome natural. Not an explosion by default. `tests/lab3d_finale_check.py`.
 Then run `python pipeline/lab3dgen.py screen <exp> <obstacle>` and add every FLAT combo to `BAD` (owner 2026-12-15:
 every step must look clearly different; top_up also skips flat combos, but screening keeps produce-lab fast).
 

@@ -186,6 +186,15 @@ def make(item_id, entry, n, values=None):
     return apply_guess(_make(item_id, entry, n, values))
 
 
+def _finale_kind(exp, obst):
+    """melt / sag / flatten / burst / exit (sims/lab3d_burst.FINALE, owner 2026-12-19: the punchline fits the variable)."""
+    import sys as _s
+    _s.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sims"))
+    import lab3d_burst as LB
+    f = LB.finale_of({"exp": exp, "obstacle": obst})
+    return f["kind"] if f else "none"
+
+
 def _make(item_id, entry, n, values=None):
     exp, obst, shape, pal, title, joke = entry
     import zlib
@@ -210,7 +219,7 @@ def _make(item_id, entry, n, values=None):
             "first_comment": joke,
         },
         "labels": {"format": "lab3d", "rule": f"lab3d_{exp}", "rule_detail": f"{obst}/{shape}", "participants": "object", "physics": "mujoco",
-                   "n": 1, "hook": "percent_sweep", "ending": "punchline_burst" if exp not in ("bounce", "sides") else "punchline_exit", "finale": "on", "role": "explore", "pilot": "lab3d",
+                   "n": 1, "hook": "percent_sweep", "ending": "punchline_" + _finale_kind(exp, obst), "finale": "on", "role": "explore", "pilot": "lab3d",
                    "pilot_n": n, "render": "blender_cycles", "length_target_s": 18, "cold_open": "off",
                    "source": "lab3dgen.py", "novelty": "new_format"},
         "hypothesis": "3D の1物体実験（0%→100%）は2Dの乱戦より『視聴を続けた割合』とヒット率（7日で1万回）が高い"

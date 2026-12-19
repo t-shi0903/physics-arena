@@ -23,14 +23,45 @@ import lab3d_phys as P
 # punchline per experiment: value shown on screen (beyond the normal scale) and the outcome word (outcome words are
 # allowed on screen, mechanics are not: owner 2026-12-14)
 FINALE = {
-    "softness": {"value": 1000, "word": "POP!"},
-    "gravity": {"value": 5000, "word": "SPLAT!"},
-    "height": {"value": 1000, "word": "SPLAT!"},
-    "bounce": {"value": 150, "word": "BYE!"},
-    "spin": {"value": 5000, "word": "BOOM!"},
-    "size": {"value": 100, "word": "SPLAT!"},   # a 1 m jelly cannot carry its own weight (square-cube law)
-    "sides": {"value": 360, "word": "BYE!"},    # a real wheel: no corner hits, clears the curb and rolls out of shot
+    # kind = HOW it breaks, chosen to fit what the variable does when pushed too far (owner 2026-12-19: "毎回爆破落ちじゃ
+    # なくて ... 柔らかすぎて液体みたいになっちゃう、大きすぎて垂れちゃう ... その時の形式とか変数とか状況に合わせて"):
+    #   burst   = torn into chunks that fly (a violent cause: a 1 km fall, a centrifuge)
+    #   melt    = turns liquid on contact and flows: through the grate, between the spikes, off the table edge
+    #   sag     = too big/heavy to hold its own shape: slumps slowly into a thick blob that droops over everything
+    #   flatten = slammed into a thin sheet that hugs the stage (crushing weight)
+    #   exit    = leaves the shot (a ball that gains energy, a wheel nothing can stop)
+    # A NEW experiment must add its own entry here with the kind that fits it (tests/lab3d_finale_check.py), and may
+    # override it per stage with "by_stage" when that stage makes another outcome the natural one.
+    "softness": {"value": 1000, "word": "MELT!", "kind": "melt", "by_stage": {"press": {"word": "SQUIRT!"}}},
+    "gravity": {"value": 5000, "word": "FLAT!", "kind": "flatten"},
+    "height": {"value": 1000, "word": "SPLAT!", "kind": "burst"},
+    "bounce": {"value": 150, "word": "BYE!", "kind": "exit"},
+    "spin": {"value": 5000, "word": "BOOM!", "kind": "burst"},
+    "size": {"value": 100, "word": "FLOP!", "kind": "sag"},   # a 1 m jelly cannot carry its own weight (square-cube law)
+    "sides": {"value": 360, "word": "BYE!", "kind": "exit"},    # a real wheel: no corner hits, clears the curb and rolls out of shot
 }
+KINDS = ("burst", "melt", "sag", "flatten", "exit")
+GOO = {   # liquid-like punchlines (particles, drawn as one merged blob by lab3d_blend metaballs)
+    # visc: neighbour velocity blending per substep; coh: pull between near particles; fric: tangential speed kept
+    # on surfaces per substep; drag: bulk damping (1/s); start: frames after first contact when it loses its shape
+    # *0 = the values at the moment of contact, easing to the final ones over tau seconds: the jelly visibly TURNS
+    # liquid (holds together for a beat, then lets go), instead of falling apart in one frame
+    "melt": {"visc": 0.05, "coh": 0.03, "fric": 0.98, "drag": 1.0, "start": 5, "vmax": 9.0, "visc0": 0.4, "coh0": 0.6, "tau": 0.3},
+    "sag": {"visc": 0.25, "coh": 0.04, "fric": 0.97, "drag": 0.8, "start": 5, "vmax": 14.0, "visc0": 0.7, "coh0": 0.3, "tau": 0.6},
+    "flatten": {"visc": 0.10, "coh": 0.15, "fric": 0.95, "drag": 1.0, "start": 1, "vmax": 6.0, "visc0": 0.3, "coh0": 0.5, "tau": 0.1},
+}
+
+
+def finale_of(spec):
+    """The punchline entry for this spec (stage override applied), or None."""
+    f = FINALE.get(spec.get("exp"))
+    if not f:
+        return None
+    f = dict(f)
+    f.update(f.pop("by_stage", {}).get(spec.get("obstacle"), {}))
+    return f
+
+
 FILM = 0.22            # scene units: the squashed jelly film the press plate stops on after the burst
 PARK = -60.0            # scene units: under the floor, out of every camera view
 ICO = None
@@ -300,3 +331,130 @@ def exit_info(phys, spec, fps, top=6.0, gone=14.0, axis=2):
     fr[g:, :, 2] += 400.0
     verts[g:, :, 2] += 400.0
     return {"burst_t": round(j / fps, 3), "burst_frame": j, "frames": fr, "verts": verts}
+
+
+# ------------------------------------------------------------------ liquid-like punchlines (melt / sag / flatten)
+def simulate_goo(frames, fb, volume, cols, fps, gravity, mode, press_z=None, press_half=None, limit=None):
+    """Position-based particles from the FEM nodes at frame fb on: gravity, a rest spacing (incompressible-ish),
+    cohesion, viscosity, sliding contact with every obstacle and the floor (so it drips through a grate, runs between
+    spikes, flows off a table edge, is squeezed out from under the press plate). Returns centre (F,N,3), radius,
+    node_of (each FEM node -> its particle). Scene units (0.1 m); gravity in g."""
+    par = GOO[mode]
+    nf, N = frames.shape[0], frames.shape[1]
+    x = frames[fb].astype(float).copy()
+    v = (frames[fb] - frames[max(0, fb - 1)]) * fps
+    d0 = (volume / N) ** (1 / 3)                   # rest spacing: the particles together keep the body's volume
+    rad = np.full(N, 0.62 * d0)                    # contact radius against surfaces
+    g = 98.1 * gravity
+    sub = 8 if gravity < 5 else 16
+    dt = 1.0 / fps / sub
+    out = np.full((nf, N, 3), PARK)
+    out[fb] = x
+    # at contact the jelly is squashed (node spacing < d0); restored at once it would pop like a spring and throw
+    # droplets everywhere: the rest spacing starts at the squashed spacing and eases back to d0 (it oozes back)
+    D = x[:, None, :] - x[None, :, :]
+    dist = np.sqrt((D ** 2).sum(2)) + np.eye(N) * 1e9
+    d_start = max(0.85 * d0, min(d0, float(np.median(dist.min(1)))))
+    for f in range(fb + 1, nf):
+        a = math.exp(-(f - fb) / fps / par["tau"])
+        dr = d0 + (d_start - d0) * math.exp(-(f - fb) / fps / 0.25)
+        hcell = dr * 1.5
+        coh = par["coh"] + (par["coh0"] - par["coh"]) * a
+        visc = par["visc"] + (par["visc0"] - par["visc"]) * a
+        for _ in range(sub):
+            v[:, 2] -= g * dt
+            v *= math.exp(-par["drag"] * dt)
+            p = x + v * dt
+            for _it in range(3):
+                D = p[:, None, :] - p[None, :, :]
+                dist = np.sqrt((D ** 2).sum(2)) + np.eye(N) * 1e9
+                near = dist < hcell
+                # rest spacing (push apart) + cohesion (pull together just past it)
+                push = np.where(dist < dr, (dr - dist) * 0.5, 0.0)
+                # cohesion is shared out over the neighbours (else 100 neighbours out-pull the spacing: the blob
+                # shrank to a quarter of its volume, render 2026-12-19)
+                nn_cnt = np.maximum(near.sum(1, keepdims=True), 1)
+                pull = np.where(near & (dist >= dr), -(dist - dr) * 0.5 * coh * 6.0 / nn_cnt, 0.0)
+                w = (push + pull) / np.maximum(dist, 1e-6)
+                dp = (w[:, :, None] * D).sum(1) * 0.5
+                # (a safety cap on one correction; the squashed start is handled by the eased rest spacing below)
+                m = np.linalg.norm(dp, axis=1, keepdims=True)
+                p += dp * np.minimum(1.0, 0.3 * d0 / np.maximum(m, 1e-9))
+                # surfaces: obstacles + floor (slide along them)
+                dd, nn = P._all_sdf(p, cols, floor=0.0)
+                hit = dd < rad
+                if hit.any():
+                    p[hit] += ((rad[hit] - dd[hit])[:, None]) * nn[hit]
+                if press_z is not None:
+                    zb = press_z[min(f, len(press_z) - 1)]
+                    under = (np.abs(p[:, 0]) < press_half[0]) & (np.abs(p[:, 1]) < press_half[1])
+                    m = under & (p[:, 2] + rad > zb)
+                    p[m, 2] = np.maximum(rad[m] * 0.5, zb - rad[m])
+            nv = (p - x) / dt
+            # viscosity: blend toward the neighbours' mean velocity
+            cnt = near.sum(1, keepdims=True)
+            mean = (near[:, :, None] * nv[None, :, :]).sum(1) / np.maximum(cnt, 1)
+            nv = np.where(cnt > 0, nv + visc * (mean - nv), nv)
+            # friction on whatever it touches
+            dd, nn = P._all_sdf(p, cols, floor=0.0)
+            touch = dd < rad * 1.15
+            if touch.any():
+                vn = (nv[touch] * nn[touch]).sum(1, keepdims=True)
+                vt = nv[touch] - vn * nn[touch]
+                nv[touch] = vt * par["fric"] + np.maximum(vn, 0) * nn[touch]
+            # spreading speed of a heavy liquid ~ sqrt(g h) (~1 m/s here): the position corrections above must not
+            # turn into faster jets (that read as an explosion, render 2026-12-19)
+            hs = np.linalg.norm(nv[:, :2], axis=1, keepdims=True)
+            vmax = par.get("vmax", 12.0) * math.sqrt(max(1.0, gravity))
+            nv[:, :2] *= np.minimum(1.0, vmax / np.maximum(hs, 1e-9))
+            nv[:, 2] = np.minimum(nv[:, 2], vmax)          # nothing is thrown upwards either
+            x, v = p, nv
+            if limit is not None:     # the puddle stops at the edge of the set (a real table has a rim of friction)
+                r = np.linalg.norm(x[:, :2], axis=1)
+                o = r > limit
+                if o.any():
+                    x[o, :2] *= (limit / r[o])[:, None]
+                    v[o, :2] = 0
+        out[f] = x
+    return {"centre": out, "radius": rad, "node_of": np.arange(N), "d0": d0}
+
+
+def apply_goo(phys, spec, fps, mode, gravity=1.0, volume=None, press=None, limit=None):
+    """Turn the finale step's FEM result into a liquid / slumping / flattened body from the moment of contact."""
+    fr = phys["frames"]
+    ev = phys["events"]
+    after = int(round(ev[0][0] * fps)) if ev else 10
+    pz = phys.get("press_z")
+    if pz:    # the press: it melts as the plate starts to squeeze, and the plate then runs down to the floor
+        after = next((f for f in range(len(pz)) if pz[f] < pz[0] - 0.3), after)
+    # it lands as a jelly and lets go at its flattest moment (the impact absorbed, nothing springs back): at the
+    # rebound instead, the softest jelly was a tall thin column and the liquid looked like a different object
+    ext = fr.max(1)[:, 2] - fr.min(1)[:, 2]
+    w = GOO[mode]["start"]
+    lo, hi = after, min(len(fr) - 30, after + 4 * w + 1)
+    fb = int(lo + np.argmin(ext[lo:hi])) if hi > lo else after
+    fb = int(min(len(fr) - 30, max(fb, after + 1)))
+    if pz:
+        pz = list(pz)
+        f_hold = int(press["t_up"] * fps)
+        h_hold = pz[min(f_hold, len(pz) - 1)]
+        v = max(8.0, (pz[max(0, fb - 2)] - pz[fb]) / 2 * fps)
+        z = pz[fb]
+        for f in range(fb, len(pz)):
+            if f < f_hold:
+                z = max(FILM, z - v / fps)
+                pz[f] = z
+            else:
+                pz[f] = max(FILM, pz[f] - h_hold + FILM)
+        phys = dict(phys, press_z=pz)
+    half = (press["size"][0] / 2, press["size"][1] / 2) if press else None
+    g = simulate_goo(fr, fb, volume, phys.get("colliders") or [], fps, gravity, mode, press_z=pz, press_half=half,
+                     limit=limit)
+    verts = phys["verts"].copy()
+    verts[fb:, :, 2] = PARK
+    nodes = fr.copy()
+    nodes[fb:] = g["centre"][fb:]
+    out = dict(phys)
+    out.update({"verts": verts, "frames": nodes, "goo": g["centre"].astype(np.float32), "goo_r": float(g["d0"]),
+                "burst_frame": fb, "burst_t": round(fb / fps, 3), "pre_frames": fr[:fb], "goo_mode": mode})
+    return out
