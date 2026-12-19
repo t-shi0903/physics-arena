@@ -72,6 +72,20 @@ LEVERS = {
     "pick_title": dict(label="pick_title_ab", arms=["pick", "plain"], default="plain", channel="main",
                        meta={"pick": "pick_title"}, source="research/EXTERNAL.md (competitors 2026-12-17)",
                        what="タイトル末尾に「Pick One!」（競合 Simmerium 'Arctic Marble Race... Pick One!' 中央値の74倍、画面は変えない）"),
+    # owner OK 2026-12-19 (thread 2Dと3Dの伸び方の違いを分析): the 3D lab out-reaches 2D (24 h ~1,300 vs ~900; two
+    # breakouts at ~3,000 = "will the nails/blade go through it?", 15 s). Borrow it for 2D: an outcome QUESTION as the
+    # frame-1 headline + a ~16 s game (shorter sims / fewer players). Both changes in one lever = fastest verdict;
+    # split them later if it wins. Started by hand (load(), slot 2 = groups of 4, crossed with slots 0/1).
+    "qhook": dict(label="qhook_ab", arms=["q16", "plain"], default="plain", channel="main",
+                  spec={"q16": {"hook_style": "question", "short_cut": True}}, since=None, manual=True,
+                  what="1コマ目の見出しを『問い』に＋約16秒に短縮（3D の当たり2本の型を 2D に）"),
+    # 3D lab borrows 2D's strength (comments come from having something to root for): a "GUESS WHAT 1000% DOES"
+    # prompt on screen during the first step, the punchline card marked GUESS?, and a guessing first comment.
+    # Rendered by render3d, so the arm is fixed when lab3dgen queues the item (at_queue): assign() never labels an
+    # item rendered without it. Judged on views like every lever (must not cost reach); report adds comments/likes.
+    "guess": dict(label="guess_ab", arms=["on", "off"], default="off", channel="lab", at_queue=True,
+                  spec={"on": {"guess": True}}, since=None, manual=True,
+                  what="3D：最初の段で『GUESS WHAT 1000% DOES』＋最後の?カードに GUESS?＋予想を促す最初のコメント"),
     "lab_title": dict(label="title_ab", arms=["question", "pct"], default="pct", channel="lab",
                       meta={"question": "question_title"},
                       what="タイトルの型：「0% vs 100% X」vs 問いかけ「What Happens …?」"),
@@ -120,6 +134,11 @@ def load():
     if not LAB and "outro" not in s["tests"]:
         s["tests"]["outro"] = {"state": "running", "started": "2026-12-14T09:40:00+00:00", "slot": 1,
                                "incident": "plateau"}
+    # owner-approved tests started by hand (2026-12-19): a 3rd crossed slot on main, slot 0 on lab
+    for name, slot in (("qhook", 2), ("guess", 0)):
+        if name not in s["tests"] and LEVERS[name]["channel"] == CHANNEL:
+            s["tests"][name] = {"state": "running", "started": "2026-12-19T03:00:00+00:00", "slot": slot,
+                                "incident": "owner-2026-12-19"}
     return s
 
 
@@ -265,7 +284,7 @@ def step(now=None):
                     s["withdraw"] = sorted(set(s["withdraw"]) | set(ids))
                     _log(s, f"負けた設定で予約済みの {len(ids)} 本を作り直し候補に: {', '.join(ids)}")
     # respond: one test per open incident
-    running = [n for n, t in s["tests"].items() if t["state"] == "running"]
+    running = [n for n, t in s["tests"].items() if t["state"] == "running" and not LEVERS.get(n, {}).get("manual")]
     order = {"batch": 0, "run": 1, "drop": 2, "plateau": 3}
     for key, inc in sorted(s["incidents"].items(), key=lambda kv: order.get(kv[1]["kind"], 9)):
         if inc["state"] != "open":
@@ -317,9 +336,13 @@ def assign(item, spec):
             continue
         if t["state"] == "decided":
             arm = t["winner"]
+            if L.get("at_queue") and not (ab.get(L["label"]) or labels.get(L["label"])):
+                continue
             labels[name + "_decided"] = arm
         elif t["state"] == "running":
             arm = ab.get(L["label"]) or labels.get(L["label"])
+            if not arm and L.get("at_queue"):   # rendered before the test / without the switch: leave it out
+                continue
             if not arm:
                 n = _count_labelled(L["label"])
                 arm = L["arms"][(n // (2 ** t.get("slot", 0))) % 2]
@@ -367,6 +390,29 @@ def take_withdrawals(now=None):
 
 
 # ------------------------------------------------------------------ report
+def engagement(label):
+    """{arm: (videos, views, viewer comments per 1k, likes per 1k)} from results/latest.json (2 days late). Viewer
+    comments = commentCount - 1 (our own first comment). For levers meant to raise comments (guess) and to see that
+    a reach lever does not cost likes/comments."""
+    try:
+        vids = json.load(open(os.path.join(ROOT, "results", "latest.json"))).get("videos") or []
+    except (OSError, ValueError):
+        return {}
+    acc = {}
+    for v in vids:
+        arm = (v.get("labels") or {}).get(label)
+        st = v.get("stats") or {}
+        if not arm or v.get("long"):
+            continue
+        a = acc.setdefault(arm, [0, 0, 0, 0])
+        a[0] += 1
+        a[1] += int(st.get("viewCount") or 0)
+        a[2] += max(0, int(st.get("commentCount") or 0) - 1)
+        a[3] += int(st.get("likeCount") or 0)
+    return {k: (n, vw, round(1000 * c / vw, 2) if vw else 0, round(1000 * lk / vw, 1) if vw else 0)
+            for k, (n, vw, c, lk) in acc.items()}
+
+
 def report_lines(s=None):
     s = s or load()
     lines = [f"## 自動対策（autopilot.py, {CHANNEL}）"]
@@ -380,6 +426,10 @@ def report_lines(s=None):
             lines.append(f"- A/B 実行中 {n}（{L.get('what', '')}）: " +
                          " / ".join(f"{a} {len(v)}本 不調{sum(st in ('STALL', 'WEAK') for _, st, _ in v)}"
                                     for a, v in sorted(arms.items())) + f"（原因候補: {t.get('incident')}）")
+            eng = engagement(L.get("label", n))
+            if eng:
+                lines.append("  反応（latest.json）: " + " / ".join(
+                    f"{a} {e[0]}本 再生{e[1]} コメント/1k {e[2]} いいね/1k {e[3]}" for a, e in sorted(eng.items())))
         else:
             lines.append(f"- A/B 決着 {n} → {t.get('winner')}（{t.get('why')}）")
     for x in s["todo"]:

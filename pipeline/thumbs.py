@@ -186,10 +186,53 @@ SIM_HOOK = {
     "tournament_long": ["KNOCKOUT TOURNAMENT", "LOSE ONCE = OUT", "WHO TAKES THE CROWN?"],
 }
 RULE_HOOK = [("comeback", "LOSING = STRONGER!"), ("grow", "HITS MAKE IT GROW!"), ("revenge", "REVENGE MODE!")]
+# Question hooks (autopilot lever "qhook", owner OK 2026-12-19, thread 2Dと3Dの伸び方の違いを分析): the 3D lab's two
+# breakouts (~3,000 views) were "will the nails / the blade go through it?" = an open question readable in frame 1.
+# Same idea for 2D: the frame-1 headline asks the outcome question instead of stating the rule. Honest (the video
+# answers it), no winner spoiler. spec.hook_style == "question" switches it on (cold open headline + sim hook line).
+SIM_QUESTION = {
+    "marble_race": ["CAN ANYONE OUTRUN THE LAVA?", "WHO ESCAPES THE LAVA?", "WHO MAKES IT OUT?"],
+    "bomb_tag": ["WHO GETS STUCK WITH IT?", "WHO HOLDS IT LAST?", "WHO SURVIVES THE BOMB?"],
+    "sword_battle": ["WHOSE SWORD GETS HUGE?", "CAN THE SMALL ONE WIN?", "WHO GETS THE LAST HIT?"],
+    "territory_war": ["WHO PAINTS THE MOST?", "WHO TAKES THE MAP?", "CAN ANYONE COME BACK?"],
+    "shrinking_arena": ["WHO STAYS INSIDE?", "WHO FALLS OUT LAST?", "CAN YOUR PICK SURVIVE?"],
+    "survival_ring": ["WHO STAYS INSIDE?", "WHO FALLS OUT LAST?", "CAN YOUR PICK SURVIVE?"],
+    "clone_clash": ["WHO RUNS OUT FIRST?", "CAN 1 BEAT A CLONE ARMY?", "WHO CLONES FASTER?"],
+    "ring_escape": ["WHO ESCAPES FIRST?", "CAN ANYONE BREAK OUT?", "WHO GETS OUT FIRST?"],
+    "law_duel": ["WHICH RULE WINS?", "WHICH LAW WINS?", "WHO FILLS IT FIRST?"],
+    "floor_dive": ["WHO HITS THE BOTTOM FIRST?", "HOW FAST CAN IT SMASH DOWN?", "WHO BREAKS THROUGH?"],
+}
+RULE_QUESTION = {"rule": {"comeback": "CAN LOSING MAKE YOU WIN?", "grow": "HOW BIG DOES IT GET?",
+                          "revenge": "WHO GETS REVENGE?"}}
+
+
+def question_of(item, headline, source, rng):
+    """Question form of a hook (spec.hook_style == "question"); custom / league hooks are kept."""
+    if source in ("custom", "league") or headline.endswith("?"):
+        return headline
+    if source == "twist":
+        return ("WHO SURVIVES " + headline.rstrip("!") + "?") if len(headline) <= 18 else headline.rstrip("!") + "?"
+    if source == "rule":
+        rule = str((item.get("labels") or {}).get("rule") or "").lower()
+        for word, q in RULE_QUESTION["rule"].items():
+            if word in rule:
+                return q
+    sim = item.get("sim", "")
+    if sim in SIM_QUESTION:   # fresh rng per video: the cold-open headline and the sim's own line agree
+        import random
+        return random.Random(str(item.get("id"))).choice(SIM_QUESTION[sim])
+    return "WHO MAKES IT?"
 
 
 def hook_of(item, info, rng):
     """(headline, kicker, source) for this video."""
+    h, k, src = _hook_of(item, info, rng)
+    if ((item.get("spec") or {}).get("hook_style") or (info.get("spec") or {}).get("hook_style")) == "question":
+        h = question_of(item, h, src, rng)
+    return h, k, src
+
+
+def _hook_of(item, info, rng):
     sys.path.insert(0, os.path.join(ROOT, "sims"))
     meta, labels = item.get("meta") or {}, item.get("labels") or {}
     spec = item.get("spec") or {}

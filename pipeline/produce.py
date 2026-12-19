@@ -581,6 +581,43 @@ def pick_start(item, spec):
     item.setdefault("labels", {})["start"] = spec["start"]
 
 
+# autopilot lever "qhook" (owner OK 2026-12-19, thread 2Dと3Dの伸び方の違いを分析): ~16 s games + a question headline.
+# Length per sim (checked with sanity 2026-12-19): target_seconds where the sim tunes to it, fewer players where the
+# length follows the player count (sword ~5 s per KO, bomb ~3 s per fuse).
+SHORT_CUT = {"shrinking_arena": {"target_seconds": 16}, "marble_race": {"target_seconds": 16},
+             "sword_battle": {"n_max": 4}, "bomb_tag": {"n_max": 6}}
+
+
+def short_cut(item, spec):
+    rule = SHORT_CUT.get(item.get("sim"))
+    if not spec.get("short_cut") or not rule:
+        return
+    if "target_seconds" in rule:
+        spec["target_seconds"] = min(float(spec.get("target_seconds") or 22), rule["target_seconds"])
+    if "n_max" in rule:
+        if spec.get("countries") and len(spec["countries"]) > rule["n_max"]:
+            spec["countries"] = spec["countries"][:rule["n_max"]]
+        if spec.get("colors") and isinstance(spec["colors"], list) and len(spec["colors"]) > rule["n_max"]:
+            spec["colors"] = spec["colors"][:rule["n_max"]]
+        if int(spec.get("n") or 0) > rule["n_max"]:
+            spec["n"] = rule["n_max"]
+    item.setdefault("labels", {})["length_target_s"] = 16
+
+
+def question_hook(item, spec):
+    """Frame-1 line of the sim (shown even when the cold open is off) as the outcome question. Stand-alone Shorts
+    only: league matchdays keep their matchday hook (the cold-open headline still asks)."""
+    if spec.get("hook_style") != "question" or spec.get("league") or spec.get("hook_text") \
+            or (item.get("meta") or {}).get("thumb_text"):   # a hand-written hook stays
+        return
+    import random
+    import thumbs
+    q = thumbs.question_of(item, "", "format", random.Random(str(item.get("id"))))
+    if item.get("sim") in thumbs.SIM_QUESTION:
+        spec["hook_text"] = q
+        item.setdefault("labels", {})["hook"] = "question:" + q
+
+
 # cold_open_ab (owner 2026-12-14) moved into pipeline/autopilot.py as lever "cold_open" (same label, same order).
 
 
@@ -686,16 +723,18 @@ def post_one(item_id, publish_at=None):
             except Exception as e:  # noqa: BLE001
                 print("distinct skipped:", e)
         try:
+            try:   # self-running fix tests (pipeline/autopilot.py, owner 2026-12-14): arms of running A/Bs + winners
+                import autopilot   # (before the league pick since 2026-12-19: short_cut changes n)
+                item, spec = autopilot.assign(item, spec)
+            except Exception as e:  # noqa: BLE001
+                print("autopilot.assign skipped:", e)
+            short_cut(item, spec)
             if not spec.get("league"):
                 apply_entries(item, spec)   # CTA A/B + "comment your country to enter" (pipeline/entries.py)
             if spec.get("league"):
                 import league
                 spec, md = league.prepare_spec(item, spec)
-            try:   # self-running fix tests (pipeline/autopilot.py, owner 2026-12-14): arms of running A/Bs + winners
-                import autopilot
-                item, spec = autopilot.assign(item, spec)
-            except Exception as e:  # noqa: BLE001
-                print("autopilot.assign skipped:", e)
+            question_hook(item, spec)
             pick_start(item, spec)   # rotating opening style (owner 2026-12-12)
             import engine as _E
             _E.CTA_ON = spec.get("end_cta", True) is not False
