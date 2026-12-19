@@ -1,133 +1,142 @@
 {
-  "id": "2026-12-19r",
-  "posted_at": "2026-12-19T00:47:00+00:00",
-  "uploaded_at": "2026-12-17T13:04:37.361893+00:00",
-  "render": {
-    "duration": 15.1,
-    "winner": "NETHERLANDS",
-    "participants": [
-      "NORWAY",
-      "NETHERLANDS",
-      "SWEDEN",
-      "FINLAND",
-      "GERMANY",
-      "DENMARK"
-    ],
-    "ranking": [
-      "NETHERLANDS",
-      "GERMANY",
-      "DENMARK",
-      "SWEDEN",
-      "FINLAND",
-      "NORWAY"
-    ],
-    "ko_order": [
-      "NORWAY",
-      "FINLAND",
-      "SWEDEN",
-      "DENMARK",
-      "GERMANY"
-    ],
-    "passes": 16,
-    "world_check": {
-      "ok": true,
-      "problems": [],
-      "max_speed": 1491
-    },
-    "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-19r.mp4.sheet.png",
-    "spec": {
-      "seed": 70492,
-      "twists": [
-        "spinner"
-      ],
-      "n": 6,
-      "participants": "countries",
-      "countries": [
-        "NO",
-        "NL",
-        "SE",
-        "FI",
-        "DE",
-        "DK"
-      ],
-      "hook_sub": "Touch to pass it | Twist: Spinner",
-      "cta_text": "SUBSCRIBE + COMMENT YOUR COUNTRY TO ENTER",
-      "_ab": {
-        "cold_open_ab": "off",
-        "outro_ab": "short"
-      },
-      "cold_open": false,
-      "outro": "short",
-      "start": "rain",
-      "_tuned": {
-        "winner_t": 14.02,
-        "max_quiet": 3.1,
-        "pacing_ok": true,
-        "max_no_hit": 0.23,
-        "climax_ratio": 7.08,
-        "climax_ok": true,
-        "passes": 16,
-        "final_passes": 9
-      }
-    },
-    "sanity": {
-      "ok": true,
-      "problems": [],
-      "max_speed": 1491,
-      "winner_t": 14.016666666668218,
-      "max_quiet": 3.1,
-      "pacing_ok": true,
-      "max_no_hit": 0.23,
-      "climax_ratio": 7.08,
-      "climax_ok": true,
-      "passes": 16,
-      "final_passes": 9
-    },
-    "layout_audit": {},
-    "render_rules": "effects-to-end-2026-12-16"
-  },
-  "scheduled": true,
-  "youtube": {
-    "video_id": "Wqql-6aninU",
-    "status": {
-      "uploadStatus": "uploaded",
-      "privacyStatus": "private",
-      "publishAt": "2026-12-19T00:47:00Z",
-      "license": "youtube",
-      "embeddable": true,
-      "publicStatsViewable": true,
-      "selfDeclaredMadeForKids": false
-    },
-    "title": "Bomb tag, but a spinning bar guards the middle"
-  },
-  "thumb_test": {
-    "kind": "short",
-    "arms": [
-      "closeup",
-      "hook"
-    ],
-    "current": "closeup",
-    "log": [],
-    "hook": {
-      "headline": "SPINNER!",
-      "kicker": "NEW TWIST",
-      "source": "twist"
-    },
-    "files": {
-      "hook": "thumbs/hook.jpg",
-      "action": "thumbs/action.jpg",
-      "closeup": "thumbs/closeup.jpg"
-    }
-  },
-  "thumbnail": {
-    "ok": true
-  },
-  "pending": [
-    "first_comment",
-    "playlist",
-    "social"
+ "id": "2026-12-19r",
+ "posted_at": "2026-12-19T00:47:00+00:00",
+ "uploaded_at": "2026-12-17T13:04:37.361893+00:00",
+ "render": {
+  "duration": 15.1,
+  "winner": "NETHERLANDS",
+  "participants": [
+   "NORWAY",
+   "NETHERLANDS",
+   "SWEDEN",
+   "FINLAND",
+   "GERMANY",
+   "DENMARK"
   ],
-  "related_video": "7Lp7DhtCKNg",
-  "related_arm": "proven",
-  "related_set_at": "2026-12-18T06:56:53+00:00"
+  "ranking": [
+   "NETHERLANDS",
+   "GERMANY",
+   "DENMARK",
+   "SWEDEN",
+   "FINLAND",
+   "NORWAY"
+  ],
+  "ko_order": [
+   "NORWAY",
+   "FINLAND",
+   "SWEDEN",
+   "DENMARK",
+   "GERMANY"
+  ],
+  "passes": 16,
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 1491
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-19r.mp4.sheet.png",
+  "spec": {
+   "seed": 70492,
+   "twists": [
+    "spinner"
+   ],
+   "n": 6,
+   "participants": "countries",
+   "countries": [
+    "NO",
+    "NL",
+    "SE",
+    "FI",
+    "DE",
+    "DK"
+   ],
+   "hook_sub": "Touch to pass it | Twist: Spinner",
+   "cta_text": "SUBSCRIBE + COMMENT YOUR COUNTRY TO ENTER",
+   "_ab": {
+    "cold_open_ab": "off",
+    "outro_ab": "short"
+   },
+   "cold_open": false,
+   "outro": "short",
+   "start": "rain",
+   "_tuned": {
+    "winner_t": 14.02,
+    "max_quiet": 3.1,
+    "pacing_ok": true,
+    "max_no_hit": 0.23,
+    "climax_ratio": 7.08,
+    "climax_ok": true,
+    "passes": 16,
+    "final_passes": 9
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 1491,
+   "winner_t": 14.016666666668218,
+   "max_quiet": 3.1,
+   "pacing_ok": true,
+   "max_no_hit": 0.23,
+   "climax_ratio": 7.08,
+   "climax_ok": true,
+   "passes": 16,
+   "final_passes": 9
+  },
+  "layout_audit": {},
+  "render_rules": "effects-to-end-2026-12-16"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "Wqql-6aninU",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-19T00:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "Bomb tag, but a spinning bar guards the middle"
+ },
+ "thumb_test": {
+  "kind": "short",
+  "arms": [
+   "closeup",
+   "hook"
+  ],
+  "current": "closeup",
+  "log": [],
+  "hook": {
+   "headline": "SPINNER!",
+   "kicker": "NEW TWIST",
+   "source": "twist"
+  },
+  "files": {
+   "hook": "thumbs/hook.jpg",
+   "action": "thumbs/action.jpg",
+   "closeup": "thumbs/closeup.jpg"
+  }
+ },
+ "thumbnail": {
+  "ok": true
+ },
+ "pending": [
+  "social"
+ ],
+ "related_video": "7Lp7DhtCKNg",
+ "related_arm": "proven",
+ "related_set_at": "2026-12-18T06:56:53+00:00",
+ "first_comment": "Ugw4mjvO2eSluLKP5614AaABAg",
+ "playlist": {
+  "Bomb Tag": "UExkNDJpVzB1TlZvSS4xMkVGQjNCMUM1N0RFNEUx"
+ },
+ "social": {
+  "facebook": {
+   "video_id": "1195117692907110"
+  }
+ },
+ "social_error": "instagram: POST https://rupload.facebook.com/ig-api-upload/v25.0/17886652233543556 -> 400 {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+ "chore_tries": 1
 }
