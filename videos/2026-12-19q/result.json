@@ -218,8 +218,13 @@
    "hook",
    "closeup"
   ],
-  "current": "hook",
-  "log": [],
+  "current": "closeup",
+  "log": [
+   [
+    "2026-12-19T08:16+00:00",
+    "closeup"
+   ]
+  ],
   "hook": {
    "headline": "GIANT MODE!",
    "kicker": "MATCHDAY 13",

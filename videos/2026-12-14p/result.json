@@ -90,7 +90,7 @@
    "hook",
    "action"
   ],
-  "current": "action",
+  "current": "hook",
   "log": [
    [
     "2026-12-14T08:07+00:00",
@@ -111,6 +111,10 @@
    [
     "2026-12-18T08:15+00:00",
     "action"
+   ],
+   [
+    "2026-12-19T08:16+00:00",
+    "hook"
    ]
   ],
   "hook": {
@@ -122,7 +126,9 @@
    "hook": "thumbs/hook.jpg",
    "action": "thumbs/action.jpg",
    "closeup": "thumbs/closeup.jpg"
-  }
+  },
+  "done": true,
+  "final": "hook"
  },
  "thumbnail": {
   "ok": true

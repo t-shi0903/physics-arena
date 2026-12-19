@@ -111,7 +111,9 @@
    "hook": "thumbs/hook.jpg",
    "action": "thumbs/action.jpg",
    "closeup": "thumbs/closeup.jpg"
-  }
+  },
+  "done": true,
+  "final": "hook"
  },
  "thumbnail": {
   "ok": true

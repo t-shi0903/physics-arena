@@ -106,8 +106,13 @@
    "closeup",
    "hook"
   ],
-  "current": "closeup",
-  "log": [],
+  "current": "hook",
+  "log": [
+   [
+    "2026-12-19T08:16+00:00",
+    "hook"
+   ]
+  ],
   "hook": {
    "headline": "SPINNER!",
    "kicker": "NEW TWIST",

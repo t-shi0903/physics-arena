@@ -662,7 +662,7 @@
    "versus",
    "question"
   ],
-  "current": "versus",
+  "current": "question",
   "log": [
    [
     "2026-12-13T08:07+00:00",
@@ -687,6 +687,10 @@
    [
     "2026-12-18T08:15+00:00",
     "versus"
+   ],
+   [
+    "2026-12-19T08:16+00:00",
+    "question"
    ]
   ],
   "hook": {
