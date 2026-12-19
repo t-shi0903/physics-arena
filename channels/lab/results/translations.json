@@ -265,6 +265,20 @@
 "tr": "4 cm vs 1 m: Çelik Izgarada Jöle Küp",
 "vi": "4 cm vs 1 m: Khối thạch trên lưới thép"
 },
+"4 cm vs 1 m: the same jelly, smaller and bigger, on the same stage. Real physics, rendered in 3D. Newest first.": {
+"ar": "4 سم مقابل 1 م: نفس الجيلاتين، صغير وكبير، على نفس المسرح. فيزياء حقيقية، معروضة بتقنية ثلاثية الأبعاد. الأحدث أولاً.",
+"de": "4 cm vs. 1 m: derselbe Wackelpudding, kleiner und größer, auf derselben Bühne. Echte Physik, in 3D gerendert. Das Neueste zuerst.",
+"es": "4 cm vs 1 m: la misma gelatina, más pequeña y más grande, en el mismo escenario. Física real, renderizada en 3D. Lo más nuevo primero.",
+"fr": "4 cm vs 1 m : la même gelée, plus petite et plus grande, sur la même scène. De la vraie physique, rendue en 3D. Les plus récents en premier.",
+"hi": "4 cm बनाम 1 m: वही जेली, छोटी और बड़ी, एक ही स्टेज पर। असली फिजिक्स, 3D में रेंडर किया गया। सबसे नए पहले।",
+"id": "4 cm vs 1 m: jelly yang sama, lebih kecil dan lebih besar, di panggung yang sama. Fisika sungguhan, dirender dalam 3D. Terbaru dulu.",
+"it": "4 cm vs 1 m: la stessa gelatina, più piccola e più grande, sullo stesso palco. Vera fisica, resa in 3D. I più recenti per primi.",
+"ja": "4cm vs 1m：同じゼリーが、小さいものと大きいものとで同じステージに登場。本物の物理を3Dで再現。新しい順。",
+"ko": "4cm vs 1m: 같은 젤리가 작은 것과 큰 것으로, 같은 무대 위에서. 진짜 물리를 3D로 구현. 최신순.",
+"pt": "4 cm vs 1 m: a mesma gelatina, menor e maior, no mesmo palco. Física de verdade, renderizada em 3D. Os mais novos primeiro.",
+"tr": "4 cm vs 1 m: aynı jöle, küçük ve büyük, aynı sahnede. Gerçek fizik, 3D olarak işlendi. En yeniler önce.",
+"vi": "4 cm vs 1 m: cùng một miếng thạch, nhỏ và to, trên cùng một sân khấu. Vật lý thật, dựng hình 3D. Mới nhất lên đầu."
+},
 "Bounciness: Jelly Ball vs Steel Grate": {
 "ar": "الارتداد: كرة الجيلي ضد شبكة الفولاذ",
 "de": "Sprungkraft: Gelee-Kugel vs. Stahlgitter",
@@ -614,6 +628,20 @@
 "pt": "Mesma gelatina, mesmo palco, tamanho diferente: um cubo de gelatina encara uma fresta de 4 cm e depois outras cada vez maiores, até 1 m.",
 "tr": "Aynı jöle, aynı sahne, farklı boyut: bir jöle küp önce 4 cm'lik minik bir boşlukla karşılaşır, sonra 1 m'ye kadar giderek büyüyen boşluklarla.",
 "vi": "Cùng một khối thạch, cùng một sân khấu, khác kích thước: khối thạch đối đầu khe hở nhỏ 4 cm, rồi các khe lớn dần đến 1 m."
+},
+"Size Experiments": {
+"ar": "تجارب الحجم",
+"de": "Größenexperimente",
+"es": "Experimentos de tamaño",
+"fr": "Expériences de taille",
+"hi": "साइज़ एक्सपेरिमेंट",
+"id": "Eksperimen Ukuran",
+"it": "Esperimenti di dimensioni",
+"ja": "サイズ実験",
+"ko": "크기 실험",
+"pt": "Experimentos de tamanho",
+"tr": "Boyut Deneyleri",
+"vi": "Thí nghiệm kích thước"
 },
 "Softness Experiments": {
 "ar": "تجارب النعومة",
