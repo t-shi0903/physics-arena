@@ -13,6 +13,16 @@ whole new formats, on both channels.
   Shorts; then `performance()` decides whether it becomes an exploit format. Register a new 2D format there.
 
 ## Next candidates (from competitor research, research/COMPETITORS.md — take the top one that fits the channel)
+-1. 2D **material dig war "PICK A BLOCK"** (seen 2026-12-19: CornerClub, owner pick "このチャンネルいいかんじ"; their
+   pixel-material reels 7.5k / 11k = 2-4x their other formats): 4 teams = materials (GOLD / STONE / WOOD / IRON …,
+   our own pixel tiles, no Minecraft look or assets), each owns a quadrant of a breakable tile grid; each team's token
+   swings a tool and breaks enemy tiles, which become its own (territory_war-style live %); damage numbers pop on hits;
+   comeback = the smallest team's tool grows (visible size), last 30 % the grid shrinks / tools speed up. Frame 1:
+   "PICK A BLOCK" + the 4 materials = a prediction and a comment reason (qhook-compatible). Knobs for distinct.py:
+   material set, tool (pickaxe / hammer / drill), grid shape. Can also run with country teams for the league.
+5. 2D **weapon quadrants "WHO SURVIVES?"** (CornerClub 2.8-3.6k): 4 fighters with different weapons (range / sweep /
+   heavy / fast), HP bars + damage numbers, each fighter's background quadrant scales with its HP. Try first as a
+   sword_battle knob (mixed weapons) before a new module.
 1. ~~2D **rule duel**~~ -> built 2026-12-16 as `law_duel` (GROW / SPLIT / BUILD). Was: (seen: Boinkverse "Grow vs Split", 2026-12-16): each team follows a different growth law
    (grows on wall hit / splits in two / speeds up / eats / magnet), race to fill X % of the circle; the slow-starting
    exponential law overtakes late = built-in reversal. Live % bar per team with a goal tick. Knobs for distinct.py:

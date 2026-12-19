@@ -28,6 +28,10 @@ glance, words only for outcomes, one twist, every video clearly different, flag 
 ## Backlog of borrowed ideas (newest first)
 | date | from | idea (our version) | channel | status |
 |---|---|---|---|---|
+| 2026-12-19 | CornerClub (owner pick; IG reels: "PICK A BLOCK" pixel material teams 7.5k/11k = their best, "WHO SURVIVES?" 2.8-3.6k, neon maze 2.4-3.6k) | **Material dig war**: 4 material teams (gold/stone/wood/iron… our own pixel look) each own a quadrant of breakable tiles and dig into the others with a tool; tiles change owner, damage numbers; frame-1 "PICK A BLOCK" = prediction + comment | 2D | NEW_FORMATS next candidate #0 |
+| 2026-12-19 | CornerClub "WHO SURVIVES?" | **Weapon quadrants**: 4 fighters, each a different weapon (bow = range, sword, scythe = sweep, axe = heavy), HP bars + floating damage numbers, the background quadrant of each fighter grows/shrinks with its HP | 2D | NEW_FORMATS next candidate #5 (sword_battle knob first) |
+| 2026-12-19 | CornerClub | **Neon key/gate maze race**: 4 cubes race a neon maze, a colour gate opens only for its colour / after its key, crown at the goal | 2D marble | idea (marble_race LAYOUTS family) |
+| 2026-12-19 | CornerClub | **24/7 live stream** of the fights linked from bio/Shorts (watch hours + live tab). Note: streams > 12 h are not archived, and only public archived VOD watch time counts for YPP -> our version = rendered loops streamed in ≤ 11 h blocks | channel | owner decision (needs an always-on machine) |
 | 2026-12-18 | sanbonmatsu lab "Which color escapes first?" x5 (same title daily; 1,066 -> 776) | nothing new to copy for 2D (escape race / league / country battle royale = ours); lesson = same title + same format daily decays -> keeps our distinct rule | 2D | noted, no change |
 | 2026-12-18 | sanbonmatsu lab "How to build a parachute that won't kill you" (1,834, their best of 25) | **"build it so it survives"** framing for lab: sweep a design variable (canopy size, boat width, padding) until the payload survives, verdict at the end | 3D lab | idea, low priority (their n=1) |
 | 2026-12-17 | Ball Battle "100 Glass Floors, Power ×2" (113x median) | **Floor dive**: shared shaft of glass floors, breaking one doubles that ball's power (big number per ball), deeper floors thicker; first to the bottom | 2D | NEW_FORMATS next candidate #0 |
@@ -55,4 +59,5 @@ glance, words only for outcomes, one twist, every video clearly different, flag 
 |---|---|---|
 | 2026-12-16 | Boinkverse (1 video), competitor_watch 12-15, 18 channels listed | tracker built (pipeline/competitors.py), task scheduled, 7 backlog ideas, 2 NEW_FORMATS candidates |
 | 2026-12-17 | competitor_channels 12-17 (20 outliers), watch 12-15; no browser (titles/numbers only); 1 web search (thin) | 3 backlog rows: floor dive (2D candidate), side-count sweep (3D candidate), lever pick_title; no channel added/dropped (all 18 uploaded within 4 days; LastBallLeft / 3Ds Marble Show seen once only) |
+| 2026-12-19 | CornerClub (owner pick, IG screenshot only: youtube.com blocked in cloud, device offline; API data from the next daily run) | 4 backlog rows, NEW_FORMATS candidate #0 material dig war, added to competitors.json |
 | 2026-12-18 | sanbonmatsu lab (owner pick; added to competitors.json, 25 uploads via API, no browser) | 2 backlog rows, EXTERNAL round 2026-12-18 |

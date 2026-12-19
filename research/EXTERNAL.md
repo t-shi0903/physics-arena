@@ -89,3 +89,9 @@ in 2D ball battles and 3D physics experiments). Readers: planner (step 3), autop
 | # | outside claim | source (rel.) | our data | action |
 |---|---|---|---|---|
 | 1 | Shorts guides (2026) favour 15-30 s; shorter = higher completion. Competitor outliers this week are 9-25 s. | piktochart / opus.pro / metricool guides (C); competitor_channels 12-17 (A) | 12/17r (18 s, KO at 2.9 s) = 3.97x at 2 h, our first >1.5x in 20 | remake 12/22r; record seconds in comparisons |
+
+### Round 2026-12-19 (CornerClub, owner pick)
+| # | outside claim | source (rel.) | our data | action |
+|---|---|---|---|---|
+| 1 | CornerClub reels: material teams "PICK A BLOCK" 7.5k/11k vs weapon fights 2.8-3.6k and maze 2.4-3.6k: themed teams the viewer can pick + a frame-1 pick prompt beat plain colour fights | owner's IG screenshot (B, n=6) | our countries/colours Shorts ~1k floor; qhook test running | NEW_FORMATS candidate -1 material dig war |
+| 2 | Only public on-demand watch time counts for YPP; live streams that never become VODs give 0 h (streams > 12 h are not archived) | ppc.land on YouTube's YPP clarification (C, consistent with help center) | no live yet | 24/7 live idea -> stream in ≤ 11 h blocks; owner decision |
