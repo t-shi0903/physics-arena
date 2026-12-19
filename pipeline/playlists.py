@@ -64,6 +64,7 @@ DESCRIPTIONS = {
                    "Newest first.",
     "Floor Dive": "Floor dives: balls smash down a tower of numbered glass floors; every pane broken doubles the "
                   "breaker's power. First one out of the bottom wins. Newest first.",
+    "Block War": "Block wars: four materials mine each other's blocks with pickaxes; last place swings a golden pick. Most blocks at the buzzer wins. Pick a block before it starts!",
     "Law Duel": "Law duels: two sides, two different rules (grow, split or build on every bounce). First to fill "
                 "its share of the arena wins. Newest first.",
     "Bomb Tag": "Bomb tag in a physics arena: don't hold the bomb when it explodes. Newest first.",

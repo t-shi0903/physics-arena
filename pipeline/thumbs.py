@@ -182,6 +182,7 @@ SIM_HOOK = {
     "ring_escape": ["FIRST ONE OUT WINS!", "BREAK OUT OF 3 RINGS!", "WHO ESCAPES FIRST?"],
     "law_duel": ["WHICH RULE WINS?", "WHO FILLS IT FIRST?", "BIG VS MANY!"],
     "floor_dive": ["EVERY BREAK = POWER x2", "WHO BREAKS OUT FIRST?", "SMASH THROUGH THE GLASS!"],
+    "block_war": ["PICK A BLOCK!", "WHICH BLOCK WINS?", "LAST PLACE = GOLD PICK!"],
     "grand_prix_long": ["15 EVENTS. 1 CHAMPION", "EVERY COUNTRY. EVERY EVENT.", "WHO SURVIVES THE CUTS?"],
     "tournament_long": ["KNOCKOUT TOURNAMENT", "LOSE ONCE = OUT", "WHO TAKES THE CROWN?"],
 }
@@ -201,6 +202,7 @@ SIM_QUESTION = {
     "ring_escape": ["WHO ESCAPES FIRST?", "CAN ANYONE BREAK OUT?", "WHO GETS OUT FIRST?"],
     "law_duel": ["WHICH RULE WINS?", "WHICH LAW WINS?", "WHO FILLS IT FIRST?"],
     "floor_dive": ["WHO HITS THE BOTTOM FIRST?", "HOW FAST CAN IT SMASH DOWN?", "WHO BREAKS THROUGH?"],
+    "block_war": ["WHICH BLOCK WINS?", "PICK A BLOCK. WHO WINS?", "WHO TAKES THE MAP?"],
 }
 RULE_QUESTION = {"rule": {"comeback": "CAN LOSING MAKE YOU WIN?", "grow": "HOW BIG DOES IT GET?",
                           "revenge": "WHO GETS REVENGE?"}}

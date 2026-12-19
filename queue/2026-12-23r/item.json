@@ -1,48 +1,48 @@
 {
  "id": "2026-12-23r",
- "sim": "law_duel",
+ "sim": "block_war",
  "spec": {
-  "seed": 78837,
-  "n": 2,
-  "laws": [
-   "BUILD",
-   "GROW"
+  "seed": 97592,
+  "n": 4,
+  "participants": "materials",
+  "materials": [
+   "GOLD",
+   "DIAMOND",
+   "WOOD",
+   "STONE"
   ],
-  "goal": 0.28,
-  "participants": "colors",
-  "colors": [
-   "CYAN",
-   "RED"
-  ]
+  "final": "mega",
+  "grid": 20
  },
- "variant_key": "explore:law_duel:Build vs Grow: which law fills the arena?",
+ "variant_key": "explore:block_war:Gold, Diamond, Wood or Stone? Pick a block",
  "meta": {
-  "title": "Build vs Grow: which law fills the arena?",
+  "title": "Gold, Diamond, Wood or Stone? Pick a block",
   "tags": [
    "physics",
    "simulation",
    "satisfying",
-   "law duel",
-   "grow vs split",
-   "versus",
-   "1v1"
+   "pick a block",
+   "block battle",
+   "mining",
+   "territory"
   ],
-  "first_comment": "Bricks don't move. That's the whole plan.",
-  "thumb_text": "BUILD vs GROW"
+  "first_comment": "Last place gets the golden pickaxe. Being bad has never been this shiny.",
+  "thumb_text": "PICK A BLOCK"
  },
  "labels": {
-  "participants": "colors",
-  "group": "colors",
-  "n": 2,
-  "rule": "law_duel",
+  "participants": "materials",
+  "group": "materials",
+  "n": 4,
+  "rule": "block_war",
   "league": false,
   "role": "explore",
-  "format": "law_duel",
+  "format": "block_war",
   "source": "variety.py",
+  "final": "mega",
+  "grid": 20,
   "novelty": "new_format",
-  "hook": "number_hook+question",
-  "ending": "winner+question",
-  "laws": "BUILD+GROW"
+  "hook": "pick_prompt",
+  "ending": "winner+question"
  },
- "hypothesis": "新形式 law_duel（2026-12-15）: 1つの問い＋衝突ごとに動く数字（research 2026-12-14）。初動カーブと stayed を既存形式の中央値と比べ、勝てば実績枠へ"
+ "hypothesis": "新形式 block_war（2026-12-19, CornerClub の PICK A BLOCK 型＝相手の最多再生）: 素材チームを選ばせる＋ダメージ数字＋最下位の金ピッケル。初動カーブと stayed を既存形式の中央値と比べる"
 }

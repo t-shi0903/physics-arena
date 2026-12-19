@@ -60,6 +60,12 @@ FORMAT["floor_dive"] = {   # new format 2026-12-17
     "tags": ["#physics", "#simulation", "#glassfloors", "#satisfying", "#shorts"],
     "series": "Floor Dive",
 }
+FORMAT["block_war"] = {   # new format 2026-12-19
+    "phrase": "block battle",
+    "rule": "Four blocks, four corners of the map. Every cube swings a pickaxe at the other teams' blocks: two hits break a block and it becomes yours. The team in last place gets a golden pickaxe that breaks a block in one hit. In the final seconds the picks get stronger (MEGA PICK) or the edge of the map crumbles away (QUAKE). Most blocks at the buzzer wins.",
+    "tags": ["#physics", "#simulation", "#pickablock", "#satisfying", "#shorts"],
+    "series": "Block War",
+}
 FORMAT["tournament_long"] = {
     "phrase": "knockout physics tournament",
     "rule": "Every match is a brand-new physics simulation (sword duels and marble races), best of 3, so any match can turn around.",
@@ -105,8 +111,9 @@ def _who(item, render):
     if not names and spec.get("colors"):
         names = [c.upper() for c in spec["colors"]]
     n = len(names) or spec.get("n") or item.get("labels", {}).get("n") or 0
-    noun = "country" if is_c else "color"
-    plural = "countries" if is_c else "colors"
+    mat = spec.get("participants") == "materials"   # block_war (2026-12-19): teams are blocks, not colours
+    noun = "country" if is_c else ("block" if mat else "color")
+    plural = "countries" if is_c else ("blocks" if mat else "colors")
     shown = [countries.pretty(x) if is_c else x.title() for x in names]
     if len(shown) == 2:
         who = f"{shown[0]} vs {shown[1]}"

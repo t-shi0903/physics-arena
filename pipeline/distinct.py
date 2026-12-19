@@ -72,6 +72,8 @@ def cond(item):
                 t.add(f"{k}:" + _bucket(s[k], base))
     elif sim == "floor_dive":   # power multiplier per break and tower height change the race (2026-12-17)
         t |= {f"mult:{int(s.get('mult', 2))}", f"floors:{int(s.get('floors', 8))}"}
+    elif sim == "block_war":   # the finale (MEGA pick / QUAKE) and block size change the game; materials do not
+        t |= {"final:" + str(s.get("final", "mega")), f"grid:{int(s.get('grid', 20))}"}
     elif sim == "law_duel":
         t.add("laws:" + "+".join(sorted(s.get("laws") or ["GROW", "SPLIT"])))   # which pair of laws; sides/goal do not count
     elif sim == "marble_race":

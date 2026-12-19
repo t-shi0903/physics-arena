@@ -251,7 +251,7 @@ ROLE_BY_SLOT = {"p": "exploit", "q": "series", "r": "explore", "s": "exploit"}
 SERIES_SIMS = ("marble_race", "bomb_tag", "sword_battle", "territory_war", "shrinking_arena", "ring_escape", "floor_dive")   # league-capable sims this file can build (territory_war:
 # the planner queues it by hand); n >= 6 so most of the 12-country roster plays each matchday
 EXPLOIT_SIMS = ("sword_battle", "shrinking_arena", "bomb_tag", "marble_race", "territory_war",
-                "clone_clash", "ring_escape", "law_duel", "floor_dive")   # sims this file can re-make
+                "clone_clash", "ring_escape", "law_duel", "floor_dive", "block_war")   # sims this file can re-make
 COLOR_PAIRS = [("GREEN", "PURPLE"), ("ORANGE", "CYAN"), ("YELLOW", "PINK"), ("RED", "GREEN"), ("BLUE", "ORANGE"),
                ("PURPLE", "YELLOW"), ("CYAN", "RED"), ("PINK", "LIME")]
 EXPLOIT_JOKES = {
@@ -316,7 +316,17 @@ NEW_SIMS = {
                   "Window cleaners hate this one trick.", "Power doubles. Patience does not."],
         "tags": ["glass floors", "power x2", "race"],
     },
+    "block_war": {   # 2026-12-19: material teams mine each other's blocks; last place swings a gold pick (CornerClub idea)
+        "titles_m": ["Pick a block: {M}?", "{M}: which block takes the map?", "Pick one: {M}?",
+                     "4 blocks, 1 map. {M}?", "Which block wins? {M}?", "{M}? Most blocks at the buzzer wins"],
+        "jokes": ["Last place gets the golden pickaxe. Being bad has never been this good.",
+                  "Two hits per block. Unless you are losing. Then one.",
+                  "Every block is somebody's home. Not for long.", "The quake doesn't care who was winning.",
+                  "Mining is just stealing with extra steps.", "Somebody's pick is about to get very shiny."],
+        "tags": ["pick a block", "block battle", "mining", "territory"],
+    },
 }
+BLOCK_CONDS = [("mega", 20), ("quake", 14), ("quake", 20), ("mega", 14)]   # (final, grid) = the condition (distinct.py)
 FLOOR_CONDS = [(2, 8), (10, 6), (2, 10), (10, 8), (2, 6)]   # (mult, floors) = the condition (distinct.py)
 LAW_VERB = {"GROW": ("grows", "grow"), "SPLIT": ("splits", "split"), "BUILD": ("builds", "build")}
 LAW_PAIRS = [("GROW", "SPLIT"), ("GROW", "BUILD"), ("SPLIT", "BUILD")]
@@ -351,6 +361,30 @@ def make_new(item_id, sim, rng, titles, comments, role="explore"):
         spec.update(laws=[la, lb], goal=0.28)
         law = {"A": la.title(), "B": lb.title(), "la": la.lower(), "lb": lb.lower(), "va": LAW_VERB[la][0],
                "vb": LAW_VERB[lb][0], "g": 28}
+    if sim == "block_war":   # teams are materials, not colours or countries (viewers pick a block)
+        import block_war
+        used = [(it.get("spec", {}).get("final", "mega"), int(it.get("spec", {}).get("grid", 20)))
+                for _, it in _items() if it.get("sim") == "block_war"]
+        fin, G = sorted(BLOCK_CONDS, key=lambda c: (used.count(c), BLOCK_CONDS.index(c)))[0]
+        mats = rng.choice(block_war.SETS)
+        spec = {"seed": seed, "n": 4, "participants": "materials", "materials": list(mats), "final": fin, "grid": G}
+        M = ", ".join(m.title() for m in mats[:3]) + " or " + mats[3].title()
+        opts = [t.format(M=M) for t in cfg["titles_m"] if t.format(M=M) not in titles]
+        jokes = [j for j in cfg["jokes"] if j not in comments]
+        if not opts or not jokes:
+            return None
+        title = rng.choice(opts)
+        it = {"id": item_id, "sim": sim, "spec": spec, "variant_key": f"{role}:{sim}:{title}",
+              "meta": {"title": title, "tags": ["physics", "simulation", "satisfying"] + cfg["tags"],
+                       "first_comment": rng.choice(jokes), "thumb_text": "PICK A BLOCK"},
+              "labels": {"participants": "materials", "group": "materials", "n": 4, "rule": sim, "league": False,
+                         "role": role, "format": sim, "source": "variety.py", "final": fin, "grid": G,
+                         "novelty": "new_format" if role == "explore" else "exploit",
+                         "hook": "pick_prompt", "ending": "winner+question"},
+              "hypothesis": ("新形式 block_war（2026-12-19, CornerClub の PICK A BLOCK 型＝相手の最多再生）: 素材チームを"
+                             "選ばせる＋ダメージ数字＋最下位の金ピッケル。初動カーブと stayed を既存形式の中央値と比べる")}
+        comments.add(it["meta"]["first_comment"])
+        return it
     if grp == "colors":
         if sim in ("clone_clash", "law_duel"):
             a, b = rng.choice(COLOR_PAIRS)
