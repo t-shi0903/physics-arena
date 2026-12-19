@@ -14,11 +14,13 @@
    "key": "drop",
    "kind": "drop",
    "rr": "starts-pace-likesub-2026-12-12",
-   "evidence": "直近6本の比の中央値 0.46（普段=1.0）",
-   "state": "resolved",
+   "evidence": "直近6本の比の中央値 0.55（普段=1.0）",
+   "state": "open",
    "first_seen": "2026-12-14T09:42:22.418021+00:00",
-   "tests": [],
-   "last_seen": "2026-12-15T12:55:50.968147+00:00"
+   "tests": [
+    "start_style"
+   ],
+   "last_seen": "2026-12-19T11:46:04.916391+00:00"
   },
   "plateau": {
    "key": "plateau",
@@ -28,7 +30,7 @@
    "state": "open",
    "first_seen": "2026-12-14T09:42:22.418021+00:00",
    "tests": [],
-   "last_seen": "2026-12-19T11:17:57.269398+00:00"
+   "last_seen": "2026-12-19T11:46:04.916391+00:00"
   },
   "run": {
    "key": "run",
@@ -47,31 +49,95 @@
    "evidence": "描画版 effects-to-end-2026-12-16 で不調 2/4（それ以前は 3/39）→ この版で入った変更を疑う（git log -S 'effects-to-end-2026-12-16' で中身を確認し、1要素ずつ ON/OFF の A/B で確かめる）",
    "state": "open",
    "first_seen": "2026-12-18T19:45:21.970793+00:00",
-   "tests": [],
+   "tests": [
+    "loop_end"
+   ],
    "last_seen": "2026-12-19T11:17:57.269398+00:00"
   }
  },
  "tests": {
   "cold_open": {
-   "state": "running",
+   "state": "decided",
    "started": "2026-12-14T09:00:00+00:00",
    "slot": 0,
-   "incident": "batch:starts-pace-likesub-2026-12-12"
+   "incident": "batch:starts-pace-likesub-2026-12-12",
+   "winner": "on",
+   "decided": "2026-12-19T11:46:04.916391+00:00",
+   "why": "各6本で差なし → 既定のまま",
+   "arms": {
+    "off": [
+     "2026-12-15p:OK",
+     "2026-12-17p:OK",
+     "2026-12-17r:OK",
+     "2026-12-18q:OK",
+     "2026-12-19p:OK",
+     "2026-12-19r:OK"
+    ],
+    "on": [
+     "2026-12-15r:OK",
+     "2026-12-16p:OK",
+     "2026-12-16r:OK",
+     "2026-12-18r:STALL",
+     "2026-12-19q:STALL",
+     "2026-12-20p:OK"
+    ]
+   }
   },
   "outro": {
-   "state": "running",
+   "state": "decided",
    "started": "2026-12-14T09:40:00+00:00",
    "slot": 1,
-   "incident": "plateau"
+   "incident": "plateau",
+   "winner": "long",
+   "decided": "2026-12-19T11:46:04.916391+00:00",
+   "why": "各6本で差なし → 既定のまま",
+   "arms": {
+    "long": [
+     "2026-12-15p:OK",
+     "2026-12-15r:OK",
+     "2026-12-16p:OK",
+     "2026-12-17p:OK",
+     "2026-12-19p:OK",
+     "2026-12-19q:STALL"
+    ],
+    "short": [
+     "2026-12-16r:OK",
+     "2026-12-17r:OK",
+     "2026-12-18q:OK",
+     "2026-12-18r:STALL",
+     "2026-12-19r:OK",
+     "2026-12-20p:OK"
+    ]
+   }
   },
   "qhook": {
    "state": "running",
    "started": "2026-12-19T03:00:00+00:00",
    "slot": 2,
    "incident": "owner-2026-12-19"
+  },
+  "loop_end": {
+   "state": "running",
+   "started": "2026-12-19T11:46:04.916391+00:00",
+   "slot": 0,
+   "incident": "batch:effects-to-end-2026-12-16"
+  },
+  "start_style": {
+   "state": "running",
+   "started": "2026-12-19T11:46:04.916391+00:00",
+   "slot": 1,
+   "incident": "drop"
   }
  },
- "todo": [],
+ "todo": [
+  {
+   "incident": "plateau",
+   "kind": "plateau",
+   "since": "2026-12-19T11:46:04.916391+00:00",
+   "evidence": "直近20本で普段の1.5倍を超えた動画なし（最大 1.1）",
+   "tested": []
+  }
+ ],
  "withdraw": [],
  "log": [
   "2026-12-14T09:42+00:00 新しい不調 batch:starts-pace-likesub-2026-12-12: 描画版 starts-pace-likesub-2026-12-12 で不調 4/5（それ以前は 2/23）→ この版で入った変更を疑う（git log -S 'starts-pace-likesub-2026-12-12' で中身を確認し、1要素ずつ ON/OFF の A/B で確かめる）",
@@ -81,6 +147,12 @@
   "2026-12-17T09:14+00:00 解消 batch:starts-pace-likesub-2026-12-12（48時間検出されず）",
   "2026-12-17T13:04+00:00 解消 drop（48時間検出されず）",
   "2026-12-17T13:14+00:00 解消 run（48時間検出されず）",
-  "2026-12-18T19:45+00:00 新しい不調 batch:effects-to-end-2026-12-16: 描画版 effects-to-end-2026-12-16 で不調 2/3（それ以前は 3/39）→ この版で入った変更を疑う（git log -S 'effects-to-end-2026-12-16' で中身を確認し、1要素ずつ ON/OFF の A/B で確かめる）"
+  "2026-12-18T19:45+00:00 新しい不調 batch:effects-to-end-2026-12-16: 描画版 effects-to-end-2026-12-16 で不調 2/3（それ以前は 3/39）→ この版で入った変更を疑う（git log -S 'effects-to-end-2026-12-16' で中身を確認し、1要素ずつ ON/OFF の A/B で確かめる）",
+  "2026-12-19T11:46+00:00 不調が再発 drop",
+  "2026-12-19T11:46+00:00 A/B cold_open 決着 → on（各6本で差なし → 既定のまま）",
+  "2026-12-19T11:46+00:00 A/B outro 決着 → long（各6本で差なし → 既定のまま）",
+  "2026-12-19T11:46+00:00 batch:effects-to-end-2026-12-16 に対して A/B 開始: loop_end（最後の0.35秒を冒頭にクロスフェードして継ぎ目なくループ（pipeline/loopend.py、外部:APV>100%））",
+  "2026-12-19T11:46+00:00 drop に対して A/B 開始: start_style（開始演出のローテーション（engine.START_STYLES）vs 従来の中央バースト）",
+  "2026-12-19T11:46+00:00 plateau: 試せるスイッチが残っていない → Claude の分析待ち（AUTOPILOT.md）"
  ]
 }
