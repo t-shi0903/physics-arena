@@ -601,6 +601,20 @@
 "tr": "3D Fizik Laboratuvarı",
 "vi": "Phòng Thí Nghiệm Vật Lý 3D"
 },
+"Same jelly, same stage, different size: a jelly cube meets a carpet of steel balls at 4 cm, then bigger and bigger up to 1 m.": {
+"ar": "الهلام نفسه والمسرح نفسه، والحجم مختلف: مكعب هلام بطول 4 سم يلتقي بسجادة من كرات الفولاذ، ثم يزداد حجمه تدريجياً حتى متر واحد.",
+"de": "Gleiche Gelee, gleiche Bühne, andere Größe: ein Gelee-Würfel trifft bei 4 cm auf einen Teppich aus Stahlkugeln, dann immer größer bis 1 m.",
+"es": "Misma gelatina, mismo escenario, distinto tamaño: un cubo de gelatina se encuentra con una alfombra de bolas de acero a 4 cm, y luego cada vez más grande hasta 1 m.",
+"fr": "Même gelée, même décor, taille différente : un cube de gelée rencontre un tapis de billes d'acier à 4 cm, puis de plus en plus grand jusqu'à 1 m.",
+"hi": "वही जेली, वही मंच, बस आकार अलग: 4 सेमी का जेली क्यूब स्टील की गेंदों के कालीन से टकराता है, फिर धीरे-धीरे 1 मीटर तक बड़ा होता जाता है।",
+"id": "Jeli yang sama, panggung yang sama, ukuran berbeda: kubus jeli bertemu karpet bola baja di 4 cm, lalu makin besar sampai 1 m.",
+"it": "Stessa gelatina, stesso palco, dimensioni diverse: un cubo di gelatina incontra un tappeto di sfere d'acciaio a 4 cm, poi sempre più grande fino a 1 m.",
+"ja": "同じゼリー、同じステージ、サイズだけ違う：4cmのゼリーキューブが鋼鉄ボールの絨毯に挑み、そこから1mまでどんどん大きくなる。",
+"ko": "같은 젤리, 같은 무대, 크기만 다르다: 4cm 젤리 큐브가 강철 구슬 카펫과 만나고, 그 뒤로 점점 커져 1m까지!",
+"pt": "Mesma gelatina, mesmo palco, tamanho diferente: um cubo de gelatina encontra um tapete de bolas de aço com 4 cm, depois cada vez maior até 1 m.",
+"tr": "Aynı jöle, aynı sahne, farklı boyut: 4 cm'lik bir jöle küp çelik bilye halısıyla karşılaşır, sonra 1 m'ye kadar giderek büyür.",
+"vi": "Cùng một loại thạch, cùng một sân khấu, khác kích cỡ: khối thạch 4 cm gặp thảm bi thép, rồi ngày càng to hơn đến 1 m."
+},
 "Same jelly, same stage, different size: a jelly cube meets a steel grate at 4 cm, then bigger and bigger up to 1 m.": {
 "ar": "نفس الهلام، نفس المسرح، حجم مختلف: مكعب هلام بطول 4 سم يصطدم بشبكة فولاذية، ثم يكبر أكثر فأكثر حتى يصل إلى 1 م.",
 "de": "Gleiche Gelatine, gleiche Bühne, andere Größe: Ein Gelatinewürfel trifft mit 4 cm auf ein Stahlgitter, dann wird er immer größer, bis zu 1 m.",
@@ -880,6 +894,20 @@
 "pt": "Experimentos de rotação",
 "tr": "Dönüş Deneyleri",
 "vi": "Thí nghiệm quay"
+},
+"Tiny vs Giant Jelly Cube on a Carpet of Steel Balls": {
+"ar": "مكعب هلام صغير ضد عملاق على سجادة من كرات الفولاذ",
+"de": "Winziger vs Riesiger Gelee-Würfel auf einem Teppich aus Stahlkugeln",
+"es": "Gelatina pequeña vs Cubo gigante sobre una alfombra de bolas de acero",
+"fr": "Petit cube de gelée vs Géant sur un tapis de billes d'acier",
+"hi": "छोटा बनाम विशाल जेली क्यूब, स्टील की गेंदों के कालीन पर",
+"id": "Jeli Kecil vs Kubus Raksasa di Atas Karpet Bola Baja",
+"it": "Cubo di gelatina piccolo vs gigante su un tappeto di sfere d'acciaio",
+"ja": "小さいゼリーキューブ vs 巨大ゼリーキューブ、鋼鉄ボールの絨毯の上で",
+"ko": "작은 젤리 큐브 vs 거대 젤리 큐브, 강철 구슬 카펫 위에서",
+"pt": "Gelatina pequena vs Cubo gigante sobre um tapete de bolas de aço",
+"tr": "Küçük vs Dev Jöle Küp, Çelik Bilyeler Halısının Üstünde",
+"vi": "Khối thạch nhỏ vs Khối thạch khổng lồ trên thảm bi thép"
 },
 "What 1000% Softness Does to a Ball on a Table Edge": {
 "ar": "ماذا يفعل ليونة 1000% بكرة على حافة طاولة",
