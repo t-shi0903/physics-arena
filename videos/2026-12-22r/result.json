@@ -1,0 +1,140 @@
+{
+ "id": "2026-12-22r",
+ "posted_at": "2026-12-20T17:47:00+00:00",
+ "uploaded_at": "2026-12-19T06:17:16.498388+00:00",
+ "render": {
+  "duration": 23.25,
+  "winner": "CANADA",
+  "participants": [
+   "CANADA",
+   "SWEDEN",
+   "FRANCE",
+   "GERMANY",
+   "USA"
+  ],
+  "ranking": [
+   "CANADA",
+   "SWEDEN",
+   "FRANCE",
+   "USA",
+   "GERMANY"
+  ],
+  "places_visible": 5,
+  "place_times": [
+   16.45,
+   17.16,
+   18.18,
+   19.4
+  ],
+  "decided_t": 19.4,
+  "lead_changes": 6,
+  "breaks": 34,
+  "world_check": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 1272
+  },
+  "contact_sheet": "/home/runner/work/physics-arena/physics-arena/out/2026-12-22r.mp4.sheet.png",
+  "spec": {
+   "seed": 60691,
+   "n": 5,
+   "mult": 2,
+   "floors": 8,
+   "panes": 5,
+   "participants": "countries",
+   "countries": [
+    "CA",
+    "SE",
+    "FR",
+    "DE",
+    "US"
+   ],
+   "_ab": {
+    "cold_open_ab": "on",
+    "outro_ab": "short",
+    "qhook_ab": "q16"
+   },
+   "outro": "short",
+   "hook_style": "question",
+   "short_cut": true,
+   "_tuned": {
+    "end_t": 19.4,
+    "max_quiet": 4.45,
+    "pacing_ok": true,
+    "max_no_hit": 0.27,
+    "climax_ratio": 1.25,
+    "climax_ok": true,
+    "lead_changes": 6,
+    "breaks": 34,
+    "places_decided": 5
+   }
+  },
+  "sanity": {
+   "ok": true,
+   "problems": [],
+   "max_speed": 1272,
+   "winner_t": 16.449999999999388,
+   "end_t": 19.395833333332554,
+   "max_quiet": 4.45,
+   "pacing_ok": true,
+   "max_no_hit": 0.27,
+   "climax_ratio": 1.25,
+   "climax_ok": true,
+   "lead_changes": 6,
+   "breaks": 34,
+   "places_decided": 5
+  },
+  "layout_audit": {},
+  "cold_open": {
+   "seconds": 1.25,
+   "from": 10.28,
+   "headline": "POWER x2 PER FLOOR",
+   "source": "custom",
+   "twist_shown": null,
+   "moment": "escape",
+   "slow_motion": true
+  },
+  "render_rules": "places-shown-2026-12-18"
+ },
+ "scheduled": true,
+ "youtube": {
+  "video_id": "f0NJH1zQRLQ",
+  "status": {
+   "uploadStatus": "uploaded",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-20T17:47:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false
+  },
+  "title": "5 flags vs 8 glass floors: power x2"
+ },
+ "thumb_test": {
+  "kind": "short",
+  "arms": [
+   "hook",
+   "closeup"
+  ],
+  "current": "hook",
+  "log": [],
+  "hook": {
+   "headline": "POWER x2 PER FLOOR",
+   "kicker": null,
+   "source": "custom"
+  },
+  "files": {
+   "hook": "thumbs/hook.jpg",
+   "action": "thumbs/action.jpg",
+   "closeup": "thumbs/closeup.jpg"
+  }
+ },
+ "thumbnail": {
+  "ok": true
+ },
+ "pending": [
+  "first_comment",
+  "playlist",
+  "social"
+ ]
+}

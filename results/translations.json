@@ -1161,6 +1161,34 @@
 "tr": "4. 🇸🇪 İsveç 21 puan",
 "vi": "4. 🇸🇪 Thụy Điển 21 điểm"
 },
+"5 countries in a glass floor dive. Which country wins? Pick yours before the start!": {
+"ar": "5 دول في سقوط عبر طوابق زجاجية. أي دولة ستفوز؟ اختر دولتك قبل البداية!",
+"de": "5 Länder in einem Glasetagen-Sturz. Welches Land gewinnt? Wähle deins, bevor es losgeht!",
+"es": "5 países en una caída por pisos de cristal. ¿Qué país gana? ¡Elige el tuyo antes del inicio!",
+"fr": "5 pays dans une chute à travers des étages de verre. Quel pays gagnera ? Choisissez le vôtre avant le départ !",
+"hi": "कांच की मंज़िलों से गिरने में 5 देश। कौन सा देश जीतेगा? शुरू होने से पहले अपना चुनें!",
+"id": "5 negara dalam aksi terjun lantai kaca. Negara mana yang menang? Pilih jagoanmu sebelum mulai!",
+"it": "5 paesi in una caduta tra piani di vetro. Quale paese vince? Scegli il tuo prima della partenza!",
+"ja": "ガラスの床を落下する5カ国。どの国が勝つ？スタート前に応援する国を選ぼう！",
+"ko": "유리 바닥을 떨어지는 5개국. 어느 나라가 이길까? 시작 전에 응원할 나라를 고르세요!",
+"pt": "5 países em uma queda pelos andares de vidro. Qual país vence? Escolha o seu antes da largada!",
+"tr": "Cam katlardan düşüşte 5 ülke. Hangi ülke kazanacak? Başlamadan önce kendi ülkeni seç!",
+"vi": "5 quốc gia cùng rơi qua các tầng kính. Quốc gia nào thắng? Chọn đội của bạn trước khi bắt đầu!"
+},
+"5 flags vs 8 glass floors: power x2": {
+"ar": "5 أعلام ضد 8 طوابق زجاجية: القوة x2",
+"de": "5 Flaggen vs 8 Glasetagen: Kraft x2",
+"es": "5 banderas vs 8 pisos de cristal: poder x2",
+"fr": "5 drapeaux contre 8 étages de verre : puissance x2",
+"hi": "5 झंडे vs 8 कांच की मंज़िलें: पावर x2",
+"id": "5 bendera vs 8 lantai kaca: kekuatan x2",
+"it": "5 bandiere vs 8 piani di vetro: potenza x2",
+"ja": "旗5つ vs ガラスの床8枚：パワー×2",
+"ko": "깃발 5개 vs 유리 바닥 8층: 파워 x2",
+"pt": "5 bandeiras vs 8 andares de vidro: poder x2",
+"tr": "5 bayrak vs 8 cam kat: güç x2",
+"vi": "5 lá cờ vs 8 tầng kính: sức mạnh x2"
+},
 "5. 🇦🇹 Austria 12 pts": {
 "ar": "5. 🇦🇹 النمسا 12 نقطة",
 "de": "5. 🇦🇹 Österreich 12 Pkt.",
@@ -2336,6 +2364,20 @@
 "pt": "AZUL vs LARANJA: cada golpe faz a espada crescer!",
 "tr": "MAVİ vs TURUNCU: her vuruşta kılıç büyüyor!",
 "vi": "XANH vs CAM: mỗi cú đánh lại làm thanh kiếm to thêm!"
+},
+"Balls start at the top of a glass tower. Every hit takes the ball's power off the glass pane it lands on; the ball that breaks a pane doubles its power (or x10) and drops through, anyone else on it drops too with no bonus. Deeper glass is thicker, so the leader stalls and the pack catches up. First ball through the gold bottom floor wins. Every frame is computed by real physics code. Nothing is scripted or edited.": {
+"ar": "تبدأ الكرات من قمة برج زجاجي. كل اصطدام يسلب الكرة قوتها من اللوح الزجاجي الذي تهبط عليه؛ الكرة التي تكسر اللوح تضاعف قوتها (أو x10) وتخترقه، ومن يكون على اللوح نفسه يسقط معها دون مكافأة. الزجاج في الأسفل أكثر سمكًا، لذا يتباطأ المتصدر ويلحق به الباقون. أول كرة تعبر الطابق الذهبي في الأسفل تفوز. كل إطار محسوب بكود فيزيائي حقيقي. لا يوجد أي سيناريو أو تعديل.",
+"de": "Die Kugeln starten oben an einem Glasturm. Jeder Treffer nimmt der Kugel die Kraft der Glasscheibe, auf der sie landet; die Kugel, die eine Scheibe zerbricht, verdoppelt ihre Kraft (oder x10) und fällt durch, und jede andere auf dieser Scheibe fällt ebenfalls, ohne Bonus. Tieferes Glas ist dicker, daher bremst der Führende ab und das Feld holt auf. Die erste Kugel durch die goldene Bodenetage gewinnt. Jedes Bild wird von echtem Physikcode berechnet. Nichts ist geskriptet oder bearbeitet.",
+"es": "Las bolas empiezan en la punta de una torre de cristal. Cada golpe le quita a la bola el poder del panel de cristal donde cae; la bola que rompe un panel duplica su poder (o x10) y cae, y cualquiera que también caiga en él cae sin bonus. El cristal del fondo es más grueso, así que el líder se frena y el resto la alcanza. Gana la primera bola que atraviese el piso dorado de abajo. Cada cuadro lo calcula código de física real. Nada está guionado ni editado.",
+"fr": "Les billes démarrent au sommet d'une tour de verre. Chaque impact retire à la bille la puissance de la vitre sur laquelle elle tombe ; la bille qui brise une vitre double sa puissance (ou x10) et traverse, et toute autre bille sur cette vitre tombe aussi, sans bonus. Le verre est plus épais en profondeur, donc le leader ralentit et le peloton revient. La première bille à traverser l'étage doré du bas gagne. Chaque image est calculée par un vrai code de physique. Rien n'est scripté ni monté.",
+"hi": "गेंदें कांच के टावर की चोटी से शुरू होती हैं। हर टक्कर गेंद की ताकत उस कांच की पट्टी से ले लेती है जिस पर वह गिरती है; जो गेंद पट्टी तोड़ती है उसकी ताकत दोगुनी (या x10) हो जाती है और वह नीचे निकल जाती है, और उस पर मौजूद बाकी गेंदें भी बिना बोनस के गिर जाती हैं। नीचे का कांच ज़्यादा मोटा होता है, इसलिए आगे वाला धीमा पड़ता है और बाकी पीछे से आ जाते हैं। सबसे नीचे की सुनहरी मंज़िल से पहले निकलने वाली गेंद जीतती है। हर फ़्रेम असली फ़िज़िक्स कोड से गिना जाता है। कुछ भी स्क्रिप्ट या एडिट नहीं है।",
+"id": "Bola-bola dimulai dari puncak menara kaca. Setiap benturan menguras kekuatan bola dari panel kaca tempat ia mendarat; bola yang memecahkan panel melipatgandakan kekuatannya (atau x10) dan jatuh tembus, dan siapa pun yang ada di panel itu ikut jatuh tanpa bonus. Kaca di bagian bawah lebih tebal, jadi pemimpin melambat dan rombongan menyusul. Bola pertama yang menembus lantai emas paling bawah menang. Setiap frame dihitung oleh kode fisika sungguhan. Tidak ada skrip atau editan.",
+"it": "Le palline partono dalla cima di una torre di vetro. Ogni colpo toglie alla pallina la potenza della lastra su cui atterra; la pallina che rompe una lastra raddoppia la sua potenza (o x10) e cade, e chiunque altro su quella lastra cade con lei, senza bonus. Il vetro più in profondità è più spesso, quindi il leader rallenta e il gruppo lo raggiunge. Vince la prima pallina che attraversa il piano dorato in fondo. Ogni fotogramma è calcolato da codice di fisica reale. Niente è scriptato o modificato.",
+"ja": "ボールはガラスのタワーの頂上からスタート。衝突するたびに、着地したガラス板からボールのパワーが奪われる。板を割ったボールはパワーが2倍（または×10）になって突き抜け、同じ板にいた他のボールも、ボーナスなしで一緒に落ちる。下の方のガラスほど厚いので、先頭は失速し、後続が追いつく。一番下の金色の床を最初に抜けたボールが勝ち。全フレームは本物の物理演算コードで計算。スクリプトも編集もなし。",
+"ko": "공이 유리 탑 꼭대기에서 출발합니다. 부딪힐 때마다 공이 떨어진 유리판에서 파워가 빠져나가고, 유리판을 깬 공은 파워가 두 배(또는 x10)가 되어 통과하며, 같은 판에 있던 다른 공도 보너스 없이 함께 떨어집니다. 아래쪽 유리일수록 두꺼워서 선두는 느려지고 나머지가 따라잡습니다. 맨 아래 금색 바닥을 가장 먼저 통과한 공이 우승합니다. 모든 프레임은 실제 물리 코드로 계산됩니다. 스크립트나 편집은 없습니다.",
+"pt": "As bolas começam no topo de uma torre de vidro. Cada batida tira o poder da bola da placa de vidro em que ela cai; a bola que quebra uma placa dobra o seu poder (ou x10) e cai, e qualquer outra que estiver nela também cai, sem bônus. O vidro mais fundo é mais grosso, então o líder desacelera e o pelotão alcança. Vence a primeira bola que atravessar o andar dourado lá embaixo. Cada quadro é calculado por código de física real. Nada é roteirizado ou editado.",
+"tr": "Toplar cam bir kulenin tepesinden başlar. Her çarpışma, topun indiği cam panelden gücünü alır; paneli kıran top gücünü iki katına (ya da x10) çıkarıp geçer, aynı panelde olan diğer toplar da bonussuz düşer. Alt camlar daha kalındır, bu yüzden lider yavaşlar ve grup yetişir. En alttaki altın kata ilk ulaşan top kazanır. Her kare gerçek fizik koduyla hesaplanır. Hiçbir şey senaryolu ya da düzenlenmiş değildir.",
+"vi": "Các quả bóng bắt đầu từ đỉnh tháp kính. Mỗi va chạm làm quả bóng mất sức mạnh từ tấm kính nó rơi xuống; quả bóng làm vỡ tấm kính sẽ nhân đôi sức mạnh (hoặc x10) và xuyên qua, còn ai khác trên tấm đó cũng rơi theo mà không có thưởng. Kính phía dưới dày hơn nên người dẫn đầu chậm lại và cả nhóm đuổi kịp. Quả bóng đầu tiên xuyên qua tầng vàng dưới cùng sẽ thắng. Mỗi khung hình đều được tính bằng mã vật lý thực. Không có kịch bản hay chỉnh sửa."
 },
 "Balls start inside three spinning rings of numbered bricks. Every hit takes one off a brick; at 0 it breaks and leaves a gap for everyone. The further behind a ball is, the faster it flies. First one out of all three rings wins. Every frame is computed by real physics code. Nothing is scripted or edited.": {
 "ar": "تبدأ الكرات داخل ثلاث حلقات دوارة من طوب مرقّم. كل اصطدام ينقص رقمًا من الطوبة؛ عند الصفر تنكسر وتفتح ثغرة للجميع. كلما تأخرت الكرة أكثر، انطلقت أسرع. الكرة الأولى التي تخرج من الحلقات الثلاث الفوز لها. كل إطار محسوب بكود فيزياء حقيقي. لا شيء مُعدّ مسبقًا أو معدّل.",
@@ -5249,6 +5291,20 @@
 "tr": "▶️ Benzer içerikler: kanaldaki Klon Savaşı oynatma listesi.",
 "vi": "▶️ Video tương tự: danh sách phát Cuộc chiến nhân bản trên kênh."
 },
+"▶️ More like this: the Floor Dive playlist on the channel.": {
+"ar": "▶️ المزيد من هذا النوع: قائمة تشغيل Floor Dive على القناة.",
+"de": "▶️ Mehr davon: die Floor-Dive-Playlist auf dem Kanal.",
+"es": "▶️ Más como esto: la lista de reproducción Floor Dive del canal.",
+"fr": "▶️ Plus de vidéos comme celle-ci : la playlist Floor Dive de la chaîne.",
+"hi": "▶️ ऐसे और वीडियो: चैनल की Floor Dive प्लेलिस्ट।",
+"id": "▶️ Lebih banyak yang seperti ini: playlist Floor Dive di channel.",
+"it": "▶️ Altri così: la playlist Floor Dive del canale.",
+"ja": "▶️ 似た動画はこちら：チャンネルのFloor Diveプレイリスト。",
+"ko": "▶️ 비슷한 영상 더 보기: 채널의 Floor Dive 재생목록.",
+"pt": "▶️ Mais assim: a playlist Floor Dive do canal.",
+"tr": "▶️ Bunlara benzer daha fazlası: kanalın Floor Dive oynatma listesi.",
+"vi": "▶️ Xem thêm: danh sách phát Floor Dive của kênh."
+},
 "▶️ More like this: the Marble Races playlist on the channel.": {
 "ar": "▶️ المزيد من هذا النوع: قائمة تشغيل Marble Races على القناة.",
 "de": "▶️ Mehr davon: die Marble-Races-Playlist auf dem Kanal.",
@@ -5430,6 +5486,20 @@
 "pt": "🌍 Neste: 🇧🇪 Bélgica, 🇳🇴 Noruega, 🇸🇪 Suécia, 🇵🇱 Polônia, 🇫🇷 França, 🇩🇪 Alemanha, 🇮🇪 Irlanda, 🇦🇹 Áustria",
 "tr": "🌍 Bu videoda: 🇧🇪 Belçika, 🇳🇴 Norveç, 🇸🇪 İsveç, 🇵🇱 Polonya, 🇫🇷 Fransa, 🇩🇪 Almanya, 🇮🇪 İrlanda, 🇦🇹 Avusturya",
 "vi": "🌍 Trận này có: 🇧🇪 Bỉ, 🇳🇴 Na Uy, 🇸🇪 Thụy Điển, 🇵🇱 Ba Lan, 🇫🇷 Pháp, 🇩🇪 Đức, 🇮🇪 Ireland, 🇦🇹 Áo"
+},
+"🌍 In this one: 🇨🇦 Canada, 🇸🇪 Sweden, 🇫🇷 France, 🇩🇪 Germany, 🇺🇸 USA": {
+"ar": "🌍 في هذا الفيديو: 🇨🇦 كندا، 🇸🇪 السويد، 🇫🇷 فرنسا، 🇩🇪 ألمانيا، 🇺🇸 الولايات المتحدة",
+"de": "🌍 Diesmal dabei: 🇨🇦 Kanada, 🇸🇪 Schweden, 🇫🇷 Frankreich, 🇩🇪 Deutschland, 🇺🇸 USA",
+"es": "🌍 En este: 🇨🇦 Canadá, 🇸🇪 Suecia, 🇫🇷 Francia, 🇩🇪 Alemania, 🇺🇸 EE. UU.",
+"fr": "🌍 Dans celle-ci : 🇨🇦 Canada, 🇸🇪 Suède, 🇫🇷 France, 🇩🇪 Allemagne, 🇺🇸 États-Unis",
+"hi": "🌍 इस वीडियो में: 🇨🇦 कनाडा, 🇸🇪 स्वीडन, 🇫🇷 फ़्रांस, 🇩🇪 जर्मनी, 🇺🇸 अमेरिका",
+"id": "🌍 Di video ini: 🇨🇦 Kanada, 🇸🇪 Swedia, 🇫🇷 Prancis, 🇩🇪 Jerman, 🇺🇸 AS",
+"it": "🌍 In questo: 🇨🇦 Canada, 🇸🇪 Svezia, 🇫🇷 Francia, 🇩🇪 Germania, 🇺🇸 USA",
+"ja": "🌍 今回の参加国：🇨🇦 カナダ、🇸🇪 スウェーデン、🇫🇷 フランス、🇩🇪 ドイツ、🇺🇸 アメリカ",
+"ko": "🌍 이번 편 참가국: 🇨🇦 캐나다, 🇸🇪 스웨덴, 🇫🇷 프랑스, 🇩🇪 독일, 🇺🇸 미국",
+"pt": "🌍 Neste: 🇨🇦 Canadá, 🇸🇪 Suécia, 🇫🇷 França, 🇩🇪 Alemanha, 🇺🇸 EUA",
+"tr": "🌍 Bu videoda: 🇨🇦 Kanada, 🇸🇪 İsveç, 🇫🇷 Fransa, 🇩🇪 Almanya, 🇺🇸 ABD",
+"vi": "🌍 Trong video này: 🇨🇦 Canada, 🇸🇪 Thụy Điển, 🇫🇷 Pháp, 🇩🇪 Đức, 🇺🇸 Mỹ"
 },
 "🌍 In this one: 🇩🇪 Germany, 🇵🇱 Poland, 🇮🇪 Ireland, 🇦🇹 Austria, 🇸🇪 Sweden, 🇳🇴 Norway": {
 "ar": "🌍 في هذا الفيديو: 🇩🇪 ألمانيا، 🇵🇱 بولندا، 🇮🇪 أيرلندا، 🇦🇹 النمسا، 🇸🇪 السويد، 🇳🇴 النرويج",
