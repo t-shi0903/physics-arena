@@ -1,6 +1,13 @@
 {
  "incidents": {},
- "tests": {},
+ "tests": {
+  "guess": {
+   "state": "running",
+   "started": "2026-12-19T03:00:00+00:00",
+   "slot": 0,
+   "incident": "owner-2026-12-19"
+  }
+ },
  "todo": [],
  "withdraw": [],
  "log": []
