@@ -154,6 +154,10 @@ why in ANALYSIS.md. If something needs the owner (an account, a login, a decisio
   test of the most likely registered lever (`autopilot.LEVERS`, max 2 crossed tests), pins the winner and re-renders
   scheduled Shorts made with a clearly losing arm (≤2/day). When no lever is left it writes `todo`; the Claude
   autopilot task (every 12 h, exits at once when todo is empty) analyses and adds a NEW lever. `cold_open_ab` now lives there.
+  **2D vs 3D (owner OK 2026-12-19)**: the lab out-reaches 2D on the same likes/1k with 0 comments (bigger topic pool +
+  a frame-1 "will it pierce?" question + 15 s); 2D gets comments from rooting. Manual tests: `qhook` (2D frame-1 outcome
+  question + ~16 s, `produce.short_cut/question_hook`) and `guess` (lab "GUESS WHAT 1000% DOES" + guessing first comment,
+  arm set by lab3dgen). Planner: copy their autopilot report lines (views verdict + comments/likes per 1k) into ANALYSIS.md.
   **Rule for every new on-screen change: put it behind an `_ab` label (half the renders) instead of switching all
   Shorts at once**, so a bad change costs half and is identified by itself. "Stayed to watch" comes from the API
   (`engagedViews`/views = `rates.stayed_pct`, ~2 days late); early.py's view curve is the same-day signal; Studio

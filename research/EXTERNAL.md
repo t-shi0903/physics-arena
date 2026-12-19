@@ -9,6 +9,12 @@ B = analytics firms with stated data, C = creator blogs (no data shown, often ma
 Automatic input: `research/competitor_watch.md` (weekly, `niche_scan.py watch`: what breaks out in the last 14 days
 in 2D ball battles and 3D physics experiments). Readers: planner (step 3), autopilot Claude task, new-format task.
 
+## Round 2026-12-19 (thread 2Dと3Dの伸び方の違いを分析; owner OK to act)
+| # | Claim / observation | Source (reliability) | Our data | What we did |
+|---|---|---|---|---|
+| 1 | Shorts are widened by "viewed vs swiped away", watch and satisfaction; likes/comments are minor signals. | YouTube via TechCrunch 2023-08, help center "How YouTube recommendations work" (A) | lab: same likes/1k as 2D (3-8 vs 2-10), 0 viewer comments, yet 24 h ~1,300 vs ~900 and 2/10 got a 2nd push to ~3,000; first hour ~200 vs ~20 views = bigger seed pool for the "0% vs 100%" topic | 2D lever `qhook` (frame-1 outcome question + ~16 s), lab lever `guess` (prediction prompt for comments) |
+| 2 | Our own: the 2 lab breakouts were "jelly on nails / on a blade" = a will-it-pierce question readable in frame 1; 2D comments (8) are all rooting ("Sweden always wins"). | own API data (A), n small | — | same two levers; autopilot judges views, report shows comments/likes per arm |
+
 ## Round 2026-12-18 (thread sanbonmatsulabの2D動画を参考にする; owner pick)
 | # | outside claim | source (rel.) | our data | action |
 |---|---|---|---|---|

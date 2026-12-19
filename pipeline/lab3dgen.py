@@ -136,7 +136,57 @@ def tuned_raw(exp, obst, shape, seed):
     return spec["values"]
 
 
+# autopilot lever "guess" (owner OK 2026-12-19, thread 2Dと3Dの伸び方の違いを分析): the lab gets reach but no comments,
+# 2D gets comments because viewers pick a side. The "on" arm asks for a prediction on screen (lab3d.draw_guess) and
+# in the first comment. The arm is fixed here because render3d renders the item long before produce sees it.
+GUESS_COMMENTS = [
+    "Before the last step: what do you think {hi} does to it? Guess below 👇",
+    "Call it now: what happens at {hi}? Winners get bragging rights 👇",
+    "Pause before the end. {hi}: what's your guess? 👇",
+    "Place your bet: what does {hi} do? Comment before you watch the end 👇",
+]
+
+
+def guess_arm():
+    """'on' / 'off' for a new item, or None when the test is not running (decided -> the winner)."""
+    try:
+        t = (json.load(open(os.path.join(ROOT, "results", "autopilot.json"))).get("tests") or {}).get("guess")
+    except (OSError, ValueError):
+        t = None
+    t = t or {"state": "running", "slot": 0}   # started by hand 2026-12-19 (autopilot.load adds it on the first run)
+    if t.get("state") == "decided":
+        return t.get("winner")
+    if t.get("state") != "running":
+        return None
+    import glob
+    n = 0
+    for f in glob.glob(os.path.join(ROOT, "videos", "*", "item.json")) + glob.glob(os.path.join(ROOT, "queue", "*", "item.json")):
+        try:
+            n += bool((json.load(open(f)).get("labels") or {}).get("guess_ab"))
+        except (OSError, ValueError):
+            pass
+    return ["on", "off"][(n // 2 ** int(t.get("slot") or 0)) % 2]
+
+
+def apply_guess(it):
+    arm = guess_arm()
+    if not arm:
+        return it
+    it["labels"]["guess_ab"] = arm
+    it["spec"].setdefault("_ab", {})["guess_ab"] = arm
+    if arm == "on":
+        it["spec"]["guess"] = True
+        import zlib
+        hi = LOHI.get(it["spec"]["exp"], ("0%", "100%"))[1]
+        it["meta"]["first_comment"] = GUESS_COMMENTS[zlib.crc32(it["id"].encode()) % len(GUESS_COMMENTS)].format(hi=hi)
+    return it
+
+
 def make(item_id, entry, n, values=None):
+    return apply_guess(_make(item_id, entry, n, values))
+
+
+def _make(item_id, entry, n, values=None):
     exp, obst, shape, pal, title, joke = entry
     import zlib
     seed = zlib.crc32(f"{exp}{obst}{shape}".encode()) % 100000

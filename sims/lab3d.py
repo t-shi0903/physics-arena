@@ -774,6 +774,27 @@ def draw_strip(ctx, E, cards, vals, unit, k, t_seg, ending):
                 outlined(ctx, E, "?", x + CARD_W / 2, CARD_Y + CARD_H / 2 + 22, 60, (1, 1, 1), stroke=7, alpha=0.6)
 
 
+def guess_text(spec, vals):
+    if spec["exp"] == "sides":
+        return f"GUESS WHAT {vals[-1]:g} SIDES DO"
+    return f"GUESS WHAT {value_text(spec['exp'], vals[-1])} DOES"
+
+
+def draw_guess(ctx, E, spec, vals, k, t_seg):
+    """autopilot lever "guess" (owner OK 2026-12-19): 2D gets comments because viewers root for a side; the lab gets
+    none. A prediction to make: during the first step a pulsing "GUESS WHAT 1000% DOES", and the last (punchline) card of the strip is marked "GUESS?" until
+    it plays. The answer is the punchline itself, so the prompt is honest. Text above the HUD (the body falls through
+    the middle, the Shorts UI covers the bottom)."""
+    yel = (1.0, 0.86, 0.15)
+    n = len(vals)
+    x0 = 540 - (n * CARD_W + (n - 1) * CARD_GAP) / 2
+    xl = x0 + (n - 1) * (CARD_W + CARD_GAP) + CARD_W / 2
+    outlined(ctx, E, "GUESS?", xl, CARD_Y + CARD_H + 38, 30, yel, stroke=7)
+    if k == 0 and t_seg >= 0.25:   # above the parameter name: the body falls through the middle, the Shorts UI
+        pop = 1.0 + 0.06 * math.sin(t_seg * 9)   # covers the bottom
+        outlined(ctx, E, guess_text(spec, vals), 540, 86, 50 * pop, yel, stroke=9)
+
+
 def draw_punchline(ctx, E, b, age):
     """The finale's outcome (owner 2026-12-16 "オチ"): a white flash + a burst ring on the frame, then the outcome word
     (POP! / SPLAT! / BYE!) slams in under the comparison strip. Words only for outcomes (owner 2026-12-14)."""
@@ -911,6 +932,8 @@ def _compose(spec, work, out_mp4, E, cairo):
             draw_punchline(ctx, E, bursts[k], t_seg - bt)
         if spec.get("strip", True):
             draw_strip(ctx, E, cards, vals, lambda v: value_text(spec["exp"], v), k, t_seg, ending)
+        if spec.get("guess") and not ending and k < nseg - 1:
+            draw_guess(ctx, E, spec, vals, k, t_seg)
         if ending:
             E.cta(ctx, "SUBSCRIBE")
         if lf in (5, 25, 60) and not ending:
